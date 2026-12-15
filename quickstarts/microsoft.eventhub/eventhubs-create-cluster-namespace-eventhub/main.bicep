@@ -19,7 +19,7 @@ resource cluster 'Microsoft.EventHub/clusters@2021-11-01' = {
   }
 }
 
-resource namespace 'Microsoft.EventHub/namespaces@2021-11-01' = {
+resource namespace 'Microsoft.EventHub/namespaces@2024-01-01' = {
   name: namespaceName
   location: location
   sku: {
@@ -34,7 +34,7 @@ resource namespace 'Microsoft.EventHub/namespaces@2021-11-01' = {
   }
 }
 
-resource eventHub 'Microsoft.EventHub/namespaces/eventhubs@2021-11-01' = {
+resource eventHub 'Microsoft.EventHub/namespaces/eventhubs@2024-01-01' = {
   parent: namespace
   name: eventHubName
   properties: {

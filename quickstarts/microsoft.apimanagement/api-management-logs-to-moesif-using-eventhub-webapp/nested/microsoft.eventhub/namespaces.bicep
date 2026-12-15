@@ -16,7 +16,7 @@ param tags object = {}
 @description('Location for all resources.')
 param location string
 
-resource eventHubNs 'Microsoft.EventHub/namespaces@2022-01-01-preview' = {
+resource eventHubNs 'Microsoft.EventHub/namespaces@2024-01-01' = {
   name: eventHubNsName
   location: location
   tags: tags
@@ -32,7 +32,7 @@ resource eventHubNs 'Microsoft.EventHub/namespaces@2022-01-01-preview' = {
   }
 }
 
-resource eventHub 'Microsoft.EventHub/namespaces/eventhubs@2022-01-01-preview' = {
+resource eventHub 'Microsoft.EventHub/namespaces/eventhubs@2024-01-01' = {
   parent : eventHubNs
   name: eventHubName
   properties: {
@@ -42,7 +42,7 @@ resource eventHub 'Microsoft.EventHub/namespaces/eventhubs@2022-01-01-preview' =
   }
 }
 
-resource ehUniqApimSendPolicy 'Microsoft.EventHub/namespaces/eventhubs/authorizationRules@2022-01-01-preview' = {
+resource ehUniqApimSendPolicy 'Microsoft.EventHub/namespaces/eventhubs/authorizationRules@2024-01-01' = {
   parent: eventHub
   name: eventHubSendPolicyName
   properties: {
@@ -52,7 +52,7 @@ resource ehUniqApimSendPolicy 'Microsoft.EventHub/namespaces/eventhubs/authoriza
   }
 }
 
-resource ehUniqAppListenPolicy 'Microsoft.EventHub/namespaces/authorizationRules@2022-01-01-preview' = {
+resource ehUniqAppListenPolicy 'Microsoft.EventHub/namespaces/authorizationRules@2024-01-01' = {
   parent: eventHubNs
   name: eventHubListenPolicy
   properties: {

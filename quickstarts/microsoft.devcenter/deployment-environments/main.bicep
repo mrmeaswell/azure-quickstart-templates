@@ -24,7 +24,7 @@ param userObjectID string = ''
 var location = deployment().location
 var guidSeed = guid(userObjectID, location, resourceGroupName, devCenterName, projectName, environmentTypeName)
 
-resource resourceGroup 'Microsoft.Resources/resourceGroups@2022-09-01' = {
+resource resourceGroup 'Microsoft.Resources/resourceGroups@2024-03-01' = {
   name: resourceGroupName
   location: location
 }

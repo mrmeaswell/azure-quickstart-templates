@@ -64,7 +64,7 @@ var extensionPublisher = 'Microsoft.Azure.Security.WindowsAttestation'
 var extensionVersion = '1.0'
 var maaTenantName = 'GuestAttestation'
 
-resource CreateAndDeployCertificates 'Microsoft.Resources/deploymentScripts@2020-10-01' = {
+resource CreateAndDeployCertificates 'Microsoft.Resources/deploymentScripts@2023-08-01' = {
   name: 'CreateAndDeployCertificates'
   location: location
   kind: 'AzurePowerShell'
@@ -78,12 +78,12 @@ resource CreateAndDeployCertificates 'Microsoft.Resources/deploymentScripts@2020
   }
 }
 
-resource DemoIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2018-11-30' = {
+resource DemoIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
   name: 'DemoIdentity'
   location: location
 }
 
-resource keyVault 'Microsoft.KeyVault/vaults@2019-09-01' = {
+resource keyVault 'Microsoft.KeyVault/vaults@2023-07-01' = {
   name: keyVaultName
   location: location
   properties: {
@@ -110,7 +110,7 @@ resource keyVault 'Microsoft.KeyVault/vaults@2019-09-01' = {
   }
 }
 
-resource keyVaultName_keyVaultCASecret 'Microsoft.KeyVault/vaults/secrets@2019-09-01' = {
+resource keyVaultName_keyVaultCASecret 'Microsoft.KeyVault/vaults/secrets@2023-07-01' = {
   parent: keyVault
   name: keyVaultCASecretName
   location: location
@@ -119,7 +119,7 @@ resource keyVaultName_keyVaultCASecret 'Microsoft.KeyVault/vaults/secrets@2019-0
   }
 }
 
-resource WorkerRoute 'Microsoft.Network/routeTables@2020-05-01' = {
+resource WorkerRoute 'Microsoft.Network/routeTables@2024-01-01' = {
   name: 'WorkerRoute'
   location: location
   properties: {
@@ -137,7 +137,7 @@ resource WorkerRoute 'Microsoft.Network/routeTables@2020-05-01' = {
   }
 }
 
-resource DemoVnet 'Microsoft.Network/virtualNetworks@2020-07-01' = {
+resource DemoVnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: 'DemoVnet'
   location: location
   properties: {
@@ -172,7 +172,7 @@ resource DemoVnet 'Microsoft.Network/virtualNetworks@2020-07-01' = {
   }
 }
 
-resource WorkerNIC 'Microsoft.Network/networkInterfaces@2020-07-01' = {
+resource WorkerNIC 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: 'WorkerNIC'
   location: location
   properties: {
@@ -194,7 +194,7 @@ resource WorkerNIC 'Microsoft.Network/networkInterfaces@2020-07-01' = {
   ]
 }
 
-resource WorkerVM 'Microsoft.Compute/virtualMachines@2021-03-01' = {
+resource WorkerVM 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: 'WorkerVM'
   location: location
   properties: {
@@ -234,7 +234,7 @@ resource WorkerVM 'Microsoft.Compute/virtualMachines@2021-03-01' = {
   }
 }
 
-resource WorkerVM_extension 'Microsoft.Compute/virtualMachines/extensions@2022-03-01' = if (vTPM && secureBoot) {
+resource WorkerVM_extension 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = if (vTPM && secureBoot) {
   parent: WorkerVM
   name: extensionName
   location: location
@@ -261,7 +261,7 @@ resource WorkerVM_extension 'Microsoft.Compute/virtualMachines/extensions@2022-0
   }
 }
 
-resource WorkerVM_Bootstrap 'Microsoft.Compute/virtualMachines/extensions@2020-06-01' = {
+resource WorkerVM_Bootstrap 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = {
   parent: WorkerVM
   name: 'Bootstrap'
   location: location
@@ -276,7 +276,7 @@ resource WorkerVM_Bootstrap 'Microsoft.Compute/virtualMachines/extensions@2020-0
   }
 }
 
-resource BastionPublicIP 'Microsoft.Network/publicIpAddresses@2020-07-01' = {
+resource BastionPublicIP 'Microsoft.Network/publicIpAddresses@2024-01-01' = {
   name: 'BastionPublicIP'
   location: location
   sku: {
@@ -287,7 +287,7 @@ resource BastionPublicIP 'Microsoft.Network/publicIpAddresses@2020-07-01' = {
   }
 }
 
-resource DemoBastion 'Microsoft.Network/bastionHosts@2020-07-01' = {
+resource DemoBastion 'Microsoft.Network/bastionHosts@2024-01-01' = {
   name: 'DemoBastion'
   location: location
   properties: {
@@ -311,7 +311,7 @@ resource DemoBastion 'Microsoft.Network/bastionHosts@2020-07-01' = {
   ]
 }
 
-resource FirewallPublicIP 'Microsoft.Network/publicIpAddresses@2020-07-01' = {
+resource FirewallPublicIP 'Microsoft.Network/publicIpAddresses@2024-01-01' = {
   name: 'FirewallPublicIP'
   location: location
   sku: {
@@ -322,7 +322,7 @@ resource FirewallPublicIP 'Microsoft.Network/publicIpAddresses@2020-07-01' = {
   }
 }
 
-resource DemoFirewallPolicy 'Microsoft.Network/firewallPolicies@2020-07-01' = {
+resource DemoFirewallPolicy 'Microsoft.Network/firewallPolicies@2024-01-01' = {
   name: 'DemoFirewallPolicy'
   location: location
   identity: {
@@ -378,7 +378,7 @@ resource DemoFirewallPolicy 'Microsoft.Network/firewallPolicies@2020-07-01' = {
   ]
 }
 
-resource DemoFirewallPolicy_PolicyRules 'Microsoft.Network/firewallPolicies/ruleCollectionGroups@2020-07-01' = {
+resource DemoFirewallPolicy_PolicyRules 'Microsoft.Network/firewallPolicies/ruleCollectionGroups@2024-01-01' = {
   parent: DemoFirewallPolicy
   name: 'PolicyRules'
   location: location
@@ -463,7 +463,7 @@ resource DemoFirewallPolicy_PolicyRules 'Microsoft.Network/firewallPolicies/rule
   }
 }
 
-resource DemoFirewall 'Microsoft.Network/azureFirewalls@2020-07-01' = {
+resource DemoFirewall 'Microsoft.Network/azureFirewalls@2024-01-01' = {
   name: 'DemoFirewall'
   location: location
   properties: {

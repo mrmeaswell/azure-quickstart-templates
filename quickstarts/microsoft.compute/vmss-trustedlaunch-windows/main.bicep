@@ -1,5 +1,5 @@
 @description('Size of VMs in the VM Scale Set.')
-param vmSku string = 'Standard_D2s_v3'
+param vmSku string = 'Standard_D2s_v5'
 
 @description('The Windows version for the VM. This will pick a fully patched image of this given Windows version.')
 @allowed([
@@ -128,7 +128,7 @@ var rollingUpgradeJson = {
   pauseTimeBetweenBatches: pauseTimeBetweenBatches
 }
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2022-05-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   properties: {
@@ -148,7 +148,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2022-05-01' = {
   }
 }
 
-resource publicIp 'Microsoft.Network/publicIPAddresses@2022-05-01' = {
+resource publicIp 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIpName
   location: location
   sku: {
@@ -162,7 +162,7 @@ resource publicIp 'Microsoft.Network/publicIPAddresses@2022-05-01' = {
   }
 }
 
-resource loadBalancer 'Microsoft.Network/loadBalancers@2022-05-01' = {
+resource loadBalancer 'Microsoft.Network/loadBalancers@2024-01-01' = {
   name: loadBalancerName
   location: location
   sku: {
@@ -202,7 +202,7 @@ resource loadBalancer 'Microsoft.Network/loadBalancers@2022-05-01' = {
   }
 }
 
-resource vmss 'Microsoft.Compute/virtualMachineScaleSets@2022-03-01' = {
+resource vmss 'Microsoft.Compute/virtualMachineScaleSets@2024-03-01' = {
   name: vmssName
   location: location
   sku: {
@@ -295,7 +295,7 @@ resource vmss 'Microsoft.Compute/virtualMachineScaleSets@2022-03-01' = {
   ]
 }
 
-resource vmssExtension 'Microsoft.Compute/virtualMachineScaleSets/extensions@2022-03-01' = if ((securityType == 'TrustedLaunch') && ((securityProfileJson.uefiSettings.secureBootEnabled == true) && (securityProfileJson.uefiSettings.vTpmEnabled == true))) {
+resource vmssExtension 'Microsoft.Compute/virtualMachineScaleSets/extensions@2024-03-01' = if ((securityType == 'TrustedLaunch') && ((securityProfileJson.uefiSettings.secureBootEnabled == true) && (securityProfileJson.uefiSettings.vTpmEnabled == true))) {
   parent: vmss
   name: extensionName
   location: location

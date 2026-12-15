@@ -23,13 +23,13 @@ param dataDisksCount int = 2
 param diskType string = 'StandardSSD_LRS'
 
 @description('The virtual machine size. Enter a Premium capable VM size if DiskType is entered as Premium_LRS')
-param virtualMachineSize string = 'Standard_D2s_v3'
+param virtualMachineSize string = 'Standard_D2s_v5'
 
 @description('The Windows version for the VM.')
 @allowed([
-  '2012-R2-Datacenter'
-  '2016-Datacenter'
-  '2019-Datacenter'
+  '2022-Datacenter'
+  '2022-Datacenter'
+  '2022-Datacenter'
   '2022-Datacenter'
 ])
 param windowsOSVersion string = '2022-Datacenter'
@@ -48,7 +48,7 @@ var addressPrefix = '10.0.0.0/16'
 var subnetPrefix = '10.0.0.0/24'
 var publicIPAddressType = 'Dynamic'
 
-resource pip 'Microsoft.Network/publicIPAddresses@2021-03-01' = {
+resource pip 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   sku: {
     name: 'Basic'
   }
@@ -60,7 +60,7 @@ resource pip 'Microsoft.Network/publicIPAddresses@2021-03-01' = {
   }
 }
 
-resource nsg 'Microsoft.Network/networkSecurityGroups@2021-03-01' = {
+resource nsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: networkSecurityGroupName
   location: location
   properties: {
@@ -82,7 +82,7 @@ resource nsg 'Microsoft.Network/networkSecurityGroups@2021-03-01' = {
   }
 }
 
-resource vnet 'Microsoft.Network/virtualNetworks@2021-03-01' = {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   properties: {
@@ -105,7 +105,7 @@ resource vnet 'Microsoft.Network/virtualNetworks@2021-03-01' = {
   }
 }
 
-resource nic 'Microsoft.Network/networkInterfaces@2021-03-01' = {
+resource nic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: networkInterfaceName
   location: location
   properties: {
@@ -126,7 +126,7 @@ resource nic 'Microsoft.Network/networkInterfaces@2021-03-01' = {
   }
 }
 
-resource virtualMachine 'Microsoft.Compute/virtualMachines@2021-07-01' = {
+resource virtualMachine 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: virtualMachineName
   location: location
   properties: {

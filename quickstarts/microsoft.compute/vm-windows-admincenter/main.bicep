@@ -49,7 +49,7 @@ param publicIpSku string = 'Basic'
 param OSVersion string = '2022-datacenter-azure-edition'
 
 @description('Size of the virtual machine.')
-param vmSize string = 'Standard_D2s_v3'
+param vmSize string = 'Standard_D2s_v5'
 
 @description('Location for all resources.')
 param location string = resourceGroup().location
@@ -66,7 +66,7 @@ var virtualNetworkName = 'MyVNET'
 var networkSecurityGroupName = 'default-NSG'
 var windowsAdminCenterPort = 6516
 
-resource stg 'Microsoft.Storage/storageAccounts@2021-08-01' = {
+resource stg 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageAccountName
   location: location
   sku: {
@@ -75,7 +75,7 @@ resource stg 'Microsoft.Storage/storageAccounts@2021-08-01' = {
   kind: 'Storage'
 }
 
-resource pip 'Microsoft.Network/publicIPAddresses@2021-05-01' = {
+resource pip 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIpName
   location: location
   sku: {
@@ -89,7 +89,7 @@ resource pip 'Microsoft.Network/publicIPAddresses@2021-05-01' = {
   }
 }
 
-resource securityGroup 'Microsoft.Network/networkSecurityGroups@2021-05-01' = {
+resource securityGroup 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: networkSecurityGroupName
   location: location
   properties: {
@@ -124,7 +124,7 @@ resource securityGroup 'Microsoft.Network/networkSecurityGroups@2021-05-01' = {
   }
 }
 
-resource vn 'Microsoft.Network/virtualNetworks@2021-05-01' = {
+resource vn 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   properties: {
@@ -147,7 +147,7 @@ resource vn 'Microsoft.Network/virtualNetworks@2021-05-01' = {
   }
 }
 
-resource nic 'Microsoft.Network/networkInterfaces@2021-05-01' = {
+resource nic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: nicName
   location: location
   properties: {
@@ -168,7 +168,7 @@ resource nic 'Microsoft.Network/networkInterfaces@2021-05-01' = {
   }
 }
 
-resource vm 'Microsoft.Compute/virtualMachines@2021-11-01' = {
+resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: vmName
   location: location
   properties: {
@@ -211,7 +211,7 @@ resource vm 'Microsoft.Compute/virtualMachines@2021-11-01' = {
 }
 
 
-resource adminCenterExtension 'Microsoft.Compute/virtualMachines/extensions@2021-11-01' = {
+resource adminCenterExtension 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = {
   parent: vm
   name: 'AdminCenter'
   location: location

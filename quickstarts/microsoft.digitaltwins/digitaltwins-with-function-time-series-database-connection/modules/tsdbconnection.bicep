@@ -31,7 +31,7 @@ resource adxCluster 'Microsoft.Kusto/Clusters@2022-11-11' existing = {
 }
 
 // Gets Event Hubs namespace resource
-resource eventHubsNamespace 'Microsoft.EventHub/namespaces@2021-11-01' existing = {
+resource eventHubsNamespace 'Microsoft.EventHub/namespaces@2024-01-01' existing = {
   name: eventHubsNamespaceName
 }
 

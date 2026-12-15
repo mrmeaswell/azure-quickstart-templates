@@ -12,7 +12,7 @@ param adminUsername string = 'azureuser'
 param adminSshKey string
 
 @description('Size of the virtual machine.')
-param vmSize string = 'Standard_DS1_v2'
+param vmSize string = 'Standard_D2s_v5'
 
 // Hub Virtual Network
 resource hubVirtualNetwork 'Microsoft.Network/virtualNetworks@2024-05-01' = {

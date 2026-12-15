@@ -12,7 +12,7 @@ var addressPrefix = '10.1.0.0/16'
 
 var nsgName = '${virtualNetworkName}NSG'
 
-resource nsg 'Microsoft.Network/networkSecurityGroups@2023-04-01' = {
+resource nsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: nsgName
   location: location
   properties: {
@@ -73,7 +73,7 @@ resource nsg 'Microsoft.Network/networkSecurityGroups@2023-04-01' = {
   }
 }
 
-resource vnet 'Microsoft.Network/virtualNetworks@2023-04-01' = {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   properties: {

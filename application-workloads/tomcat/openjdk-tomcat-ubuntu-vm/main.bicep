@@ -18,15 +18,15 @@ param tomcatPackageName string = 'tomcat9'
 param adminUsername string
 
 @description('The size of the virtual machines used when provisioning')
-param vmSize string = 'Standard_D2s_v3'
+param vmSize string = 'Standard_D2s_v5'
 
 @description('The Ubuntu version for the VM. This will pick a fully patched image of this given Ubuntu version.')
 @allowed([
-  '18.04-LTS'
-  '16.04-LTS'
-  '14.04.5-LTS'
+  '22_04-lts-gen2'
+  '22_04-lts-gen2'
+  '22_04-lts-gen2'
 ])
-param ubuntuOSVersion string = '18.04-LTS'
+param ubuntuOSVersion string = '22_04-lts-gen2'
 
 @description('Location for all resources.')
 param location string = resourceGroup().location
@@ -50,7 +50,7 @@ param _artifactsLocation string = deployment().properties.templateLink.uri
 param _artifactsLocationSasToken string = ''
 
 var imagePublisher = 'Canonical'
-var imageOffer = 'UbuntuServer'
+var imageOffer = '0001-com-ubuntu-server-jammy'
 var nicName = 'myVMNic'
 var nsgName = 'myNSG'
 var vmName = 'Tomcat'
@@ -72,7 +72,7 @@ var linuxConfiguration = {
 }
 var networkSecurityGroupName = 'default-NSG'
 
-resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2022-07-01' = {
+resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIPAddressName
   location: location
   sku: {
@@ -83,7 +83,7 @@ resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2022-07-01' = {
   }
 }
 
-resource vnNsg 'Microsoft.Network/networkSecurityGroups@2022-07-01' = {
+resource vnNsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: networkSecurityGroupName
   location: location
   properties: {
@@ -105,7 +105,7 @@ resource vnNsg 'Microsoft.Network/networkSecurityGroups@2022-07-01' = {
   }
 }
 
-resource vn 'Microsoft.Network/virtualNetworks@2022-07-01' = {
+resource vn 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   properties: {
@@ -128,7 +128,7 @@ resource vn 'Microsoft.Network/virtualNetworks@2022-07-01' = {
   }
 }
 
-resource nic 'Microsoft.Network/networkInterfaces@2022-07-01' = {
+resource nic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: nicName
   location: location
   properties: {
@@ -157,7 +157,7 @@ resource nic 'Microsoft.Network/networkInterfaces@2022-07-01' = {
   ]
 }
 
-resource nicNsg 'Microsoft.Network/networkSecurityGroups@2022-07-01' = {
+resource nicNsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: nsgName
   location: location
   properties: {
@@ -194,7 +194,7 @@ resource nicNsg 'Microsoft.Network/networkSecurityGroups@2022-07-01' = {
   }
 }
 
-resource vm 'Microsoft.Compute/virtualMachines@2022-08-01' = {
+resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: vmName
   location: location
   properties: {
@@ -234,7 +234,7 @@ resource vm 'Microsoft.Compute/virtualMachines@2022-08-01' = {
   }
 }
 
-resource installscript 'Microsoft.Compute/virtualMachines/extensions@2022-08-01' = {
+resource installscript 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = {
   parent: vm
   name: 'installscript'
   location: location

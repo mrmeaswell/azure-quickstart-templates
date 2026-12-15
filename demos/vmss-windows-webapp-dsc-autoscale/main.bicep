@@ -4,7 +4,7 @@
 param vmssName string
 
 @description('Size of VMs in the VM Scale Set.')
-param vmSku string = 'Standard_D2s_v3'
+param vmSku string = 'Standard_D2s_v5'
 
 @description('The Windows version for the VM. This will pick a fully patched image of this given Windows version. Allowed values: 2008-R2-SP1, 2012-Datacenter, 2012-R2-Datacenter & 2016-Datacenter, 2019-Datacenter.')
 @allowed([
@@ -94,7 +94,7 @@ var imageReference = osType
 var webDeployPackageFullPath = uri(_artifactsLocation, '${webDeployPackage}${_artifactsLocationSasToken}')
 var powershelldscZipFullPath = uri(_artifactsLocation, '${powershelldscZip}${_artifactsLocationSasToken}')
 
-resource loadBalancer 'Microsoft.Network/loadBalancers@2023-04-01' = {
+resource loadBalancer 'Microsoft.Network/loadBalancers@2024-01-01' = {
   name: loadBalancerName
   location: location
   properties: {
@@ -162,7 +162,7 @@ resource loadBalancer 'Microsoft.Network/loadBalancers@2023-04-01' = {
   }
 }
 
-resource vmScaleSet 'Microsoft.Compute/virtualMachineScaleSets@2023-09-01' = {
+resource vmScaleSet 'Microsoft.Compute/virtualMachineScaleSets@2024-03-01' = {
   name: vmScaleSetName
   location: location
   sku: {
@@ -245,7 +245,7 @@ resource vmScaleSet 'Microsoft.Compute/virtualMachineScaleSets@2023-09-01' = {
   }
 }
 
-resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2023-04-01' = {
+resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIPAddressName
   location: location
   properties: {
@@ -256,7 +256,7 @@ resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2023-04-01' = {
   }
 }
 
-resource vNet 'Microsoft.Network/virtualNetworks@2023-04-01' = {
+resource vNet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vNetName
   location: location
   properties: {

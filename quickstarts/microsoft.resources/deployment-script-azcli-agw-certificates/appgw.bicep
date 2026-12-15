@@ -25,11 +25,11 @@ var frontendAgwCertificateId = '${appgwResourceId}/sslCertificates/${frontendAgw
 
 var keyVaultSecretsUserRole = resourceId('Microsoft.Authorization/roleDefinitions', '4633458b-17de-408a-b874-0445c86b69e6')
 
-resource akv 'Microsoft.KeyVault/vaults@2021-11-01-preview' existing = {
+resource akv 'Microsoft.KeyVault/vaults@2023-07-01' existing = {
   name: akvName
 }
 
-resource vnet 'Microsoft.Network/virtualNetworks@2021-05-01' = {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: 'vnet-${uniqueString(resourceGroup().id)}'
   location: location
   properties: {
@@ -49,12 +49,12 @@ resource vnet 'Microsoft.Network/virtualNetworks@2021-05-01' = {
   }
 }
 
-resource agwId 'Microsoft.ManagedIdentity/userAssignedIdentities@2018-11-30' = {
+resource agwId 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
   name: agwIdName
   location: location
 }
 
-resource agw 'Microsoft.Network/applicationGateways@2021-08-01' = {
+resource agw 'Microsoft.Network/applicationGateways@2024-01-01' = {
   name: agwName
   location: location
   identity: {
@@ -168,7 +168,7 @@ resource agw 'Microsoft.Network/applicationGateways@2021-08-01' = {
   }
 }
 
-resource appgwpip 'Microsoft.Network/publicIPAddresses@2020-07-01' = {
+resource appgwpip 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: 'pip-${agwName}'
   location: location
   sku: {
@@ -180,7 +180,7 @@ resource appgwpip 'Microsoft.Network/publicIPAddresses@2020-07-01' = {
 }
 output agwPip string = appgwpip.properties.ipAddress
 
-resource kvAppGwSecretsUserRole 'Microsoft.Authorization/roleAssignments@2020-08-01-preview' = {
+resource kvAppGwSecretsUserRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   scope: akv
   name: guid(agwId.id, akv.id, keyVaultSecretsUserRole)
   properties: {

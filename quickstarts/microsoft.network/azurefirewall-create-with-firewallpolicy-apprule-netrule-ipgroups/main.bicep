@@ -35,7 +35,7 @@ var azureFirewallIpConfigurations = [for i in range(0, numberOfPublicIPAddresses
   }
 }]
 
-resource workloadIpGroup 'Microsoft.Network/ipGroups@2022-01-01' = {
+resource workloadIpGroup 'Microsoft.Network/ipGroups@2024-01-01' = {
   name: workloadIpGroupName
   location: location
   properties: {
@@ -46,7 +46,7 @@ resource workloadIpGroup 'Microsoft.Network/ipGroups@2022-01-01' = {
   }
 }
 
-resource infraIpGroup 'Microsoft.Network/ipGroups@2022-01-01' = {
+resource infraIpGroup 'Microsoft.Network/ipGroups@2024-01-01' = {
   name: infraIpGroupName
   location: location
   properties: {
@@ -57,7 +57,7 @@ resource infraIpGroup 'Microsoft.Network/ipGroups@2022-01-01' = {
   }
 }
 
-resource vnet 'Microsoft.Network/virtualNetworks@2022-01-01' = {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   tags: {
@@ -81,7 +81,7 @@ resource vnet 'Microsoft.Network/virtualNetworks@2022-01-01' = {
   }
 }
 
-resource publicIpAddress 'Microsoft.Network/publicIPAddresses@2022-01-01' = [for i in range(0, numberOfPublicIPAddresses): {
+resource publicIpAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = [for i in range(0, numberOfPublicIPAddresses): {
   name: '${azurepublicIpname}${i + 1}'
   location: location
   sku: {
@@ -93,7 +93,7 @@ resource publicIpAddress 'Microsoft.Network/publicIPAddresses@2022-01-01' = [for
   }
 }]
 
-resource firewallPolicy 'Microsoft.Network/firewallPolicies@2022-01-01'= {
+resource firewallPolicy 'Microsoft.Network/firewallPolicies@2024-01-01'= {
   name: firewallPolicyName
   location: location
   properties: {
@@ -101,7 +101,7 @@ resource firewallPolicy 'Microsoft.Network/firewallPolicies@2022-01-01'= {
   }
 }
 
-resource networkRuleCollectionGroup 'Microsoft.Network/firewallPolicies/ruleCollectionGroups@2022-01-01' = {
+resource networkRuleCollectionGroup 'Microsoft.Network/firewallPolicies/ruleCollectionGroups@2024-01-01' = {
   parent: firewallPolicy
   name: 'DefaultNetworkRuleCollectionGroup'
   properties: {
@@ -138,7 +138,7 @@ resource networkRuleCollectionGroup 'Microsoft.Network/firewallPolicies/ruleColl
   }
 }
 
-resource applicationRuleCollectionGroup 'Microsoft.Network/firewallPolicies/ruleCollectionGroups@2022-01-01' = {
+resource applicationRuleCollectionGroup 'Microsoft.Network/firewallPolicies/ruleCollectionGroups@2024-01-01' = {
   parent: firewallPolicy
   name: 'DefaultApplicationRuleCollectionGroup'
   dependsOn: [
@@ -211,7 +211,7 @@ resource applicationRuleCollectionGroup 'Microsoft.Network/firewallPolicies/rule
   }
 }
 
-resource firewall 'Microsoft.Network/azureFirewalls@2021-03-01' = {
+resource firewall 'Microsoft.Network/azureFirewalls@2024-01-01' = {
   name: firewallName
   location: location
   zones: ((length(availabilityZones) == 0) ? null : availabilityZones)

@@ -262,7 +262,7 @@ var encryptionUserAssignedIdentity = {
 var encryptionIdentity = ((cmkUserAssignedIdentityName != '') ? encryptionUserAssignedIdentity : json('{}'))
 var appInsightsLocation = (((location == 'westcentralus') || (location == 'eastus2euap') || (location == 'centraluseuap') || (location == 'westus3')) ? 'southcentralus' : ((location == 'canadaeast') ? 'canadacentral' : ((location == 'qatarcentral') ? 'uaenorth' : ((location == 'spaincentral') ? 'francecentral' : location))))
 
-resource vnet 'Microsoft.Network/virtualNetworks@2022-05-01' = if (vnetOption == 'new') {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' = if (vnetOption == 'new') {
   name: vnetName
   location: location
   tags: tagValues
@@ -275,7 +275,7 @@ resource vnet 'Microsoft.Network/virtualNetworks@2022-05-01' = if (vnetOption ==
   }
 }
 
-resource subnet 'Microsoft.Network/virtualNetworks/subnets@2022-05-01' = if (subnetOption == 'new') {
+resource subnet 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' = if (subnetOption == 'new') {
   parent: vnet
   name: subnetName
   properties: {
@@ -285,7 +285,7 @@ resource subnet 'Microsoft.Network/virtualNetworks/subnets@2022-05-01' = if (sub
   }
 }
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2022-05-01' = if (storageAccountOption == 'new') {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = if (storageAccountOption == 'new') {
   name: storageAccountName
   location: location
   sku: {
@@ -315,7 +315,7 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2022-05-01' = if (sto
   }
 }
 
-resource vault 'Microsoft.KeyVault/vaults@2022-07-01' = if (keyVaultOption == 'new') {
+resource vault 'Microsoft.KeyVault/vaults@2023-07-01' = if (keyVaultOption == 'new') {
   name: keyVaultName
   location: location
   tags: tagValues
@@ -333,7 +333,7 @@ resource vault 'Microsoft.KeyVault/vaults@2022-07-01' = if (keyVaultOption == 'n
   }
 }
 
-resource registry 'Microsoft.ContainerRegistry/registries@2022-02-01-preview' = if (containerRegistryOption == 'new') {
+resource registry 'Microsoft.ContainerRegistry/registries@2023-07-01' = if (containerRegistryOption == 'new') {
   name: containerRegistryName
   location: location
   sku: {

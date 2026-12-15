@@ -13,12 +13,12 @@ param existingVirtualNetworkResourceGroup string
 @description('Subnet name that will contain the App Service Environment')
 param existingSubnetName string
 
-resource existingVnet 'Microsoft.Network/virtualNetworks@2021-02-01' existing = {
+resource existingVnet 'Microsoft.Network/virtualNetworks@2024-01-01' existing = {
   scope: resourceGroup(existingVirtualNetworkResourceGroup)
   name: existingVirtualNetworkName
 }
 
-resource existingSubnet 'Microsoft.Network/virtualNetworks/subnets@2020-06-01' existing = {
+resource existingSubnet 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' existing = {
   parent: existingVnet
   name: existingSubnetName
 }

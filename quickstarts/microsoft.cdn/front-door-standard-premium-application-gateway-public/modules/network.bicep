@@ -11,7 +11,7 @@ var vnetName = 'VNet'
 var applicationGatewaySubnetName = 'ApplicationGateway'
 var nsgName = 'MyNSG'
 
-resource vnet 'Microsoft.Network/virtualNetworks@2020-06-01' = {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vnetName
   location: location
   properties: {
@@ -34,7 +34,7 @@ resource vnet 'Microsoft.Network/virtualNetworks@2020-06-01' = {
   }
 }
 
-resource nsg 'Microsoft.Network/networkSecurityGroups@2020-05-01' = {
+resource nsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: nsgName
   location: location
   properties: {

@@ -32,7 +32,7 @@ param partitionCount int
 param location string
 
 // Creates Event Hubs namespace
-resource eventHubsNamespace 'Microsoft.EventHub/namespaces@2021-11-01' = {
+resource eventHubsNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {
   name: eventHubsNamespaceName
   location: location
   sku: {
@@ -43,7 +43,7 @@ resource eventHubsNamespace 'Microsoft.EventHub/namespaces@2021-11-01' = {
 }
 
 // Creates an event hub in the Event Hubs namespace
-resource eventHub 'Microsoft.EventHub/namespaces/eventhubs@2021-11-01' = {
+resource eventHub 'Microsoft.EventHub/namespaces/eventhubs@2024-01-01' = {
   name: '${eventHubsNamespace.name}/${eventHubName}'
   properties: {
     messageRetentionInDays: retentionInDays

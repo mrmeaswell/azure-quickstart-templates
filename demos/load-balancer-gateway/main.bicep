@@ -15,7 +15,7 @@ param vnet1Name string = 'vnetgtw'
 param vnet2Name string = 'vnetapp'
 
 @description('size of the Virtual Machine')
-param vmSize string = 'Standard_DS1_v2'
+param vmSize string = 'Standard_D2s_v5'
 
 @description('name of the nva1 in the backend pool of the Gateway Load Balancer')
 param nva1Name string = 'nva1'
@@ -199,7 +199,7 @@ var bastionPublicIPAddressName = '${bastionName}-pubIP'
 var bastionSkuName = 'Standard'
 var deploymentBastion = true
 
-resource vnet1 'Microsoft.Network/virtualNetworks@2022-07-01' = {
+resource vnet1 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vnet1Config.name
   location: vnet1Config.location
   properties: {
@@ -225,7 +225,7 @@ resource vnet1 'Microsoft.Network/virtualNetworks@2022-07-01' = {
   }
 }
 
-resource vnet2 'Microsoft.Network/virtualNetworks@2022-07-01' = {
+resource vnet2 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vnet2Config.name
   location: vnet2Config.location
   properties: {
@@ -257,7 +257,7 @@ resource vnet2 'Microsoft.Network/virtualNetworks@2022-07-01' = {
   }
 }
 
-resource vnet1Peering 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2022-07-01' = {
+resource vnet1Peering 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2024-01-01' = {
   parent: vnet1
   name: vnet1Config.peeringName
   properties: {
@@ -271,7 +271,7 @@ resource vnet1Peering 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@
   }
 }
 
-resource vnet2Peering 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2022-07-01' = {
+resource vnet2Peering 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2024-01-01' = {
   parent: vnet2
   name: vnet2Config.peeringName
   properties: {
@@ -285,7 +285,7 @@ resource vnet2Peering 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@
   }
 }
 
-resource gwlb 'Microsoft.Network/loadBalancers@2022-07-01' = {
+resource gwlb 'Microsoft.Network/loadBalancers@2024-01-01' = {
   name: gwlbName
   location: location
   sku: {
@@ -368,7 +368,7 @@ resource gwlb 'Microsoft.Network/loadBalancers@2022-07-01' = {
   ]
 }
 
-resource elbPublicIpAddress 'Microsoft.Network/publicIPAddresses@2022-07-01' = {
+resource elbPublicIpAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: elbPublicIpAddressName
   location: location
   sku: {
@@ -380,7 +380,7 @@ resource elbPublicIpAddress 'Microsoft.Network/publicIPAddresses@2022-07-01' = {
   }
 }
 
-resource elb 'Microsoft.Network/loadBalancers@2022-07-01' = {
+resource elb 'Microsoft.Network/loadBalancers@2024-01-01' = {
   name: elbName
   location: location
   sku: {
@@ -514,7 +514,7 @@ resource elb 'Microsoft.Network/loadBalancers@2022-07-01' = {
   ]
 }
 
-resource elbBackEndPool 'Microsoft.Network/loadBalancers/backendAddressPools@2022-07-01' = {
+resource elbBackEndPool 'Microsoft.Network/loadBalancers/backendAddressPools@2024-01-01' = {
   parent: elb
   name: elbBackEndPoolName
   properties: {
@@ -541,7 +541,7 @@ resource elbBackEndPool 'Microsoft.Network/loadBalancers/backendAddressPools@202
   }
 }
 
-resource nvaArray_nsg 'Microsoft.Network/networkSecurityGroups@2022-07-01' = [for i in range(0, nvaCount): {
+resource nvaArray_nsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = [for i in range(0, nvaCount): {
   name: nvaArray[i].nsgName
   location: nvaArray[i].location
   properties: {
@@ -564,7 +564,7 @@ resource nvaArray_nsg 'Microsoft.Network/networkSecurityGroups@2022-07-01' = [fo
   }
 }]
 
-resource nvaArray_pubIP 'Microsoft.Network/publicIPAddresses@2022-07-01' = [for i in range(0, nvaCount): {
+resource nvaArray_pubIP 'Microsoft.Network/publicIPAddresses@2024-01-01' = [for i in range(0, nvaCount): {
   name: '${nvaArray[i].vmName}-pubIP'
   location: nvaArray[i].location
   sku: {
@@ -576,7 +576,7 @@ resource nvaArray_pubIP 'Microsoft.Network/publicIPAddresses@2022-07-01' = [for 
   }
 }]
 
-resource nvaArray_NIC 'Microsoft.Network/networkInterfaces@2022-07-01' = [for i in range(0, nvaCount): {
+resource nvaArray_NIC 'Microsoft.Network/networkInterfaces@2024-01-01' = [for i in range(0, nvaCount): {
   name: '${nvaArray[i].vmName}-NIC'
   location: nvaArray[i].location
   properties: {
@@ -614,7 +614,7 @@ resource nvaArray_NIC 'Microsoft.Network/networkInterfaces@2022-07-01' = [for i 
   ]
 }]
 
-resource nvaArray_vm 'Microsoft.Compute/virtualMachines@2022-08-01' = [for i in range(0, nvaCount): {
+resource nvaArray_vm 'Microsoft.Compute/virtualMachines@2024-03-01' = [for i in range(0, nvaCount): {
   name: nvaArray[i].vmName
   location: nvaArray[i].location
   properties: {
@@ -654,7 +654,7 @@ resource nvaArray_vm 'Microsoft.Compute/virtualMachines@2022-08-01' = [for i in 
   ]
 }]
 
-resource nvaArray_customScript 'Microsoft.Compute/virtualMachines/extensions@2022-08-01' = [for i in range(0, nvaCount): if (!empty(nvaArray[i].scriptCommand)) {
+resource nvaArray_customScript 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = [for i in range(0, nvaCount): if (!empty(nvaArray[i].scriptCommand)) {
   name: '${nvaArray[i].vmName}/vmCustomScript'
   location: nvaArray[i].location
   properties: {
@@ -674,7 +674,7 @@ resource nvaArray_customScript 'Microsoft.Compute/virtualMachines/extensions@202
   ]
 }]
 
-resource vmArray_nsg 'Microsoft.Network/networkSecurityGroups@2022-07-01' = [for i in range(0, vmCount): {
+resource vmArray_nsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = [for i in range(0, vmCount): {
   name: vmarray[i].nsgName
   location: vmarray[i].location
   properties: {
@@ -753,7 +753,7 @@ resource vmArray_nsg 'Microsoft.Network/networkSecurityGroups@2022-07-01' = [for
   }
 }]
 
-resource vmArray_pubIP 'Microsoft.Network/publicIPAddresses@2022-07-01' = [for i in range(0, vmCount): {
+resource vmArray_pubIP 'Microsoft.Network/publicIPAddresses@2024-01-01' = [for i in range(0, vmCount): {
   name: '${vmarray[i].vmName}-pubIP'
   location: vmarray[i].location
   sku: {
@@ -765,7 +765,7 @@ resource vmArray_pubIP 'Microsoft.Network/publicIPAddresses@2022-07-01' = [for i
   }
 }]
 
-resource vmArray_NIC 'Microsoft.Network/networkInterfaces@2022-07-01' = [for i in range(0, vmCount): {
+resource vmArray_NIC 'Microsoft.Network/networkInterfaces@2024-01-01' = [for i in range(0, vmCount): {
   name: '${vmarray[i].vmName}-NIC'
   location: vmarray[i].location
   properties: {
@@ -797,7 +797,7 @@ resource vmArray_NIC 'Microsoft.Network/networkInterfaces@2022-07-01' = [for i i
   ]
 }]
 
-resource vmArray_vm 'Microsoft.Compute/virtualMachines@2022-08-01' = [for i in range(0, vmCount): {
+resource vmArray_vm 'Microsoft.Compute/virtualMachines@2024-03-01' = [for i in range(0, vmCount): {
   name: vmarray[i].vmName
   location: vmarray[i].location
   properties: {
@@ -837,7 +837,7 @@ resource vmArray_vm 'Microsoft.Compute/virtualMachines@2022-08-01' = [for i in r
   ]
 }]
 
-resource vmArray_customScript 'Microsoft.Compute/virtualMachines/extensions@2022-08-01' = [for i in range(0, vmCount): if (vmarray[i].scriptCommand != 'SKIP_CustomScript') {
+resource vmArray_customScript 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = [for i in range(0, vmCount): if (vmarray[i].scriptCommand != 'SKIP_CustomScript') {
   name: '${vmarray[i].vmName}/vmCustomScript'
   location: vmarray[i].location
   properties: {
@@ -857,7 +857,7 @@ resource vmArray_customScript 'Microsoft.Compute/virtualMachines/extensions@2022
   ]
 }]
 
-resource bastionPublicIPAddress 'Microsoft.Network/publicIPAddresses@2022-07-01' = if (deploymentBastion) {
+resource bastionPublicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = if (deploymentBastion) {
   name: bastionPublicIPAddressName
   location: vnet2Config.location
   sku: {
@@ -869,7 +869,7 @@ resource bastionPublicIPAddress 'Microsoft.Network/publicIPAddresses@2022-07-01'
   }
 }
 
-resource bastion 'Microsoft.Network/bastionHosts@2022-07-01' = if (deploymentBastion) {
+resource bastion 'Microsoft.Network/bastionHosts@2024-01-01' = if (deploymentBastion) {
   name: bastionName
   location: vnet2Config.location
   sku: {

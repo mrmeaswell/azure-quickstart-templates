@@ -32,12 +32,12 @@ var roleAssignmentName = guid(mi.name, roleDefinitionId, resourceGroup().id)
 
 var sqlScriptToExecute = 'Get-AzStorageAccount -StorageAccountName ${storageAccountName} -ResourceGroupName ${resourceGroup().name} | New-AzStorageShare -Name ${mysqlShareName}'
 
-resource mi 'Microsoft.ManagedIdentity/userAssignedIdentities@2018-11-30' = {
+resource mi 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
   name: identityName
   location: location
 }
 
-resource miRoleAssign 'Microsoft.Authorization/roleAssignments@2020-04-01-preview' = {
+resource miRoleAssign 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   name: roleAssignmentName
   properties: {
     roleDefinitionId: roleDefinitionId
@@ -46,7 +46,7 @@ resource miRoleAssign 'Microsoft.Authorization/roleAssignments@2020-04-01-previe
   }
 }
 
-resource stg 'Microsoft.Storage/storageAccounts@2021-04-01' = {
+resource stg 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageAccountName
   location: location
   sku: {
@@ -60,7 +60,7 @@ resource stg 'Microsoft.Storage/storageAccounts@2021-04-01' = {
 
 // create file share for wordpress
 var wpScriptToExecute = 'Get-AzStorageAccount -StorageAccountName ${storageAccountName} -ResourceGroupName ${resourceGroup().name} | New-AzStorageShare -Name ${wordpressShareName}'
-resource dScriptWp 'Microsoft.Resources/deploymentScripts@2020-10-01' = {
+resource dScriptWp 'Microsoft.Resources/deploymentScripts@2023-08-01' = {
   name: '${scriptName}-${wordpressShareName}'
   location: location
   kind: 'AzurePowerShell'
@@ -84,7 +84,7 @@ resource dScriptWp 'Microsoft.Resources/deploymentScripts@2020-10-01' = {
 }
 
 // create second file share for sql
-resource dScriptSql 'Microsoft.Resources/deploymentScripts@2020-10-01' = {
+resource dScriptSql 'Microsoft.Resources/deploymentScripts@2023-08-01' = {
   name: '${scriptName}-${mysqlShareName}'
   location: location
   kind: 'AzurePowerShell'
@@ -107,7 +107,7 @@ resource dScriptSql 'Microsoft.Resources/deploymentScripts@2020-10-01' = {
   }
 }
 
-resource wpAci 'Microsoft.ContainerInstance/containerGroups@2019-12-01' = {
+resource wpAci 'Microsoft.ContainerInstance/containerGroups@2023-05-01' = {
   name: wordpressContainerGroupName
   location: location
   dependsOn: [

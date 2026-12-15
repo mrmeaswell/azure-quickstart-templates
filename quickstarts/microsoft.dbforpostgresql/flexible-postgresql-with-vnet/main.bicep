@@ -63,7 +63,7 @@ param postgresqlSubnetPrefix string = '10.0.0.0/28'
 @description('Composing the subnetId')
 var postgresqlSubnetId =  '${vnetLink.properties.virtualNetwork.id}/subnets/${subnetName}'
 
-resource vnet 'Microsoft.Network/virtualNetworks@2021-05-01' = {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   properties: {
@@ -92,12 +92,12 @@ resource subnet 'subnets@2021-05-01' = {
   }
 }
 
-resource dnszone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource dnszone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: dnsZoneFqdn
   location: 'global'
 }
 
-resource vnetLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource vnetLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   name: vnet.name
   parent: dnszone
   location: 'global'

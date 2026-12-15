@@ -32,7 +32,7 @@ param storageAccountType string = 'Standard_LRS'
 
 var storageAccountName = 'flowlogs${uniqueString(resourceGroup().id)}'
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2021-09-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageAccountName
   location: location
   sku: {

@@ -12,13 +12,13 @@ param uniqueDnsNameForPublicIP string
 
 @description('The Ubuntu version for the VM. This will pick a fully patched image of this given Ubuntu version. Allowed values: 18.04-LTS, 16.04-LTS.')
 @allowed([
-  '18.04-LTS'
-  '16.04-LTS'
+  '22_04-lts-gen2'
+  '22_04-lts-gen2'
 ])
-param ubuntuOSVersion string = '18.04-LTS'
+param ubuntuOSVersion string = '22_04-lts-gen2'
 
 @description('Size of the virtual machine')
-param vmSize string = 'Standard_D2s_v3'
+param vmSize string = 'Standard_D2s_v5'
 
 @description('Type of authentication to use on the Virtual Machine. SSH key is recommended.')
 @allowed([
@@ -34,7 +34,7 @@ param adminPasswordOrKey string
 var numVMs = 3
 var imageReference = {
   publisher: 'Canonical'
-  offer: 'UbuntuServer'
+  offer: '0001-com-ubuntu-server-jammy'
   sku: ubuntuOSVersion
   version: 'latest'
 }
@@ -59,7 +59,7 @@ var linuxConfiguration = {
   }
 }
 
-resource pip 'Microsoft.Network/publicIPAddresses@2021-03-01' = [for i in range(0, numVMs): {
+resource pip 'Microsoft.Network/publicIPAddresses@2024-01-01' = [for i in range(0, numVMs): {
   name: '${vmName}${i}-pip'
   location: location
   sku: {
@@ -74,7 +74,7 @@ resource pip 'Microsoft.Network/publicIPAddresses@2021-03-01' = [for i in range(
   }
 }]
 
-resource vnet 'Microsoft.Network/virtualNetworks@2021-03-01' = {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   properties: {
@@ -94,7 +94,7 @@ resource vnet 'Microsoft.Network/virtualNetworks@2021-03-01' = {
   }
 }
 
-resource nic 'Microsoft.Network/networkInterfaces@2021-03-01' = [for i in range(0, numVMs): {
+resource nic 'Microsoft.Network/networkInterfaces@2024-01-01' = [for i in range(0, numVMs): {
   name: '${vmName}${i}-nic'
   location: location
   properties: {
@@ -118,7 +118,7 @@ resource nic 'Microsoft.Network/networkInterfaces@2021-03-01' = [for i in range(
   }
 }]
 
-resource nsg 'Microsoft.Network/networkSecurityGroups@2021-03-01' = {
+resource nsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: networkSecurityGroupName
   location: location
   properties: {
@@ -140,7 +140,7 @@ resource nsg 'Microsoft.Network/networkSecurityGroups@2021-03-01' = {
   }
 }
 
-resource vm 'Microsoft.Compute/virtualMachines@2021-07-01' = [for i in range(0, numVMs): {
+resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = [for i in range(0, numVMs): {
   name: '${vmName}${i}'
   location: location
   properties: {
@@ -170,7 +170,7 @@ resource vm 'Microsoft.Compute/virtualMachines@2021-07-01' = [for i in range(0, 
   }
 }]
 
-resource customScript 'Microsoft.Compute/virtualMachines/extensions@2021-07-01' = [for i in range(0, numVMs): {
+resource customScript 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = [for i in range(0, numVMs): {
   name: 'installcustomscript'
   parent: vm[i]
   location: location

@@ -7,7 +7,7 @@ param location string = resourceGroup().location
 @description('Enable or disable Microsoft Defender for Azure Cosmos DB.')
 param microsoftDefenderForAzureCosmosDBEnabled bool = true
 
-resource cosmosDbAccount 'Microsoft.DocumentDB/databaseAccounts@2020-09-01' = {
+resource cosmosDbAccount 'Microsoft.DocumentDB/databaseAccounts@2024-05-15' = {
   name: accountName
   location: location
   properties: {

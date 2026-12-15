@@ -76,11 +76,11 @@ var blobUploadRbacRoles = [
 // Resources
 //==============================================================================
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2022-09-01' existing = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' existing = {
   name: storageAccountName
 }
 
-resource scriptStorageAccount 'Microsoft.Storage/storageAccounts@2022-09-01' existing = if (!enablePublicAccess) {
+resource scriptStorageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' existing = if (!enablePublicAccess) {
   name: scriptStorageAccountName
 }
 
@@ -88,7 +88,7 @@ resource scriptStorageAccount 'Microsoft.Storage/storageAccounts@2022-09-01' exi
 // Containers
 //------------------------------------------------------------------------------
 
-resource blobService 'Microsoft.Storage/storageAccounts/blobServices@2022-09-01' = {
+resource blobService 'Microsoft.Storage/storageAccounts/blobServices@2023-05-01' = {
   parent: storageAccount
   name: 'default'
 }

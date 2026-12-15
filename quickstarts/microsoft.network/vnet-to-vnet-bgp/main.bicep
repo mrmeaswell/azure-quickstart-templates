@@ -38,7 +38,7 @@ var vnet2cfg = {
   asn: 65050
 }
 
-resource vnet1 'Microsoft.Network/virtualNetworks@2020-06-01' = {
+resource vnet1 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vnet1cfg.name
   location: location
   properties: {
@@ -64,7 +64,7 @@ resource vnet1 'Microsoft.Network/virtualNetworks@2020-06-01' = {
   }
 }
 
-resource vnet2 'Microsoft.Network/virtualNetworks@2020-06-01' = {
+resource vnet2 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vnet2cfg.name
   location: location
   properties: {
@@ -90,7 +90,7 @@ resource vnet2 'Microsoft.Network/virtualNetworks@2020-06-01' = {
   }
 }
 
-resource gw1pip 'Microsoft.Network/publicIPAddresses@2020-06-01' = {
+resource gw1pip 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: vnet1cfg.gatewayPublicIPName
   location: location
   properties: {
@@ -98,7 +98,7 @@ resource gw1pip 'Microsoft.Network/publicIPAddresses@2020-06-01' = {
   }
 }
 
-resource gw2pip 'Microsoft.Network/publicIPAddresses@2020-06-01' = {
+resource gw2pip 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: vnet2cfg.gatewayPublicIPName
   location: location
   properties: {
@@ -106,7 +106,7 @@ resource gw2pip 'Microsoft.Network/publicIPAddresses@2020-06-01' = {
   }
 }
 
-resource vnet1Gateway 'Microsoft.Network/virtualNetworkGateways@2020-06-01' = {
+resource vnet1Gateway 'Microsoft.Network/virtualNetworkGateways@2024-01-01' = {
   name: vnet1cfg.gatewayName
   location: location
   properties: {
@@ -137,7 +137,7 @@ resource vnet1Gateway 'Microsoft.Network/virtualNetworkGateways@2020-06-01' = {
   }
 }
 
-resource vnet2Gateway 'Microsoft.Network/virtualNetworkGateways@2020-05-01' = {
+resource vnet2Gateway 'Microsoft.Network/virtualNetworkGateways@2024-01-01' = {
   name: vnet2cfg.gatewayName
   location: location
   properties: {
@@ -168,7 +168,7 @@ resource vnet2Gateway 'Microsoft.Network/virtualNetworkGateways@2020-05-01' = {
   }
 }
 
-resource vpn1to2Connection 'Microsoft.Network/connections@2020-05-01' = {
+resource vpn1to2Connection 'Microsoft.Network/connections@2024-01-01' = {
   name: vnet1cfg.connectionName
   location: location
   properties: {
@@ -187,7 +187,7 @@ resource vpn1to2Connection 'Microsoft.Network/connections@2020-05-01' = {
   }
 }
 
-resource vpn2to1Connection 'Microsoft.Network/connections@2020-05-01' = {
+resource vpn2to1Connection 'Microsoft.Network/connections@2024-01-01' = {
   name: vnet2cfg.connectionName
   location: location
   properties: {

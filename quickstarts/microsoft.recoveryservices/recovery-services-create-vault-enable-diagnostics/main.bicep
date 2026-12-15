@@ -21,7 +21,7 @@ resource recoveryServicesVault 'Microsoft.RecoveryServices/vaults@2021-07-01' = 
   properties: {}
 }
 
-resource omsWorkspace 'Microsoft.OperationalInsights/workspaces@2021-06-01' = {
+resource omsWorkspace 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {
   name: omsWorkspaceName
   location: workspaceLocation
   properties: {
@@ -31,7 +31,7 @@ resource omsWorkspace 'Microsoft.OperationalInsights/workspaces@2021-06-01' = {
   }
 }
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2021-06-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageAccountName
   location: location
   sku: {

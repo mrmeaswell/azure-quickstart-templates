@@ -44,12 +44,12 @@ param existingDiagnosticsStorageAccountName string
 param existingDiagnosticsStorageAccountResourceGroup string
 
 
-resource diagnosticsStorage 'Microsoft.Storage/storageAccounts@2021-09-01' existing = {
+resource diagnosticsStorage 'Microsoft.Storage/storageAccounts@2023-05-01' existing = {
   scope: resourceGroup(existingDiagnosticsStorageAccountResourceGroup)
   name: existingDiagnosticsStorageAccountName
 }
 
-resource redisCache 'Microsoft.Cache/Redis@2020-06-01' = {
+resource redisCache 'Microsoft.Cache/Redis@2024-03-01' = {
   name: redisCacheName
   location: location
   properties: {

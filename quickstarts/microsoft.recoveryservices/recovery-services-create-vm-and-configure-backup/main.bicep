@@ -22,11 +22,11 @@ param vmSize string = 'Standard_A2'
 @allowed([
   '2008-R2-SP1'
   '2012-Datacenter'
-  '2012-R2-Datacenter'
+  '2022-Datacenter'
   '2016-Nano-Server'
   '2016-Datacenter-with-Containers'
-  '2016-Datacenter'
-  '2019-Datacenter'
+  '2022-Datacenter'
+  '2022-Datacenter'
   '2019-Datacenter-Core'
   '2019-Datacenter-Core-smalldisk'
   '2019-Datacenter-Core-with-Containers'
@@ -35,7 +35,7 @@ param vmSize string = 'Standard_A2'
   '2019-Datacenter-with-Containers'
   '2019-Datacenter-with-Containers-smalldisk'
 ])
-param windowsOSVersion string = '2016-Datacenter'
+param windowsOSVersion string = '2022-Datacenter'
 
 var storageAccountName = '${projectName}store'
 var networkInterfaceName = '${projectName}-nic'
@@ -52,7 +52,7 @@ var protectionContainer = 'iaasvmcontainer;iaasvmcontainerv2;${resourceGroup().n
 var protectedItem = 'vm;iaasvmcontainerv2;${resourceGroup().name};${vmName}'
 var networkSecurityGroupName = 'default-NSG'
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2021-08-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageAccountName
   location: location
   sku: {
@@ -62,7 +62,7 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2021-08-01' = {
   properties: {}
 }
 
-resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2021-05-01' = {
+resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIPAddressName
   location: location
   properties: {
@@ -73,7 +73,7 @@ resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2021-05-01' = {
   }
 }
 
-resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2021-05-01' = {
+resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: networkSecurityGroupName
   location: location
   properties: {
@@ -95,7 +95,7 @@ resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2021-05-0
   }
 }
 
-resource vNet 'Microsoft.Network/virtualNetworks@2021-05-01' = {
+resource vNet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vNetName
   location: location
   properties: {
@@ -118,7 +118,7 @@ resource vNet 'Microsoft.Network/virtualNetworks@2021-05-01' = {
   }
 }
 
-resource networkInterface 'Microsoft.Network/networkInterfaces@2021-05-01' = {
+resource networkInterface 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: networkInterfaceName
   location: location
   properties: {
@@ -139,7 +139,7 @@ resource networkInterface 'Microsoft.Network/networkInterfaces@2021-05-01' = {
   }
 }
 
-resource virtualMachine 'Microsoft.Compute/virtualMachines@2021-11-01' = {
+resource virtualMachine 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: vmName
   location: location
   properties: {

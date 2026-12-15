@@ -7,7 +7,7 @@ param location string = resourceGroup().location
 
 var hostingPlanName = 'hpn-${resourceGroup().name}'
 
-resource site 'Microsoft.Web/sites@2022-03-01' = {
+resource site 'Microsoft.Web/sites@2023-12-01' = {
   name: siteName
   kind: 'functionapp,linux'
   location: location
@@ -33,7 +33,7 @@ resource site 'Microsoft.Web/sites@2022-03-01' = {
   }
 }
 
-resource hostingPlan 'Microsoft.Web/serverfarms@2022-03-01' = {
+resource hostingPlan 'Microsoft.Web/serverfarms@2023-12-01' = {
   name: hostingPlanName
   location: location
   kind: 'linux'
@@ -46,7 +46,7 @@ resource hostingPlan 'Microsoft.Web/serverfarms@2022-03-01' = {
   }
 }
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2022-09-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageAccountName
   location: location
   kind: 'StorageV2'

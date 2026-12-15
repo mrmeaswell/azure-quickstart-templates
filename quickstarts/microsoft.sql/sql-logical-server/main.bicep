@@ -25,7 +25,7 @@ param allowAzureIPs bool = true
 ])
 param connectionType string = 'Default'
 
-resource server 'Microsoft.Sql/servers@2022-05-01-preview' = {
+resource server 'Microsoft.Sql/servers@2023-08-01' = {
   name: serverName
   location: location
   properties: {
@@ -35,7 +35,7 @@ resource server 'Microsoft.Sql/servers@2022-05-01-preview' = {
   }
 }
 
-resource firewallRule 'Microsoft.Sql/servers/firewallRules@2022-05-01-preview' = if (allowAzureIPs) {
+resource firewallRule 'Microsoft.Sql/servers/firewallRules@2023-08-01' = if (allowAzureIPs) {
   parent: server
   name: 'AllowAllWindowsAzureIps'
   properties: {
@@ -44,7 +44,7 @@ resource firewallRule 'Microsoft.Sql/servers/firewallRules@2022-05-01-preview' =
   }
 }
 
-resource protectionSetting 'Microsoft.Sql/servers/advancedThreatProtectionSettings@2022-05-01-preview' = if (enableSqlDefender) {
+resource protectionSetting 'Microsoft.Sql/servers/advancedThreatProtectionSettings@2023-08-01' = if (enableSqlDefender) {
   parent: server
   name: 'Default'
   properties: {
@@ -52,7 +52,7 @@ resource protectionSetting 'Microsoft.Sql/servers/advancedThreatProtectionSettin
   }
 }
 
-resource assessment 'Microsoft.Sql/servers/sqlVulnerabilityAssessments@2022-05-01-preview' = if (enableSqlDefender) {
+resource assessment 'Microsoft.Sql/servers/sqlVulnerabilityAssessments@2023-08-01' = if (enableSqlDefender) {
   parent: server
   name: 'Default'
   properties: {
@@ -60,7 +60,7 @@ resource assessment 'Microsoft.Sql/servers/sqlVulnerabilityAssessments@2022-05-0
   }
 }
 
-resource connectionPolicy 'Microsoft.Sql/servers/connectionPolicies@2022-05-01-preview' = {
+resource connectionPolicy 'Microsoft.Sql/servers/connectionPolicies@2023-08-01' = {
   parent: server
   name: 'Default'
   properties: {

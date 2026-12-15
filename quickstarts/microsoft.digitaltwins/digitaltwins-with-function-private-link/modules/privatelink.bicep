@@ -19,16 +19,16 @@ param privateLinkServiceResourceId string
 @description('Group Id of the service PrivateLink is connecting to')
 param groupId string
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2022-09-01' existing = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' existing = {
   name: virtualNetworkResourceName
 }
 
-resource dnszone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource dnszone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: privateDnsZoneName
   location: 'global'
 }
 
-resource dnszonelink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource dnszonelink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: dnszone
   name: '${dnszone.name}-link'
   location: 'global'
@@ -40,7 +40,7 @@ resource dnszonelink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020
   }
 }
 
-resource privatelink 'Microsoft.Network/privateEndpoints@2022-09-01' = {
+resource privatelink 'Microsoft.Network/privateEndpoints@2024-01-01' = {
   name: privateLinkName
   location: location
   properties: {
@@ -61,7 +61,7 @@ resource privatelink 'Microsoft.Network/privateEndpoints@2022-09-01' = {
   }
 }
 
-resource privatednszonegroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2021-03-01' = {
+resource privatednszonegroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-01-01' = {
   parent: privatelink
   name: 'privateDnsZoneGroup'
   properties: {

@@ -8,7 +8,7 @@ param adminUsername string = 'azureuser'
 param dnsNameForPublicIP string
 
 @description('The VM role size of the jump box')
-param vmSize string = 'Standard_D2s_v3'
+param vmSize string = 'Standard_D2s_v5'
 
 @description('Location for all resources.')
 param location string = resourceGroup().location
@@ -27,8 +27,8 @@ param adminPasswordOrKey string
 var vmName = 'jumpbox'
 var availabilitySetNodesName = 'avail-set'
 var osImagePublisher = 'Canonical'
-var osImageOffer = 'UbuntuServer'
-var osImageSKU = '18.04-LTS'
+var osImageOffer = '0001-com-ubuntu-server-jammy'
+var osImageSKU = '22_04-lts-gen2'
 var publicIPAddressName = 'myPublicIP'
 var publicIPAddressType = 'Dynamic'
 var customScriptLocation = 'https://raw.githubusercontent.com/Azure/azure-quickstart-templates/master/demos/ubuntu-desktop-gnome/'
@@ -56,7 +56,7 @@ var linuxConfiguration = {
   }
 }
 
-resource newStorageAccount 'Microsoft.Storage/storageAccounts@2022-09-01' = {
+resource newStorageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: newStorageAccountName
   location: location
   sku: {
@@ -65,7 +65,7 @@ resource newStorageAccount 'Microsoft.Storage/storageAccounts@2022-09-01' = {
   kind: 'StorageV2'
 }
 
-resource availabilitySetNodes 'Microsoft.Compute/availabilitySets@2022-11-01' = {
+resource availabilitySetNodes 'Microsoft.Compute/availabilitySets@2024-03-01' = {
   name: availabilitySetNodesName
   location: location
   properties: {
@@ -77,7 +77,7 @@ resource availabilitySetNodes 'Microsoft.Compute/availabilitySets@2022-11-01' = 
   }
 }
 
-resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2022-09-01' = {
+resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIPAddressName
   location: location
   properties: {
@@ -88,7 +88,7 @@ resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2022-09-01' = {
   }
 }
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2022-09-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   properties: {
@@ -111,7 +111,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2022-09-01' = {
   }
 }
 
-resource nsg 'Microsoft.Network/networkSecurityGroups@2022-09-01' = {
+resource nsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: nsgName
   location: location
   properties: {
@@ -134,7 +134,7 @@ resource nsg 'Microsoft.Network/networkSecurityGroups@2022-09-01' = {
   }
 }
 
-resource vmName_nic 'Microsoft.Network/networkInterfaces@2022-09-01' = {
+resource vmName_nic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: '${vmName}-nic'
   location: location
   properties: {
@@ -167,7 +167,7 @@ resource vmName_nic 'Microsoft.Network/networkInterfaces@2022-09-01' = {
   ]
 }
 
-resource nodesLb 'Microsoft.Network/loadBalancers@2022-09-01' = {
+resource nodesLb 'Microsoft.Network/loadBalancers@2024-01-01' = {
   name: nodesLbName
   location: location
   properties: {
@@ -203,7 +203,7 @@ resource nodesLb 'Microsoft.Network/loadBalancers@2022-09-01' = {
   }
 }
 
-resource vm 'Microsoft.Compute/virtualMachines@2022-11-01' = {
+resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: vmName
   location: location
   properties: {
@@ -246,7 +246,7 @@ resource vm 'Microsoft.Compute/virtualMachines@2022-11-01' = {
   ]
 }
 
-resource vmName_configuremaster 'Microsoft.Compute/virtualMachines/extensions@2022-11-01' = {
+resource vmName_configuremaster 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = {
   parent: vm
   name: 'configuremaster'
   location: location

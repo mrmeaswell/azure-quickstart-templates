@@ -11,11 +11,11 @@ resource vWANHub2 'Microsoft.Network/virtualHubs@2022-11-01' existing = {
   name: vWANhubs[1].name
 }
 
-resource hub1Firewall 'Microsoft.Network/azureFirewalls@2023-04-01' existing = {
+resource hub1Firewall 'Microsoft.Network/azureFirewalls@2024-01-01' existing = {
   name: vWANhubs[0].fwname
 }
 
-resource hub2Firewall 'Microsoft.Network/azureFirewalls@2023-04-01' existing = {
+resource hub2Firewall 'Microsoft.Network/azureFirewalls@2024-01-01' existing = {
   name: vWANhubs[1].fwname
 }
 

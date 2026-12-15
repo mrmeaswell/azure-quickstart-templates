@@ -12,7 +12,7 @@ param adminUsername string
 param adminPassword string
 
 @description('Size of the virtual machine')
-param vmSize string = 'Standard_D2s_v3'
+param vmSize string = 'Standard_D2s_v5'
 
 @description('The Windows version for the VM. This will pick a fully patched image of this given Windows version.')
 @allowed([
@@ -92,7 +92,7 @@ var ascReportingEndpoint = substring('emptystring', 0, 0)
 var natGatewayName = '${projectName}-natgateway'
 var natGatewayPublicIPAddressName = '${projectName}-natPublicIP'
 
-resource project_vm_1_networkInterface 'Microsoft.Network/networkInterfaces@2021-08-01' = [for i in range(0, 3): {
+resource project_vm_1_networkInterface 'Microsoft.Network/networkInterfaces@2024-01-01' = [for i in range(0, 3): {
   name: '${projectName}-vm${(i + 1)}-networkInterface'
   location: location
   properties: {
@@ -121,7 +121,7 @@ resource project_vm_1_networkInterface 'Microsoft.Network/networkInterfaces@2021
   ]
 }]
 
-resource project_vm_1_InstallWebServer 'Microsoft.Compute/virtualMachines/extensions@2021-11-01' = [for i in range(0, 3): {
+resource project_vm_1_InstallWebServer 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = [for i in range(0, 3): {
   name: '${projectName}-vm${(i + 1)}/InstallWebServer'
   location: location
   properties: {
@@ -138,7 +138,7 @@ resource project_vm_1_InstallWebServer 'Microsoft.Compute/virtualMachines/extens
   ]
 }]
 
-resource project_vm_1 'Microsoft.Compute/virtualMachines@2021-11-01' = [for i in range(1, 3): {
+resource project_vm_1 'Microsoft.Compute/virtualMachines@2024-03-01' = [for i in range(1, 3): {
   name: '${projectName}-vm${i}'
   location: location
   zones: [
@@ -185,7 +185,7 @@ resource project_vm_1 'Microsoft.Compute/virtualMachines@2021-11-01' = [for i in
   ]
 }]
 
-resource projectName_vm_1_3_GuestAttestation 'Microsoft.Compute/virtualMachines/extensions@2022-03-01' = [for i in range(1, 3): if ((securityType == 'TrustedLaunch') && ((securityProfileJson.uefiSettings.secureBootEnabled == true) && (securityProfileJson.uefiSettings.vTpmEnabled == true))) {
+resource projectName_vm_1_3_GuestAttestation 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = [for i in range(1, 3): if ((securityType == 'TrustedLaunch') && ((securityProfileJson.uefiSettings.secureBootEnabled == true) && (securityProfileJson.uefiSettings.vTpmEnabled == true))) {
   name: '${projectName}-vm${i}/GuestAttestation'
   location: location
   properties: {
@@ -214,7 +214,7 @@ resource projectName_vm_1_3_GuestAttestation 'Microsoft.Compute/virtualMachines/
   ]
 }]
 
-resource natGateway 'Microsoft.Network/natGateways@2021-05-01' = {
+resource natGateway 'Microsoft.Network/natGateways@2024-01-01' = {
   name: natGatewayName
   location: location
   sku: {
@@ -230,7 +230,7 @@ resource natGateway 'Microsoft.Network/natGateways@2021-05-01' = {
   }
 }
 
-resource natGatewayPublicIPAddress 'Microsoft.Network/publicIPAddresses@2021-05-01' = {
+resource natGatewayPublicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: natGatewayPublicIPAddressName
   location: location
   sku: {
@@ -243,7 +243,7 @@ resource natGatewayPublicIPAddress 'Microsoft.Network/publicIPAddresses@2021-05-
   }
 }
 
-resource vNetName_bastionSubnet 'Microsoft.Network/virtualNetworks/subnets@2021-08-01' = {
+resource vNetName_bastionSubnet 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' = {
   parent: vNet
   name: bastionSubnetName
   properties: {
@@ -254,7 +254,7 @@ resource vNetName_bastionSubnet 'Microsoft.Network/virtualNetworks/subnets@2021-
   ]
 }
 
-resource vNetName_vNetSubnetName 'Microsoft.Network/virtualNetworks/subnets@2021-08-01' = {
+resource vNetName_vNetSubnetName 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' = {
   parent: vNet
   name: vNetSubnetName
   properties: {
@@ -265,7 +265,7 @@ resource vNetName_vNetSubnetName 'Microsoft.Network/virtualNetworks/subnets@2021
   }
 }
 
-resource bastion 'Microsoft.Network/bastionHosts@2021-08-01' = {
+resource bastion 'Microsoft.Network/bastionHosts@2024-01-01' = {
   name: bastionName
   location: location
   properties: {
@@ -286,7 +286,7 @@ resource bastion 'Microsoft.Network/bastionHosts@2021-08-01' = {
   }
 }
 
-resource bastionPublicIPAddress 'Microsoft.Network/publicIPAddresses@2021-08-01' = {
+resource bastionPublicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: bastionPublicIPAddressName
   location: location
   sku: {
@@ -298,7 +298,7 @@ resource bastionPublicIPAddress 'Microsoft.Network/publicIPAddresses@2021-08-01'
   }
 }
 
-resource lb 'Microsoft.Network/loadBalancers@2021-08-01' = {
+resource lb 'Microsoft.Network/loadBalancers@2024-01-01' = {
   name: lbName
   location: location
   sku: {
@@ -360,7 +360,7 @@ resource lb 'Microsoft.Network/loadBalancers@2021-08-01' = {
   }
 }
 
-resource lbPublicIPAddress 'Microsoft.Network/publicIPAddresses@2021-08-01' = {
+resource lbPublicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: lbPublicIpAddressName
   location: location
   sku: {
@@ -372,7 +372,7 @@ resource lbPublicIPAddress 'Microsoft.Network/publicIPAddresses@2021-08-01' = {
   }
 }
 
-resource nsg 'Microsoft.Network/networkSecurityGroups@2021-08-01' = {
+resource nsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: nsgName
   location: location
   properties: {
@@ -394,7 +394,7 @@ resource nsg 'Microsoft.Network/networkSecurityGroups@2021-08-01' = {
   }
 }
 
-resource vNet 'Microsoft.Network/virtualNetworks@2021-08-01' = {
+resource vNet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vNetName
   location: location
   properties: {

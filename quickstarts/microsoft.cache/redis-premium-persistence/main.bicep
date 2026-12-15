@@ -43,13 +43,13 @@ param diagnosticsEnabled bool = true
 @description('Specify an existing storage account for diagnostics.')
 param existingDiagnosticsStorageAccountId string
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2021-04-01' existing = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' existing = {
   name: storageAccountName
 }
 
 var cacheAccountKey = storageAccount.listKeys().keys[0].value
 
-resource cache 'Microsoft.Cache/Redis@2020-06-01' = {
+resource cache 'Microsoft.Cache/Redis@2024-03-01' = {
   name: redisCacheName
   location: location
   properties: {

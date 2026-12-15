@@ -6,7 +6,7 @@ param rgName string
 @description('Azure Region the resource group will be created in.')
 param rgLocation string = deployment().location
 
-resource resourceGroup 'Microsoft.Resources/resourceGroups@2022-09-01' = {
+resource resourceGroup 'Microsoft.Resources/resourceGroups@2024-03-01' = {
   name: rgName
   location: rgLocation
 }

@@ -68,9 +68,9 @@ param storageReplication string = 'Standard_LRS'
 
 @description('The size of the Virtual Machine')
 @allowed([
-  'Standard_D2s_v3'
-  'Standard_D4s_v3'
-  'Standard_D8s_v3'
+  'Standard_D2s_v5'
+  'Standard_D4s_v5'
+  'Standard_D8s_v5'
   'Standard_E2S_v3'
   'Standard_E4S_v3'
   'Standard_E8S_v3'
@@ -78,7 +78,7 @@ param storageReplication string = 'Standard_LRS'
   'Standard_F4S_v2'
   'Standard_F8S_v2'
 ])
-param vmSize string = 'Standard_D2s_v3'
+param vmSize string = 'Standard_D2s_v5'
 
 @description('Number of VMs to deploy')
 param numberOfInstances int = 2
@@ -143,7 +143,7 @@ module guid './nested_guid.bicep' = {
   }
 }
 
-resource bootStorageAccount 'Microsoft.Storage/storageAccounts@2022-09-01' = {
+resource bootStorageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: bootStorageAccountName
   location: location
   sku: {
@@ -155,7 +155,7 @@ resource bootStorageAccount 'Microsoft.Storage/storageAccounts@2022-09-01' = {
   }
 }
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2022-07-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   tags: {
@@ -178,7 +178,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2022-07-01' = {
   }
 }
 
-resource nic 'Microsoft.Network/networkInterfaces@2022-07-01' = [for i in range(0, numberOfInstances): {
+resource nic 'Microsoft.Network/networkInterfaces@2024-01-01' = [for i in range(0, numberOfInstances): {
   name: '${nicName}${i}'
   location: location
   tags: {
@@ -204,7 +204,7 @@ resource nic 'Microsoft.Network/networkInterfaces@2022-07-01' = [for i in range(
   }
 }]
 
-resource vm 'Microsoft.Compute/virtualMachines@2022-08-01' = [for i in range(0, numberOfInstances): {
+resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = [for i in range(0, numberOfInstances): {
   name: '${vmName}${i}'
   location: location
   plan: ((rhelOSLicenseType == 'PAYG') ? json('null') : plan)
@@ -250,7 +250,7 @@ resource vm 'Microsoft.Compute/virtualMachines@2022-08-01' = [for i in range(0, 
   ]
 }]
 
-resource setupJbossApp 'Microsoft.Compute/virtualMachines/extensions@2022-08-01' = [for i in range(0, numberOfInstances): {
+resource setupJbossApp 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = [for i in range(0, numberOfInstances): {
   name: '${vmName}${i}/jbosseap-setup-extension-${i}'
   location: location
   tags: {
@@ -272,7 +272,7 @@ resource setupJbossApp 'Microsoft.Compute/virtualMachines/extensions@2022-08-01'
   }
 }]
 
-resource loadBalancer 'Microsoft.Network/loadBalancers@2022-07-01' = {
+resource loadBalancer 'Microsoft.Network/loadBalancers@2024-01-01' = {
   name: loadBalancersName
   location: location
   sku: {
@@ -364,7 +364,7 @@ resource loadBalancer 'Microsoft.Network/loadBalancers@2022-07-01' = {
   }
 }
 
-resource availabilitySet 'Microsoft.Compute/availabilitySets@2022-08-01' = {
+resource availabilitySet 'Microsoft.Compute/availabilitySets@2024-03-01' = {
   name: availabilitySetName
   location: location
   sku: {
@@ -379,7 +379,7 @@ resource availabilitySet 'Microsoft.Compute/availabilitySets@2022-08-01' = {
   }
 }
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2022-09-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageAccountName
   location: location
   sku: {
@@ -391,7 +391,7 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2022-09-01' = {
   }
 }
 
-resource container 'Microsoft.Storage/storageAccounts/blobServices/containers@2022-09-01' = {
+resource container 'Microsoft.Storage/storageAccounts/blobServices/containers@2023-05-01' = {
   name: '${storageAccountName}/default/${containerName}'
   dependsOn: [
     storageAccount

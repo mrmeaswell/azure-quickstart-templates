@@ -11,7 +11,7 @@ param vmSubnetIPPrefix string = '10.0.0.0/24'
 param privateLinkServiceSubnetIPPrefix string = '10.0.1.0/24'
 
 @description('The name of the SKU to use when creating the virtual machine.')
-param vmSize string = 'Standard_DS1_v2'
+param vmSize string = 'Standard_D2s_v5'
 
 @description('The name of the operating system to deploy on the virtual machine.')
 @allowed([
@@ -37,13 +37,13 @@ var vmImageReference = {
   Windows2019Datacenter: {
     publisher: 'MicrosoftWindowsServer'
     offer: 'WindowsServer'
-    sku: '2019-Datacenter'
+    sku: '2022-Datacenter'
     version: 'latest'
   }
   Windows2016Datacenter: {
     publisher: 'MicrosoftWindowsServer'
     offer: 'WindowsServer'
-    sku: '2016-Datacenter'
+    sku: '2022-Datacenter'
     version: 'latest'
   }
 }

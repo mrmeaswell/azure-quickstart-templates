@@ -18,7 +18,7 @@ param vmImagePublisher string = 'MicrosoftWindowsServer'
 param vmImageOffer string = 'WindowsServer'
 
 @description('VM image SKU')
-param vmImageSku string = '2019-Datacenter'
+param vmImageSku string = '2022-Datacenter'
 
 @description('VM image version')
 param vmImageVersion string = 'latest'
@@ -63,7 +63,7 @@ param nt0InstanceCount int = 5
 param nodeDataDrive string = 'Temp'
 
 @description('The VM size to use for cluster nodes.')
-param nodeTypeSize string = 'Standard_D2_v3'
+param nodeTypeSize string = 'Standard_D2s_v5'
 
 param tenantId string
 param clusterApplication string
@@ -96,7 +96,7 @@ var lbNatPoolID0 = resourceId('Microsoft.Network/loadBalancers/inboundNatPools',
 var vmNodeType0Name = toLower('NT1${vmName}')
 var vmNodeType0Size = nodeTypeSize
 
-resource supportLogStorageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
+resource supportLogStorageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: supportLogStorageAccountName
   location: location
   sku: {
@@ -110,7 +110,7 @@ resource supportLogStorageAccount 'Microsoft.Storage/storageAccounts@2023-01-01'
   properties: {}
 }
 
-resource applicationDiagnosticsStorageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
+resource applicationDiagnosticsStorageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: applicationDiagnosticsStorageAccountName
   location: location
   sku: {
@@ -124,7 +124,7 @@ resource applicationDiagnosticsStorageAccount 'Microsoft.Storage/storageAccounts
   properties: {}
 }
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2023-09-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   tags: {
@@ -148,7 +148,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2023-09-01' = {
   }
 }
 
-resource lbIP 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
+resource lbIP 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: lbIPName
   location: location
   tags: {
@@ -163,7 +163,7 @@ resource lbIP 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
   }
 }
 
-resource lb 'Microsoft.Network/loadBalancers@2023-09-01' = {
+resource lb 'Microsoft.Network/loadBalancers@2024-01-01' = {
   name: lbName
   location: location
   tags: {
@@ -320,7 +320,7 @@ resource lb 'Microsoft.Network/loadBalancers@2023-09-01' = {
   }
 }
 
-resource vmNodeType0 'Microsoft.Compute/virtualMachineScaleSets@2023-09-01' = {
+resource vmNodeType0 'Microsoft.Compute/virtualMachineScaleSets@2024-03-01' = {
   name: vmNodeType0Name
   location: location
   sku: {

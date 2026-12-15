@@ -39,7 +39,7 @@ resource databaseAccount'Microsoft.DocumentDB/databaseAccounts@2021-10-15' = {
   }
 }
 
-resource appSvcPlan 'Microsoft.Web/serverfarms@2021-02-01' = {
+resource appSvcPlan 'Microsoft.Web/serverfarms@2023-12-01' = {
   name: appSvcPlanName
   location: location
   sku: {
@@ -49,7 +49,7 @@ resource appSvcPlan 'Microsoft.Web/serverfarms@2021-02-01' = {
   }
 }
 
-resource webApp 'Microsoft.Web/sites@2021-02-01' = {
+resource webApp 'Microsoft.Web/sites@2023-12-01' = {
   name: webAppName
   location: location
   identity: {

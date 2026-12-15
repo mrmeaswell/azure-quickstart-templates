@@ -34,7 +34,7 @@ param location string
 
 var appServiceHostName = '${appServiceName}${azureWebsitesDomain}'
 
-resource appService 'Microsoft.Web/sites@2022-03-01' = {
+resource appService 'Microsoft.Web/sites@2023-12-01' = {
   name: appServiceName
   location: location
   tags: tags
@@ -103,7 +103,7 @@ resource appService 'Microsoft.Web/sites@2022-03-01' = {
   }
 }
 
-resource appServiceName_web 'Microsoft.Web/sites/config@2022-03-01' = {
+resource appServiceName_web 'Microsoft.Web/sites/config@2023-12-01' = {
   parent: appService
   name: 'web'
   properties: {
@@ -133,7 +133,7 @@ resource appServiceName_web 'Microsoft.Web/sites/config@2022-03-01' = {
   ]
 }
 
-resource appServiceName_appServiceHost 'Microsoft.Web/sites/hostNameBindings@2022-03-01' = {
+resource appServiceName_appServiceHost 'Microsoft.Web/sites/hostNameBindings@2023-12-01' = {
   parent: appService
   name: appServiceHostName
   properties: {

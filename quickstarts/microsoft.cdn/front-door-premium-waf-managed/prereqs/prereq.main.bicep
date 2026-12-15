@@ -25,7 +25,7 @@ var storageAccountStorageBlobDataContributorRoleDefinitionId = subscriptionResou
 var managedIdentityName = 'StorageStaticWebsiteEnabler'
 var deploymentScriptName = 'EnableStorageStaticWebsite'
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2021-08-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: accountName
   location: location
   kind: 'StorageV2'
@@ -34,12 +34,12 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2021-08-01' = {
   }
 }
 
-resource managedIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2018-11-30' = {
+resource managedIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
   name: managedIdentityName
   location: location
 }
 
-resource roleAssignmentContributor 'Microsoft.Authorization/roleAssignments@2020-08-01-preview' = {
+resource roleAssignmentContributor 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   scope: storageAccount
   name: guid(resourceGroup().id, managedIdentity.id, storageAccountContributorRoleDefinitionId)
   properties: {
@@ -49,7 +49,7 @@ resource roleAssignmentContributor 'Microsoft.Authorization/roleAssignments@2020
   }
 }
 
-resource roleAssignmentStorageBlobDataContributor 'Microsoft.Authorization/roleAssignments@2020-08-01-preview' = {
+resource roleAssignmentStorageBlobDataContributor 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   scope: storageAccount
   name: guid(resourceGroup().id, managedIdentity.id, storageAccountStorageBlobDataContributorRoleDefinitionId)
   properties: {
@@ -59,7 +59,7 @@ resource roleAssignmentStorageBlobDataContributor 'Microsoft.Authorization/roleA
   }
 }
 
-resource deploymentScript 'Microsoft.Resources/deploymentScripts@2020-10-01' = {
+resource deploymentScript 'Microsoft.Resources/deploymentScripts@2023-08-01' = {
   name: deploymentScriptName
   location: location
   kind: 'AzurePowerShell'

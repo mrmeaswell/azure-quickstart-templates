@@ -23,12 +23,12 @@ param keyExpiration int = dateTimeToEpoch(dateTimeAdd(utcNow(), 'P1Y'))
 param storageAccountName string =  'storage${uniqueString(resourceGroup().id)}'
 
 
-resource userAssignedIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2018-11-30' existing = {
+resource userAssignedIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' existing = {
   scope: resourceGroup(userAssignedIdentityResourceGroupName)
   name: userAssignedIdentityName  
 }
 
-resource keyVault 'Microsoft.KeyVault/vaults@2021-10-01' = {
+resource keyVault 'Microsoft.KeyVault/vaults@2023-07-01' = {
   name: keyVaultName
   location: location
   properties: {
@@ -56,7 +56,7 @@ resource keyVault 'Microsoft.KeyVault/vaults@2021-10-01' = {
   }
 }
 
-resource kvKey 'Microsoft.KeyVault/vaults/keys@2021-10-01' = {
+resource kvKey 'Microsoft.KeyVault/vaults/keys@2023-07-01' = {
   parent: keyVault
   name: keyVaultKeyName
   properties: {
@@ -69,7 +69,7 @@ resource kvKey 'Microsoft.KeyVault/vaults/keys@2021-10-01' = {
   }
 }
 
-resource storage 'Microsoft.Storage/storageAccounts@2021-04-01' = {
+resource storage 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageAccountName
   location: location
   sku: {

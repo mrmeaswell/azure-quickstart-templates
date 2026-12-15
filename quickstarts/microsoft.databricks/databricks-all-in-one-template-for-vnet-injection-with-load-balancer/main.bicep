@@ -57,12 +57,12 @@ var managedResourceGroupId = '${subscription().id}/resourceGroups/${trimmedMRGNa
 var nsgId = nsg.id
 var vnetId = vnet.id
 
-resource nsg 'Microsoft.Network/networkSecurityGroups@2023-09-01' = {
+resource nsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   location: location
   name: nsgName
 }
 
-resource loadBalancerPublicIp 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
+resource loadBalancerPublicIp 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: loadBalancerPublicIpName
   location: location
   sku: {
@@ -75,7 +75,7 @@ resource loadBalancerPublicIp 'Microsoft.Network/publicIPAddresses@2023-09-01' =
   }
 }
 
-resource loadBalancer 'Microsoft.Network/loadBalancers@2023-09-01' = {
+resource loadBalancer 'Microsoft.Network/loadBalancers@2024-01-01' = {
   location: location
   name: loadBalancerName
   sku: {

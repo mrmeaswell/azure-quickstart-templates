@@ -40,7 +40,7 @@ param CDNSku string = 'Standard_Microsoft'
 @description('Location for all resources.')
 param location string = resourceGroup().location
 
-resource profile 'Microsoft.Cdn/profiles@2021-06-01' = {
+resource profile 'Microsoft.Cdn/profiles@2024-02-01' = {
   name: profileName
   location: location
   sku: {
@@ -48,7 +48,7 @@ resource profile 'Microsoft.Cdn/profiles@2021-06-01' = {
   }
 }
 
-resource endpoint 'Microsoft.Cdn/profiles/endpoints@2021-06-01' = {
+resource endpoint 'Microsoft.Cdn/profiles/endpoints@2024-02-01' = {
   parent: profile
   location: location
   name: endpointName

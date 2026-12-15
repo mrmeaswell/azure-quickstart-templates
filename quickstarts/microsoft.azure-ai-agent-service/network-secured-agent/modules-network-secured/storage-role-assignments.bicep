@@ -4,7 +4,7 @@ param storageName string
 param UAIPrincipalId string
 param suffix string
 
-resource storage 'Microsoft.Storage/storageAccounts@2022-05-01' existing = {
+resource storage 'Microsoft.Storage/storageAccounts@2023-05-01' existing = {
   name: storageName
   scope: resourceGroup()
 }

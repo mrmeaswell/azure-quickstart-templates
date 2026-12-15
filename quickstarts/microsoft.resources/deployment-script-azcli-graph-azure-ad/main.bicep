@@ -10,12 +10,12 @@ param azureADApplicationName string
 @description('The location that the Azure resources should be deployed to.')
 param location string = resourceGroup().location
 
-resource managedIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2022-01-31-preview' existing = {
+resource managedIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' existing = {
   name: managedIdentityName
   scope: resourceGroup(managedIdentityResourceGroupName)
 }
 
-resource createAzureADApplicationScript 'Microsoft.Resources/deploymentScripts@2020-10-01' = {
+resource createAzureADApplicationScript 'Microsoft.Resources/deploymentScripts@2023-08-01' = {
   name: 'createAzureADApplication'
   location: location
   kind: 'AzureCLI'

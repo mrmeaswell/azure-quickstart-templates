@@ -159,16 +159,16 @@ var aadProfileConfiguration = {
 
 var virtualNetworkName = last(split(virtualNetworkId, '/'))
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2020-08-01' existing = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' existing = {
   name: virtualNetworkName
 }
 
-resource aksSubnet 'Microsoft.Network/virtualNetworks/subnets@2020-08-01' existing = {
+resource aksSubnet 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' existing = {
   parent: virtualNetwork
   name: aksSubnetName
 }
 
-resource aksCluster 'Microsoft.ContainerService/managedClusters@2021-02-01' = {
+resource aksCluster 'Microsoft.ContainerService/managedClusters@2024-02-01' = {
   name: aksClusterName
   location: location
   identity: {

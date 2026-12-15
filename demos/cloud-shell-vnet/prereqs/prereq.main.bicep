@@ -16,7 +16,7 @@ param defaultSubnetAddressPrefix string
 @description('Location for all resources.')
 param location string = resourceGroup().location
 
-resource vnet 'Microsoft.Network/virtualNetworks@2023-05-01' = {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vnetName
   location: location
   tags: {
@@ -42,7 +42,7 @@ resource vnet 'Microsoft.Network/virtualNetworks@2023-05-01' = {
   }
 }
 
-resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2023-05-01' = {
+resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: defaultNsgName
   location: location
   properties: {

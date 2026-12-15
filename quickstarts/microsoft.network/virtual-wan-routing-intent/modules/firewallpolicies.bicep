@@ -6,7 +6,7 @@ param firewallSNATprivateRanges string[]
 var NetworkRuleCollectionGroupPriority = 50000
 var DefaultNetworkRuleCollectionGroup = 'DefaultNetworkRuleCollectionGroup'
 
-resource hub1FirewallPolicy 'Microsoft.Network/firewallPolicies@2023-04-01' = {
+resource hub1FirewallPolicy 'Microsoft.Network/firewallPolicies@2024-01-01' = {
   name: vWANhubs[0].fwpolicyname
   location: vWANhubs[0].location
   properties: {
@@ -21,7 +21,7 @@ resource hub1FirewallPolicy 'Microsoft.Network/firewallPolicies@2023-04-01' = {
   }
 }
 
-resource hub2FirewallPolicy 'Microsoft.Network/firewallPolicies@2023-04-01' = {
+resource hub2FirewallPolicy 'Microsoft.Network/firewallPolicies@2024-01-01' = {
   name: vWANhubs[1].fwpolicyname
   location: vWANhubs[1].location
   properties: {
@@ -35,7 +35,7 @@ resource hub2FirewallPolicy 'Microsoft.Network/firewallPolicies@2023-04-01' = {
   }
 }
 
-resource hub2FirewallPolicyDefaultNetworkRuleCollectionGroup 'Microsoft.Network/firewallPolicies/ruleCollectionGroups@2023-04-01' = {
+resource hub2FirewallPolicyDefaultNetworkRuleCollectionGroup 'Microsoft.Network/firewallPolicies/ruleCollectionGroups@2024-01-01' = {
   parent: hub2FirewallPolicy
   name: DefaultNetworkRuleCollectionGroup
   properties: {
@@ -70,7 +70,7 @@ resource hub2FirewallPolicyDefaultNetworkRuleCollectionGroup 'Microsoft.Network/
   }
 }
 
-resource hub1FirewallPolicyDefaultNetworkRuleCollectionGroup 'Microsoft.Network/firewallPolicies/ruleCollectionGroups@2023-04-01' = {
+resource hub1FirewallPolicyDefaultNetworkRuleCollectionGroup 'Microsoft.Network/firewallPolicies/ruleCollectionGroups@2024-01-01' = {
   parent: hub1FirewallPolicy
   name: DefaultNetworkRuleCollectionGroup
   properties: {

@@ -42,8 +42,8 @@ param _artifactsLocationSasToken string = ''
 
 var scenarioPrefix = 'puppetAgentLinux'
 var imagePublisher = 'Canonical'
-var imageOffer = 'UbuntuServer'
-var ubuntuOSVersion = '18.04-LTS'
+var imageOffer = '0001-com-ubuntu-server-jammy'
+var ubuntuOSVersion = '22_04-lts-gen2'
 var nicName = '${scenarioPrefix}Nic'
 var vnetAddressPrefix = '10.0.0.0/16'
 var subnetName = '${scenarioPrefix}Subnet'
@@ -68,7 +68,7 @@ var linuxConfiguration = {
   }
 }
 
-resource newStorageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
+resource newStorageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: newStorageAccountName
   kind: 'StorageV2'
   location: location
@@ -77,7 +77,7 @@ resource newStorageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
   }
 }
 
-resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
+resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIPAddressName
   location: location
   properties: {
@@ -88,7 +88,7 @@ resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
   }
 }
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2023-09-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   properties: {
@@ -108,7 +108,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2023-09-01' = {
   }
 }
 
-resource nic 'Microsoft.Network/networkInterfaces@2023-09-01' = {
+resource nic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: nicName
   location: location
   properties: {
@@ -133,7 +133,7 @@ resource nic 'Microsoft.Network/networkInterfaces@2023-09-01' = {
   ]
 }
 
-resource vm 'Microsoft.Compute/virtualMachines@2023-09-01' = {
+resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: vmName
   location: location
   properties: {
@@ -173,7 +173,7 @@ resource vm 'Microsoft.Compute/virtualMachines@2023-09-01' = {
   ]
 }
 
-resource installcustomscriptvm 'Microsoft.Compute/virtualMachines/extensions@2023-09-01' = {
+resource installcustomscriptvm 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = {
   parent: vm
   name: 'installcustomscript'
   location: location

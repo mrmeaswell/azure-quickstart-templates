@@ -2,7 +2,7 @@ param vmssname string = 'myVmssFlex'
 param location string = resourceGroup().location
 param zones array = []
 
-param vmSize string = 'Standard_DS1_v2'
+param vmSize string = 'Standard_D2s_v5'
 @allowed([
   1
   2
@@ -80,7 +80,7 @@ var windowsConfiguration =  {
 
 var imageReference = (os == 'ubuntulinux' ? linuxImageReference : windowsImageReference)
 
-resource vmssflex 'Microsoft.Compute/virtualMachineScaleSets@2023-09-01' = {
+resource vmssflex 'Microsoft.Compute/virtualMachineScaleSets@2024-03-01' = {
   name: vmssname
   location: location
   zones: zones

@@ -5,11 +5,11 @@ param customPrivateTrafficPrefixes string[]
 
 // NOTE: vWAN Routing Intent and Policy requires either InternetTrafficRoutingPolicy or PrivateTrafficRoutingPolicy to be true, otherwise feature will be disabled.
 
-resource hub1Firewall 'Microsoft.Network/azureFirewalls@2023-04-01' existing = {
+resource hub1Firewall 'Microsoft.Network/azureFirewalls@2024-01-01' existing = {
   name: vWANhubs[0].fwname
 }
 
-resource hub2Firewall 'Microsoft.Network/azureFirewalls@2023-04-01' existing = {
+resource hub2Firewall 'Microsoft.Network/azureFirewalls@2024-01-01' existing = {
   name: vWANhubs[1].fwname
 }
 

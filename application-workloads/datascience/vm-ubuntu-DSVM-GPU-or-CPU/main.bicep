@@ -49,10 +49,10 @@ var storageAccountType = 'Standard_LRS'
 var storageAccountKind = 'Storage'
 var vmSize = {
   'CPU-4GB': 'Standard_B2s'
-  'CPU-7GB': 'Standard_D2s_v3'
-  'CPU-8GB': 'Standard_D2s_v3'
-  'CPU-14GB': 'Standard_D4s_v3'
-  'CPU-16GB': 'Standard_D4s_v3'
+  'CPU-7GB': 'Standard_D2s_v5'
+  'CPU-8GB': 'Standard_D2s_v5'
+  'CPU-14GB': 'Standard_D4s_v5'
+  'CPU-16GB': 'Standard_D4s_v5'
   'GPU-56GB': 'Standard_NC6_Promo'
 }
 var linuxConfiguration = {
@@ -67,7 +67,7 @@ var linuxConfiguration = {
   }
 }
 
-resource networkInterface 'Microsoft.Network/networkInterfaces@2021-05-01' = {
+resource networkInterface 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: networkInterfaceName
   location: location
   properties: {
@@ -94,7 +94,7 @@ resource networkInterface 'Microsoft.Network/networkInterfaces@2021-05-01' = {
   ]
 }
 
-resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2021-05-01' = {
+resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: networkSecurityGroupName
   location: location
   properties: {
@@ -142,7 +142,7 @@ resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2021-05-0
   }
 }
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2021-05-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   properties: {
@@ -164,7 +164,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2021-05-01' = {
   }
 }
 
-resource publicIpAddress 'Microsoft.Network/publicIPAddresses@2021-05-01' = {
+resource publicIpAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIpAddressName
   location: location
   sku: {
@@ -176,7 +176,7 @@ resource publicIpAddress 'Microsoft.Network/publicIPAddresses@2021-05-01' = {
   }
 }
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2021-08-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageAccountName
   location: location
   sku: {
@@ -185,7 +185,7 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2021-08-01' = {
   kind: storageAccountKind
 }
 
-resource virtualMachine 'Microsoft.Compute/virtualMachines@2021-11-01' = {
+resource virtualMachine 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: '${virtualMachineName}-${cpu_gpu}'
   location: location
   properties: {

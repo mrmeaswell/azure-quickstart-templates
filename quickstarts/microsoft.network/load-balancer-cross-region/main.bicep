@@ -179,7 +179,7 @@ param adminUsername string
 param adminPassword string
 
 @description('Size of the virtual machine')
-param vmSize string = 'Standard_DS1_v2'
+param vmSize string = 'Standard_D2s_v5'
 
 var publicIPAddressType = 'Static'
 var lbSkuName = 'Standard'
@@ -221,7 +221,7 @@ var lbBackendPoolCrName = 'LoadBalancerBackEndPool-cr'
 var lbPIPCrName = '${projectName}-lbPublicIP-cr'
 var lbFrontEndCrName = 'LoadBalancerFrontEnd-cr'
 
-resource nicVmR1 'Microsoft.Network/networkInterfaces@2023-02-01' = [for i in range(0, 3): {
+resource nicVmR1 'Microsoft.Network/networkInterfaces@2024-01-01' = [for i in range(0, 3): {
   name: 'vm-r1-${(i + 1)}-networkInterface'
   location: locationR1
   properties: {
@@ -251,7 +251,7 @@ resource nicVmR1 'Microsoft.Network/networkInterfaces@2023-02-01' = [for i in ra
   ]
 }]
 
-resource installWebServerVmR1 'Microsoft.Compute/virtualMachines/extensions@2023-03-01' = [for i in range(0, 3): {
+resource installWebServerVmR1 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = [for i in range(0, 3): {
   name: 'vm-r1-${(i + 1)}/InstallWebServer'
   location: locationR1
   properties: {
@@ -268,7 +268,7 @@ resource installWebServerVmR1 'Microsoft.Compute/virtualMachines/extensions@2023
   ]
 }]
 
-resource vmR1 'Microsoft.Compute/virtualMachines@2023-03-01' = [for i in range(0, 3): {
+resource vmR1 'Microsoft.Compute/virtualMachines@2024-03-01' = [for i in range(0, 3): {
   name: 'vm-r1-${(i + 1)}'
   location: locationR1
   properties: {
@@ -279,7 +279,7 @@ resource vmR1 'Microsoft.Compute/virtualMachines@2023-03-01' = [for i in range(0
       imageReference: {
         publisher: 'MicrosoftWindowsServer'
         offer: 'WindowsServer'
-        sku: '2019-Datacenter'
+        sku: '2022-Datacenter'
         version: 'latest'
       }
       osDisk: {
@@ -311,7 +311,7 @@ resource vmR1 'Microsoft.Compute/virtualMachines@2023-03-01' = [for i in range(0
   ]
 }]
 
-resource vnetSubnetR1Bastion 'Microsoft.Network/virtualNetworks/subnets@2023-02-01' = {
+resource vnetSubnetR1Bastion 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' = {
   parent: vnetR1
   name: bastionSubnetR1Name
   properties: {
@@ -319,7 +319,7 @@ resource vnetSubnetR1Bastion 'Microsoft.Network/virtualNetworks/subnets@2023-02-
   }
 }
 
-resource vnetSubnetR1 'Microsoft.Network/virtualNetworks/subnets@2023-02-01' = {
+resource vnetSubnetR1 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' = {
   parent: vnetR1
   name: vnetSubnetR1Name
   properties: {
@@ -334,7 +334,7 @@ resource vnetSubnetR1 'Microsoft.Network/virtualNetworks/subnets@2023-02-01' = {
   ]
 }
 
-resource bastionHostR1 'Microsoft.Network/bastionHosts@2023-02-01' = {
+resource bastionHostR1 'Microsoft.Network/bastionHosts@2024-01-01' = {
   name: bastionHostR1Name
   location: locationR1
   properties: {
@@ -360,7 +360,7 @@ resource bastionHostR1 'Microsoft.Network/bastionHosts@2023-02-01' = {
   ]
 }
 
-resource bastionPIPR1 'Microsoft.Network/publicIPAddresses@2023-02-01' = {
+resource bastionPIPR1 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: bastionPIPR1Name
   location: locationR1
   sku: {
@@ -372,7 +372,7 @@ resource bastionPIPR1 'Microsoft.Network/publicIPAddresses@2023-02-01' = {
   }
 }
 
-resource natGatewayR1 'Microsoft.Network/natGateways@2021-05-01' = {
+resource natGatewayR1 'Microsoft.Network/natGateways@2024-01-01' = {
   name: natGatewayR1Name
   location: locationR1
   sku: {
@@ -388,7 +388,7 @@ resource natGatewayR1 'Microsoft.Network/natGateways@2021-05-01' = {
   }
 }
 
-resource natGatewayPIPR1 'Microsoft.Network/publicIPAddresses@2021-05-01' = {
+resource natGatewayPIPR1 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: natGatewayPIR1Name
   location: locationR1
   sku: {
@@ -401,7 +401,7 @@ resource natGatewayPIPR1 'Microsoft.Network/publicIPAddresses@2021-05-01' = {
   }
 }
 
-resource lbR1 'Microsoft.Network/loadBalancers@2023-02-01' = {
+resource lbR1 'Microsoft.Network/loadBalancers@2024-01-01' = {
   name: lbR1Name
   location: locationR1
   sku: {
@@ -463,7 +463,7 @@ resource lbR1 'Microsoft.Network/loadBalancers@2023-02-01' = {
   }
 }
 
-resource lbPIPR1 'Microsoft.Network/publicIPAddresses@2023-02-01' = {
+resource lbPIPR1 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: lbPIPR1Name
   location: locationR1
   sku: {
@@ -475,7 +475,7 @@ resource lbPIPR1 'Microsoft.Network/publicIPAddresses@2023-02-01' = {
   }
 }
 
-resource nsgR1 'Microsoft.Network/networkSecurityGroups@2023-02-01' = {
+resource nsgR1 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: nsgR1Name
   location: locationR1
   properties: {
@@ -497,7 +497,7 @@ resource nsgR1 'Microsoft.Network/networkSecurityGroups@2023-02-01' = {
   }
 }
 
-resource vnetR1 'Microsoft.Network/virtualNetworks@2023-02-01' = {
+resource vnetR1 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vnetR1Name
   location: locationR1
   properties: {
@@ -509,7 +509,7 @@ resource vnetR1 'Microsoft.Network/virtualNetworks@2023-02-01' = {
   }
 }
 
-resource nicVmR2 'Microsoft.Network/networkInterfaces@2023-02-01' = [for i in range(0, 3): {
+resource nicVmR2 'Microsoft.Network/networkInterfaces@2024-01-01' = [for i in range(0, 3): {
   name: 'vm-r2-${(i + 1)}-networkInterface'
   location: locationR2
   properties: {
@@ -539,7 +539,7 @@ resource nicVmR2 'Microsoft.Network/networkInterfaces@2023-02-01' = [for i in ra
   ]
 }]
 
-resource installWebServerVmR2 'Microsoft.Compute/virtualMachines/extensions@2023-03-01' = [for i in range(0, 3): {
+resource installWebServerVmR2 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = [for i in range(0, 3): {
   name: 'vm-r2-${(i + 1)}/InstallWebServer'
   location: locationR2
   properties: {
@@ -556,7 +556,7 @@ resource installWebServerVmR2 'Microsoft.Compute/virtualMachines/extensions@2023
   ]
 }]
 
-resource vmR2 'Microsoft.Compute/virtualMachines@2023-03-01' = [for i in range(0, 3): {
+resource vmR2 'Microsoft.Compute/virtualMachines@2024-03-01' = [for i in range(0, 3): {
   name: 'vm-r2-${(i + 1)}'
   location: locationR2
   properties: {
@@ -567,7 +567,7 @@ resource vmR2 'Microsoft.Compute/virtualMachines@2023-03-01' = [for i in range(0
       imageReference: {
         publisher: 'MicrosoftWindowsServer'
         offer: 'WindowsServer'
-        sku: '2019-Datacenter'
+        sku: '2022-Datacenter'
         version: 'latest'
       }
       osDisk: {
@@ -599,7 +599,7 @@ resource vmR2 'Microsoft.Compute/virtualMachines@2023-03-01' = [for i in range(0
   ]
 }]
 
-resource vnetSubnetR2Bastion 'Microsoft.Network/virtualNetworks/subnets@2023-02-01' = {
+resource vnetSubnetR2Bastion 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' = {
   parent: vnetR2
   name: bastionSubnetR2Name
   properties: {
@@ -607,7 +607,7 @@ resource vnetSubnetR2Bastion 'Microsoft.Network/virtualNetworks/subnets@2023-02-
   }
 }
 
-resource vnetSubnetR2 'Microsoft.Network/virtualNetworks/subnets@2023-02-01' = {
+resource vnetSubnetR2 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' = {
   parent: vnetR2
   name: vnetSubnetR2Name
   properties: {
@@ -622,7 +622,7 @@ resource vnetSubnetR2 'Microsoft.Network/virtualNetworks/subnets@2023-02-01' = {
   ]
 }
 
-resource bastionHostR2 'Microsoft.Network/bastionHosts@2023-02-01' = {
+resource bastionHostR2 'Microsoft.Network/bastionHosts@2024-01-01' = {
   name: bastionHostR2Name
   location: locationR2
   properties: {
@@ -648,7 +648,7 @@ resource bastionHostR2 'Microsoft.Network/bastionHosts@2023-02-01' = {
   ]
 }
 
-resource bastionPIPR2 'Microsoft.Network/publicIPAddresses@2023-02-01' = {
+resource bastionPIPR2 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: bastionPIPR2Name
   location: locationR2
   sku: {
@@ -660,7 +660,7 @@ resource bastionPIPR2 'Microsoft.Network/publicIPAddresses@2023-02-01' = {
   }
 }
 
-resource natGatewayR2 'Microsoft.Network/natGateways@2021-05-01' = {
+resource natGatewayR2 'Microsoft.Network/natGateways@2024-01-01' = {
   name: natGatewayR2Name
   location: locationR2
   sku: {
@@ -676,7 +676,7 @@ resource natGatewayR2 'Microsoft.Network/natGateways@2021-05-01' = {
   }
 }
 
-resource natGatewayPIPR2 'Microsoft.Network/publicIPAddresses@2021-05-01' = {
+resource natGatewayPIPR2 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: natGatewayPIR2Name
   location: locationR2
   sku: {
@@ -689,7 +689,7 @@ resource natGatewayPIPR2 'Microsoft.Network/publicIPAddresses@2021-05-01' = {
   }
 }
 
-resource lbR2 'Microsoft.Network/loadBalancers@2023-02-01' = {
+resource lbR2 'Microsoft.Network/loadBalancers@2024-01-01' = {
   name: lbR2Name
   location: locationR2
   sku: {
@@ -751,7 +751,7 @@ resource lbR2 'Microsoft.Network/loadBalancers@2023-02-01' = {
   }
 }
 
-resource lbPIPR2 'Microsoft.Network/publicIPAddresses@2023-02-01' = {
+resource lbPIPR2 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: lbPIPR2Name
   location: locationR2
   sku: {
@@ -763,7 +763,7 @@ resource lbPIPR2 'Microsoft.Network/publicIPAddresses@2023-02-01' = {
   }
 }
 
-resource nsgR2 'Microsoft.Network/networkSecurityGroups@2023-02-01' = {
+resource nsgR2 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: nsgR2Name
   location: locationR2
   properties: {
@@ -785,7 +785,7 @@ resource nsgR2 'Microsoft.Network/networkSecurityGroups@2023-02-01' = {
   }
 }
 
-resource vnetR2 'Microsoft.Network/virtualNetworks@2023-02-01' = {
+resource vnetR2 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vnetR2Name
   location: locationR2
   properties: {
@@ -797,7 +797,7 @@ resource vnetR2 'Microsoft.Network/virtualNetworks@2023-02-01' = {
   }
 }
 
-resource lbPIPCr 'Microsoft.Network/publicIPAddresses@2023-02-01' = {
+resource lbPIPCr 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: lbPIPCrName
   location: locationCr
   sku: {
@@ -809,7 +809,7 @@ resource lbPIPCr 'Microsoft.Network/publicIPAddresses@2023-02-01' = {
   }
 }
 
-resource lbCr 'Microsoft.Network/loadBalancers@2023-02-01' = {
+resource lbCr 'Microsoft.Network/loadBalancers@2024-01-01' = {
   name: lbCrName
   location: locationCr
   sku: {
@@ -852,7 +852,7 @@ resource lbCr 'Microsoft.Network/loadBalancers@2023-02-01' = {
   }
 }
 
-resource lbBackendPoolCr 'Microsoft.Network/loadBalancers/backendAddressPools@2023-02-01' = {
+resource lbBackendPoolCr 'Microsoft.Network/loadBalancers/backendAddressPools@2024-01-01' = {
   parent: lbCr
   name: lbBackendPoolCrName
   properties: {

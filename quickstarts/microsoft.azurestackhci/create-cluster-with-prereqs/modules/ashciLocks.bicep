@@ -16,7 +16,7 @@ resource keyVault 'Microsoft.KeyVault/vaults@2023-07-01' existing = {
   name: keyVaultName
 }
 
-resource witnessStorageAccount 'Microsoft.Storage/storageAccounts@2021-04-01' existing = {
+resource witnessStorageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' existing = {
   name: clusterWitnessStorageAccountName
 }
 

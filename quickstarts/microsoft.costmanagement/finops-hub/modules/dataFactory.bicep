@@ -154,12 +154,12 @@ resource dataFactory 'Microsoft.DataFactory/factories@2018-06-01' existing = {
 }
 
 // Get storage account instance
-resource storageAccount 'Microsoft.Storage/storageAccounts@2022-09-01' existing = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' existing = {
   name: storageAccountName
 }
 
 // Get keyvault instance
-resource keyVault 'Microsoft.KeyVault/vaults@2023-02-01' existing = if (!empty(remoteHubStorageUri)) {
+resource keyVault 'Microsoft.KeyVault/vaults@2023-07-01' existing = if (!empty(remoteHubStorageUri)) {
   name: keyVaultName
 }
 
@@ -342,7 +342,7 @@ resource factoryIdentityStorageRoleAssignments 'Microsoft.Authorization/roleAssi
 // Delete old triggers and pipelines
 //------------------------------------------------------------------------------
 
-resource deleteOldResources 'Microsoft.Resources/deploymentScripts@2020-10-01' = {
+resource deleteOldResources 'Microsoft.Resources/deploymentScripts@2023-08-01' = {
   name: '${dataFactory.name}_deleteOldResources'
   // cSpell:ignore chinaeast2
   // chinaeast2 is the only region in China that supports deployment scripts
@@ -384,7 +384,7 @@ resource deleteOldResources 'Microsoft.Resources/deploymentScripts@2020-10-01' =
 // Stop all triggers before deploying
 //------------------------------------------------------------------------------
 
-resource stopTriggers 'Microsoft.Resources/deploymentScripts@2020-10-01' = {
+resource stopTriggers 'Microsoft.Resources/deploymentScripts@2023-08-01' = {
   name: '${dataFactory.name}_stopTriggers'
   location: location
   identity: {
@@ -5055,7 +5055,7 @@ resource pipeline_ExecuteIngestionETL 'Microsoft.DataFactory/factories/pipelines
 // Start all triggers
 //------------------------------------------------------------------------------
 
-resource startTriggers 'Microsoft.Resources/deploymentScripts@2020-10-01' = {
+resource startTriggers 'Microsoft.Resources/deploymentScripts@2023-08-01' = {
   name: '${dataFactory.name}_startTriggers'
   // chinaeast2 is the only region in China that supports deployment scripts
   location: startsWith(location, 'china') ? 'chinaeast2' : location

@@ -268,7 +268,7 @@ var appGatewayDiagnosticsName = '${applicationGateway.name}-dgs'
 var gatewayIpConfigurationName = 'appGatewayIpConfig'
 var frontendIpConfigurationName = 'appGwPublicFrontendIp'
 
-resource publicIpAddress 'Microsoft.Network/publicIPAddresses@2021-03-01' = {
+resource publicIpAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIpAddressName
   location: location
   sku: {
@@ -316,7 +316,7 @@ resource publicIpAddressLock 'Microsoft.Authorization/locks@2017-04-01' = if (en
   }
 }
 
-resource applicationGateway 'Microsoft.Network/applicationGateways@2021-03-01' = {
+resource applicationGateway 'Microsoft.Network/applicationGateways@2024-01-01' = {
   name: applicationGatewayName
   location: location
   identity: !empty(managedIdentityResourceId) ? {

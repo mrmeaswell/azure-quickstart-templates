@@ -25,7 +25,7 @@ param phpVersion string = 'OFF'
 @description('.NET Framework version of App service.')
 param netFrameworkVersion string = 'v5.0'
 
-resource site 'Microsoft.Web/sites@2021-01-15' = {
+resource site 'Microsoft.Web/sites@2023-12-01' = {
   name: appName
   location: location
   properties: {
@@ -42,7 +42,7 @@ resource site 'Microsoft.Web/sites@2021-01-15' = {
   }
 }
 
-resource hostingPlan 'Microsoft.Web/serverfarms@2021-01-15' = {
+resource hostingPlan 'Microsoft.Web/serverfarms@2023-12-01' = {
   name: hostingPlanName
   location: location
   sku: {

@@ -2,7 +2,7 @@
 param virtualMachineName string = 'myVM'
 
 @description('The virtual machine size.')
-param virtualMachineSize string = 'Standard_D8s_v3'
+param virtualMachineSize string = 'Standard_D8s_v5'
 
 @description('Specify the name of an existing VNet in the same resource group')
 param existingVirtualNetworkName string
@@ -122,7 +122,7 @@ var extensionPublisher = 'Microsoft.Azure.Security.WindowsAttestation'
 var extensionVersion = '1.0'
 var maaTenantName = 'GuestAttestation'
 
-resource publicIpAddress 'Microsoft.Network/publicIPAddresses@2022-01-01' = {
+resource publicIpAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIpAddressName
   location: location
   sku: {
@@ -133,7 +133,7 @@ resource publicIpAddress 'Microsoft.Network/publicIPAddresses@2022-01-01' = {
   }
 }
 
-resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2022-01-01' = {
+resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: networkSecurityGroupName
   location: location
   properties: {
@@ -141,7 +141,7 @@ resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2022-01-0
   }
 }
 
-resource networkInterface 'Microsoft.Network/networkInterfaces@2022-01-01' = {
+resource networkInterface 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: networkInterfaceName
   location: location
   properties: {
@@ -166,7 +166,7 @@ resource networkInterface 'Microsoft.Network/networkInterfaces@2022-01-01' = {
   }
 }
 
-resource virtualMachine 'Microsoft.Compute/virtualMachines@2022-03-01' = {
+resource virtualMachine 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: virtualMachineName
   location: location
   properties: {
@@ -217,7 +217,7 @@ resource virtualMachine 'Microsoft.Compute/virtualMachines@2022-03-01' = {
   }
 }
 
-resource virtualMachineName_extension 'Microsoft.Compute/virtualMachines/extensions@2022-03-01' = if ((securityType == 'TrustedLaunch') && ((securityProfileJson.uefiSettings.secureBootEnabled == true) && (securityProfileJson.uefiSettings.vTpmEnabled == true))) {
+resource virtualMachineName_extension 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = if ((securityType == 'TrustedLaunch') && ((securityProfileJson.uefiSettings.secureBootEnabled == true) && (securityProfileJson.uefiSettings.vTpmEnabled == true))) {
   parent: virtualMachine
   name: extensionName
   location: location

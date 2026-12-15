@@ -87,7 +87,7 @@ resource imageTemplate 'Microsoft.VirtualMachineImages/imageTemplates@2022-07-01
   properties: {
     buildTimeoutInMinutes: 100
     vmProfile: {
-      vmSize: 'Standard_DS2_v2'
+      vmSize: 'Standard_D2s_v5'
       osDiskSizeGB: 127
     }
     source: {
@@ -157,7 +157,7 @@ resource templateRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04
   }
 }
 
-resource imageTemplateBuild 'Microsoft.Resources/deploymentScripts@2020-10-01' = {
+resource imageTemplateBuild 'Microsoft.Resources/deploymentScripts@2023-08-01' = {
   name: imageBuildName
   location: location
   kind: 'AzurePowerShell'

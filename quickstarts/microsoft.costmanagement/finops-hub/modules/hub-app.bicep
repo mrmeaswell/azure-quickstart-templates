@@ -104,7 +104,7 @@ resource appTelemetry 'Microsoft.Resources/deployments@2022-09-01' = if (enableD
 // Storage account
 //------------------------------------------------------------------------------
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2022-09-01' = if (usesStorage) {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = if (usesStorage) {
   name: appConfig.publisher.storage
   location: coreConfig.hub.location
   sku: {
@@ -135,7 +135,7 @@ resource blobPrivateDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' exist
   name: 'privatelink.blob.${environment().suffixes.storage}'  // cSpell:ignore privatelink
 }
 
-resource blobEndpoint 'Microsoft.Network/privateEndpoints@2023-11-01' = if (coreConfig.network.isPrivate) {
+resource blobEndpoint 'Microsoft.Network/privateEndpoints@2024-01-01' = if (coreConfig.network.isPrivate) {
   name: '${storageAccount.name}-blob-ep'
   location: coreConfig.hub.location
   tags: getPublisherTags(appConfig, 'Microsoft.Network/privateEndpoints')
@@ -173,7 +173,7 @@ resource dfsPrivateDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' existi
   name: 'privatelink.dfs.${environment().suffixes.storage}'  // cSpell:ignore privatelink
 }
 
-resource dfsEndpoint 'Microsoft.Network/privateEndpoints@2023-11-01' = if (coreConfig.network.isPrivate) {
+resource dfsEndpoint 'Microsoft.Network/privateEndpoints@2024-01-01' = if (coreConfig.network.isPrivate) {
   name: '${storageAccount.name}-dfs-ep'
   location: coreConfig.hub.location
   tags: getPublisherTags(appConfig, 'Microsoft.Network/privateEndpoints')

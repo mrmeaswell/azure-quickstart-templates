@@ -21,13 +21,13 @@ param imagePublisher string = 'openlogic'
 @description('New CentOS/UbuntuServer Image Offer')
 @allowed([
   'CentOS'
-  'UbuntuServer'
+  '0001-com-ubuntu-server-jammy'
 ])
 param imageOffer string = 'CentOS'
 
 @description('P.S: OpenLogic CentOS version to use **docker usage Only for 7.1/7.2 kernels 3.10 and above **')
 @allowed([
-  '16.04.0-LTS'
+  '22_04-lts-gen2'
   '6.5'
   '6.6'
   '7.1'
@@ -43,7 +43,7 @@ param sshPublicKey string
 param mountFolder string = '/data'
 
 @description('Size of the node.')
-param nodeSize string = 'Standard_D2s_v3'
+param nodeSize string = 'Standard_D2s_v5'
 
 @description('The docker version **Only for 7.1/7.2 kernels 3.10 and above **')
 param dockerVer string = '1.12'
@@ -100,7 +100,7 @@ var installationCLI = 'bash azuredeploy.sh ${masterVMName} ${mountFolder} ${numD
 var sshKeyPath = '/home/${adminUsername}/.ssh/authorized_keys'
 var networkSecurityGroupName = 'default-NSG'
 
-resource avSet 'Microsoft.Compute/availabilitySets@2023-09-01' = {
+resource avSet 'Microsoft.Compute/availabilitySets@2024-03-01' = {
   name: avSetName
   location: location
   sku: {
@@ -112,7 +112,7 @@ resource avSet 'Microsoft.Compute/availabilitySets@2023-09-01' = {
   }
 }
 
-resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2023-09-01' = {
+resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: networkSecurityGroupName
   location: location
   properties: {
@@ -134,7 +134,7 @@ resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2023-09-0
   }
 }
 
-resource vnet 'Microsoft.Network/virtualNetworks@2023-09-01' = {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: networkSettings.virtualNetworkName
   location: location
   properties: {
@@ -157,7 +157,7 @@ resource vnet 'Microsoft.Network/virtualNetworks@2023-09-01' = {
   }
 }
 
-resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
+resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIPAddressName
   location: location
   properties: {
@@ -168,7 +168,7 @@ resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
   }
 }
 
-resource nic 'Microsoft.Network/networkInterfaces@2023-09-01' = {
+resource nic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: nicName
   location: location
   properties: {
@@ -193,7 +193,7 @@ resource nic 'Microsoft.Network/networkInterfaces@2023-09-01' = {
   ]
 }
 
-resource masterVM 'Microsoft.Compute/virtualMachines@2023-09-01' = {
+resource masterVM 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: masterVMName
   location: location
   properties: {
@@ -250,7 +250,7 @@ resource masterVM 'Microsoft.Compute/virtualMachines@2023-09-01' = {
   }
 }
 
-resource installation 'Microsoft.Compute/virtualMachines/extensions@2023-09-01' = {
+resource installation 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = {
   parent: masterVM
   name: 'Installation'
   location: location

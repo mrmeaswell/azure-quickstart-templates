@@ -7,7 +7,7 @@ param adminUsername string
 param adminPassword string
 
 @description('Size of the virtual machine')
-param vmSize string = 'Standard_A4_v2'
+param vmSize string = 'Standard_D4s_v5'
 
 @description('Location for all resources.')
 param location string = resourceGroup().location
@@ -26,7 +26,7 @@ param alwaysRun string = newGuid()
 
 var imagePublisher = 'MicrosoftWindowsServer'
 var imageOffer = 'WindowsServer'
-var windowsOSVersion = '2019-Datacenter'
+var windowsOSVersion = '2022-Datacenter'
 var nicName = 'myVMNic'
 var addressPrefix = '10.0.0.0/16'
 var subnetName = 'Subnet'
@@ -36,12 +36,12 @@ var publicIPAddressType = 'Dynamic'
 var vmName = 'MyWindowsVM'
 var virtualNetworkName = 'MyVNET'
 
-resource msi 'Microsoft.ManagedIdentity/userAssignedIdentities@2018-11-30' existing = {
+resource msi 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' existing = {
   scope: resourceGroup(identityResourceGroup)
   name: identityName
 }
 
-resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2021-02-01' = {
+resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIPAddressName
   location: location
   properties: {
@@ -49,7 +49,7 @@ resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2021-02-01' = {
   }
 }
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2021-02-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   properties: {
@@ -69,7 +69,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2021-02-01' = {
   }
 }
 
-resource nic 'Microsoft.Network/networkInterfaces@2021-02-01' = {
+resource nic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: nicName
   location: location
   properties: {
@@ -90,7 +90,7 @@ resource nic 'Microsoft.Network/networkInterfaces@2021-02-01' = {
   }
 }
 
-resource vm 'Microsoft.Compute/virtualMachines@2021-04-01' = {
+resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: vmName
   location: location
   identity: {
@@ -132,7 +132,7 @@ resource vm 'Microsoft.Compute/virtualMachines@2021-04-01' = {
   }
 }
 
-resource cse 'Microsoft.Compute/virtualMachines/extensions@2021-04-01' = {
+resource cse 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = {
   parent: vm
   name: 'cse'
   location: location

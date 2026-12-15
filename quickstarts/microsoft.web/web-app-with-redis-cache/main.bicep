@@ -45,7 +45,7 @@ var hostingPlanName = 'hostingplan${uniqueString(resourceGroup().id)}'
 var webSiteName = 'webSite${uniqueString(resourceGroup().id)}'
 var cacheName = 'cache${uniqueString(resourceGroup().id)}'
 
-resource hostingPlan 'Microsoft.Web/serverfarms@2021-03-01' = {
+resource hostingPlan 'Microsoft.Web/serverfarms@2023-12-01' = {
   name: hostingPlanName
   location: location
   tags: {
@@ -59,7 +59,7 @@ resource hostingPlan 'Microsoft.Web/serverfarms@2021-03-01' = {
   }
 }
 
-resource webSite 'Microsoft.Web/sites@2021-03-01' = {
+resource webSite 'Microsoft.Web/sites@2023-12-01' = {
   name: webSiteName
   location: location
   tags: {
@@ -78,7 +78,7 @@ resource webSite 'Microsoft.Web/sites@2021-03-01' = {
   ]
 }
 
-resource appsettings 'Microsoft.Web/sites/config@2021-03-01' = {
+resource appsettings 'Microsoft.Web/sites/config@2023-12-01' = {
   parent: webSite
   name: 'appsettings'
   properties: {
@@ -88,7 +88,7 @@ resource appsettings 'Microsoft.Web/sites/config@2021-03-01' = {
   }
 }
 
-resource cache 'Microsoft.Cache/Redis@2021-06-01' = {
+resource cache 'Microsoft.Cache/Redis@2024-03-01' = {
   name: cacheName
   location: location
   tags: {

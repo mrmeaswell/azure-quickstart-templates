@@ -93,7 +93,7 @@ param logAnalyticsWorkspaceId string = ''
 var lockName = '${acr.name}-lck'
 var diagnosticsName = '${acr.name}-dgs'
 
-resource acr 'Microsoft.ContainerRegistry/registries@2021-06-01-preview' = {
+resource acr 'Microsoft.ContainerRegistry/registries@2023-07-01' = {
   name: acrName
   location: location
   sku: {

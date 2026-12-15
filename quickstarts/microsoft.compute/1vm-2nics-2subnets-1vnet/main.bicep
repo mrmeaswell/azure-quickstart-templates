@@ -1,5 +1,5 @@
 @description('Virtual machine size (has to be at least the size of Standard_A3 to support 2 NICs)')
-param virtualMachineSize string = 'Standard_DS1_v2'
+param virtualMachineSize string = 'Standard_D2s_v5'
 
 @description('Default Admin username')
 param adminUsername string
@@ -25,7 +25,7 @@ var bastionHostName = 'bastionHost'
 var bastionPublicIPName = 'bastionPublicIP'
 
 // This is the virtual machine that you're building.
-resource vm 'Microsoft.Compute/virtualMachines@2022-11-01' = {
+resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: virtualMachineName
   location: location
   properties: {
@@ -44,7 +44,7 @@ resource vm 'Microsoft.Compute/virtualMachines@2022-11-01' = {
       imageReference: {
         publisher: 'MicrosoftWindowsServer'
         offer: 'WindowsServer'
-        sku: '2019-Datacenter'
+        sku: '2022-Datacenter'
         version: 'latest'
       }
       osDisk: {
@@ -76,7 +76,7 @@ resource vm 'Microsoft.Compute/virtualMachines@2022-11-01' = {
 }
 
 // Simple Network Security Group for subnet2
-resource nsg2 'Microsoft.Network/networkSecurityGroups@2022-07-01' = {
+resource nsg2 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: networkSecurityGroupName2
   location: location
 }
@@ -99,7 +99,7 @@ resource natGateway'Microsoft.Network/natGateways@2022-07-01' = {
 }
 
 // Add a public IP address for the NAT Gateway
-resource natGatewayPublicIP 'Microsoft.Network/publicIPAddresses@2022-07-01' = {
+resource natGatewayPublicIP 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: natGatewayPublicIPName
   location: location
   sku: {
@@ -112,7 +112,7 @@ resource natGatewayPublicIP 'Microsoft.Network/publicIPAddresses@2022-07-01' = {
 }
 
 // Add a public IP address for Azure Bastion
-resource bastionPublicIP 'Microsoft.Network/publicIPAddresses@2022-07-01' = {
+resource bastionPublicIP 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: bastionPublicIPName
   location: location
   sku: {
@@ -125,7 +125,7 @@ resource bastionPublicIP 'Microsoft.Network/publicIPAddresses@2022-07-01' = {
 }
 
 // Add an Azure Bastion resource
-resource bastionHost 'Microsoft.Network/bastionHosts@2022-07-01' = {
+resource bastionHost 'Microsoft.Network/bastionHosts@2024-01-01' = {
   name: bastionHostName
   location: location
   properties: {
@@ -146,7 +146,7 @@ resource bastionHost 'Microsoft.Network/bastionHosts@2022-07-01' = {
 }
 
 // This will build a Virtual Network.
-resource vnet 'Microsoft.Network/virtualNetworks@2022-07-01' = {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   properties: {
@@ -188,7 +188,7 @@ resource vnet 'Microsoft.Network/virtualNetworks@2022-07-01' = {
 }
 
 // This will be your Primary NIC
-resource nic1 'Microsoft.Network/networkInterfaces@2022-07-01' = {
+resource nic1 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: nic1Name
   location: location
   properties: {
@@ -210,7 +210,7 @@ resource nic1 'Microsoft.Network/networkInterfaces@2022-07-01' = {
 }
 
 // This will be your Secondary NIC
-resource nic2 'Microsoft.Network/networkInterfaces@2022-07-01' = {
+resource nic2 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: nic2Name
   location: location
   properties: {
@@ -229,7 +229,7 @@ resource nic2 'Microsoft.Network/networkInterfaces@2022-07-01' = {
 }
 
 // Network Security Group (NSG) for your Primary NIC
-resource nsg 'Microsoft.Network/networkSecurityGroups@2022-07-01' = {
+resource nsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: networkSecurityGroupName
   location: location
   properties: {

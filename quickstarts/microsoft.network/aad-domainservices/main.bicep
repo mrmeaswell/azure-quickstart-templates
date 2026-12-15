@@ -75,7 +75,7 @@ var PSRemotingSliceTIPAddresses = [
   '23.99.93.197'
 ]
 
-resource nsg 'Microsoft.Network/networkSecurityGroups@2020-11-01' = {
+resource nsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: domainServicesNSGName
   location: location
   properties: {
@@ -136,7 +136,7 @@ resource nsg 'Microsoft.Network/networkSecurityGroups@2020-11-01' = {
   }
 }
 
-resource vnet 'Microsoft.Network/virtualNetworks@2020-11-01' = {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: domainServicesVnetName
   location: location
   properties: {

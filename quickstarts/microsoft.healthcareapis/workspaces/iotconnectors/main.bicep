@@ -44,7 +44,7 @@ param destinationMapping object = {
 var fhirWriterRoleId = resourceId('Microsoft.Authorization/roleDefinitions', '3f88fce4-5892-4214-ae73-ba5294559913')
 var eventHubReceiverRoleId = resourceId('Microsoft.Authorization/roleDefinitions', 'a638d3c7-ab3a-418d-83e6-5f17a39d4fde')
 
-resource eventhubNamespace 'Microsoft.EventHub/namespaces@2021-11-01' = {
+resource eventhubNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {
   name: 'en-${basename}'
   location: location
   sku: {
@@ -61,7 +61,7 @@ resource eventhubNamespace 'Microsoft.EventHub/namespaces@2021-11-01' = {
   }
 }
 
-resource eventHub 'Microsoft.EventHub/namespaces/eventhubs@2021-11-01' = {
+resource eventHub 'Microsoft.EventHub/namespaces/eventhubs@2024-01-01' = {
   name: 'devicedata'
   parent: eventhubNamespace
   properties: {
@@ -70,7 +70,7 @@ resource eventHub 'Microsoft.EventHub/namespaces/eventhubs@2021-11-01' = {
   }
 }
 
-resource eventHubAuthRule 'Microsoft.EventHub/namespaces/eventhubs/authorizationRules@2021-11-01' = {
+resource eventHubAuthRule 'Microsoft.EventHub/namespaces/eventhubs/authorizationRules@2024-01-01' = {
   name: 'devicedatasender'
   parent: eventHub
   properties: {

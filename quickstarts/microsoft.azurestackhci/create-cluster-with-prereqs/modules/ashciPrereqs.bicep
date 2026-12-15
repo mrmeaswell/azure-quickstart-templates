@@ -58,7 +58,7 @@ module ARBDeploymentSPNSubscriptionRoleAssignmnent 'ashciARBSPRoleAssignment.bic
   }
 }
 
-resource diagnosticStorageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
+resource diagnosticStorageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: diagnosticStorageAccountName
   location: location
   sku: {
@@ -70,7 +70,7 @@ resource diagnosticStorageAccount 'Microsoft.Storage/storageAccounts@2023-01-01'
   }
 }
 
-resource witnessStorageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
+resource witnessStorageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: clusterWitnessStorageAccountName
   location: location
   sku: {

@@ -22,7 +22,7 @@ param logAnalyticsWorkspaceId string = ''
 var lockName = '${nsg.name}-lck'
 var diagnosticsName = '${nsg.name}-dgs'
 
-resource nsg 'Microsoft.Network/networkSecurityGroups@2021-02-01' = {
+resource nsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: nsgName
   location: location
   properties: {

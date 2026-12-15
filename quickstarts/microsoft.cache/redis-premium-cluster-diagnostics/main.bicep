@@ -40,7 +40,7 @@ param diagnosticsEnabled bool = true
 @description('Specify an existing storage account for diagnostics. Must be in the same subscription.')
 param existingDiagnosticsStorageAccountId string
 
-resource cache 'Microsoft.Cache/Redis@2020-06-01' = {
+resource cache 'Microsoft.Cache/Redis@2024-03-01' = {
   name: redisCacheName
   location: location
   properties: {

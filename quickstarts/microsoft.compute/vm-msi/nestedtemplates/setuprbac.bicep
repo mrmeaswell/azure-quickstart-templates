@@ -7,7 +7,7 @@ param storageAccountName string
 var scope = resourceId('Microsoft.Storage/storageAccounts', storageAccountName)
 var RBACResourceName = guid(scope, contributorRoleDefinition.id, principalId)
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' existing = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' existing = {
   name: storageAccountName
 }
 resource storageAccountName_Microsoft_Authorization_RBACResource 'Microsoft.Authorization/roleAssignments@2022-04-01' = {

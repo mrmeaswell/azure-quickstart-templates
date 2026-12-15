@@ -84,7 +84,7 @@ param aadProfileEnableAzureRBAC bool = false
 param nodePoolName string = 'nodepool1'
 
 @description('Specifies the vm size of nodes in the node pool.')
-param nodePoolVmSize string = 'Standard_D4s_v3'
+param nodePoolVmSize string = 'Standard_D4s_v5'
 
 @description('Specifies the OS Disk Size in GB to be used to specify the disk size for every machine in this master/agent pool. If you specify 0, it will apply the default osDisk size according to the vmSize specified..')
 param nodePoolOsDiskSizeGB int = 100
@@ -178,16 +178,16 @@ param vmSubnetAddressPrefix string = '10.1.0.0/24'
 param vmName string = 'TestVm'
 
 @description('Specifies the size of the virtual machine.')
-param vmSize string = 'Standard_D4s_v3'
+param vmSize string = 'Standard_D4s_v5'
 
 @description('Specifies the image publisher of the disk image used to create the virtual machine.')
 param imagePublisher string = 'Canonical'
 
 @description('Specifies the offer of the platform image or marketplace image used to create the virtual machine.')
-param imageOffer string = 'UbuntuServer'
+param imageOffer string = '0001-com-ubuntu-server-jammy'
 
 @description('Specifies the Ubuntu version for the VM. This will pick a fully patched image of this given Ubuntu version.')
-param imageSku string = '18.04-LTS'
+param imageSku string = '22_04-lts-gen2'
 
 @description('Specifies the type of authentication when accessing the Virtual Machine. SSH key is recommended.')
 @allowed([

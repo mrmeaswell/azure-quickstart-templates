@@ -156,7 +156,7 @@ module aiHub 'modules-network-secured/network-secured-ai-hub.bicep' = {
   }
 }
 
-resource storage 'Microsoft.Storage/storageAccounts@2022-05-01' existing = {
+resource storage 'Microsoft.Storage/storageAccounts@2023-05-01' existing = {
   name: aiDependencies.outputs.storageAccountName
   scope: resourceGroup()
 }

@@ -12,7 +12,7 @@ param location string = resourceGroup().location
 @maxValue(100)
 param shareCopy int = 1
 
-resource sa 'Microsoft.Storage/storageAccounts@2021-04-01' = {
+resource sa 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageAccountName
   location: location
   kind: 'StorageV2'
@@ -24,6 +24,6 @@ resource sa 'Microsoft.Storage/storageAccounts@2021-04-01' = {
   }
 }
 
-resource fileShares 'Microsoft.Storage/storageAccounts/fileServices/shares@2021-04-01' = [for i in range(0, shareCopy): {
+resource fileShares 'Microsoft.Storage/storageAccounts/fileServices/shares@2023-05-01' = [for i in range(0, shareCopy): {
   name: '${sa.name}/default/${sharePrefix}${i}'
 }]

@@ -4,7 +4,7 @@ param principalId string
 
 var roleName = guid(assignedRoleDefinitionId, principalId, storageAccountName)
 
-resource storageAccountName_Microsoft_Authorization_role 'Microsoft.Storage/storageAccounts/providers/roleAssignments@2022-04-01' = {
+resource storageAccountName_Microsoft_Authorization_role 'Microsoft.Storage/storageAccounts/providers/roleAssignments@2023-05-01' = {
   name: '${storageAccountName}/Microsoft.Authorization/${roleName}'
   properties: {
     roleDefinitionId: assignedRoleDefinitionId

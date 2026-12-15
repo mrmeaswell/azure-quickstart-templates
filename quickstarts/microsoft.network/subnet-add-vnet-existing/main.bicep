@@ -7,11 +7,11 @@ param newSubnetName string
 @description('Address space of the subnet to add')
 param newSubnetAddressPrefix string = '10.0.0.0/24'
 
-resource vnet 'Microsoft.Network/virtualNetworks@2021-03-01' existing = {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' existing = {
    name: existingVNETName
 }
 
-resource subnet 'Microsoft.Network/virtualNetworks/subnets@2021-03-01' = {
+resource subnet 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' = {
   parent: vnet
   name: newSubnetName
   properties: {

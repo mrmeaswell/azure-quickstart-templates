@@ -9,7 +9,7 @@ var taggedVNETs = [
   'spokeC'
 ]
 
-resource vnet 'Microsoft.Network/virtualNetworks@2022-01-01' = {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: 'vnet-${location}-${toLower(spokeName)}'
   location: location
   // add tags to the vnet names in variable tagged vnets - for dynamic group membership

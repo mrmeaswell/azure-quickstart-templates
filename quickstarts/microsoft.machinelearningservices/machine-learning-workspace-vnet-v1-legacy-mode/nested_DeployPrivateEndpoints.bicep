@@ -22,7 +22,7 @@ param tagValues object
 ])
 param privateEndpointType string
 
-resource privateEndpoint 'Microsoft.Network/privateEndpoints@2022-05-01' = if (enablePE) {
+resource privateEndpoint 'Microsoft.Network/privateEndpoints@2024-01-01' = if (enablePE) {
   name: '${workspaceName}-PrivateEndpoint'
   location: vnetLocation
   tags: tagValues
@@ -35,7 +35,7 @@ resource privateEndpoint 'Microsoft.Network/privateEndpoints@2022-05-01' = if (e
   }
 }
 
-resource privateDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = if (privateEndpointType == 'AutoApproval') {
+resource privateDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' = if (privateEndpointType == 'AutoApproval') {
   name: privateDnsZoneName[toLower(environment().name)]
   location: 'global'
   tags: tagValues
@@ -46,7 +46,7 @@ resource privateDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = if (pri
   }
 }
 
-resource privateAznbDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = if (privateEndpointType == 'AutoApproval') {
+resource privateAznbDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' = if (privateEndpointType == 'AutoApproval') {
   name: privateAznbDnsZoneName[toLower(environment().name)]
   location: 'global'
   tags: tagValues
@@ -57,7 +57,7 @@ resource privateAznbDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = if 
   }
 }
 
-resource dnsVnetLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = if (privateEndpointType == 'AutoApproval') {
+resource dnsVnetLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = if (privateEndpointType == 'AutoApproval') {
   parent: privateDnsZone
   name: uniqueString(vnetId)
   location: 'global'
@@ -73,7 +73,7 @@ resource dnsVnetLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020
   ]
 }
 
-resource aznbDnsVnetLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = if (privateEndpointType == 'AutoApproval') {
+resource aznbDnsVnetLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = if (privateEndpointType == 'AutoApproval') {
   parent: privateAznbDnsZone
   name: uniqueString(vnetId)
   location: 'global'
@@ -89,7 +89,7 @@ resource aznbDnsVnetLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@
   }
 }
 
-resource privateDnsZoneGroups 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2022-05-01' = if (privateEndpointType == 'AutoApproval') {
+resource privateDnsZoneGroups 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-01-01' = if (privateEndpointType == 'AutoApproval') {
   parent: privateEndpoint
   name: 'default'
   properties: {

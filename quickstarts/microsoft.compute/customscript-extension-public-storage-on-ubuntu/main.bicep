@@ -1,5 +1,5 @@
 @description('Size of vm')
-param vmSize string = 'Standard_D2s_v3'
+param vmSize string = 'Standard_D2s_v5'
 
 @description('Username for the Virtual Machine.')
 param username string
@@ -33,8 +33,8 @@ param adminPasswordOrKey string
 
 var scenarioPrefix = 'customscriptLinux'
 var imagePublisher = 'Canonical'
-var imageOffer = 'UbuntuServer'
-var ubuntuOSVersion = '18.04-LTS'
+var imageOffer = '0001-com-ubuntu-server-jammy'
+var ubuntuOSVersion = '22_04-lts-gen2'
 var nicName = '${scenarioPrefix}Nic'
 var vnetAddressPrefix = '10.0.0.0/16'
 var subnetName = '${scenarioPrefix}Subnet'
@@ -56,7 +56,7 @@ var linuxConfiguration = {
   }
 }
 
-resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
+resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIPAddressName
   location: location
   properties: {
@@ -67,7 +67,7 @@ resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
   }
 }
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2023-09-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   properties: {
@@ -87,7 +87,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2023-09-01' = {
   }
 }
 
-resource nic 'Microsoft.Network/networkInterfaces@2023-09-01' = {
+resource nic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: nicName
   location: location
   properties: {
@@ -108,7 +108,7 @@ resource nic 'Microsoft.Network/networkInterfaces@2023-09-01' = {
   }
 }
 
-resource vm 'Microsoft.Compute/virtualMachines@2023-09-01' = {
+resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: vmName
   location: location
   properties: {

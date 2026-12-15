@@ -267,7 +267,7 @@ resource applicationGatewayPublicIpAddress 'Microsoft.Network/publicIPAddresses@
 }
 
 // ---- Private DNS Zone ----
-resource apiManagementPrivateDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource apiManagementPrivateDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: apiManagementCustomDnsName
   location: 'global'
 
@@ -319,7 +319,7 @@ resource apiManagementPrivateDnsZone 'Microsoft.Network/privateDnsZones@2020-06-
   }
 }
 
-resource webAppPrivateDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource webAppPrivateDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: 'privatelink.azurewebsites.net'
   location: 'global'
 
@@ -336,7 +336,7 @@ resource webAppPrivateDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
 }
 
 // ---- Private Endpoint ----
-resource webAppPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-11-01' = {
+resource webAppPrivateEndpoint 'Microsoft.Network/privateEndpoints@2024-01-01' = {
   name: 'pe-${baseName}-sites'
   location: location
   properties: {
@@ -371,7 +371,7 @@ resource webAppPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-11-01' =
   }
 }
 
-resource keyVaultPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-11-01' = {
+resource keyVaultPrivateEndpoint 'Microsoft.Network/privateEndpoints@2024-01-01' = {
   name: 'pe-${baseName}-kv'
   location: location
   properties: {
@@ -408,7 +408,7 @@ resource keyVaultPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-11-01'
   }
 }
 
-resource keyVaultPrivateDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource keyVaultPrivateDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: 'privatelink.vaultcore.azure.net'
   location: 'Global'
 

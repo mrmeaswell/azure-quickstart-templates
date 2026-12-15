@@ -33,7 +33,7 @@ param memoryInGb int = 2
 @description('Location for all resources.')
 param location string = resourceGroup().location
 
-resource containergroup 'Microsoft.ContainerInstance/containerGroups@2020-11-01' = {
+resource containergroup 'Microsoft.ContainerInstance/containerGroups@2023-05-01' = {
   name: name
   location: location
   properties: {

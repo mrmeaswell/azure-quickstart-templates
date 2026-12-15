@@ -67,7 +67,7 @@ var formattedAccessPolicies = [for accessPolicy in accessPolicies: {
 //==============================================================================
 
 // TODO: Move vault creation to the hub-app module
-resource keyVault 'Microsoft.KeyVault/vaults@2023-02-01' = {
+resource keyVault 'Microsoft.KeyVault/vaults@2023-07-01' = {
   name: keyVaultName
   location: location
   tags: union(tags, tagsByResource[?'Microsoft.KeyVault/vaults'] ?? {})
@@ -93,7 +93,7 @@ resource keyVault 'Microsoft.KeyVault/vaults@2023-02-01' = {
   }
 }
 
-resource keyVault_accessPolicies 'Microsoft.KeyVault/vaults/accessPolicies@2023-02-01' = if (!empty(accessPolicies)) {
+resource keyVault_accessPolicies 'Microsoft.KeyVault/vaults/accessPolicies@2023-07-01' = if (!empty(accessPolicies)) {
   name: 'add'
   parent: keyVault
   properties: {
@@ -132,7 +132,7 @@ resource keyVaultPrivateDnsZoneLink 'Microsoft.Network/privateDnsZones/virtualNe
   }
 }
 
-resource keyVaultEndpoint 'Microsoft.Network/privateEndpoints@2023-11-01' = if (!enablePublicAccess) {
+resource keyVaultEndpoint 'Microsoft.Network/privateEndpoints@2024-01-01' = if (!enablePublicAccess) {
   name: '${keyVault.name}-ep'
   location: location
   tags: union(tags, tagsByResource[?'Microsoft.Network/privateEndpoints'] ?? {})
@@ -152,7 +152,7 @@ resource keyVaultEndpoint 'Microsoft.Network/privateEndpoints@2023-11-01' = if (
   }
 }
 
-resource keyVaultPrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2023-11-01' = if (!enablePublicAccess) {
+resource keyVaultPrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-01-01' = if (!enablePublicAccess) {
   name: 'keyvault-endpoint-zone'
   parent: keyVaultEndpoint
   properties: {

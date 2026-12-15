@@ -9,7 +9,7 @@ param bastionSubnetId string
 
 var bastionPublicIpAddressName = '${bastionHostName}PublicIp'
 
-resource bastionPublicIpAddress 'Microsoft.Network/publicIPAddresses@2020-08-01' = {
+resource bastionPublicIpAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: bastionPublicIpAddressName
   location: location
   sku: {
@@ -20,7 +20,7 @@ resource bastionPublicIpAddress 'Microsoft.Network/publicIPAddresses@2020-08-01'
   }
 }
 
-resource bastionHost 'Microsoft.Network/bastionHosts@2020-08-01' = {
+resource bastionHost 'Microsoft.Network/bastionHosts@2024-01-01' = {
   name: bastionHostName
   location: location
   properties: {

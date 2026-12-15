@@ -7,7 +7,7 @@ param subnetName string
 @description('Required. The subnet Name of ASEv3.')
 param subnetAddressPrefix string
 
-resource subnet 'Microsoft.Network/virtualNetworks/subnets@2020-11-01' = {
+resource subnet 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' = {
     name: '${virtualNetworkName}/${subnetName}'
     properties:{
       addressPrefix: subnetAddressPrefix

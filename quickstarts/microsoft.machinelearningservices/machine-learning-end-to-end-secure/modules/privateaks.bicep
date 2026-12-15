@@ -18,9 +18,9 @@ param workspaceName string
 param computeName string
 
 @description('Size of the virtual machine')
-param vmSizeParam string // = 'Standard_DS2_v2'
+param vmSizeParam string // = 'Standard_D2s_v5'
 
-resource aksCluster 'Microsoft.ContainerService/managedClusters@2022-04-01' = {
+resource aksCluster 'Microsoft.ContainerService/managedClusters@2024-02-01' = {
   name: aksClusterName
   location: location
   tags: tags

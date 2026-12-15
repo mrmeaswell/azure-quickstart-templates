@@ -15,7 +15,7 @@ param eventHubSendPolicyName string
 
 var credentialsName = 'credentials-${logToEventhubLoggerName}'
 
-resource rule 'Microsoft.EventHub/namespaces/eventhubs/authorizationRules@2022-01-01-preview' existing = {
+resource rule 'Microsoft.EventHub/namespaces/eventhubs/authorizationRules@2024-01-01' existing = {
   name: '${eventHubNS}/${eventHubName}/${eventHubSendPolicyName}'
 }
 

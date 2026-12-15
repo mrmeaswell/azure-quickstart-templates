@@ -25,7 +25,7 @@ var developerPortalOriginName = 'ApiManagementDeveloperPortal'
 var proxyRouteName = 'ProxyRoute'
 var developerPortalRouteName = 'DeveloperPortalRoute'
 
-resource profile 'Microsoft.Cdn/profiles@2021-06-01' = {
+resource profile 'Microsoft.Cdn/profiles@2024-02-01' = {
   name: profileName
   location: 'global'
   sku: {
@@ -33,7 +33,7 @@ resource profile 'Microsoft.Cdn/profiles@2021-06-01' = {
   }
 }
 
-resource proxyEndpoint 'Microsoft.Cdn/profiles/afdEndpoints@2021-06-01' = {
+resource proxyEndpoint 'Microsoft.Cdn/profiles/afdEndpoints@2024-02-01' = {
   name: proxyEndpointName
   parent: profile
   location: 'global'
@@ -42,7 +42,7 @@ resource proxyEndpoint 'Microsoft.Cdn/profiles/afdEndpoints@2021-06-01' = {
   }
 }
 
-resource proxyOriginGroup 'Microsoft.Cdn/profiles/originGroups@2021-06-01' = {
+resource proxyOriginGroup 'Microsoft.Cdn/profiles/originGroups@2024-02-01' = {
   name: proxyOriginGroupName
   parent: profile
   properties: {
@@ -59,7 +59,7 @@ resource proxyOriginGroup 'Microsoft.Cdn/profiles/originGroups@2021-06-01' = {
   }
 }
 
-resource proxyOrigin 'Microsoft.Cdn/profiles/originGroups/origins@2021-06-01' = {
+resource proxyOrigin 'Microsoft.Cdn/profiles/originGroups/origins@2024-02-01' = {
   name: proxyOriginName
   parent: proxyOriginGroup
   properties: {
@@ -72,7 +72,7 @@ resource proxyOrigin 'Microsoft.Cdn/profiles/originGroups/origins@2021-06-01' = 
   }
 }
 
-resource proxyRoute 'Microsoft.Cdn/profiles/afdEndpoints/routes@2021-06-01' = {
+resource proxyRoute 'Microsoft.Cdn/profiles/afdEndpoints/routes@2024-02-01' = {
   name: proxyRouteName
   parent: proxyEndpoint
   dependsOn: [
@@ -95,7 +95,7 @@ resource proxyRoute 'Microsoft.Cdn/profiles/afdEndpoints/routes@2021-06-01' = {
   }
 }
 
-resource developerPortalEndpoint 'Microsoft.Cdn/profiles/afdEndpoints@2021-06-01' = {
+resource developerPortalEndpoint 'Microsoft.Cdn/profiles/afdEndpoints@2024-02-01' = {
   name: developerPortalEndpointName
   parent: profile
   location: 'global'
@@ -104,7 +104,7 @@ resource developerPortalEndpoint 'Microsoft.Cdn/profiles/afdEndpoints@2021-06-01
   }
 }
 
-resource developerPortalOriginGroup 'Microsoft.Cdn/profiles/originGroups@2021-06-01' = {
+resource developerPortalOriginGroup 'Microsoft.Cdn/profiles/originGroups@2024-02-01' = {
   name: developerPortalOriginGroupName
   parent: profile
   properties: {
@@ -121,7 +121,7 @@ resource developerPortalOriginGroup 'Microsoft.Cdn/profiles/originGroups@2021-06
   }
 }
 
-resource developerPortalOrigin 'Microsoft.Cdn/profiles/originGroups/origins@2021-06-01' = {
+resource developerPortalOrigin 'Microsoft.Cdn/profiles/originGroups/origins@2024-02-01' = {
   name: developerPortalOriginName
   parent: developerPortalOriginGroup
   properties: {
@@ -134,7 +134,7 @@ resource developerPortalOrigin 'Microsoft.Cdn/profiles/originGroups/origins@2021
   }
 }
 
-resource developerPortalRoute 'Microsoft.Cdn/profiles/afdEndpoints/routes@2021-06-01' = {
+resource developerPortalRoute 'Microsoft.Cdn/profiles/afdEndpoints/routes@2024-02-01' = {
   name: developerPortalRouteName
   parent: developerPortalEndpoint
   dependsOn: [

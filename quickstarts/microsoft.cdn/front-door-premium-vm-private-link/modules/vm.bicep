@@ -27,7 +27,7 @@ var vmName = 'MyVM'
 var vmNicName = 'MyVM-NIC'
 var vmOSDiskName = 'MyVM-OSDisk'
 
-resource vmNic 'Microsoft.Network/networkInterfaces@2020-06-01' = {
+resource vmNic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: vmNicName
   location: location
   properties: {
@@ -50,7 +50,7 @@ resource vmNic 'Microsoft.Network/networkInterfaces@2020-06-01' = {
   }
 }
 
-resource vm 'Microsoft.Compute/virtualMachines@2020-06-01' = {
+resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: vmName
   location: location
   properties: {

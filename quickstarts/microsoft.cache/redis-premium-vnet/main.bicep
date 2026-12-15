@@ -34,12 +34,12 @@ param enableNonSslPort bool = false
 ])
 param minimumTlsVersion string = '1.2'
 
-resource subnet 'Microsoft.Network/virtualNetworks/subnets@2021-03-01' existing = {
+resource subnet 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' existing = {
   name: '${existingVirtualNetworkName}/${existingSubnetName}'
   scope: resourceGroup(existingVirtualNetworkResourceGroupName)
 }
 
-resource redisCache 'Microsoft.Cache/redis@2020-12-01' = {
+resource redisCache 'Microsoft.Cache/redis@2024-03-01' = {
   name: redisCacheName
   location: location
   properties: {

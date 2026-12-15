@@ -9,7 +9,7 @@ param images array = [
   'docker.io/bitnami/external-dns:latest'
 ]
 
-resource acr 'Microsoft.ContainerRegistry/registries@2021-12-01-preview' = {
+resource acr 'Microsoft.ContainerRegistry/registries@2023-07-01' = {
   name: AcrName
   location: location
   sku: {

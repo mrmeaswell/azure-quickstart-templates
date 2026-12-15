@@ -2,7 +2,7 @@
 param vmname string = 'vm-1'
 
 @description('Size of the virtual machine')
-param vmsize string = 'Standard_D2s_v3'
+param vmsize string = 'Standard_D2s_v5'
 
 @description('Name of the virtual network')
 param vnetname string = 'vnet-1'
@@ -79,7 +79,7 @@ resource publicip 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   }
 }
 
-resource vm 'Microsoft.Compute/virtualMachines@2023-09-01' = {
+resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: vmname
   location: location
   properties: {

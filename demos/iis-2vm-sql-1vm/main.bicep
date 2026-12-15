@@ -10,9 +10,9 @@ param password string
 
 @description('The size of the Web Server VMs Created')
 @allowed([
-  'Standard_D2s_v3'
+  'Standard_D2s_v5'
 ])
-param webSrvVMSize string = 'Standard_D2s_v3'
+param webSrvVMSize string = 'Standard_D2s_v5'
 
 @description('Number of Web Servers')
 @allowed([
@@ -23,9 +23,9 @@ param numberOfWebSrvs int = 2
 
 @description('The size of the SQL VM Created')
 @allowed([
-  'Standard_D4s_v3'
+  'Standard_D4s_v5'
 ])
-param sqlVMSize string = 'Standard_D4s_v3'
+param sqlVMSize string = 'Standard_D4s_v5'
 
 @description('The type of the Storage Account created')
 @allowed([
@@ -67,7 +67,7 @@ var webSrvDnsNameforLBIP = '${toLower(webSrvName)}lb'
 var webLbName = '${webSrvName}lb'
 var vmExtensionName = 'AzurePolicyforWindows'
 
-resource feNSG 'Microsoft.Network/networkSecurityGroups@2023-09-01' = {
+resource feNSG 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: feNSGName
   location: location
   tags: {
@@ -93,7 +93,7 @@ resource feNSG 'Microsoft.Network/networkSecurityGroups@2023-09-01' = {
   }
 }
 
-resource dbNSG 'Microsoft.Network/networkSecurityGroups@2023-09-01' = {
+resource dbNSG 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: dbNSGName
   location: location
   tags: {
@@ -147,7 +147,7 @@ resource dbNSG 'Microsoft.Network/networkSecurityGroups@2023-09-01' = {
   }
 }
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2023-09-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   tags: {
@@ -182,7 +182,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2023-09-01' = {
   }
 }
 
-resource sqlPublicIP 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
+resource sqlPublicIP 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: sqlPublicIPName
   location: location
   tags: {
@@ -194,7 +194,7 @@ resource sqlPublicIP 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
   }
 }
 
-resource sqlSrvDBNic 'Microsoft.Network/networkInterfaces@2023-09-01' = {
+resource sqlSrvDBNic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: sqlSrvDBNicName
   location: location
   tags: {
@@ -221,7 +221,7 @@ resource sqlSrvDBNic 'Microsoft.Network/networkInterfaces@2023-09-01' = {
   ]
 }
 
-resource sqlSrv14vm 'Microsoft.Compute/virtualMachines@2023-09-01' = {
+resource sqlSrv14vm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: '${envPrefixName}sqlSrv14'
   location: location
   tags: {
@@ -265,7 +265,7 @@ resource sqlSrv14vm 'Microsoft.Compute/virtualMachines@2023-09-01' = {
   ]
 }
 
-resource webSrvAvailabilitySet 'Microsoft.Compute/availabilitySets@2023-09-01' = {
+resource webSrvAvailabilitySet 'Microsoft.Compute/availabilitySets@2024-03-01' = {
   location: location
   name: webSrvAvailabilitySetName
   properties: {
@@ -280,7 +280,7 @@ resource webSrvAvailabilitySet 'Microsoft.Compute/availabilitySets@2023-09-01' =
   }
 }
 
-resource webSrvPublicIP 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
+resource webSrvPublicIP 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: webSrvPublicIPName
   location: location
   tags: {
@@ -295,7 +295,7 @@ resource webSrvPublicIP 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
   }
 }
 
-resource webLb 'Microsoft.Network/loadBalancers@2023-09-01' = {
+resource webLb 'Microsoft.Network/loadBalancers@2024-01-01' = {
   name: webLbName
   location: location
   tags: {
@@ -352,7 +352,7 @@ resource webLb 'Microsoft.Network/loadBalancers@2023-09-01' = {
   }
 }
 
-resource webSrvNic 'Microsoft.Network/networkInterfaces@2023-09-01' = [for i in range(0, webSrvNumbOfInstances): {
+resource webSrvNic 'Microsoft.Network/networkInterfaces@2024-01-01' = [for i in range(0, webSrvNumbOfInstances): {
   name: '${webSrvNicName}${i}'
   location: location
   tags: {
@@ -382,7 +382,7 @@ resource webSrvNic 'Microsoft.Network/networkInterfaces@2023-09-01' = [for i in 
   ]
 }]
 
-resource webSrv 'Microsoft.Compute/virtualMachines@2023-09-01' = [for i in range(0, webSrvNumbOfInstances): {
+resource webSrv 'Microsoft.Compute/virtualMachines@2024-03-01' = [for i in range(0, webSrvNumbOfInstances): {
   name: '${webSrvName}${i}'
   location: location
   tags: {
@@ -429,7 +429,7 @@ resource webSrv 'Microsoft.Compute/virtualMachines@2023-09-01' = [for i in range
   }
 }]
 
-resource vmExtension 'Microsoft.Compute/virtualMachines/extensions@2023-09-01' = [for i in range(0, webSrvNumbOfInstances): {
+resource vmExtension 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = [for i in range(0, webSrvNumbOfInstances): {
   parent: webSrv[i]
   name: vmExtensionName
   location: location

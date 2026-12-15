@@ -9,7 +9,7 @@ param vmAdminUserName string
 param vmAdminPassword string
 
 @description('Desired Size of the VM.')
-param vmSize string = 'Standard_D2s_v3'
+param vmSize string = 'Standard_D2s_v5'
 
 @description('VM Image SKU')
 param vmSku string = 'vs-2019-comm-latest-ws2019'
@@ -51,7 +51,7 @@ var vmNicName = '${vmName}_NIC'
 var vmIPName = 'VM_IP'
 var vnetName = 'VNet01'
 
-resource vnet 'Microsoft.Network/virtualNetworks@2021-05-01' = {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vnetName
   location: location
   tags: {
@@ -74,7 +74,7 @@ resource vnet 'Microsoft.Network/virtualNetworks@2021-05-01' = {
   }
 }
 
-resource pip 'Microsoft.Network/publicIPAddresses@2021-05-01' = {
+resource pip 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: vmIPName
   location: location
   tags: {
@@ -88,7 +88,7 @@ resource pip 'Microsoft.Network/publicIPAddresses@2021-05-01' = {
   }
 }
 
-resource nic 'Microsoft.Network/networkInterfaces@2021-05-01' = {
+resource nic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: vmNicName
   location: location
   tags: {
@@ -112,7 +112,7 @@ resource nic 'Microsoft.Network/networkInterfaces@2021-05-01' = {
   }
 }
 
-resource vm 'Microsoft.Compute/virtualMachines@2021-07-01' = {
+resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: vmName
   location: location
   tags: {
@@ -145,7 +145,7 @@ resource vm 'Microsoft.Compute/virtualMachines@2021-07-01' = {
   }
 }
 
-resource SetupOffice 'Microsoft.Compute/virtualMachines/extensions@2021-07-01' = {
+resource SetupOffice 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = {
   parent: vm
   name: 'SetupOffice'
   location: location

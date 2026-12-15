@@ -70,7 +70,7 @@ var virtualNetworkId = resourceId(vNetResourceGroupName, 'Microsoft.Network/virt
 var subnetId = resourceId(vNetResourceGroupName, 'Microsoft.Network/virtualNetworks/subnets', virtualNetworkName, subnetName)
 var privateDNSZoneName = asev3.properties.dnsSuffix
 
-resource networksecuritygroup 'Microsoft.Network/networkSecurityGroups@2020-11-01' = if (!useExistingVnetandSubnet) {
+resource networksecuritygroup 'Microsoft.Network/networkSecurityGroups@2024-01-01' = if (!useExistingVnetandSubnet) {
   name: networkSecurityGroupName
   location: location
   properties: {
@@ -94,7 +94,7 @@ resource networksecuritygroup 'Microsoft.Network/networkSecurityGroups@2020-11-0
   }
 }
 
-resource virtualnetwork 'Microsoft.Network/virtualNetworks@2020-11-01' = if (!useExistingVnetandSubnet) {
+resource virtualnetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = if (!useExistingVnetandSubnet) {
   name: virtualNetworkName
   location: location
   dependsOn: [

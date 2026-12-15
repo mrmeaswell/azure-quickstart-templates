@@ -28,7 +28,7 @@ param imageDefinitionProperties object = {
   sku: '2022-Datacenter'
 }
 
-param vmSize string = 'Standard_D2_v3'
+param vmSize string = 'Standard_D2s_v5'
 
 @description('Name of the template to create in Azure Image Builder.')
 param imageTemplateName string = 'Win2022_AzureWindowsBaseline_Template'
@@ -181,7 +181,7 @@ resource imageTemplate 'Microsoft.VirtualMachineImages/imageTemplates@2022-02-14
   }
 }
 
-resource imageTemplate_build 'Microsoft.Resources/deploymentScripts@2020-10-01' = {
+resource imageTemplate_build 'Microsoft.Resources/deploymentScripts@2023-08-01' = {
   name: 'Image_template_build'
   location: location
   kind: 'AzurePowerShell'

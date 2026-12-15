@@ -86,7 +86,7 @@ var serverName = '${siteName}pgserver'
 var jdbcSonarUserName = '${administratorLogin}@${serverName}'
 var hostingPlanName = '${siteName}serviceplan'
 
-resource site 'Microsoft.Web/sites@2022-03-01' = {
+resource site 'Microsoft.Web/sites@2023-12-01' = {
   name: siteName
   location: location
   properties: {
@@ -97,7 +97,7 @@ resource site 'Microsoft.Web/sites@2022-03-01' = {
   }
 }
 
-resource config 'Microsoft.Web/sites/config@2022-03-01' = {
+resource config 'Microsoft.Web/sites/config@2023-12-01' = {
   parent: site
   name: 'appsettings'
   dependsOn: [
@@ -111,7 +111,7 @@ resource config 'Microsoft.Web/sites/config@2022-03-01' = {
   }
 }
 
-resource hostingPlan 'Microsoft.Web/serverfarms@2022-03-01' = {
+resource hostingPlan 'Microsoft.Web/serverfarms@2023-12-01' = {
   name: hostingPlanName
   location: location
   properties: {

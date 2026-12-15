@@ -59,7 +59,7 @@ var installDockerScriptUrl = uri(_artifactsLocation, 'InstallOrUpdateDockerEngin
 var templateUrl = uri(_artifactsLocation, 'configs/docker-compose.yml.template${_artifactsLocationSasToken}')
 var sshdConfigUrl = uri(_artifactsLocation, 'configs/sshd_config_wopwd${_artifactsLocationSasToken}')
 
-resource storage 'Microsoft.Storage/storageAccounts@2022-05-01' = {
+resource storage 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: toLower(storagename)
   location: location
   sku: {
@@ -71,7 +71,7 @@ resource storage 'Microsoft.Storage/storageAccounts@2022-05-01' = {
   }
 }
 
-resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2022-05-01' = {
+resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: 'publicIP'
   location: location
   tags: {
@@ -85,7 +85,7 @@ resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2022-05-01' = {
   }
 }
 
-resource nsg 'Microsoft.Network/networkSecurityGroups@2022-05-01' = {
+resource nsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: 'nsg'
   location: location
   properties: {
@@ -136,7 +136,7 @@ resource nsg 'Microsoft.Network/networkSecurityGroups@2022-05-01' = {
   }
 }
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2022-05-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: 'virtualNetwork'
   location: location
   tags: {
@@ -162,7 +162,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2022-05-01' = {
   }
 }
 
-resource nic 'Microsoft.Network/networkInterfaces@2022-05-01' = {
+resource nic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: 'nic'
   location: location
   tags: {
@@ -186,7 +186,7 @@ resource nic 'Microsoft.Network/networkInterfaces@2022-05-01' = {
   }
 }
 
-resource disk 'Microsoft.Compute/disks@2022-07-02' = {
+resource disk 'Microsoft.Compute/disks@2024-03-02' = {
   name: 'datadisk'
   location: location
   properties: {
@@ -200,7 +200,7 @@ resource disk 'Microsoft.Compute/disks@2022-07-02' = {
   }
 }
 
-resource dockerhost 'Microsoft.Compute/virtualMachines@2022-08-01' = {
+resource dockerhost 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: 'dockerhost'
   location: location
   tags: {
@@ -253,7 +253,7 @@ resource dockerhost 'Microsoft.Compute/virtualMachines@2022-08-01' = {
   }
 }
 
-resource dockerhost_setupScript 'Microsoft.Compute/virtualMachines/extensions@2022-08-01' = {
+resource dockerhost_setupScript 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = {
   parent: dockerhost
   name: 'setupScript'
   location: location

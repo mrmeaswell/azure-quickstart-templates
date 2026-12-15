@@ -6,7 +6,7 @@ param inboundIpv4AccessRuleName string = 'inboundRule'
 param outboundFqdnAccessRuleName string = 'outboundRule'
 param associationName string = 'networkSecurityPerimeterAssociation'
 
-resource keyVault 'Microsoft.KeyVault/vaults@2022-07-01' = {
+resource keyVault 'Microsoft.KeyVault/vaults@2023-07-01' = {
     name: keyVaultName
     location: location
     properties: {

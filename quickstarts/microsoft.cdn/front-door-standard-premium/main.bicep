@@ -16,7 +16,7 @@ var originGroupName = 'MyOriginGroup'
 var originName = 'MyOrigin'
 var routeName = 'MyRoute'
 
-resource profile 'Microsoft.Cdn/profiles@2021-06-01' = {
+resource profile 'Microsoft.Cdn/profiles@2024-02-01' = {
   name: profileName
   location: 'global'
   sku: {
@@ -24,7 +24,7 @@ resource profile 'Microsoft.Cdn/profiles@2021-06-01' = {
   }
 }
 
-resource endpoint 'Microsoft.Cdn/profiles/afdEndpoints@2021-06-01' = {
+resource endpoint 'Microsoft.Cdn/profiles/afdEndpoints@2024-02-01' = {
   name: endpointName
   parent: profile
   location: 'global'
@@ -33,7 +33,7 @@ resource endpoint 'Microsoft.Cdn/profiles/afdEndpoints@2021-06-01' = {
   }
 }
 
-resource originGroup 'Microsoft.Cdn/profiles/originGroups@2021-06-01' = {
+resource originGroup 'Microsoft.Cdn/profiles/originGroups@2024-02-01' = {
   name: originGroupName
   parent: profile
   properties: {
@@ -50,7 +50,7 @@ resource originGroup 'Microsoft.Cdn/profiles/originGroups@2021-06-01' = {
   }
 }
 
-resource origin 'Microsoft.Cdn/profiles/originGroups/origins@2021-06-01' = {
+resource origin 'Microsoft.Cdn/profiles/originGroups/origins@2024-02-01' = {
   name: originName
   parent: originGroup
   properties: {
@@ -63,7 +63,7 @@ resource origin 'Microsoft.Cdn/profiles/originGroups/origins@2021-06-01' = {
   }
 }
 
-resource route 'Microsoft.Cdn/profiles/afdEndpoints/routes@2021-06-01' = {
+resource route 'Microsoft.Cdn/profiles/afdEndpoints/routes@2024-02-01' = {
   name: routeName
   parent: endpoint
   dependsOn:[

@@ -167,7 +167,7 @@ module vnet './nestedtemplates/virtualNetworks.bicep'  = {
   }
 }
 
-resource vmss 'Microsoft.Compute/virtualMachineScaleSets@2021-04-01' = {
+resource vmss 'Microsoft.Compute/virtualMachineScaleSets@2024-03-01' = {
   name: vmssName
   location: location
   sku: {

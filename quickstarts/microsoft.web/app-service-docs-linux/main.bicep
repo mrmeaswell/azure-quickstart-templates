@@ -16,7 +16,7 @@ param repoUrl string = ' '
 
 var appServicePlanPortalName = 'AppServicePlan-${webAppName}'
 
-resource appServicePlan 'Microsoft.Web/serverfarms@2021-02-01' = {
+resource appServicePlan 'Microsoft.Web/serverfarms@2023-12-01' = {
   name: appServicePlanPortalName
   location: location
   sku: {
@@ -28,7 +28,7 @@ resource appServicePlan 'Microsoft.Web/serverfarms@2021-02-01' = {
   }
 }
 
-resource webApp 'Microsoft.Web/sites@2021-02-01' = {
+resource webApp 'Microsoft.Web/sites@2023-12-01' = {
   name: webAppName
   location: location
   properties: {
@@ -45,7 +45,7 @@ resource webApp 'Microsoft.Web/sites@2021-02-01' = {
   }
 }
 
-resource webAppSourceControl 'Microsoft.Web/sites/sourcecontrols@2021-02-01' = if(contains(repoUrl,'http')){
+resource webAppSourceControl 'Microsoft.Web/sites/sourcecontrols@2023-12-01' = if(contains(repoUrl,'http')){
   name: 'web'
   parent: webApp
   properties: {

@@ -148,7 +148,7 @@ resource apimlogToAnalytics 'Microsoft.Insights/diagnosticSettings@2021-05-01-pr
   }
 }
 
-resource appGateway 'Microsoft.Network/applicationGateways@2023-09-01' = {
+resource appGateway 'Microsoft.Network/applicationGateways@2024-01-01' = {
   name: gatewayName
   location: location
   properties: {
@@ -318,7 +318,7 @@ resource appInsight 'Microsoft.Insights/components@2020-02-02' = {
   }
 }
 
-resource publicIP 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
+resource publicIP 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIPName
   location: location
   sku: {
@@ -333,7 +333,7 @@ resource publicIP 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
   }
 }
 
-resource vNet 'Microsoft.Network/virtualNetworks@2023-09-01' = {
+resource vNet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vnetName
   location: location
   properties: {
@@ -381,7 +381,7 @@ resource vNet 'Microsoft.Network/virtualNetworks@2023-09-01' = {
   }
 }
 
-resource dnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource dnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: 'azure-api.net'
   location: 'global'
   properties: {}
@@ -391,7 +391,7 @@ resource dnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
   ]
 }
 
-resource dnsZoneA 'Microsoft.Network/privateDnsZones/A@2020-06-01' = if (true) {
+resource dnsZoneA 'Microsoft.Network/privateDnsZones/A@2024-06-01' = if (true) {
   parent: dnsZone
   name: apimName
   properties: {
@@ -404,7 +404,7 @@ resource dnsZoneA 'Microsoft.Network/privateDnsZones/A@2020-06-01' = if (true) {
   }
 }
 
-resource vnetLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource vnetLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: dnsZone
   name: vnet_dns_link_name
   location: 'global'

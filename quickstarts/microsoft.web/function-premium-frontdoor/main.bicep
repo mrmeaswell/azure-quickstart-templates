@@ -51,7 +51,7 @@ var blobStoragePrivateLinkZoneName = 'privatelink.blob.${environment().suffixes.
 var filesStoragePrivateLinkZoneName = 'privatelink.file.${environment().suffixes.storage}'
 
 // Storage
-resource storageAccount 'Microsoft.Storage/storageAccounts@2021-09-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageAccountName
   location: location
   kind: 'StorageV2'
@@ -70,18 +70,18 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2021-09-01' = {
   }
 }
 
-resource fileServices 'Microsoft.Storage/storageAccounts/fileServices@2021-09-01' existing = {
+resource fileServices 'Microsoft.Storage/storageAccounts/fileServices@2023-05-01' existing = {
   name: 'default'
   parent: storageAccount
 }
 
-resource functionContentShare 'Microsoft.Storage/storageAccounts/fileServices/shares@2021-04-01' = {
+resource functionContentShare 'Microsoft.Storage/storageAccounts/fileServices/shares@2023-05-01' = {
   name: toLower(replace(functionAppName, '-', ''))
   parent: fileServices
 }
 
 // Network
-resource vnet 'Microsoft.Network/virtualNetworks@2022-01-01' = {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vNetName
   location: location
   properties: {
@@ -119,18 +119,18 @@ resource vnet 'Microsoft.Network/virtualNetworks@2022-01-01' = {
   }
 }
 
-resource dataSubnet 'Microsoft.Network/virtualNetworks/subnets@2022-01-01' existing = {
+resource dataSubnet 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' existing = {
   name: 'data'
   parent: vnet
 }
 
-resource functionSubnet 'Microsoft.Network/virtualNetworks/subnets@2022-01-01' existing = {
+resource functionSubnet 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' existing = {
   name: 'function'
   parent: vnet
 }
 
 // Private Endpoints
-resource blobStoragePrivateDns 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource blobStoragePrivateDns 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: blobStoragePrivateLinkZoneName
   location: 'global'
   resource blobStoragePrivateDnsVnetLink 'virtualNetworkLinks' = {
@@ -145,7 +145,7 @@ resource blobStoragePrivateDns 'Microsoft.Network/privateDnsZones@2020-06-01' = 
   }
 }
 
-resource filesStoragePrivateDns 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource filesStoragePrivateDns 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: filesStoragePrivateLinkZoneName
   location: 'global'
   resource filesStoragePrivateDnsVnetLink 'virtualNetworkLinks' = {
@@ -160,7 +160,7 @@ resource filesStoragePrivateDns 'Microsoft.Network/privateDnsZones@2020-06-01' =
   }
 }
 
-resource privateEndpointBlobStorage 'Microsoft.Network/privateEndpoints@2022-01-01' = {
+resource privateEndpointBlobStorage 'Microsoft.Network/privateEndpoints@2024-01-01' = {
   name: '${privateEndpointName}-blob'
   location: location
   dependsOn: [
@@ -197,7 +197,7 @@ resource privateEndpointBlobStorage 'Microsoft.Network/privateEndpoints@2022-01-
   }
 }
 
-resource privateEndpointFilesStorage 'Microsoft.Network/privateEndpoints@2022-01-01' = {
+resource privateEndpointFilesStorage 'Microsoft.Network/privateEndpoints@2024-01-01' = {
   name: '${privateEndpointName}-files'
   location: location
   dependsOn: [
@@ -249,7 +249,7 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
 }
 
 // Function App
-resource appServicePlan 'Microsoft.Web/serverfarms@2022-03-01' = {
+resource appServicePlan 'Microsoft.Web/serverfarms@2023-12-01' = {
   name: appPlanName
   location: location
   sku: {
@@ -264,7 +264,7 @@ resource appServicePlan 'Microsoft.Web/serverfarms@2022-03-01' = {
   }
 }
 
-resource functionApp 'Microsoft.Web/sites@2022-03-01' = {
+resource functionApp 'Microsoft.Web/sites@2023-12-01' = {
   name: functionAppName
   location: location
   kind: 'functionapp'
@@ -323,7 +323,7 @@ resource functionApp 'Microsoft.Web/sites@2022-03-01' = {
   }
 }
 
-resource functionVNetIntegration 'Microsoft.Web/sites/networkConfig@2022-03-01' = {
+resource functionVNetIntegration 'Microsoft.Web/sites/networkConfig@2023-12-01' = {
   name: 'virtualNetwork'
   parent: functionApp
   properties: {
@@ -332,7 +332,7 @@ resource functionVNetIntegration 'Microsoft.Web/sites/networkConfig@2022-03-01' 
 }
 
 // Frontdoor
-resource frontdoorProfile 'Microsoft.Cdn/profiles@2021-06-01' = {
+resource frontdoorProfile 'Microsoft.Cdn/profiles@2024-02-01' = {
   name: frontdoorName
   location: 'Global'
   sku: {
@@ -340,13 +340,13 @@ resource frontdoorProfile 'Microsoft.Cdn/profiles@2021-06-01' = {
   }
 }
 
-resource frontdoorEndpoint 'Microsoft.Cdn/profiles/afdEndpoints@2021-06-01' = {
+resource frontdoorEndpoint 'Microsoft.Cdn/profiles/afdEndpoints@2024-02-01' = {
   name: frontdoorName
   location: 'Global'
   parent: frontdoorProfile
 }
 
-resource frontdoorOriginGroup 'Microsoft.Cdn/profiles/originGroups@2021-06-01' = {
+resource frontdoorOriginGroup 'Microsoft.Cdn/profiles/originGroups@2024-02-01' = {
   name: location
   parent: frontdoorProfile
   properties: {
@@ -364,7 +364,7 @@ resource frontdoorOriginGroup 'Microsoft.Cdn/profiles/originGroups@2021-06-01' =
   }
 }
 
-resource functionOrigin 'Microsoft.Cdn/profiles/originGroups/origins@2021-06-01' = {
+resource functionOrigin 'Microsoft.Cdn/profiles/originGroups/origins@2024-02-01' = {
   name: functionAppName
   parent: frontdoorOriginGroup
   properties: {
@@ -411,7 +411,7 @@ resource wafPolicy 'Microsoft.Network/FrontDoorWebApplicationFirewallPolicies@20
   }
 }
 
-resource waf 'Microsoft.Cdn/profiles/securityPolicies@2021-06-01' = {
+resource waf 'Microsoft.Cdn/profiles/securityPolicies@2024-02-01' = {
   name: 'waf-${frontdoorName}'
   parent: frontdoorProfile
   properties: {
@@ -436,7 +436,7 @@ resource waf 'Microsoft.Cdn/profiles/securityPolicies@2021-06-01' = {
   }
 }
 
-resource frontdoorRoute 'Microsoft.Cdn/profiles/afdEndpoints/routes@2021-06-01' = {
+resource frontdoorRoute 'Microsoft.Cdn/profiles/afdEndpoints/routes@2024-02-01' = {
   name: 'default'
   parent: frontdoorEndpoint
   dependsOn: [

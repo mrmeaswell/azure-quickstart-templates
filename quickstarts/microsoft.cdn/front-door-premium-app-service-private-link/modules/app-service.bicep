@@ -12,7 +12,7 @@ param appServicePlanCapacity int
 
 var appServicePlanName = 'AppServicePlan'
 
-resource appServicePlan 'Microsoft.Web/serverfarms@2020-06-01' = {
+resource appServicePlan 'Microsoft.Web/serverfarms@2023-12-01' = {
   name: appServicePlanName
   location: location
   sku: {
@@ -22,7 +22,7 @@ resource appServicePlan 'Microsoft.Web/serverfarms@2020-06-01' = {
   kind: 'app'
 }
 
-resource app 'Microsoft.Web/sites@2020-06-01' = {
+resource app 'Microsoft.Web/sites@2023-12-01' = {
   name: appName
   location: location
   kind: 'app'

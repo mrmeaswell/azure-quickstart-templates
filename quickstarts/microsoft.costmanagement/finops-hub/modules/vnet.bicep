@@ -87,7 +87,7 @@ var subnets = [
 // Resources
 //------------------------------------------------------------------------------
 
-resource nsg 'Microsoft.Network/networkSecurityGroups@2023-11-01' = {
+resource nsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: nsgName
   location: location
   tags: union(tags, tagsByResource[?'Microsoft.Storage/networkSecurityGroups'] ?? {})
@@ -175,7 +175,7 @@ resource nsg 'Microsoft.Network/networkSecurityGroups@2023-11-01' = {
   }
 }
 
-resource vNet 'Microsoft.Network/virtualNetworks@2023-11-01' = {
+resource vNet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vNetName
   location: location
   tags: union(tags, tagsByResource[?'Microsoft.Storage/virtualNetworks'] ?? {})

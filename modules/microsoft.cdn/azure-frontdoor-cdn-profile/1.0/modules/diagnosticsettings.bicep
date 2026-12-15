@@ -29,7 +29,7 @@ var diagnosticSettings = [
   }
 ]
 
-resource cdn 'Microsoft.Cdn/profiles@2021-06-01' existing = {
+resource cdn 'Microsoft.Cdn/profiles@2024-02-01' existing = {
   name: cdnProfileName
 }
 

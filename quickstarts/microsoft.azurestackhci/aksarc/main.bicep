@@ -4,12 +4,12 @@ param aksAdminGroupObjectId string = ''
 param aksControlPlaneIP string
 @maxValue(5)
 param aksControlPlaneNodeCount int = 1
-param aksControlPlaneNodeSize string = 'Standard_A4_v2'
+param aksControlPlaneNodeSize string = 'Standard_D4s_v5'
 param aksPodCidr string = '10.244.0.0/16'
 param aksKubernetesVersion string = 'v1.26.6'
 param aksNodePoolName string
 param aksNodePoolNodeCount int = 1
-param aksNodePoolNodeSize string = 'Standard_A4_v2'
+param aksNodePoolNodeSize string = 'Standard_D4s_v5'
 @allowed(['Linux', 'Windows'])
 param aksNodePoolOSType string = 'Linux'
 param sshPublicKey string

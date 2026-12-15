@@ -48,7 +48,7 @@ var storageAccountName = '${uniqueString(resourceGroup().id)}azfunctions'
 var isReserved = ((functionPlanOS == 'Linux') ? true : false)
 var slotContentShareName = '${functionAppName}-deployment'
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2022-05-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageAccountName
   location: location
   sku: {
@@ -57,7 +57,7 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2022-05-01' = {
   kind: 'Storage'
 }
 
-resource hostingPlan 'Microsoft.Web/serverfarms@2022-03-01' = {
+resource hostingPlan 'Microsoft.Web/serverfarms@2023-12-01' = {
   name: hostingPlanName
   location: location
   sku: {
@@ -84,7 +84,7 @@ resource applicationInsight 'Microsoft.Insights/components@2020-02-02' = {
   kind: 'web'
 }
 
-resource functionApp 'Microsoft.Web/sites@2022-03-01' = {
+resource functionApp 'Microsoft.Web/sites@2023-12-01' = {
   name: functionAppName
   location: location
   kind: (isReserved ? 'functionapp,linux' : 'functionapp')
@@ -127,7 +127,7 @@ resource functionApp 'Microsoft.Web/sites@2022-03-01' = {
   }
 }
 
-resource slot 'Microsoft.Web/sites/slots@2022-03-01' = {
+resource slot 'Microsoft.Web/sites/slots@2023-12-01' = {
   parent: functionApp
   name: 'deployment'
   kind: (isReserved ? 'functionapp,linux' : 'functionapp')

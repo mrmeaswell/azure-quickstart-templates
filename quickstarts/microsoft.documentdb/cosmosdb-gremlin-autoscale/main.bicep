@@ -76,7 +76,7 @@ var locations = [
   }
 ]
 
-resource account 'Microsoft.DocumentDB/databaseAccounts@2022-05-15' = {
+resource account 'Microsoft.DocumentDB/databaseAccounts@2024-05-15' = {
   name: toLower(accountName)
   location: location
   kind: 'GlobalDocumentDB'
@@ -93,7 +93,7 @@ resource account 'Microsoft.DocumentDB/databaseAccounts@2022-05-15' = {
   }
 }
 
-resource accountName_databaseName 'Microsoft.DocumentDB/databaseAccounts/gremlinDatabases@2022-05-15' = {
+resource accountName_databaseName 'Microsoft.DocumentDB/databaseAccounts/gremlinDatabases@2024-05-15' = {
   name: '${account.name}/${databaseName}'
   properties: {
     resource: {
@@ -102,7 +102,7 @@ resource accountName_databaseName 'Microsoft.DocumentDB/databaseAccounts/gremlin
   }
 }
 
-resource graph 'Microsoft.DocumentDb/databaseAccounts/gremlinDatabases/graphs@2022-05-15' = {
+resource graph 'Microsoft.DocumentDb/databaseAccounts/gremlinDatabases/graphs@2024-05-15' = {
   name: '${accountName_databaseName.name}/${graphName}'
   properties: {
     resource: {

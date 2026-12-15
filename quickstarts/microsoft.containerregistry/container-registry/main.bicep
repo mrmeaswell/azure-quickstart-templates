@@ -18,7 +18,7 @@ param location string = resourceGroup().location
 param acrSku string = 'Basic'
 
 // azure container registry
-resource acr 'Microsoft.ContainerRegistry/registries@2021-09-01' = {
+resource acr 'Microsoft.ContainerRegistry/registries@2023-07-01' = {
   name: acrName
   location: location
   tags: {

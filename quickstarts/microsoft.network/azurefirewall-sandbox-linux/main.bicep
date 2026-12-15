@@ -24,7 +24,7 @@ param availabilityZones array = [
 param privateRanges string = 'IANAPrivateRanges'
 
 @description('Zone numbers e.g. 1,2,3.')
-param vmSize string = 'Standard_D2s_v3'
+param vmSize string = 'Standard_D2s_v5'
 
 @description('Number of public IP addresses for the Azure Firewall')
 @minValue(1)
@@ -105,7 +105,7 @@ var azureFirewallIpConfigurations = [for i in range(0, numberOfFirewallPublicIPA
   }
 }]
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageAccountName
   location: location
   sku: {
@@ -114,7 +114,7 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
   kind: 'Storage'
 }
 
-resource azfwRouteTable 'Microsoft.Network/routeTables@2023-09-01' = {
+resource azfwRouteTable 'Microsoft.Network/routeTables@2024-01-01' = {
   name: azfwRouteTableName
   location: location
   properties: {
@@ -132,12 +132,12 @@ resource azfwRouteTable 'Microsoft.Network/routeTables@2023-09-01' = {
   }
 }
 
-resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2023-09-01' = {
+resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: networkSecurityGroupName
   location: location
 }
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2023-09-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   tags: {
@@ -178,7 +178,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2023-09-01' = {
   }
 }
 
-resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2023-09-01' = [for i in range(0, numberOfFirewallPublicIPAddresses): {
+resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = [for i in range(0, numberOfFirewallPublicIPAddresses): {
   name: '${publicIPNamePrefix}${i + 1}'
   location: location
   zones: ((length(availabilityZones) == 0) ? null : availabilityZones)
@@ -191,7 +191,7 @@ resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2023-09-01' = [for
   }
 }]
 
-resource jumpBoxPublicIPAddress 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
+resource jumpBoxPublicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: jumpBoxPublicIPAddressName
   location: location
   properties: {
@@ -199,7 +199,7 @@ resource jumpBoxPublicIPAddress 'Microsoft.Network/publicIPAddresses@2023-09-01'
   }
 }
 
-resource jumpBoxNsg 'Microsoft.Network/networkSecurityGroups@2023-09-01' = {
+resource jumpBoxNsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: jumpBoxNsgName
   location: location
   properties: {
@@ -221,7 +221,7 @@ resource jumpBoxNsg 'Microsoft.Network/networkSecurityGroups@2023-09-01' = {
   }
 }
 
-resource JumpBoxNic 'Microsoft.Network/networkInterfaces@2023-09-01' = {
+resource JumpBoxNic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: jumpBoxNicName
   location: location
   properties: {
@@ -250,7 +250,7 @@ resource JumpBoxNic 'Microsoft.Network/networkInterfaces@2023-09-01' = {
   ]
 }
 
-resource ServerNic 'Microsoft.Network/networkInterfaces@2023-09-01' = {
+resource ServerNic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: serverNicName
   location: location
   properties: {
@@ -271,7 +271,7 @@ resource ServerNic 'Microsoft.Network/networkInterfaces@2023-09-01' = {
   ]
 }
 
-resource JumpBox 'Microsoft.Compute/virtualMachines@2023-09-01' = {
+resource JumpBox 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: 'JumpBox'
   location: location
   tags: { 
@@ -315,7 +315,7 @@ resource JumpBox 'Microsoft.Compute/virtualMachines@2023-09-01' = {
   }
 }
 
-resource JumpBox_extension 'Microsoft.Compute/virtualMachines/extensions@2023-09-01' = if ((securityType == 'TrustedLaunch') && ((securityProfileJson.uefiSettings.secureBootEnabled == true) && (securityProfileJson.uefiSettings.vTpmEnabled == true))) {
+resource JumpBox_extension 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = if ((securityType == 'TrustedLaunch') && ((securityProfileJson.uefiSettings.secureBootEnabled == true) && (securityProfileJson.uefiSettings.vTpmEnabled == true))) {
   parent: JumpBox
   name: extensionName
   location: location
@@ -342,7 +342,7 @@ resource JumpBox_extension 'Microsoft.Compute/virtualMachines/extensions@2023-09
   }
 }
 
-resource Server 'Microsoft.Compute/virtualMachines@2023-09-01' = {
+resource Server 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: 'Server'
   location: location
   tags: { 
@@ -392,7 +392,7 @@ resource Server 'Microsoft.Compute/virtualMachines@2023-09-01' = {
   }
 }
 
-resource Server_extension 'Microsoft.Compute/virtualMachines/extensions@2023-09-01' = if (vTPM && secureBoot) {
+resource Server_extension 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = if (vTPM && secureBoot) {
   parent: Server
   name: extensionName
   location: location
@@ -419,7 +419,7 @@ resource Server_extension 'Microsoft.Compute/virtualMachines/extensions@2023-09-
   }
 }
 
-resource firewall 'Microsoft.Network/azureFirewalls@2023-09-01' = {
+resource firewall 'Microsoft.Network/azureFirewalls@2024-01-01' = {
   name: firewallName
   location: location
   zones: ((length(availabilityZones) == 0) ? null : availabilityZones)

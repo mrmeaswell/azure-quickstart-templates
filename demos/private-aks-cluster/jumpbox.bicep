@@ -17,10 +17,10 @@ param vmSize string = 'Standard_DS3_v2'
 param imagePublisher string = 'Canonical'
 
 @description('Specifies the offer of the platform image or marketplace image used to create the virtual machine.')
-param imageOffer string = 'UbuntuServer'
+param imageOffer string = '0001-com-ubuntu-server-jammy'
 
 @description('Specifies the Ubuntu version for the VM. This will pick a fully patched image of this given Ubuntu version.')
-param imageSku string = '18.04-LTS'
+param imageSku string = '22_04-lts-gen2'
 
 @allowed([
   'sshPublicKey'
@@ -90,11 +90,11 @@ var linuxConfiguration = {
 var virtualNetworkName = last(split(virtualNetworkId, '/'))
 var logAnalyticsWorkspaceName = last(split(logAnalyticsWorkspaceId, '/'))
 
-resource logAnalyticsWorkspace 'Microsoft.OperationalInsights/workspaces@2020-10-01' existing = {
+resource logAnalyticsWorkspace 'Microsoft.OperationalInsights/workspaces@2023-09-01' existing = {
   name: logAnalyticsWorkspaceName
 }
 
-resource blobStorageAccount 'Microsoft.Storage/storageAccounts@2021-01-01' = {
+resource blobStorageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: blobStorageAccountName
   location: location
   sku: {
@@ -103,7 +103,7 @@ resource blobStorageAccount 'Microsoft.Storage/storageAccounts@2021-01-01' = {
   kind: 'StorageV2'
 }
 
-resource vmNic 'Microsoft.Network/networkInterfaces@2020-08-01' = {
+resource vmNic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: vmNicName
   location: location
   properties: {
@@ -121,7 +121,7 @@ resource vmNic 'Microsoft.Network/networkInterfaces@2020-08-01' = {
   }
 }
 
-resource virtualMachines 'Microsoft.Compute/virtualMachines@2020-12-01' = {
+resource virtualMachines 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: vmName
   location: location
   properties: {
@@ -177,7 +177,7 @@ resource virtualMachines 'Microsoft.Compute/virtualMachines@2020-12-01' = {
   }
 }
 
-resource omsAgentForLinux 'Microsoft.Compute/virtualMachines/extensions@2020-12-01' = {
+resource omsAgentForLinux 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = {
   parent: virtualMachines
   name: omsAgentForLinuxName
   location: location
@@ -195,7 +195,7 @@ resource omsAgentForLinux 'Microsoft.Compute/virtualMachines/extensions@2020-12-
   }
 }
 
-resource omsDependencyAgentForLinux 'Microsoft.Compute/virtualMachines/extensions@2020-12-01' = {
+resource omsDependencyAgentForLinux 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = {
   parent: virtualMachines
   name: omsDependencyAgentForLinuxName
   location: location
@@ -207,12 +207,12 @@ resource omsDependencyAgentForLinux 'Microsoft.Compute/virtualMachines/extension
   }
 }
 
-resource blobPrivateDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource blobPrivateDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: blobPrivateDnsZoneName
   location: 'global'
 }
 
-resource blobPrivateDnsZoneLinkToVirtualNetwork 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource blobPrivateDnsZoneLinkToVirtualNetwork 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: blobPrivateDnsZone
   name: 'link_to_${toLower(virtualNetworkName)}'
   location: 'global'
@@ -224,7 +224,7 @@ resource blobPrivateDnsZoneLinkToVirtualNetwork 'Microsoft.Network/privateDnsZon
   }
 }
 
-resource blobStorageAccountPrivateEndpoint 'Microsoft.Network/privateEndpoints@2020-08-01' = {
+resource blobStorageAccountPrivateEndpoint 'Microsoft.Network/privateEndpoints@2024-01-01' = {
   name: blobStorageAccountPrivateEndpointName
   location: location
   properties: {
@@ -250,7 +250,7 @@ resource blobStorageAccountPrivateEndpoint 'Microsoft.Network/privateEndpoints@2
   }
 }
 
-resource blobPrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2020-08-01' = {
+resource blobPrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-01-01' = {
   parent: blobStorageAccountPrivateEndpoint
   name: '${blobStorageAccountPrivateEndpointGroupName}PrivateDnsZoneGroup'
   properties: {

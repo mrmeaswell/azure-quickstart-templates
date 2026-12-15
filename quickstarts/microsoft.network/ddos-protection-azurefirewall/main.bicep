@@ -18,7 +18,7 @@ param adminUsername string = 'azureuser'
 param adminPassword string
 
 @description('Size of the virtual machine')
-param vmSize string = 'Standard_D2s_v3'
+param vmSize string = 'Standard_D2s_v5'
 
 @description('Name prefix for all resources')
 param resourcePrefix string = 'fw-ddos'

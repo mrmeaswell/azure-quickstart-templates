@@ -263,7 +263,7 @@ resource backupPolicy 'Microsoft.DataProtection/backupVaults/backupPolicies@2022
   }
 }
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageAccountName
   location: location
   kind: 'StorageV2'
@@ -273,7 +273,7 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
   }
 }
 
-resource storageContainerList 'Microsoft.Storage/storageAccounts/blobServices/containers@2023-01-01' = [
+resource storageContainerList 'Microsoft.Storage/storageAccounts/blobServices/containers@2023-05-01' = [
   for item in containerList: {
     name: '${storageAccount.name}/default/${item}'
   }

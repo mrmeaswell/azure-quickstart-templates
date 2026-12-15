@@ -33,7 +33,7 @@ param privateEndpointName string
 var subnetName = 'default'
 var privateDNSZoneName = 'privatelink.azure-api.net'
 
-resource virtualNetwork 'Microsoft.Network/VirtualNetworks@2020-06-01' = {
+resource virtualNetwork 'Microsoft.Network/VirtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   properties: {
@@ -70,7 +70,7 @@ resource apiManagementService 'Microsoft.ApiManagement/service@2021-08-01' = {
   }
 }
 
-resource privateEndpoint 'Microsoft.Network/privateEndpoints@2020-07-01' = {
+resource privateEndpoint 'Microsoft.Network/privateEndpoints@2024-01-01' = {
   name: privateEndpointName
   location: location
   properties: {
@@ -91,7 +91,7 @@ resource privateEndpoint 'Microsoft.Network/privateEndpoints@2020-07-01' = {
   }
 }
 
-resource privateDnsZones 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource privateDnsZones 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: privateDNSZoneName
   location: 'global'
   dependsOn: [
@@ -99,7 +99,7 @@ resource privateDnsZones 'Microsoft.Network/privateDnsZones@2020-06-01' = {
   ]
 }
 
-resource privateDnsZoneLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource privateDnsZoneLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: privateDnsZones
   name: '${privateDnsZones.name}-link'
   location: 'global'
@@ -111,7 +111,7 @@ resource privateDnsZoneLink 'Microsoft.Network/privateDnsZones/virtualNetworkLin
   }
 }
 
-resource privateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2020-08-01' = {
+resource privateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-01-01' = {
   parent: privateEndpoint
   name: 'dnsgroupname'
   properties: {

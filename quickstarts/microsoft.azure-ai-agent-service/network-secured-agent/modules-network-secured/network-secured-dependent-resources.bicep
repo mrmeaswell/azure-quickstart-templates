@@ -124,12 +124,12 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-05-01' = {
 }
 
 /* -------------------------------------------- Fetch Existing Resources And Connect to Vnet -------------------------------------------- */
-resource existingStorage 'Microsoft.Storage/storageAccounts@2022-05-01' existing = if(storageExists) {
+resource existingStorage 'Microsoft.Storage/storageAccounts@2023-05-01' existing = if(storageExists) {
   name: storageName
   scope: resourceGroup()
 }
 
-resource existingKeyVault 'Microsoft.KeyVault/vaults@2022-07-01' existing = if(keyvaultExists) {
+resource existingKeyVault 'Microsoft.KeyVault/vaults@2023-07-01' existing = if(keyvaultExists) {
   name: keyvaultName
   scope: resourceGroup()
 }
@@ -145,7 +145,7 @@ resource existingAiSearch 'Microsoft.CognitiveServices/accounts@2024-06-01-previ
 }
 
 // Documentation: https://learn.microsoft.com/en-us/azure/templates/microsoft.keyvault/vaults?pivots=deployment-language-bicep
-resource defaultKeyVault 'Microsoft.KeyVault/vaults@2022-07-01' = if(!keyvaultExists) {
+resource defaultKeyVault 'Microsoft.KeyVault/vaults@2023-07-01' = if(!keyvaultExists) {
   name: keyvaultName
   location: location
   tags: tags
@@ -263,7 +263,7 @@ param sku object = contains(noZRSRegions, location) ? { name: 'Standard_GRS' } :
 var storageNameCleaned = storageExists ? existingStorage.name : replace(storageName, '-', '')
 
 // Documentation: https://learn.microsoft.com/en-us/azure/templates/microsoft.storage/storageaccounts?pivots=deployment-language-bicep
-resource defaultStorage 'Microsoft.Storage/storageAccounts@2022-05-01' = if(!storageExists){
+resource defaultStorage 'Microsoft.Storage/storageAccounts@2023-05-01' = if(!storageExists){
   name: storageNameCleaned
   location: location
   kind: 'StorageV2'

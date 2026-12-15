@@ -7,7 +7,7 @@ param location string = resourceGroup().location
 @description('CosmosDB account tier')
 param tier string = 'Standard'
 
-resource dbaccount 'Microsoft.DocumentDB/databaseAccounts@2023-04-15' = {
+resource dbaccount 'Microsoft.DocumentDB/databaseAccounts@2024-05-15' = {
   name: name
   location: location
   properties: {

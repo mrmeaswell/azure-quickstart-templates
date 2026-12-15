@@ -13,7 +13,7 @@ param subnetAddressPrefixes string
 @description('The location of the resource')
 param location string
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2022-11-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vnetName
   location: location
   properties: {

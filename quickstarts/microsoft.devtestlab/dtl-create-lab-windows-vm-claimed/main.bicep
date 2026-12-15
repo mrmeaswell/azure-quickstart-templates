@@ -45,7 +45,7 @@ resource labVirtualMachine 'Microsoft.DevTestLab/labs/virtualmachines@2018-09-15
     galleryImageReference: {
       offer: 'WindowsServer'
       publisher: 'MicrosoftWindowsServer'
-      sku: '2019-Datacenter'
+      sku: '2022-Datacenter'
       osType: 'Windows'
       version: 'latest'
     }

@@ -15,7 +15,7 @@ param DnsPrivateZoneName string = 'Contoso.local'
 
 var FrontendCertificateFqdn = '${FrontendCertificateName}.${DnsPrivateZoneName}'
 
-resource dns 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource dns 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: DnsPrivateZoneName
   location: 'global'
   
@@ -44,7 +44,7 @@ resource dns 'Microsoft.Network/privateDnsZones@2020-06-01' = {
   }
 }
 
-resource akv 'Microsoft.KeyVault/vaults@2021-11-01-preview' = {
+resource akv 'Microsoft.KeyVault/vaults@2023-07-01' = {
   name: AkvName
   location: Location
   properties: {

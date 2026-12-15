@@ -71,7 +71,7 @@ var maaTenantName = 'GuestAttestation'
 var initScriptUrl = uri(_artifactsLocation, 'initialize.ps1${_artifactsLocationSasToken}')
 var sshdConfigUrl = uri(_artifactsLocation, 'configs/sshd_config_wopwd${_artifactsLocationSasToken}')
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2021-06-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: toLower(storagename)
   location: location
   sku: {
@@ -83,7 +83,7 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2021-06-01' = {
   }
 }
 
-resource publicIP 'Microsoft.Network/publicIPAddresses@2020-11-01' = {
+resource publicIP 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: 'publicIP'
   location: location
   tags: {
@@ -97,7 +97,7 @@ resource publicIP 'Microsoft.Network/publicIPAddresses@2020-11-01' = {
   }
 }
 
-resource nsg 'Microsoft.Network/networkSecurityGroups@2020-04-01' = {
+resource nsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: 'nsg'
   location: location
   properties: {
@@ -134,7 +134,7 @@ resource nsg 'Microsoft.Network/networkSecurityGroups@2020-04-01' = {
   }
 }
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2020-04-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: 'virtualNetwork'
   location: location
   tags: {
@@ -160,7 +160,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2020-04-01' = {
   }
 }
 
-resource nic 'Microsoft.Network/networkInterfaces@2020-04-01' = {
+resource nic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: 'nic'
   location: location
   tags: {
@@ -184,7 +184,7 @@ resource nic 'Microsoft.Network/networkInterfaces@2020-04-01' = {
   }
 }
 
-resource datadisk 'Microsoft.Compute/disks@2020-09-30' = {
+resource datadisk 'Microsoft.Compute/disks@2024-03-02' = {
   name: 'datadisk'
   location: location
   properties: {
@@ -198,7 +198,7 @@ resource datadisk 'Microsoft.Compute/disks@2020-09-30' = {
   }
 }
 
-resource vm 'Microsoft.Compute/virtualMachines@2021-07-01' = {
+resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: vmName
   location: location
   tags: {
@@ -252,7 +252,7 @@ resource vm 'Microsoft.Compute/virtualMachines@2021-07-01' = {
   }
 }
 
-resource vmName_GuestAttestation 'Microsoft.Compute/virtualMachines/extensions@2022-03-01' = if ((securityType == 'TrustedLaunch') && ((securityProfileJson.uefiSettings.secureBootEnabled == true) && (securityProfileJson.uefiSettings.vTpmEnabled == true))) {
+resource vmName_GuestAttestation 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = if ((securityType == 'TrustedLaunch') && ((securityProfileJson.uefiSettings.secureBootEnabled == true) && (securityProfileJson.uefiSettings.vTpmEnabled == true))) {
   parent: vm
   name: 'GuestAttestation'
   location: location
@@ -279,7 +279,7 @@ resource vmName_GuestAttestation 'Microsoft.Compute/virtualMachines/extensions@2
   }
 }
 
-resource vmName_setupScript 'Microsoft.Compute/virtualMachines/extensions@2021-07-01' = {
+resource vmName_setupScript 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = {
   parent: vm
   name: 'setupScript'
   location: location

@@ -6,7 +6,7 @@ param vmAdminUsername string
 param vmAdminPassword string
 
 @description('The size of the VM')
-param vmSize string = 'Standard_D2_v3'
+param vmSize string = 'Standard_D2s_v5'
 
 @description('Location for all resources.')
 param location string = resourceGroup().location
@@ -34,7 +34,7 @@ var osDiskType = 'StandardSSD_LRS'
 var privatelinkServiceName = 'myPLS'
 var loadbalancerId = loadbalancer.id
 
-resource vnet 'Microsoft.Network/virtualNetworks@2021-05-01' = {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vnetName
   location: location
   properties: {
@@ -61,7 +61,7 @@ resource vnet 'Microsoft.Network/virtualNetworks@2021-05-01' = {
   }
 }
 
-resource loadbalancer 'Microsoft.Network/loadBalancers@2021-05-01' = {
+resource loadbalancer 'Microsoft.Network/loadBalancers@2024-01-01' = {
   name: loadbalancerName
   location: location
   sku: {
@@ -135,7 +135,7 @@ resource loadbalancer 'Microsoft.Network/loadBalancers@2021-05-01' = {
   ]
 }
 
-resource networkInterface 'Microsoft.Network/networkInterfaces@2021-05-01' = {
+resource networkInterface 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: networkInterfaceName
   location: location
   tags: {
@@ -169,7 +169,7 @@ resource networkInterface 'Microsoft.Network/networkInterfaces@2021-05-01' = {
   ]
 }
 
-resource vm 'Microsoft.Compute/virtualMachines@2021-11-01' = {
+resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: vmName
   location: location
   tags: {
@@ -188,7 +188,7 @@ resource vm 'Microsoft.Compute/virtualMachines@2021-11-01' = {
       imageReference: {
         publisher: 'MicrosoftWindowsServer'
         offer: 'WindowsServer'
-        sku: '2019-Datacenter'
+        sku: '2022-Datacenter'
         version: 'latest'
       }
       osDisk: {
@@ -211,7 +211,7 @@ resource vm 'Microsoft.Compute/virtualMachines@2021-11-01' = {
   }
 }
 
-resource vmExtension 'Microsoft.Compute/virtualMachines/extensions@2021-11-01' = {
+resource vmExtension 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = {
   parent: vm
   name: 'installcustomscript'
   location: location
@@ -255,7 +255,7 @@ resource privatelinkService 'Microsoft.Network/privateLinkServices@2021-05-01' =
   }
 }
 
-resource vnetConsumer 'Microsoft.Network/virtualNetworks@2021-05-01' = {
+resource vnetConsumer 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vnetConsumerName
   location: location
   properties: {
@@ -282,7 +282,7 @@ resource vnetConsumer 'Microsoft.Network/virtualNetworks@2021-05-01' = {
   }
 }
 
-resource publicIpAddressConsumer 'Microsoft.Network/publicIPAddresses@2021-05-01' = {
+resource publicIpAddressConsumer 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIpAddressConsumerName
   location: location
   tags: {
@@ -296,7 +296,7 @@ resource publicIpAddressConsumer 'Microsoft.Network/publicIPAddresses@2021-05-01
   }
 }
 
-resource networkInterfaceConsumer 'Microsoft.Network/networkInterfaces@2021-05-01' = {
+resource networkInterfaceConsumer 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: networkInterfaceConsumerName
   location: location
   tags: {
@@ -323,7 +323,7 @@ resource networkInterfaceConsumer 'Microsoft.Network/networkInterfaces@2021-05-0
   ]
 }
 
-resource vmConsumer 'Microsoft.Compute/virtualMachines@2021-11-01' = {
+resource vmConsumer 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: vmConsumerName
   location: location
   tags: {
@@ -342,7 +342,7 @@ resource vmConsumer 'Microsoft.Compute/virtualMachines@2021-11-01' = {
       imageReference: {
         publisher: 'MicrosoftWindowsServer'
         offer: 'WindowsServer'
-        sku: '2019-Datacenter'
+        sku: '2022-Datacenter'
         version: 'latest'
       }
       osDisk: {
@@ -365,7 +365,7 @@ resource vmConsumer 'Microsoft.Compute/virtualMachines@2021-11-01' = {
   }
 }
 
-resource privateEndpoint 'Microsoft.Network/privateEndpoints@2021-05-01' = {
+resource privateEndpoint 'Microsoft.Network/privateEndpoints@2024-01-01' = {
   name: privateEndpointName
   location: location
   properties: {

@@ -15,7 +15,7 @@ param enableDeleteLock bool = false
 
 var lockName = '${routeTable.name}-lck'
 
-resource routeTable 'Microsoft.Network/routeTables@2021-02-01' = {
+resource routeTable 'Microsoft.Network/routeTables@2024-01-01' = {
   name: routeTableName
   location: location
   properties: {

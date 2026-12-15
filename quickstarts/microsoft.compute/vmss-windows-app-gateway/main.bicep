@@ -1,5 +1,5 @@
 @description('Size of VMs in the VM Scale Set.')
-param vmSku string = 'Standard_D2s_v3'
+param vmSku string = 'Standard_D2s_v5'
 
 @description('The Windows version for the VM. This will pick a fully patched image of this given Windows version.')
 @allowed([
@@ -83,7 +83,7 @@ var appGwFrontendPort = 80
 var appGwBackendPort = 80
 var appGwBePoolName = '${vmScaleSetName}appGwBepool'
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2022-11-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   properties: {
@@ -109,7 +109,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2022-11-01' = {
   }
 }
 
-resource appGwPublicIPAddress 'Microsoft.Network/publicIPAddresses@2022-11-01' = {
+resource appGwPublicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: appGwPublicIPAddressName
   location: location
   properties: {
@@ -117,7 +117,7 @@ resource appGwPublicIPAddress 'Microsoft.Network/publicIPAddresses@2022-11-01' =
   }
 }
 
-resource appGw 'Microsoft.Network/applicationGateways@2022-11-01' = {
+resource appGw 'Microsoft.Network/applicationGateways@2024-01-01' = {
   name: appGwName
   location: location
   properties: {
@@ -207,7 +207,7 @@ resource appGw 'Microsoft.Network/applicationGateways@2022-11-01' = {
   ]
 }
 
-resource vmScaleSet 'Microsoft.Compute/virtualMachineScaleSets@2023-03-01' = {
+resource vmScaleSet 'Microsoft.Compute/virtualMachineScaleSets@2024-03-01' = {
   name: vmScaleSetName
   location: location
   sku: {

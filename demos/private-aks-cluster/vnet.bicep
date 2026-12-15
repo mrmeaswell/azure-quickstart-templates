@@ -27,7 +27,7 @@ var bastionSubnetNsgName = '${bastionSubnetName}Nsg'
 
 var vmSubnetNsgName = '${vmSubnetName}Nsg'
 
-resource vmSubnetNsg 'Microsoft.Network/networkSecurityGroups@2020-08-01' = {
+resource vmSubnetNsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: vmSubnetNsgName
   location: location
   properties: {
@@ -49,7 +49,7 @@ resource vmSubnetNsg 'Microsoft.Network/networkSecurityGroups@2020-08-01' = {
   }
 }
 
-resource bastionSubnetNsg 'Microsoft.Network/networkSecurityGroups@2020-08-01' = {
+resource bastionSubnetNsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: bastionSubnetNsgName
   location: location
   properties: {
@@ -158,7 +158,7 @@ resource bastionSubnetNsg 'Microsoft.Network/networkSecurityGroups@2020-08-01' =
   }
 }
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2020-08-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   properties: {
@@ -202,17 +202,17 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2020-08-01' = {
   }
 }
 
-resource bastionSubnet 'Microsoft.Network/virtualNetworks/subnets@2020-08-01' existing = {
+resource bastionSubnet 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' existing = {
   parent: virtualNetwork
   name: bastionSubnetName
 }
 
-resource aksSubnet 'Microsoft.Network/virtualNetworks/subnets@2020-08-01' existing = {
+resource aksSubnet 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' existing = {
   parent: virtualNetwork
   name: aksSubnetName
 }
 
-resource vmSubnet 'Microsoft.Network/virtualNetworks/subnets@2020-08-01' existing = {
+resource vmSubnet 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' existing = {
   parent: virtualNetwork
   name: vmSubnetName
 }

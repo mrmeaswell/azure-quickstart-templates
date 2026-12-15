@@ -51,7 +51,7 @@ var configReference = {
   }
 }
 
-resource appServicePlanPortal 'Microsoft.Web/serverfarms@2023-01-01' = {
+resource appServicePlanPortal 'Microsoft.Web/serverfarms@2023-12-01' = {
   name: appServicePlanPortalName
   location: location
   sku: {
@@ -59,7 +59,7 @@ resource appServicePlanPortal 'Microsoft.Web/serverfarms@2023-01-01' = {
   }
 }
 
-resource webApp 'Microsoft.Web/sites@2023-01-01' = {
+resource webApp 'Microsoft.Web/sites@2023-12-01' = {
   name: webAppName
   location: location
   identity: {
@@ -72,7 +72,7 @@ resource webApp 'Microsoft.Web/sites@2023-01-01' = {
   }
 }
 
-resource site 'Microsoft.Web/sites/sourcecontrols@2023-01-01' = if (contains(gitRepoUrl, 'http')) {
+resource site 'Microsoft.Web/sites/sourcecontrols@2023-12-01' = if (contains(gitRepoUrl, 'http')) {
   parent: webApp
   name: 'web'
   properties: {

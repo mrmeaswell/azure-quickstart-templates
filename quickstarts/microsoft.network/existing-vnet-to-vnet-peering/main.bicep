@@ -7,7 +7,7 @@ param existingRemoteVirtualNetworkName string
 @description('Sets the remote VNet Resource group')
 param existingRemoteVirtualNetworkResourceGroupName string
 
-resource existingLocalVirtualNetworkName_peering_to_remote_vnet 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2021-02-01' = {
+resource existingLocalVirtualNetworkName_peering_to_remote_vnet 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2024-01-01' = {
   name: '${existingLocalVirtualNetworkName}/peering-to-remote-vnet'
   properties: {
     allowVirtualNetworkAccess: true

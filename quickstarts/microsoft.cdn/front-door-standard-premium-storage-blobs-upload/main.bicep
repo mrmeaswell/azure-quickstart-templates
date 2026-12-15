@@ -30,7 +30,7 @@ param wafManagedRuleSets array = [
 var wafPolicyName = 'WafPolicy'
 var securityPolicyName = 'SecurityPolicy'
 
-resource profile 'Microsoft.Cdn/profiles@2021-06-01' = {
+resource profile 'Microsoft.Cdn/profiles@2024-02-01' = {
   name: profileName
   location: 'global'
   sku: {
@@ -38,7 +38,7 @@ resource profile 'Microsoft.Cdn/profiles@2021-06-01' = {
   }
 }
 
-resource endpoint 'Microsoft.Cdn/profiles/afdEndpoints@2021-06-01' = {
+resource endpoint 'Microsoft.Cdn/profiles/afdEndpoints@2024-02-01' = {
   name: endpointName
   parent: profile
   location: 'global'
@@ -64,7 +64,7 @@ resource wafPolicy 'Microsoft.Network/FrontDoorWebApplicationFirewallPolicies@20
   }
 }
 
-resource securityPolicy 'Microsoft.Cdn/profiles/securityPolicies@2021-06-01' = {
+resource securityPolicy 'Microsoft.Cdn/profiles/securityPolicies@2024-02-01' = {
   parent: profile
   name: securityPolicyName
   properties: {

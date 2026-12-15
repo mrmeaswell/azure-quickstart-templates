@@ -31,7 +31,7 @@ param skuCapacity int = 1
 @description('Location for all resources.')
 param location string = resourceGroup().location
 
-resource hostingPlan 'Microsoft.Web/serverfarms@2022-03-01' = {
+resource hostingPlan 'Microsoft.Web/serverfarms@2023-12-01' = {
   name: hostingPlanName
   location: location
   tags: {
@@ -44,7 +44,7 @@ resource hostingPlan 'Microsoft.Web/serverfarms@2022-03-01' = {
   properties: {}
 }
 
-resource webSite 'Microsoft.Web/sites@2022-03-01' = {
+resource webSite 'Microsoft.Web/sites@2023-12-01' = {
   name: webSiteName
   location: location
   tags: {
@@ -56,7 +56,7 @@ resource webSite 'Microsoft.Web/sites@2022-03-01' = {
   }
 }
 
-resource webSiteConfig 'Microsoft.Web/sites/config@2022-03-01' = {
+resource webSiteConfig 'Microsoft.Web/sites/config@2023-12-01' = {
   parent: webSite
   name: 'web'
   properties: {

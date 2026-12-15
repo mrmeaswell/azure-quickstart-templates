@@ -29,7 +29,7 @@ param databaseCollation string = 'SQL_Latin1_General_CP1_CI_AS'
 @description('Resource location')
 param location string = resourceGroup().location
 
-resource sqlServer 'Microsoft.Sql/servers@2023-08-01-preview' = {
+resource sqlServer 'Microsoft.Sql/servers@2023-08-01' = {
   name: sqlServerName
   location: location
   properties: {
@@ -42,7 +42,7 @@ resource sqlServer 'Microsoft.Sql/servers@2023-08-01-preview' = {
   }
 }
 
-resource sqlServerDatabase 'Microsoft.Sql/servers/databases@2023-08-01-preview' = {
+resource sqlServerDatabase 'Microsoft.Sql/servers/databases@2023-08-01' = {
   parent: sqlServer
   name: databasesName
   location: location
@@ -60,7 +60,7 @@ resource sqlServerDatabase 'Microsoft.Sql/servers/databases@2023-08-01-preview' 
   }
 }
 
-resource encryption 'Microsoft.Sql/servers/databases/transparentDataEncryption@2023-08-01-preview' = {
+resource encryption 'Microsoft.Sql/servers/databases/transparentDataEncryption@2023-08-01' = {
   parent: sqlServerDatabase
   name: 'current'
   properties: {
@@ -68,7 +68,7 @@ resource encryption 'Microsoft.Sql/servers/databases/transparentDataEncryption@2
   }
 }
 
-resource securityAlertPolicy 'Microsoft.Sql/servers/securityAlertPolicies@2023-08-01-preview' = {
+resource securityAlertPolicy 'Microsoft.Sql/servers/securityAlertPolicies@2023-08-01' = {
   parent: sqlServer
   name: 'default'
   properties: {
@@ -76,7 +76,7 @@ resource securityAlertPolicy 'Microsoft.Sql/servers/securityAlertPolicies@2023-0
   }
 }
 
-resource auditingSetting 'Microsoft.Sql/servers/auditingSettings@2023-08-01-preview' = {
+resource auditingSetting 'Microsoft.Sql/servers/auditingSettings@2023-08-01' = {
   parent: sqlServer
   name: 'default'
   properties: {

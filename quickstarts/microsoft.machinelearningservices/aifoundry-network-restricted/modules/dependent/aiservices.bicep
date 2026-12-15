@@ -56,7 +56,7 @@ resource aiServices 'Microsoft.CognitiveServices/accounts@2023-05-01' = {
   }
 }
 
-resource aiServicesPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-11-01' = {
+resource aiServicesPrivateEndpoint 'Microsoft.Network/privateEndpoints@2024-01-01' = {
   name: aiServicesPleName
   location: location
   tags: tags
@@ -83,17 +83,17 @@ resource aiServicesPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-11-0
   }
 }
 
-resource cognitiveServicesPrivateDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource cognitiveServicesPrivateDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: cognitiveServicesPrivateDnsZoneName
   location: 'global'
 }
 
-resource openAiPrivateDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource openAiPrivateDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: openAiPrivateDnsZoneName
   location: 'global'
 }
 
-resource cognitiveServicesVnetLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource cognitiveServicesVnetLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: cognitiveServicesPrivateDnsZone
   name: uniqueString(virtualNetworkId)
   location: 'global'
@@ -105,7 +105,7 @@ resource cognitiveServicesVnetLink 'Microsoft.Network/privateDnsZones/virtualNet
   }
 }
 
-resource openAiVnetLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource openAiVnetLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: openAiPrivateDnsZone
   name: uniqueString(virtualNetworkId)
   location: 'global'
@@ -117,7 +117,7 @@ resource openAiVnetLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2
   }
 }
 
-resource aiServicesPrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2023-11-01' = {
+resource aiServicesPrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-01-01' = {
   parent: aiServicesPrivateEndpoint
   name: 'default'
   properties:{

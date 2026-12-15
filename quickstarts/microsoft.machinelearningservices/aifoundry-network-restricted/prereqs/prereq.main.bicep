@@ -13,7 +13,7 @@ param adminPassword string
 param location string = resourceGroup().location
 
 // Create the virtual network
-resource vnet 'Microsoft.Network/virtualNetworks@2023-11-01' = {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: 'CoreVnet'
   location: location
   properties: {
@@ -34,13 +34,13 @@ resource vnet 'Microsoft.Network/virtualNetworks@2023-11-01' = {
 }
 
 // Get the subnet reference
-resource subnet 'Microsoft.Network/virtualNetworks/subnets@2023-11-01' existing = {
+resource subnet 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' existing = {
   parent: vnet
   name: 'default'
 }
 
 // Create a public IP address
-resource publicIp 'Microsoft.Network/publicIPAddresses@2023-11-01' = {
+resource publicIp 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: 'windows-bastion-ip'
   location: location
   sku: {
@@ -52,7 +52,7 @@ resource publicIp 'Microsoft.Network/publicIPAddresses@2023-11-01' = {
 }
 
 // Create a network interface
-resource nic 'Microsoft.Network/networkInterfaces@2023-11-01' = {
+resource nic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: 'windows-bastion-nic'
   location: location
   properties: {
@@ -74,7 +74,7 @@ resource nic 'Microsoft.Network/networkInterfaces@2023-11-01' = {
 }
 
 // Create the virtual machine
-resource vm 'Microsoft.Compute/virtualMachines@2023-09-01' = {
+resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: vmName
   location: location
   properties: {
@@ -90,7 +90,7 @@ resource vm 'Microsoft.Compute/virtualMachines@2023-09-01' = {
       imageReference: {
         publisher: 'MicrosoftWindowsServer'
         offer: 'WindowsServer'
-        sku: '2019-Datacenter'
+        sku: '2022-Datacenter'
         version: 'latest'
       }
       osDisk: {

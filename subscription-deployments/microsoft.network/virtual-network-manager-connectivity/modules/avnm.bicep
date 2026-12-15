@@ -164,7 +164,7 @@ resource connectivityConfigurationHubAndSpoke 'Microsoft.Network/networkManagers
 }
 
 @description('This user assigned identity is used by the Deployment Script resource to interact with Azure resources.')
-resource userAssignedIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2022-01-31-preview' = {
+resource userAssignedIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
   name: 'uai-${location}'
   location: location
 }

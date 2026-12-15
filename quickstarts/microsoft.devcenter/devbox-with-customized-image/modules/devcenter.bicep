@@ -132,7 +132,7 @@ resource dcGalleryImage 'Microsoft.DevCenter/devcenters/galleries/images@2023-04
   parent: devcenterGallery
 }
 
-resource imageTemplateBuild 'Microsoft.Resources/deploymentScripts@2020-10-01' = {
+resource imageTemplateBuild 'Microsoft.Resources/deploymentScripts@2023-08-01' = {
   name: queryTemplateProgress
   location: location
   kind: 'AzurePowerShell'

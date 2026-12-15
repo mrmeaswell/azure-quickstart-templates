@@ -41,7 +41,7 @@ param numberOfSessionHost int = 2
 @description('Virtual machine resource admin username')
 param vmAdminUsername string
 @description('Virtual machine size')
-param vmSize string = 'Standard_D2s_v3'
+param vmSize string = 'Standard_D2s_v5'
 @description('Domain name to join')
 param DomainName string = activeDirectoryAuthenticationEnabled ? 'contoso.com' : ''
 @description('OUPath for the domain join')

@@ -25,7 +25,7 @@ param consumerGroupName string
 @description('Location for all resources.')
 param location string = resourceGroup().location
 
-resource namespace 'Microsoft.EventHub/namespaces@2022-10-01-preview' = {
+resource namespace 'Microsoft.EventHub/namespaces@2024-01-01' = {
   name: namespaceName
   location: location
   sku: {
@@ -41,14 +41,14 @@ resource namespace 'Microsoft.EventHub/namespaces@2022-10-01-preview' = {
   }
 }
 
-resource namespaceName_eventHub 'Microsoft.EventHub/namespaces/eventhubs@2022-10-01-preview' = {
+resource namespaceName_eventHub 'Microsoft.EventHub/namespaces/eventhubs@2024-01-01' = {
   parent: namespace
   name: eventHubName
   properties: {
   }
 }
 
-resource namespaceName_eventHubName_consumerGroup 'Microsoft.EventHub/namespaces/eventhubs/consumergroups@2022-10-01-preview' = {
+resource namespaceName_eventHubName_consumerGroup 'Microsoft.EventHub/namespaces/eventhubs/consumergroups@2024-01-01' = {
   parent: namespaceName_eventHub
   name: consumerGroupName
   properties: {

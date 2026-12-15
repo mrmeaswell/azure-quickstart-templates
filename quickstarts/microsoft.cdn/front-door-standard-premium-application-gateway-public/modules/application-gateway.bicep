@@ -37,7 +37,7 @@ var wafPolicyName = 'MyWAFPolicy'
 var wafPolicyManagedRuleSetType = 'OWASP'
 var wafPolicyManagedRuleSetVersion = '3.1'
 
-resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2020-06-01' = {
+resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIPAddressName
   location: location
   sku: {
@@ -51,7 +51,7 @@ resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2020-06-01' = {
   }
 }
 
-resource applicationGateway 'Microsoft.Network/applicationGateways@2021-02-01' = {
+resource applicationGateway 'Microsoft.Network/applicationGateways@2024-01-01' = {
   name: applicationGatewayName
   location: location
   properties: {

@@ -29,7 +29,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   }
 }
 
-/*resource virtualNetworkToHub 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2023-11-01' = if(virtualNetworkPeeringToHub) {
+/*resource virtualNetworkToHub 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2024-01-01' = if(virtualNetworkPeeringToHub) {
   parent: virtualNetwork
   name: '${virtualNetwork.name}-To-${hubVirtualNetworkName}'
   properties: {

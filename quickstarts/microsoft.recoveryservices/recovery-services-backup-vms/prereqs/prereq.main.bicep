@@ -16,7 +16,7 @@ param publicIpAddressType string
 param publicIpAddressSku string
 param virtualMachineSize string = 'Standard_B1s'
 
-resource virtualMachine 'Microsoft.Compute/virtualMachines@2021-03-01' = [for i in range(0, numberOfInstances): {
+resource virtualMachine 'Microsoft.Compute/virtualMachines@2024-03-01' = [for i in range(0, numberOfInstances): {
   name: '${virtualMachineName}${range(0, numberOfInstances)[i]}'
   location: location
   properties: {
@@ -32,7 +32,7 @@ resource virtualMachine 'Microsoft.Compute/virtualMachines@2021-03-01' = [for i 
       imageReference: {
         publisher: 'MicrosoftWindowsServer'
         offer: 'WindowsServer'
-        sku: '2012-R2-Datacenter'
+        sku: '2022-Datacenter'
         version: 'latest'
       }
       osDisk: {
@@ -63,7 +63,7 @@ resource virtualMachine 'Microsoft.Compute/virtualMachines@2021-03-01' = [for i 
   }
 }]
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2020-11-01' = [for i in range(0, length(range(0, numberOfInstances))): {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = [for i in range(0, length(range(0, numberOfInstances))): {
   name: '${virtualNetworkName}${range(0, numberOfInstances)[i]}'
   location: location
   properties: {
@@ -83,7 +83,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2020-11-01' = [for i 
   }
 }]
 
-resource networkInterface 'Microsoft.Network/networkInterfaces@2020-11-01' = [for i in range(0, length(range(0, numberOfInstances))): {
+resource networkInterface 'Microsoft.Network/networkInterfaces@2024-01-01' = [for i in range(0, length(range(0, numberOfInstances))): {
   name: '${networkInterfaceName}${range(0, numberOfInstances)[i]}'
   location: location
   properties: {
@@ -107,7 +107,7 @@ resource networkInterface 'Microsoft.Network/networkInterfaces@2020-11-01' = [fo
   }
 }]
 
-resource publicIpAddress 'Microsoft.Network/publicIPAddresses@2020-11-01' = [for i in range(0, length(range(0, numberOfInstances))): {
+resource publicIpAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = [for i in range(0, length(range(0, numberOfInstances))): {
   name: '${publicIpAddressName}${range(0, numberOfInstances)[i]}'
   sku: {
     name: publicIpAddressSku
@@ -118,7 +118,7 @@ resource publicIpAddress 'Microsoft.Network/publicIPAddresses@2020-11-01' = [for
   }
 }]
 
-resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2020-11-01' = [for i in range(0, length(range(0, numberOfInstances))): {
+resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2024-01-01' = [for i in range(0, length(range(0, numberOfInstances))): {
   name: '${networkSecurityGroupName}${range(0, numberOfInstances)[i]}'
   location: location
   properties: {

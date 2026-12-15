@@ -10,15 +10,15 @@ param diskType string = 'StandardSSD_LRS'
 param vmName string = 'iis'
 
 @description('Size of the VM')
-param vmSize string = 'Standard_A2_v2'
+param vmSize string = 'Standard_D2s_v5'
 
 @description('Image SKU')
 @allowed([
-  '2012-R2-Datacenter'
-  '2016-Datacenter'
-  '2019-Datacenter'
+  '2022-Datacenter'
+  '2022-Datacenter'
+  '2022-Datacenter'
 ])
-param imageSKU string = '2019-Datacenter'
+param imageSKU string = '2022-Datacenter'
 
 @description('Admin username')
 param adminUsername string
@@ -56,7 +56,7 @@ var imageOffer = 'WindowsServer'
 var vmExtensionName = 'dscExtension'
 var networkSecurityGroupName = 'default-NSG'
 
-resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
+resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIPAddressName
   location: location
   properties: {
@@ -64,7 +64,7 @@ resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
   }
 }
 
-resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2023-09-01' = {
+resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: networkSecurityGroupName
   location: location
   properties: {
@@ -112,7 +112,7 @@ resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2023-09-0
   }
 }
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2023-09-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   properties: {
@@ -135,7 +135,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2023-09-01' = {
   }
 }
 
-resource nic 'Microsoft.Network/networkInterfaces@2023-09-01' = {
+resource nic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: nicName
   location: location
   properties: {
@@ -160,7 +160,7 @@ resource nic 'Microsoft.Network/networkInterfaces@2023-09-01' = {
   ]
 }
 
-resource vm 'Microsoft.Compute/virtualMachines@2023-09-01' = {
+resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: vmName
   location: location
   properties: {
@@ -198,7 +198,7 @@ resource vm 'Microsoft.Compute/virtualMachines@2023-09-01' = {
   }
 }
 
-resource vmName_vmExtension 'Microsoft.Compute/virtualMachines/extensions@2023-09-01' = {
+resource vmName_vmExtension 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = {
   parent: vm
   name: vmExtensionName
   location: location

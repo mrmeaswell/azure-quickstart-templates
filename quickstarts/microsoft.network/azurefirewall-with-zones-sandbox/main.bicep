@@ -24,10 +24,10 @@ param availabilityZones array = [
 param numberOfFirewallPublicIPAddresses int = 1
 
 @description('Size of the virtual machine.')
-param jumpBoxSize string = 'Standard_D2s_v3'
+param jumpBoxSize string = 'Standard_D2s_v5'
 
 @description('Size of the virtual machine.')
-param serverSize string = 'Standard_D2s_v3'
+param serverSize string = 'Standard_D2s_v5'
 
 var vnetAddressPrefix = '10.0.0.0/16'
 var serversSubnetPrefix = '10.0.2.0/24'
@@ -60,7 +60,7 @@ var azureFirewallIpConfigurations = [for i in range(0, numberOfFirewallPublicIPA
   }
 }]
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2021-08-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageAccountName
   location: location
   sku: {
@@ -70,7 +70,7 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2021-08-01' = {
   properties: {}
 }
 
-resource azfwRouteTable 'Microsoft.Network/routeTables@2021-03-01' = {
+resource azfwRouteTable 'Microsoft.Network/routeTables@2024-01-01' = {
   name: azfwRouteTableName
   location: location
   properties: {
@@ -88,13 +88,13 @@ resource azfwRouteTable 'Microsoft.Network/routeTables@2021-03-01' = {
   }
 }
 
-resource nsg 'Microsoft.Network/networkSecurityGroups@2021-03-01' = {
+resource nsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: networkSecurityGroupName
   location: location
   properties: {}
 }
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2021-05-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   tags: {
@@ -135,7 +135,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2021-05-01' = {
   }
 }
 
-resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2021-03-01' = [for i in range(0, numberOfFirewallPublicIPAddresses): {
+resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = [for i in range(0, numberOfFirewallPublicIPAddresses): {
   name: '${publicIPNamePrefix}${i+1}'
   location: location
   sku: {
@@ -148,7 +148,7 @@ resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2021-03-01' = [for
   zones: availabilityZones
 }]
 
-resource jumpBoxPublicIPAddress 'Microsoft.Network/publicIPAddresses@2021-03-01' = {
+resource jumpBoxPublicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: jumpBoxPublicIPAddressName
   location: location
   properties: {
@@ -156,7 +156,7 @@ resource jumpBoxPublicIPAddress 'Microsoft.Network/publicIPAddresses@2021-03-01'
   }
 }
 
-resource jumpBoxNsg 'Microsoft.Network/networkSecurityGroups@2021-05-01' = {
+resource jumpBoxNsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: jumpBoxNsgName
   location: location
   properties: {
@@ -178,7 +178,7 @@ resource jumpBoxNsg 'Microsoft.Network/networkSecurityGroups@2021-05-01' = {
   }
 }
 
-resource JumpBoxNic 'Microsoft.Network/networkInterfaces@2021-05-01' = {
+resource JumpBoxNic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: jumpBoxNicName
   location: location
   properties: {
@@ -205,7 +205,7 @@ resource JumpBoxNic 'Microsoft.Network/networkInterfaces@2021-05-01' = {
   ]
 }
 
-resource ServerNic 'Microsoft.Network/networkInterfaces@2021-05-01' = {
+resource ServerNic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: serverNicName
   location: location
   properties: {
@@ -226,7 +226,7 @@ resource ServerNic 'Microsoft.Network/networkInterfaces@2021-05-01' = {
   ]
 }
 
-resource JumpBoxVM 'Microsoft.Compute/virtualMachines@2021-11-01' = {
+resource JumpBoxVM 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: 'JumpBox'
   location: location
   tags: { 
@@ -275,7 +275,7 @@ resource JumpBoxVM 'Microsoft.Compute/virtualMachines@2021-11-01' = {
   }
 }
 
-resource ServerVM 'Microsoft.Compute/virtualMachines@2021-11-01' = {
+resource ServerVM 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: 'Server'
   location: location
   tags: { 
@@ -324,7 +324,7 @@ resource ServerVM 'Microsoft.Compute/virtualMachines@2021-11-01' = {
   }
 }
 
-resource firewall 'Microsoft.Network/azureFirewalls@2021-05-01' = {
+resource firewall 'Microsoft.Network/azureFirewalls@2024-01-01' = {
   name: firewallName
   location: location
   zones: ((length(availabilityZones) == 0) ? json('null') : availabilityZones)

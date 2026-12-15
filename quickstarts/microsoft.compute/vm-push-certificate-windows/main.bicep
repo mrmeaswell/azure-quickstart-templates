@@ -2,7 +2,7 @@
 param vmName string = 'WindowsVm'
 
 @description('Size of the VM')
-param vmSize string = 'Standard_D2s_v3'
+param vmSize string = 'Standard_D2s_v5'
 
 @description('Admin Username')
 param adminUsername string
@@ -60,7 +60,7 @@ var addressPrefix = '10.0.0.0/16'
 var publicIPName = 'certPublicIP'
 var networkSecurityGroupName = '${subnet1Name}-nsg'
 
-resource publicIP 'Microsoft.Network/publicIPAddresses@2022-11-01' = {
+resource publicIP 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIPName
   location: location
   properties: {
@@ -68,7 +68,7 @@ resource publicIP 'Microsoft.Network/publicIPAddresses@2022-11-01' = {
   }
 }
 
-resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2022-11-01' = {
+resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: networkSecurityGroupName
   location: location
   properties: {
@@ -90,7 +90,7 @@ resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2022-11-0
   }
 }
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2022-11-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   properties: {
@@ -113,7 +113,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2022-11-01' = {
   }
 }
 
-resource nic 'Microsoft.Network/networkInterfaces@2022-11-01' = {
+resource nic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: nicName
   location: location
   properties: {
@@ -138,7 +138,7 @@ resource nic 'Microsoft.Network/networkInterfaces@2022-11-01' = {
   ]
 }
 
-resource vm 'Microsoft.Compute/virtualMachines@2023-03-01' = {
+resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: vmName
   location: location
   properties: {
@@ -186,7 +186,7 @@ resource vm 'Microsoft.Compute/virtualMachines@2023-03-01' = {
   }
 }
 
-resource vmName_GuestAttestation 'Microsoft.Compute/virtualMachines/extensions@2023-03-01' = if ((securityType == 'TrustedLaunch') && ((securityProfileJson.uefiSettings.secureBootEnabled == true) && (securityProfileJson.uefiSettings.vTpmEnabled == true))) {
+resource vmName_GuestAttestation 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = if ((securityType == 'TrustedLaunch') && ((securityProfileJson.uefiSettings.secureBootEnabled == true) && (securityProfileJson.uefiSettings.vTpmEnabled == true))) {
   parent: vm
   name: 'GuestAttestation'
   location: location

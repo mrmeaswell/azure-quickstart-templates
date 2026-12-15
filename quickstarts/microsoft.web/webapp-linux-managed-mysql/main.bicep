@@ -66,7 +66,7 @@ var databaseName = uniqueString(resourceGroup().id)
 var mysqlserverName = uniqueString(resourceGroup().id)
 var hostingPlanName = uniqueString(resourceGroup().id)
 
-resource hostingPlan 'Microsoft.Web/serverfarms@2020-06-01' = {
+resource hostingPlan 'Microsoft.Web/serverfarms@2023-12-01' = {
   name: hostingPlanName
   location: location
   sku: {
@@ -79,7 +79,7 @@ resource hostingPlan 'Microsoft.Web/serverfarms@2020-06-01' = {
   }
 }
 
-resource site 'Microsoft.Web/sites@2021-02-01' = {
+resource site 'Microsoft.Web/sites@2023-12-01' = {
   name: siteName
   location: location
   identity: {

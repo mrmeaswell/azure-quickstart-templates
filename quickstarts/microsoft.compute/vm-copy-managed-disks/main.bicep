@@ -13,7 +13,7 @@ param virtualMachineNamePrefix string = 'MyVM0'
 param virtualMachineCount int = 3
 
 @description('Virtual Machine Size')
-param virtualMachineSize string = 'Standard_DS2_v2'
+param virtualMachineSize string = 'Standard_D2s_v5'
 
 @description('Operating System of the Server')
 @allowed([
@@ -43,24 +43,24 @@ var operatingSystemValues = {
   Server2012R2: {
     PublisherValue: 'MicrosoftWindowsServer'
     OfferValue: 'WindowsServer'
-    SkuValue: '2012-R2-Datacenter'
+    SkuValue: '2022-Datacenter'
   }
   Server2016: {
     PublisherValue: 'MicrosoftWindowsServer'
     OfferValue: 'WindowsServer'
-    SkuValue: '2016-Datacenter'
+    SkuValue: '2022-Datacenter'
   }
   Server2019: {
     PublisherValue: 'MicrosoftWindowsServer'
     OfferValue: 'WindowsServer'
-    SkuValue: '2019-Datacenter'
+    SkuValue: '2022-Datacenter'
   }
 }
 var availabilitySetPlatformFaultDomainCount = 2
 var availabilitySetPlatformUpdateDomainCount = 5
 var networkSecurityGroupName = 'default-NSG'
 
-resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2020-06-01' = {
+resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: networkSecurityGroupName
   location: location
   properties: {
@@ -82,7 +82,7 @@ resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2020-06-0
   }
 }
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2020-06-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: myVNETName
   location: location
   tags: {
@@ -108,7 +108,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2020-06-01' = {
   }
 }
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2021-04-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: diagnosticStorageAccountName
   location: location
   sku: {
@@ -120,7 +120,7 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2021-04-01' = {
   kind: 'StorageV2'
 }
 
-resource availabilitySet 'Microsoft.Compute/availabilitySets@2020-06-01' = {
+resource availabilitySet 'Microsoft.Compute/availabilitySets@2024-03-01' = {
   name: availabilitySetName
   location: location
   properties: {
@@ -132,7 +132,7 @@ resource availabilitySet 'Microsoft.Compute/availabilitySets@2020-06-01' = {
   }
 }
 
-resource virtualMachines 'Microsoft.Compute/virtualMachines@2020-06-01' = [for i in range(0, virtualMachineCount): {
+resource virtualMachines 'Microsoft.Compute/virtualMachines@2024-03-01' = [for i in range(0, virtualMachineCount): {
   name: '${virtualMachineNamePrefix}${i + 1}'
   location: location
   properties: {
@@ -182,7 +182,7 @@ resource virtualMachines 'Microsoft.Compute/virtualMachines@2020-06-01' = [for i
   }
 }]
 
-resource networkInterfaces 'Microsoft.Network/networkInterfaces@2020-06-01' = [for i in range(0, virtualMachineCount): {
+resource networkInterfaces 'Microsoft.Network/networkInterfaces@2024-01-01' = [for i in range(0, virtualMachineCount): {
   name: '${virtualMachineNamePrefix}${i + 1}-NIC1'
   location: location
   properties: {
@@ -204,7 +204,7 @@ resource networkInterfaces 'Microsoft.Network/networkInterfaces@2020-06-01' = [f
   }
 }]
 
-resource publicIPAddresses 'Microsoft.Network/publicIPAddresses@2020-05-01' = [for i in range(0, virtualMachineCount): {
+resource publicIPAddresses 'Microsoft.Network/publicIPAddresses@2024-01-01' = [for i in range(0, virtualMachineCount): {
   name: '${virtualMachineNamePrefix}${i + 1}-PIP1'
   location: location
   tags: {

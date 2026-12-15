@@ -58,13 +58,13 @@ resource grafana1RoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04
   }
 }
 
-resource privateDNSZone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource privateDNSZone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   location: 'global'
   name: privateDnsZoneName
   properties: {}
 }
 
-resource virtualNetworkLinks 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource virtualNetworkLinks 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: privateDNSZone
   location: 'global'
   name: toLower(virtualNetworkName)
@@ -101,7 +101,7 @@ resource grafanaPrivateEndpoint 'Microsoft.Network/privateEndpoints@2024-01-01' 
   }
 }
 
-resource privateDnsZoneGroups 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2023-11-01' = {
+resource privateDnsZoneGroups 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-01-01' = {
   parent: grafanaPrivateEndpoint
   name: '${grafana.name}-dnszonegroup'
   properties: {

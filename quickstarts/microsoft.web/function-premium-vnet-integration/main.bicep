@@ -23,7 +23,7 @@ var subnetAddressPrefix = '10.0.0.0/24'
 var subnetName = 'default'
 var functionWorkerRuntime = runtime
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2022-05-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: 'vnet-${resourceBaseName}'
   location: location
   properties: {
@@ -55,7 +55,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2022-05-01' = {
   }
 }
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2022-05-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: 'st${resourceBaseName}'
   location: location
   sku: {
@@ -69,7 +69,7 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2022-05-01' = {
   }
 }
 
-resource logAnalyticsWorkspace 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
+resource logAnalyticsWorkspace 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {
   name: 'log-${resourceBaseName}'
   location: location
   properties: {
@@ -88,7 +88,7 @@ resource appInsights 'Microsoft.Insights/components@2020-02-02' = {
   }
 }
 
-resource serverFarm 'Microsoft.Web/serverfarms@2022-03-01' = {
+resource serverFarm 'Microsoft.Web/serverfarms@2023-12-01' = {
   name: 'asp-${resourceBaseName}'
   location: location
   sku: {
@@ -101,7 +101,7 @@ resource serverFarm 'Microsoft.Web/serverfarms@2022-03-01' = {
   }
 }
 
-resource function 'Microsoft.Web/sites@2022-03-01' = {
+resource function 'Microsoft.Web/sites@2023-12-01' = {
   name: 'func-${resourceBaseName}'
   location: location
   kind: 'functionapp'

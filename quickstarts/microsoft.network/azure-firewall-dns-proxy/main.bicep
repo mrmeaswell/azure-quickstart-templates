@@ -47,7 +47,7 @@ param devVmName string = 'DevVm'
 param prodVmName string = 'ProdVm'
 
 @description('Specifies the size of the virtual machine.')
-param vmSize string = 'Standard_D4s_v3'
+param vmSize string = 'Standard_D4s_v5'
 
 @description('The publisher of the image from which to launch the virtual machine.')
 param imagePublisher string = 'MicrosoftCBLMariner'
@@ -315,7 +315,7 @@ var prodContributorRoleAssignmentName = guid('prodcontributor${resourceGroup().i
 var devStorageBlobDataContributorRoleAssignmentName = guid('devStorageBlobDataContributor${resourceGroup().id}${devVmName}')
 var prodStorageBlobDataContributorRoleAssignmentName = guid('prodStorageBlobDataContributor${resourceGroup().id}${prodVmName}')
 
-resource adlsStorageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
+resource adlsStorageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: adlsStorageAccountName
   location: location
   sku: {
@@ -331,7 +331,7 @@ resource adlsStorageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
   }
 }
 
-resource blobStorageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
+resource blobStorageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: blobStorageAccountName
   location: location
   sku: {
@@ -347,7 +347,7 @@ resource blobStorageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
   }
 }
 
-resource hubVnetCommonSubnetNsg 'Microsoft.Network/networkSecurityGroups@2023-09-01' = {
+resource hubVnetCommonSubnetNsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: hubVnetCommonSubnetNsgName
   location: location
 }
@@ -378,7 +378,7 @@ resource hubVnetCommonSubnetNsgDiagnosticSetting 'Microsoft.Insights/diagnosticS
   }
 }
 
-resource devVnetDefaultSubnetNsg 'Microsoft.Network/networkSecurityGroups@2023-09-01' = {
+resource devVnetDefaultSubnetNsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: devVnetDefaultSubnetNsgName
   location: location
 }
@@ -409,7 +409,7 @@ resource devVnetDefaultSubnetNsgDiagnosticSetting 'Microsoft.Insights/diagnostic
   }
 }
 
-resource prodVnetDefaultSubnetNsg 'Microsoft.Network/networkSecurityGroups@2023-09-01' = {
+resource prodVnetDefaultSubnetNsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: prodVnetDefaultSubnetNsgName
   location: location
 }
@@ -440,7 +440,7 @@ resource prodVnetDefaultSubnetNsgDiagnosticSetting 'Microsoft.Insights/diagnosti
   }
 }
 
-resource hubVnetBastionSubnetNsg 'Microsoft.Network/networkSecurityGroups@2023-09-01' = {
+resource hubVnetBastionSubnetNsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: hubVnetBastionSubnetNsgName
   location: location
   properties: {
@@ -617,7 +617,7 @@ resource hubVnetBastionSubnetNsgDiagnosticSetting 'Microsoft.Insights/diagnostic
   }
 }
 
-resource bastionPublicIpAddress 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
+resource bastionPublicIpAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: bastionPublicIpAddressName
   location: location
   sku: {
@@ -628,7 +628,7 @@ resource bastionPublicIpAddress 'Microsoft.Network/publicIPAddresses@2023-09-01'
   }
 }
 
-resource bastionHost 'Microsoft.Network/bastionHosts@2023-09-01' = {
+resource bastionHost 'Microsoft.Network/bastionHosts@2024-01-01' = {
   name: bastionHostName
   location: location
   properties: {
@@ -651,7 +651,7 @@ resource bastionHost 'Microsoft.Network/bastionHosts@2023-09-01' = {
   ]
 }
 
-resource hubVnet 'Microsoft.Network/virtualNetworks@2023-09-01' = {
+resource hubVnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: hubVnetName
   location: location
   properties: {
@@ -701,7 +701,7 @@ resource hubVnet 'Microsoft.Network/virtualNetworks@2023-09-01' = {
   }
 }
 
-resource devVnet 'Microsoft.Network/virtualNetworks@2023-09-01' = {
+resource devVnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: devVnetName
   location: location
   properties: {
@@ -734,7 +734,7 @@ resource devVnet 'Microsoft.Network/virtualNetworks@2023-09-01' = {
   }
 }
 
-resource prodVnet 'Microsoft.Network/virtualNetworks@2023-09-01' = {
+resource prodVnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: prodVnetName
   location: location
   properties: {
@@ -767,7 +767,7 @@ resource prodVnet 'Microsoft.Network/virtualNetworks@2023-09-01' = {
   }
 }
 
-resource hubVnetToDevVnetPeering 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2023-09-01' = {
+resource hubVnetToDevVnetPeering 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2024-01-01' = {
   parent: hubVnet
   name: '${hubVnetName}To${devVnetName}Peering'
   properties: {
@@ -784,7 +784,7 @@ resource hubVnetToDevVnetPeering 'Microsoft.Network/virtualNetworks/virtualNetwo
   ]
 }
 
-resource hubVnetToProdVnetPeering 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2023-09-01' = {
+resource hubVnetToProdVnetPeering 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2024-01-01' = {
   parent: hubVnet
   name: '${hubVnetName}To${prodVnetName}Peering'
   properties: {
@@ -801,7 +801,7 @@ resource hubVnetToProdVnetPeering 'Microsoft.Network/virtualNetworks/virtualNetw
   ]
 }
 
-resource devVnetToHubVnetPeering 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2023-09-01' = {
+resource devVnetToHubVnetPeering 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2024-01-01' = {
   parent: devVnet
   name: '${devVnetName}To${hubVnetName}Peering'
   properties: {
@@ -818,7 +818,7 @@ resource devVnetToHubVnetPeering 'Microsoft.Network/virtualNetworks/virtualNetwo
   ]
 }
 
-resource prodVnetToHubVnetPeering 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2023-09-01' = {
+resource prodVnetToHubVnetPeering 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2024-01-01' = {
   parent: prodVnet
   name: '${prodVnetName}To${hubVnetName}Peering'
   properties: {
@@ -835,7 +835,7 @@ resource prodVnetToHubVnetPeering 'Microsoft.Network/virtualNetworks/virtualNetw
   ]
 }
 
-resource gatewayPublicIp 'Microsoft.Network/publicIPAddresses@2023-09-01' = if (deployVpnGateway) {
+resource gatewayPublicIp 'Microsoft.Network/publicIPAddresses@2024-01-01' = if (deployVpnGateway) {
   name: gatewayPublicIpName
   location: location
   properties: {
@@ -843,7 +843,7 @@ resource gatewayPublicIp 'Microsoft.Network/publicIPAddresses@2023-09-01' = if (
   }
 }
 
-resource gateway 'Microsoft.Network/virtualNetworkGateways@2023-09-01' = if (deployVpnGateway) {
+resource gateway 'Microsoft.Network/virtualNetworkGateways@2024-01-01' = if (deployVpnGateway) {
   name: gatewayName
   location: location
   properties: {
@@ -874,7 +874,7 @@ resource gateway 'Microsoft.Network/virtualNetworkGateways@2023-09-01' = if (dep
   ]
 }
 
-resource dnsAvailabilitySet 'Microsoft.Compute/availabilitySets@2023-09-01' = if (deployCustomDnsForwarder) {
+resource dnsAvailabilitySet 'Microsoft.Compute/availabilitySets@2024-03-01' = if (deployCustomDnsForwarder) {
   name: dnsAvailabilitySetName
   location: location
   sku: {
@@ -886,7 +886,7 @@ resource dnsAvailabilitySet 'Microsoft.Compute/availabilitySets@2023-09-01' = if
   }
 }
 
-resource dnsVmNic 'Microsoft.Network/networkInterfaces@2023-09-01' = if (deployCustomDnsForwarder) {
+resource dnsVmNic 'Microsoft.Network/networkInterfaces@2024-01-01' = if (deployCustomDnsForwarder) {
   name: dnsVmNicName
   location: location
   properties: {
@@ -908,7 +908,7 @@ resource dnsVmNic 'Microsoft.Network/networkInterfaces@2023-09-01' = if (deployC
   ]
 }
 
-resource dnsVm 'Microsoft.Compute/virtualMachines@2023-09-01' = if (deployCustomDnsForwarder) {
+resource dnsVm 'Microsoft.Compute/virtualMachines@2024-03-01' = if (deployCustomDnsForwarder) {
   name: dnsVmName
   location: location
   tags: {
@@ -974,7 +974,7 @@ resource dnsVm 'Microsoft.Compute/virtualMachines@2023-09-01' = if (deployCustom
   ]
 }
 
-resource dnsVmGuestAttestation 'Microsoft.Compute/virtualMachines/extensions@2023-09-01' = if (deployCustomDnsForwarder && ((securityType == 'TrustedLaunch') && ((securityProfileJson.uefiSettings.secureBootEnabled == true) && (securityProfileJson.uefiSettings.vTpmEnabled == true)))) {
+resource dnsVmGuestAttestation 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = if (deployCustomDnsForwarder && ((securityType == 'TrustedLaunch') && ((securityProfileJson.uefiSettings.secureBootEnabled == true) && (securityProfileJson.uefiSettings.vTpmEnabled == true)))) {
   parent: dnsVm
   name: 'GuestAttestation'
   location: location
@@ -1001,7 +1001,7 @@ resource dnsVmGuestAttestation 'Microsoft.Compute/virtualMachines/extensions@202
   }
 }
 
-resource dnsVmCustomScript 'Microsoft.Compute/virtualMachines/extensions@2023-09-01' = if (deployCustomDnsForwarder) {
+resource dnsVmCustomScript 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = if (deployCustomDnsForwarder) {
   parent: dnsVm
   name: 'CustomScript'
   location: location
@@ -1019,7 +1019,7 @@ resource dnsVmCustomScript 'Microsoft.Compute/virtualMachines/extensions@2023-09
   }
 }
 
-resource dnsVmAzureMonitorAgent 'Microsoft.Compute/virtualMachines/extensions@2023-09-01' = if (deployCustomDnsForwarder) {
+resource dnsVmAzureMonitorAgent 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = if (deployCustomDnsForwarder) {
   parent: dnsVm
   name: '${dnsVmName}-AzureMonitorLinuxAgent'
   location: location
@@ -1032,7 +1032,7 @@ resource dnsVmAzureMonitorAgent 'Microsoft.Compute/virtualMachines/extensions@20
   }
 }
 
-resource devVmNic 'Microsoft.Network/networkInterfaces@2023-09-01' = {
+resource devVmNic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: devVmNicName
   location: location
   properties: {
@@ -1069,7 +1069,7 @@ resource devStorageBlobDataContributorRoleAssignmentGuid 'Microsoft.Authorizatio
   }
 }
 
-resource devVm 'Microsoft.Compute/virtualMachines@2023-09-01' = {
+resource devVm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: devVmName
   location: location
   tags: {
@@ -1137,7 +1137,7 @@ resource devVm 'Microsoft.Compute/virtualMachines@2023-09-01' = {
   ]
 }
 
-resource devVmGuestAttestation 'Microsoft.Compute/virtualMachines/extensions@2023-09-01' = if ((securityType == 'TrustedLaunch') && ((securityProfileJson.uefiSettings.secureBootEnabled == true) && (securityProfileJson.uefiSettings.vTpmEnabled == true))) {
+resource devVmGuestAttestation 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = if ((securityType == 'TrustedLaunch') && ((securityProfileJson.uefiSettings.secureBootEnabled == true) && (securityProfileJson.uefiSettings.vTpmEnabled == true))) {
   parent: devVm
   name: 'GuestAttestation'
   location: location
@@ -1164,7 +1164,7 @@ resource devVmGuestAttestation 'Microsoft.Compute/virtualMachines/extensions@202
   }
 }
 
-resource devVmCustomScript 'Microsoft.Compute/virtualMachines/extensions@2023-09-01' = {
+resource devVmCustomScript 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = {
   parent: devVm
   name: 'CustomScript'
   location: location
@@ -1191,7 +1191,7 @@ resource devVmCustomScript 'Microsoft.Compute/virtualMachines/extensions@2023-09
   ]
 }
 
-resource devVmAzureMonitorAgent 'Microsoft.Compute/virtualMachines/extensions@2023-09-01' = {
+resource devVmAzureMonitorAgent 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = {
   parent: devVm
   name: '${devVmName}-AzureMonitorLinuxAgent'
   location: location
@@ -1204,7 +1204,7 @@ resource devVmAzureMonitorAgent 'Microsoft.Compute/virtualMachines/extensions@20
   }
 }
 
-resource prodVmNic 'Microsoft.Network/networkInterfaces@2023-09-01' = {
+resource prodVmNic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: prodVmNicName
   location: location
   properties: {
@@ -1241,7 +1241,7 @@ resource prodStorageBlobDataContributorRoleAssignmentGuid 'Microsoft.Authorizati
   }
 }
 
-resource prodVm 'Microsoft.Compute/virtualMachines@2023-09-01' = {
+resource prodVm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: prodVmName
   location: location
   tags: {
@@ -1309,7 +1309,7 @@ resource prodVm 'Microsoft.Compute/virtualMachines@2023-09-01' = {
   ]
 }
 
-resource prodVmGuestAttestation 'Microsoft.Compute/virtualMachines/extensions@2023-09-01' = if ((securityType == 'TrustedLaunch') && ((securityProfileJson.uefiSettings.secureBootEnabled == true) && (securityProfileJson.uefiSettings.vTpmEnabled == true))) {
+resource prodVmGuestAttestation 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = if ((securityType == 'TrustedLaunch') && ((securityProfileJson.uefiSettings.secureBootEnabled == true) && (securityProfileJson.uefiSettings.vTpmEnabled == true))) {
   parent: prodVm
   name: 'GuestAttestation'
   location: location
@@ -1336,7 +1336,7 @@ resource prodVmGuestAttestation 'Microsoft.Compute/virtualMachines/extensions@20
   }
 }
 
-resource prodVmCustomScript 'Microsoft.Compute/virtualMachines/extensions@2023-09-01' = {
+resource prodVmCustomScript 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = {
   parent: prodVm
   name: 'CustomScript'
   location: location
@@ -1363,7 +1363,7 @@ resource prodVmCustomScript 'Microsoft.Compute/virtualMachines/extensions@2023-0
   ]
 }
 
-resource prodVmAzureMonitorAgent 'Microsoft.Compute/virtualMachines/extensions@2023-09-01' = {
+resource prodVmAzureMonitorAgent 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = {
   parent: prodVm
   name: '${prodVmName}-AzureMonitorLinuxAgent'
   location: location
@@ -1376,7 +1376,7 @@ resource prodVmAzureMonitorAgent 'Microsoft.Compute/virtualMachines/extensions@2
   }
 }
 
-resource firewallPublicIp 'Microsoft.Network/publicIPAddresses@2023-09-01' = [for i in range(0, numberOfFirewallPublicIPAddresses): {
+resource firewallPublicIp 'Microsoft.Network/publicIPAddresses@2024-01-01' = [for i in range(0, numberOfFirewallPublicIPAddresses): {
   name: ((numberOfFirewallPublicIPAddresses == 1) ? firewallPublicIPNamePrefix : '${firewallPublicIPNamePrefix}${i + 1}')
   location: location
   sku: {
@@ -1388,7 +1388,7 @@ resource firewallPublicIp 'Microsoft.Network/publicIPAddresses@2023-09-01' = [fo
   }
 }]
 
-resource firewallPolicy 'Microsoft.Network/firewallPolicies@2023-09-01' = {
+resource firewallPolicy 'Microsoft.Network/firewallPolicies@2024-01-01' = {
   name: firewallPolicyName
   location: location
   properties: {
@@ -1402,7 +1402,7 @@ resource firewallPolicy 'Microsoft.Network/firewallPolicies@2023-09-01' = {
   }
 }
 
-resource firewall 'Microsoft.Network/azureFirewalls@2023-09-01' = {
+resource firewall 'Microsoft.Network/azureFirewalls@2024-01-01' = {
   name: firewallName
   location: location
   zones: ((length(firewallAvailabilityZones) == 0) ? null : firewallAvailabilityZones)
@@ -1426,7 +1426,7 @@ resource firewall 'Microsoft.Network/azureFirewalls@2023-09-01' = {
   ]
 }
 
-resource firewallPolicyDefaultNetworkRuleCollectionGroup 'Microsoft.Network/firewallPolicies/ruleCollectionGroups@2023-09-01' = {
+resource firewallPolicyDefaultNetworkRuleCollectionGroup 'Microsoft.Network/firewallPolicies/ruleCollectionGroups@2024-01-01' = {
   name: firewallPolicyDefaultNetworkRuleCollectionGroupName
   properties: {
     priority: 200
@@ -1545,7 +1545,7 @@ resource firewallPolicyDefaultNetworkRuleCollectionGroup 'Microsoft.Network/fire
   ]
 }
 
-resource firewallPolicyDefaultDnatRuleCollectionGroup 'Microsoft.Network/firewallPolicies/ruleCollectionGroups@2023-09-01' = if (createDnatRuleCollection) {
+resource firewallPolicyDefaultDnatRuleCollectionGroup 'Microsoft.Network/firewallPolicies/ruleCollectionGroups@2024-01-01' = if (createDnatRuleCollection) {
   name: firewallPolicyDefaultDnatRuleCollectionGroupName
   properties: {
     priority: 100
@@ -1605,7 +1605,7 @@ resource firewallPolicyDefaultDnatRuleCollectionGroup 'Microsoft.Network/firewal
   ]
 }
 
-resource devVnetDefaultSubnetRouteTable 'Microsoft.Network/routeTables@2023-09-01' = {
+resource devVnetDefaultSubnetRouteTable 'Microsoft.Network/routeTables@2024-01-01' = {
   name: devVnetDefaultSubnetRouteTableName
   location: location
   properties: {
@@ -1623,7 +1623,7 @@ resource devVnetDefaultSubnetRouteTable 'Microsoft.Network/routeTables@2023-09-0
   }
 }
 
-resource prodVnetDefaultSubnetRouteTable 'Microsoft.Network/routeTables@2023-09-01' = {
+resource prodVnetDefaultSubnetRouteTable 'Microsoft.Network/routeTables@2024-01-01' = {
   name: prodVnetDefaultSubnetRouteTableName
   location: location
   properties: {
@@ -1641,12 +1641,12 @@ resource prodVnetDefaultSubnetRouteTable 'Microsoft.Network/routeTables@2023-09-
   }
 }
 
-resource privateDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource privateDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: privateDnsZoneName
   location: 'global'
 }
 
-resource linkToProdVnet 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource linkToProdVnet 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: privateDnsZone
   name: 'LinkTo${prodVnetName}'
   location: 'global'
@@ -1658,7 +1658,7 @@ resource linkToProdVnet 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2
   }
 }
 
-resource linkToHubVnet 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource linkToHubVnet 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: privateDnsZone
   name: 'LinkTo${hubVnetName}'
   location: 'global'
@@ -1670,7 +1670,7 @@ resource linkToHubVnet 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@20
   }
 }
 
-resource linkToDevVnet 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource linkToDevVnet 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: privateDnsZone
   name: 'LinkTo${devVnetName}'
   location: 'global'
@@ -1720,7 +1720,7 @@ resource infrastructureInsightsWorkspace 'Microsoft.OperationsManagement/solutio
   }
 }
 
-resource workspaceKern 'Microsoft.OperationalInsights/workspaces/dataSources@2020-08-01' = {
+resource workspaceKern 'Microsoft.OperationalInsights/workspaces/dataSources@2023-09-01' = {
   parent: workspace
   name: 'Kern'
   kind: 'LinuxSyslog'
@@ -1746,7 +1746,7 @@ resource workspaceKern 'Microsoft.OperationalInsights/workspaces/dataSources@202
   }
 }
 
-resource workspaceSyslog 'Microsoft.OperationalInsights/workspaces/dataSources@2020-08-01' = {
+resource workspaceSyslog 'Microsoft.OperationalInsights/workspaces/dataSources@2023-09-01' = {
   parent: workspace
   name: 'Syslog'
   kind: 'LinuxSyslog'
@@ -1772,7 +1772,7 @@ resource workspaceSyslog 'Microsoft.OperationalInsights/workspaces/dataSources@2
   }
 }
 
-resource workspaceUser 'Microsoft.OperationalInsights/workspaces/dataSources@2020-08-01' = {
+resource workspaceUser 'Microsoft.OperationalInsights/workspaces/dataSources@2023-09-01' = {
   parent: workspace
   name: 'User'
   kind: 'LinuxSyslog'
@@ -1798,7 +1798,7 @@ resource workspaceUser 'Microsoft.OperationalInsights/workspaces/dataSources@202
   }
 }
 
-resource workspaceSampleSyslogCollection1 'Microsoft.OperationalInsights/workspaces/dataSources@2020-08-01' = {
+resource workspaceSampleSyslogCollection1 'Microsoft.OperationalInsights/workspaces/dataSources@2023-09-01' = {
   parent: workspace
   name: 'SampleSyslogCollection1'
   kind: 'LinuxSyslogCollection'
@@ -1807,7 +1807,7 @@ resource workspaceSampleSyslogCollection1 'Microsoft.OperationalInsights/workspa
   }
 }
 
-resource workspaceDiskPerfCounters 'Microsoft.OperationalInsights/workspaces/dataSources@2020-08-01' = {
+resource workspaceDiskPerfCounters 'Microsoft.OperationalInsights/workspaces/dataSources@2023-09-01' = {
   parent: workspace
   name: 'DiskPerfCounters'
   kind: 'LinuxPerformanceObject'
@@ -1844,7 +1844,7 @@ resource workspaceDiskPerfCounters 'Microsoft.OperationalInsights/workspaces/dat
   }
 }
 
-resource workspaceProcessorPerfCounters 'Microsoft.OperationalInsights/workspaces/dataSources@2020-08-01' = {
+resource workspaceProcessorPerfCounters 'Microsoft.OperationalInsights/workspaces/dataSources@2023-09-01' = {
   parent: workspace
   name: 'ProcessorPerfCounters'
   kind: 'LinuxPerformanceObject'
@@ -1875,7 +1875,7 @@ resource workspaceProcessorPerfCounters 'Microsoft.OperationalInsights/workspace
   }
 }
 
-resource workspaceProcessPerfCounters 'Microsoft.OperationalInsights/workspaces/dataSources@2020-08-01' = {
+resource workspaceProcessPerfCounters 'Microsoft.OperationalInsights/workspaces/dataSources@2023-09-01' = {
   parent: workspace
   name: 'ProcessPerfCounters'
   kind: 'LinuxPerformanceObject'
@@ -1900,7 +1900,7 @@ resource workspaceProcessPerfCounters 'Microsoft.OperationalInsights/workspaces/
   }
 }
 
-resource workspaceSystemPerfCounters 'Microsoft.OperationalInsights/workspaces/dataSources@2020-08-01' = {
+resource workspaceSystemPerfCounters 'Microsoft.OperationalInsights/workspaces/dataSources@2023-09-01' = {
   parent: workspace
   name: 'SystemPerfCounters'
   kind: 'LinuxPerformanceObject'
@@ -1916,7 +1916,7 @@ resource workspaceSystemPerfCounters 'Microsoft.OperationalInsights/workspaces/d
   }
 }
 
-resource workspaceNetworkPerfCounters 'Microsoft.OperationalInsights/workspaces/dataSources@2020-08-01' = {
+resource workspaceNetworkPerfCounters 'Microsoft.OperationalInsights/workspaces/dataSources@2023-09-01' = {
   parent: workspace
   name: 'NetworkPerfCounters'
   kind: 'LinuxPerformanceObject'
@@ -1953,7 +1953,7 @@ resource workspaceNetworkPerfCounters 'Microsoft.OperationalInsights/workspaces/
   }
 }
 
-resource workspaceMemorydataSources 'Microsoft.OperationalInsights/workspaces/dataSources@2020-08-01' = {
+resource workspaceMemorydataSources 'Microsoft.OperationalInsights/workspaces/dataSources@2023-09-01' = {
   parent: workspace
   name: 'MemorydataSources'
   kind: 'LinuxPerformanceObject'
@@ -1978,7 +1978,7 @@ resource workspaceMemorydataSources 'Microsoft.OperationalInsights/workspaces/da
   }
 }
 
-resource workspaceSampleLinuxPerfCollection1 'Microsoft.OperationalInsights/workspaces/dataSources@2020-08-01' = {
+resource workspaceSampleLinuxPerfCollection1 'Microsoft.OperationalInsights/workspaces/dataSources@2023-09-01' = {
   parent: workspace
   name: 'SampleLinuxPerfCollection1'
   kind: 'LinuxPerformanceCollection'
@@ -1987,12 +1987,12 @@ resource workspaceSampleLinuxPerfCollection1 'Microsoft.OperationalInsights/work
   }
 }
 
-resource adlsPrivateDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource adlsPrivateDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: adlsPrivateDnsZoneName
   location: 'global'
 }
 
-resource adlsPrivateDnsZoneLinkToHubVnet 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource adlsPrivateDnsZoneLinkToHubVnet 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: adlsPrivateDnsZone
   name: 'link_to_${toLower(hubVnetName)}'
   location: 'global'
@@ -2004,12 +2004,12 @@ resource adlsPrivateDnsZoneLinkToHubVnet 'Microsoft.Network/privateDnsZones/virt
   }
 }
 
-resource blobPrivateDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource blobPrivateDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: blobPrivateDnsZoneName
   location: 'global'
 }
 
-resource blobPrivateDnsZoneLinkToHubVnet 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource blobPrivateDnsZoneLinkToHubVnet 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: blobPrivateDnsZone
   name: 'link_to_${toLower(hubVnetName)}'
   location: 'global'
@@ -2021,7 +2021,7 @@ resource blobPrivateDnsZoneLinkToHubVnet 'Microsoft.Network/privateDnsZones/virt
   }
 }
 
-resource adlsStorageAccountAdlsPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-09-01' = {
+resource adlsStorageAccountAdlsPrivateEndpoint 'Microsoft.Network/privateEndpoints@2024-01-01' = {
   name: adlsStorageAccountAdlsPrivateEndpointName
   location: location
   properties: {
@@ -2045,7 +2045,7 @@ resource adlsStorageAccountAdlsPrivateEndpoint 'Microsoft.Network/privateEndpoin
   ]
 }
 
-resource adlsStorageAccountAdlsPrivateEndpointPrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2023-09-01' = {
+resource adlsStorageAccountAdlsPrivateEndpointPrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-01-01' = {
   parent: adlsStorageAccountAdlsPrivateEndpoint
   name: 'PrivateDnsZoneGroup'
   properties: {
@@ -2060,7 +2060,7 @@ resource adlsStorageAccountAdlsPrivateEndpointPrivateDnsZoneGroup 'Microsoft.Net
   }
 }
 
-resource adlsStorageAccountBlobPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-09-01' = {
+resource adlsStorageAccountBlobPrivateEndpoint 'Microsoft.Network/privateEndpoints@2024-01-01' = {
   name: adlsStorageAccountBlobPrivateEndpointName
   location: location
   properties: {
@@ -2084,7 +2084,7 @@ resource adlsStorageAccountBlobPrivateEndpoint 'Microsoft.Network/privateEndpoin
   ]
 }
 
-resource adlsStorageAccountBlobPrivateEndpointPrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2023-09-01' = {
+resource adlsStorageAccountBlobPrivateEndpointPrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-01-01' = {
   parent: adlsStorageAccountBlobPrivateEndpoint
   name: 'PrivateDnsZoneGroup'
   properties: {
@@ -2099,7 +2099,7 @@ resource adlsStorageAccountBlobPrivateEndpointPrivateDnsZoneGroup 'Microsoft.Net
   }
 }
 
-resource blobStorageAccountBlobPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-09-01' = {
+resource blobStorageAccountBlobPrivateEndpoint 'Microsoft.Network/privateEndpoints@2024-01-01' = {
   name: blobStorageAccountBlobPrivateEndpointName
   location: location
   properties: {
@@ -2123,7 +2123,7 @@ resource blobStorageAccountBlobPrivateEndpoint 'Microsoft.Network/privateEndpoin
   ]
 }
 
-resource blobStorageAccountBlobPrivateEndpointPrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2023-09-01' = {
+resource blobStorageAccountBlobPrivateEndpointPrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-01-01' = {
   parent: blobStorageAccountBlobPrivateEndpoint
   name: 'PrivateDnsZoneGroup'
   properties: {

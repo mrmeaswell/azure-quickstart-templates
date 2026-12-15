@@ -74,7 +74,7 @@ var privateDNSZoneName = '${siteName}.private.postgres.database.azure.com'
 var privateDNSZoneLinkName = '${siteName}privatelink'
 var postgresFlexibleServersName = '${siteName}postgres'
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2023-11-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   properties: {
@@ -116,12 +116,12 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2023-11-01' = {
   }
 }
 
-resource privateDNSZone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource privateDNSZone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: privateDNSZoneName
   location: 'global'
 }
 
-resource privateDNSZoneRecordA 'Microsoft.Network/privateDnsZones/A@2020-06-01' = {
+resource privateDNSZoneRecordA 'Microsoft.Network/privateDnsZones/A@2024-06-01' = {
   parent: privateDNSZone
   name: uniqueString(siteName)
   properties: {
@@ -134,7 +134,7 @@ resource privateDNSZoneRecordA 'Microsoft.Network/privateDnsZones/A@2020-06-01' 
   }
 }
 
-resource privateDNSZoneLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource privateDNSZoneLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: privateDNSZone
   name: privateDNSZoneLinkName
   location: 'global'

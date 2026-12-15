@@ -15,7 +15,7 @@ param roleDefinitionId string = 'b24988ac-6180-42a0-ab88-20f7382dd24c'
 @description('Unique name for the roleAssignment in the format of a guid')
 param roleAssignmentName string = guid(principalId, roleDefinitionId, rgName)
 
-resource newRg 'Microsoft.Resources/resourceGroups@2019-10-01' = {
+resource newRg 'Microsoft.Resources/resourceGroups@2024-03-01' = {
   name: rgName
   location: rgLocation
   tags: {

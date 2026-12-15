@@ -80,7 +80,7 @@ var locations = [
   }
 ]
 
-resource account 'Microsoft.DocumentDB/databaseAccounts@2022-05-15' = {
+resource account 'Microsoft.DocumentDB/databaseAccounts@2024-05-15' = {
   name: toLower(accountName)
   location: location
   kind: 'GlobalDocumentDB'
@@ -97,7 +97,7 @@ resource account 'Microsoft.DocumentDB/databaseAccounts@2022-05-15' = {
   }
 }
 
-resource keyspace 'Microsoft.DocumentDB/databaseAccounts/cassandraKeyspaces@2022-05-15' = {
+resource keyspace 'Microsoft.DocumentDB/databaseAccounts/cassandraKeyspaces@2024-05-15' = {
   name: '${account.name}/${keyspaceName}'
   properties: {
     resource: {
@@ -106,7 +106,7 @@ resource keyspace 'Microsoft.DocumentDB/databaseAccounts/cassandraKeyspaces@2022
   }
 }
 
-resource table 'Microsoft.DocumentDb/databaseAccounts/cassandraKeyspaces/tables@2022-05-15' = {
+resource table 'Microsoft.DocumentDb/databaseAccounts/cassandraKeyspaces/tables@2024-05-15' = {
   name: '${keyspace.name}/${tableName}'
   properties: {
     resource: {

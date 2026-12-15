@@ -5,7 +5,7 @@ param vnetName                 string
 param subnetName               string 
 param networkSecurityGroupName string
 
-resource vnet 'Microsoft.Network/virtualNetworks@2021-05-01' = {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vnetName
   location: location
   properties: {
@@ -19,12 +19,12 @@ resource vnet 'Microsoft.Network/virtualNetworks@2021-05-01' = {
 }
 
 //By Default the nsg will allow the vnet access and deny all other access
-resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2021-08-01' = {
+resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: networkSecurityGroupName
   location: location
 }
 
-resource subnet 'Microsoft.Network/virtualNetworks/subnets@2021-05-01' = {
+resource subnet 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' = {
   parent: vnet
   name: subnetName
   properties: {

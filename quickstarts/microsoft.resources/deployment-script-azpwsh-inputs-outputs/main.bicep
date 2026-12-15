@@ -22,7 +22,7 @@ var scriptArguments = {
 }
 var scriptContent = loadTextContent('./script.ps1')
 
-resource myScript 'Microsoft.Resources/deploymentScripts@2020-10-01' = {
+resource myScript 'Microsoft.Resources/deploymentScripts@2023-08-01' = {
   name: 'myScript'
 #disable-next-line no-loc-expr-outside-params
   location: resourceGroup().location
@@ -35,7 +35,7 @@ resource myScript 'Microsoft.Resources/deploymentScripts@2020-10-01' = {
   }
 }
 
-resource logs 'Microsoft.Resources/deploymentScripts/logs@2020-10-01' existing = {
+resource logs 'Microsoft.Resources/deploymentScripts/logs@2023-08-01' existing = {
   parent: myScript
   name: 'default'
 }

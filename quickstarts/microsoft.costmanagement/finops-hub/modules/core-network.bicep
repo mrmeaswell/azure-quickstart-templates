@@ -107,7 +107,7 @@ resource tablePrivateDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' = if
 // Script storage
 //------------------------------------------------------------------------------
 
-resource scriptStorageAccount 'Microsoft.Storage/storageAccounts@2022-09-01' = if (coreConfig.network.isPrivate) {
+resource scriptStorageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = if (coreConfig.network.isPrivate) {
   name: coreConfig.deployment.storage
   location: coreConfig.hub.location
   sku: {
@@ -135,7 +135,7 @@ resource scriptStorageAccount 'Microsoft.Storage/storageAccounts@2022-09-01' = i
   }
 }
 
-resource scriptEndpoint 'Microsoft.Network/privateEndpoints@2023-11-01' = if (coreConfig.network.isPrivate) {
+resource scriptEndpoint 'Microsoft.Network/privateEndpoints@2024-01-01' = if (coreConfig.network.isPrivate) {
   name: '${scriptStorageAccount.name}-blob-ep'
   location: coreConfig.hub.location
   tags: getHubTags(coreConfig, 'Microsoft.Network/privateEndpoints')

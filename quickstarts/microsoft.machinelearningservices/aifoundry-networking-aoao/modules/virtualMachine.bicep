@@ -93,7 +93,7 @@ var linuxConfiguration = {
 }
 
 // Resources
-resource virtualMachineNic 'Microsoft.Network/networkInterfaces@2023-11-01' = {
+resource virtualMachineNic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: vmNicName
   location: location
   tags: tags
@@ -176,7 +176,7 @@ resource virtualMachine 'Microsoft.Compute/virtualMachines@2024-07-01' = {
   }
 }
 
-resource dependencyExtension 'Microsoft.Compute/virtualMachines/extensions@2023-09-01' = {
+resource dependencyExtension 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = {
   name: 'DependencyAgentWindows'
   parent: virtualMachine
   location: location
@@ -189,7 +189,7 @@ resource dependencyExtension 'Microsoft.Compute/virtualMachines/extensions@2023-
   }
 }
 
-resource amaExtension 'Microsoft.Compute/virtualMachines/extensions@2023-09-01' = {
+resource amaExtension 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = {
   name: 'AzureMonitorWindowsAgent'
   parent: virtualMachine
   location: location
@@ -205,7 +205,7 @@ resource amaExtension 'Microsoft.Compute/virtualMachines/extensions@2023-09-01' 
   ]
 }
 
-resource entraExtension 'Microsoft.Compute/virtualMachines/extensions@2023-09-01' = if (enableMicrosoftEntraIdAuth) {
+resource entraExtension 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = if (enableMicrosoftEntraIdAuth) {
   name: 'AADLoginForWindows'
   parent: virtualMachine
   location: location

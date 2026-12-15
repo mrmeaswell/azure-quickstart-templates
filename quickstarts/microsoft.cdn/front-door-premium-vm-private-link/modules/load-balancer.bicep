@@ -9,7 +9,7 @@ var frontendIPConfigurationName = 'MyFrontendIPConfiguration'
 var healthProbeName = 'MyHealthProbe'
 var backendAddressPoolName = 'MyBackendAddressPool'
 
-resource loadBalancer 'Microsoft.Network/loadBalancers@2020-06-01' = {
+resource loadBalancer 'Microsoft.Network/loadBalancers@2024-01-01' = {
   name: loadBalancerName
   location: location
   sku: {

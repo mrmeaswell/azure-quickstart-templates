@@ -36,7 +36,7 @@ resource digitalTwins 'Microsoft.DigitalTwins/digitalTwinsInstances@2022-10-31' 
 }
 
 // Gets event hub in Event Hubs namespace
-resource eventhub 'Microsoft.EventHub/namespaces/eventhubs@2021-11-01' existing = {
+resource eventhub 'Microsoft.EventHub/namespaces/eventhubs@2024-01-01' existing = {
   name: '${eventHubsNamespaceName}/${eventHubName}'
 }
 

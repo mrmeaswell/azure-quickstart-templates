@@ -28,7 +28,7 @@ param vnetCidr string = '10.179.0.0/16'
 @description('The name of the virtual network to create.')
 param vnetName string = 'databricks-vnet'
 
-resource natGatewayPublicIp 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
+resource natGatewayPublicIp 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIpName
   location: location
   sku: {
@@ -41,7 +41,7 @@ resource natGatewayPublicIp 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
   }
 }
 
-resource natGateway 'Microsoft.Network/natGateways@2023-09-01' = {
+resource natGateway 'Microsoft.Network/natGateways@2024-01-01' = {
   name: natGatewayName
   location: location
   sku: {

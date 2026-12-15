@@ -28,9 +28,9 @@ param vmName string
 
 @description('The Windows version for the VM. This will pick a fully patched image of this given Windows version.')
 @allowed([
-  '2012-R2-Datacenter'
-  '2016-Datacenter'
-  '2019-Datacenter'
+  '2022-Datacenter'
+  '2022-Datacenter'
+  '2022-Datacenter'
   '2019-Datacenter-Core'
   '2019-Datacenter-Core-smalldisk'
   '2019-Datacenter-smalldisk'
@@ -56,7 +56,7 @@ param OSVersion string = '2022-datacenter-azure-edition-smalldisk'
 param osDiskStorageAccountType string = 'Standard_LRS'
 
 @description('Size of the virtual machine.')
-param vmSize string = 'Standard_D2s_v3'
+param vmSize string = 'Standard_D2s_v5'
 
 @description('Availability zone number.')
 @allowed([
@@ -77,12 +77,12 @@ param adminPassword string
 @description('Enable accelerated networking.')
 param enableAcceleratedNetworking bool = true
 
-resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2021-05-01' = {
+resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: networkSecurityGroupName
   location: location
 }
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2021-05-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   properties: {
@@ -102,7 +102,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2021-05-01' = {
   }
 }
 
-resource publicIpAddress 'Microsoft.Network/publicIpAddresses@2021-05-01' = {
+resource publicIpAddress 'Microsoft.Network/publicIpAddresses@2024-01-01' = {
   name: publicIpName
   location: location
   sku: {
@@ -116,7 +116,7 @@ resource publicIpAddress 'Microsoft.Network/publicIpAddresses@2021-05-01' = {
   }
 }
 
-resource networkInterface 'Microsoft.Network/networkInterfaces@2021-05-01' = {
+resource networkInterface 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: '${vmName}-nic'
   location: location
   properties: {
@@ -141,7 +141,7 @@ resource networkInterface 'Microsoft.Network/networkInterfaces@2021-05-01' = {
   }
 }
 
-resource virtualMachine 'Microsoft.Compute/virtualMachines@2021-07-01' = {
+resource virtualMachine 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: vmName
   location: location
   zones: [
@@ -195,7 +195,7 @@ resource virtualMachine 'Microsoft.Compute/virtualMachines@2021-07-01' = {
   }
 }
 
-resource guestConfigExtension 'Microsoft.Compute/virtualMachines/extensions@2021-07-01' = {
+resource guestConfigExtension 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = {
   parent: virtualMachine
   name: 'AzurePolicyforWindows'
   location: location

@@ -427,7 +427,7 @@ resource name_roleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01
   ]
 }
 
-resource const_checkingBuilderStateDeployment 'Microsoft.Resources/deploymentScripts@2020-10-01' = {
+resource const_checkingBuilderStateDeployment 'Microsoft.Resources/deploymentScripts@2023-08-01' = {
   name: const_checkingBuilderStateDeploymentName
   location: location
   kind: 'AzurePowerShell'
@@ -483,7 +483,7 @@ resource asaInstanceName_default_default_default 'Microsoft.AppPlatform/Spring/b
   ]
 }
 
-resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
+resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {
   name: logAnalyticsName
   location: location
   tags: tags
@@ -1842,7 +1842,7 @@ resource asaInstanceName_default_default 'Microsoft.AppPlatform/Spring/buildServ
   }
 }
 
-resource name_deploymentScript 'Microsoft.Resources/deploymentScripts@2020-10-01' = {
+resource name_deploymentScript 'Microsoft.Resources/deploymentScripts@2023-08-01' = {
   name: name_deploymentScriptName
   location: location
   kind: 'AzureCLI'

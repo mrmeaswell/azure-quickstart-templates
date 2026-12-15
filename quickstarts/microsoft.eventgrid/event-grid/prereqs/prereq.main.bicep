@@ -19,7 +19,7 @@ var contributorRoleDefinitionId = subscriptionResourceId('Microsoft.Authorizatio
 var managedIdentityName = 'EventGridFunctionEnabler'
 var deploymentScriptName = 'GetFunctionAppEventGridKey'
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2021-09-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageAccountName
   location: location
   sku: {
@@ -56,7 +56,7 @@ resource appInsights 'Microsoft.Insights/components@2020-02-02' = {
   }
 }
 
-resource functionPlan 'Microsoft.Web/serverFarms@2020-06-01' = {
+resource functionPlan 'Microsoft.Web/serverFarms@2023-12-01' = {
   name: appServicePlanName
   location: location
   kind: functionPlanKind
@@ -66,7 +66,7 @@ resource functionPlan 'Microsoft.Web/serverFarms@2020-06-01' = {
   properties: {}
 }
 
-resource functionApp 'Microsoft.Web/sites@2020-06-01' = {
+resource functionApp 'Microsoft.Web/sites@2023-12-01' = {
   name: appName
   location: location
   kind: 'functionapp'
@@ -108,7 +108,7 @@ resource functionApp 'Microsoft.Web/sites@2020-06-01' = {
   }
 }
 
-resource function 'Microsoft.Web/sites/functions@2020-06-01' = {
+resource function 'Microsoft.Web/sites/functions@2023-12-01' = {
   name: '${functionApp.name}/${functionName}'
   properties: {
     config: {
@@ -136,12 +136,12 @@ resource function 'Microsoft.Web/sites/functions@2020-06-01' = {
   }
 }
 
-resource managedIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2018-11-30' = {
+resource managedIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
   name: managedIdentityName
   location: location
 }
 
-resource roleAssignment 'Microsoft.Authorization/roleAssignments@2020-04-01-preview' = {
+resource roleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   scope: functionApp
   name: guid(resourceGroup().id, managedIdentity.id, contributorRoleDefinitionId)
   properties: {
@@ -151,7 +151,7 @@ resource roleAssignment 'Microsoft.Authorization/roleAssignments@2020-04-01-prev
   }
 }
 
-resource deploymentScript 'Microsoft.Resources/deploymentScripts@2020-10-01' = {
+resource deploymentScript 'Microsoft.Resources/deploymentScripts@2023-08-01' = {
   name: deploymentScriptName
   location: location
   kind: 'AzurePowerShell'

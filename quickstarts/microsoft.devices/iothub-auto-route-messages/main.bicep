@@ -20,7 +20,7 @@ var storageAccountName = '${toLower(projectName)}${uniqueString(resourceGroup().
 var storageEndpoint = '${projectName}StorageEndpont'
 var storageContainerName = '${toLower(projectName)}results'
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageAccountName
   location: location
   sku: {
@@ -34,7 +34,7 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
   }
 }
 
-resource container 'Microsoft.Storage/storageAccounts/blobServices/containers@2023-01-01' = {
+resource container 'Microsoft.Storage/storageAccounts/blobServices/containers@2023-05-01' = {
   name: '${storageAccountName}/default/${storageContainerName}'
   properties: {
     publicAccess: 'None'

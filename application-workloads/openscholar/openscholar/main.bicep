@@ -37,10 +37,10 @@ param authenticationType string = 'sshPublicKey'
 param adminPasswordOrKey string
 
 @description('Default VM Size.')
-param vmSize string = 'Standard_D2_v3'
+param vmSize string = 'Standard_D2s_v5'
 
 var imagePublisher = 'Canonical'
-var imageOffer = 'UbuntuServer'
+var imageOffer = '0001-com-ubuntu-server-jammy'
 var nicName = 'scholarVMNic'
 var addressPrefix = '10.0.0.0/16'
 var subnetName = 'Subnet'
@@ -50,7 +50,7 @@ var vmName = 'openscholarVM'
 var virtualNetworkName = 'scholarVNET'
 var subnetRef = resourceId('Microsoft.Network/virtualNetworks/subnets', virtualNetworkName, subnetName)
 var installScriptName = 'openDrupal.sh'
-var ubuntuOSVersion = '16.04-LTS'
+var ubuntuOSVersion = '22_04-lts-gen2'
 var linuxConfiguration = {
   disablePasswordAuthentication: true
   ssh: {
@@ -64,7 +64,7 @@ var linuxConfiguration = {
 }
 var networkSecurityGroupName = 'default-NSG'
 
-resource dnsNameForPublicIP 'Microsoft.Network/publicIPAddresses@2022-07-01' = {
+resource dnsNameForPublicIP 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: dnsNameForPublicIPName
   location: location
   tags: {
@@ -78,7 +78,7 @@ resource dnsNameForPublicIP 'Microsoft.Network/publicIPAddresses@2022-07-01' = {
   }
 }
 
-resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2022-07-01' = {
+resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: networkSecurityGroupName
   location: location
   properties: {
@@ -113,7 +113,7 @@ resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2022-07-0
   }
 }
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2022-07-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   tags: {
@@ -139,7 +139,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2022-07-01' = {
   }
 }
 
-resource nic 'Microsoft.Network/networkInterfaces@2022-07-01' = {
+resource nic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: nicName
   location: location
   tags: {
@@ -166,7 +166,7 @@ resource nic 'Microsoft.Network/networkInterfaces@2022-07-01' = {
   ]
 }
 
-resource vm 'Microsoft.Compute/virtualMachines@2022-08-01' = {
+resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: vmName
   location: location
   tags: {
@@ -205,7 +205,7 @@ resource vm 'Microsoft.Compute/virtualMachines@2022-08-01' = {
   }
 }
 
-resource installopenScholar 'Microsoft.Compute/virtualMachines/extensions@2022-08-01' = {
+resource installopenScholar 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = {
   parent: vm
   name: 'installopenScholar'
   location: location

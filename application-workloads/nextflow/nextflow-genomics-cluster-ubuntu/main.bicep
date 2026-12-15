@@ -8,8 +8,8 @@ param dnsNameForJumpBox string = 'jumpbox-${uniqueString(resourceGroup().id)}'
 @metadata({ link: 'https://docs.microsoft.com/en-us/nodejs/api/azure-arm-compute/imagereference?view=azure-node-2.2.0' })
 param vmImageReference object = {
   publisher: 'Canonical'
-  offer: 'UbuntuServer'
-  sku: '18.04-LTS'
+  offer: '0001-com-ubuntu-server-jammy'
+  sku: '22_04-lts-gen2'
   version: 'latest'
 }
 
@@ -125,7 +125,7 @@ var linuxConfiguration = {
 }
 var networkSecurityGroupName = 'default-NSG'
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2022-09-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageAccountName
   location: location
   kind: 'Storage'
@@ -134,7 +134,7 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2022-09-01' = {
   }
 }
 
-resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2022-09-01' = {
+resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIPAddressName
   location: location
   properties: {
@@ -145,7 +145,7 @@ resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2022-09-01' = {
   }
 }
 
-resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2022-09-01' = {
+resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: networkSecurityGroupName
   location: location
   properties: {
@@ -167,7 +167,7 @@ resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2022-09-0
   }
 }
 
-resource vnet 'Microsoft.Network/virtualNetworks@2022-09-01' = {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vnetName
   location: location
   properties: {
@@ -190,7 +190,7 @@ resource vnet 'Microsoft.Network/virtualNetworks@2022-09-01' = {
   }
 }
 
-resource jumpboxNIC 'Microsoft.Network/networkInterfaces@2022-09-01' = {
+resource jumpboxNIC 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: jumpboxNICName
   location: location
   properties: {
@@ -215,7 +215,7 @@ resource jumpboxNIC 'Microsoft.Network/networkInterfaces@2022-09-01' = {
   ]
 }
 
-resource jumpboxVM 'Microsoft.Compute/virtualMachines@2022-11-01' = {
+resource jumpboxVM 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: jumpboxVMName
   location: location
   properties: {
@@ -260,7 +260,7 @@ resource jumpboxVM 'Microsoft.Compute/virtualMachines@2022-11-01' = {
   ]
 }
 
-resource jumpboxVMName_nfinit 'Microsoft.Compute/virtualMachines/extensions@2022-11-01' = {
+resource jumpboxVMName_nfinit 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = {
   parent: jumpboxVM
   name: 'nfinit'
   location: location
@@ -282,7 +282,7 @@ resource jumpboxVMName_nfinit 'Microsoft.Compute/virtualMachines/extensions@2022
   }
 }
 
-resource vmss 'Microsoft.Compute/virtualMachineScaleSets@2022-11-01' = {
+resource vmss 'Microsoft.Compute/virtualMachineScaleSets@2024-03-01' = {
   name: vmssName
   location: location
   sku: {

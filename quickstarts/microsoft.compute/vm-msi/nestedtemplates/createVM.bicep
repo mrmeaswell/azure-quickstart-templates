@@ -50,7 +50,7 @@ param storageAccountName string
 param subnetRef string
 
 @description('The size of the VM to create')
-param vmSize string = 'Standard_D2s_v3'
+param vmSize string = 'Standard_D2s_v5'
 
 @description('The name of the vm')
 param vmName string
@@ -109,7 +109,7 @@ var windowsConfiguration = {
 var publicIPAddressName = 'publicIp'
 var nicName = 'nic'
 
-resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2023-05-01' = {
+resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIPAddressName
   location: location
   properties: {
@@ -117,7 +117,7 @@ resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2023-05-01' = {
   }
 }
 
-resource nic 'Microsoft.Network/networkInterfaces@2023-05-01' = {
+resource nic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: nicName
   location: location
   properties: {
@@ -141,7 +141,7 @@ resource nic 'Microsoft.Network/networkInterfaces@2023-05-01' = {
   }
 }
 
-resource vm 'Microsoft.Compute/virtualMachines@2023-07-01' = {
+resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: vmName
   location: location
   identity: {
@@ -178,7 +178,7 @@ resource vm 'Microsoft.Compute/virtualMachines@2023-07-01' = {
   }
 }
 
-resource guestAttestationWindows 'Microsoft.Compute/virtualMachines/extensions@2023-07-01' = if (isWindowsOS && ((securityType == 'TrustedLaunch') && ((securityProfileJson.uefiSettings.secureBootEnabled == true) && (securityProfileJson.uefiSettings.vTpmEnabled == true)))) {
+resource guestAttestationWindows 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = if (isWindowsOS && ((securityType == 'TrustedLaunch') && ((securityProfileJson.uefiSettings.secureBootEnabled == true) && (securityProfileJson.uefiSettings.vTpmEnabled == true)))) {
   parent: vm
   name: 'GuestAttestation-windows'
   location: location
@@ -205,7 +205,7 @@ resource guestAttestationWindows 'Microsoft.Compute/virtualMachines/extensions@2
   }
 }
 
-resource guestAttestationLinux 'Microsoft.Compute/virtualMachines/extensions@2023-07-01' = if ((!isWindowsOS) && ((securityType == 'TrustedLaunch') && ((securityProfileJson.uefiSettings.secureBootEnabled == true) && (securityProfileJson.uefiSettings.vTpmEnabled == true)))) {
+resource guestAttestationLinux 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = if ((!isWindowsOS) && ((securityType == 'TrustedLaunch') && ((securityProfileJson.uefiSettings.secureBootEnabled == true) && (securityProfileJson.uefiSettings.vTpmEnabled == true)))) {
   parent: vm
   name: 'GuestAttestation-linux'
   location: location
@@ -232,7 +232,7 @@ resource guestAttestationLinux 'Microsoft.Compute/virtualMachines/extensions@202
   }
 }
 
-resource cseWindows 'Microsoft.Compute/virtualMachines/extensions@2023-07-01' = if (isWindowsOS && provisionExtensions) {
+resource cseWindows 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = if (isWindowsOS && provisionExtensions) {
   parent: vm
   name: 'cse-windows'
   location: location
@@ -250,7 +250,7 @@ resource cseWindows 'Microsoft.Compute/virtualMachines/extensions@2023-07-01' = 
   }
 }
 
-resource cseLinux 'Microsoft.Compute/virtualMachines/extensions@2023-07-01' = if ((!isWindowsOS) && provisionExtensions) {
+resource cseLinux 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = if ((!isWindowsOS) && provisionExtensions) {
   parent: vm
   name: 'cse-linux'
   location: location

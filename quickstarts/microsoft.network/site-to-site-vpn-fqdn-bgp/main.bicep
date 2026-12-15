@@ -158,8 +158,8 @@ param vm2Name string = '${prefix}vm2'
 @allowed([
   'Standard_B1ls'
   'Standard_B1s'
-  'Standard_D2s_v3'
-  'Standard_D16s_v3'
+  'Standard_D2s_v5'
+  'Standard_D16s_v5'
 ])
 param vmSize string = 'Standard_B1s'
 
@@ -208,7 +208,7 @@ var imageReference = {
   version: 'latest'
 }
 
-resource nsg1 'Microsoft.Network/networkSecurityGroups@2023-02-01' = {
+resource nsg1 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   location: location1
   name: nsg1Name
   properties: {
@@ -245,7 +245,7 @@ resource nsg1 'Microsoft.Network/networkSecurityGroups@2023-02-01' = {
   }
 }
 
-resource nsg2 'Microsoft.Network/networkSecurityGroups@2023-02-01' = {
+resource nsg2 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: nsg2Name
   location: location2
   properties: {
@@ -282,7 +282,7 @@ resource nsg2 'Microsoft.Network/networkSecurityGroups@2023-02-01' = {
   }
 }
 
-resource vNet1 'Microsoft.Network/virtualNetworks@2023-02-01' = {
+resource vNet1 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vNet1Name
   location: location1
   properties: {
@@ -317,7 +317,7 @@ resource vNet1 'Microsoft.Network/virtualNetworks@2023-02-01' = {
   }
 }
 
-resource vNet2 'Microsoft.Network/virtualNetworks@2023-02-01' = {
+resource vNet2 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vNet2Name
   location: location2
   properties: {
@@ -352,7 +352,7 @@ resource vNet2 'Microsoft.Network/virtualNetworks@2023-02-01' = {
   }
 }
 
-resource gateway1PublicIP1 'Microsoft.Network/publicIPAddresses@2023-02-01' = {
+resource gateway1PublicIP1 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: gateway1PublicIP1Name
   location: location1
   sku: {
@@ -369,7 +369,7 @@ resource gateway1PublicIP1 'Microsoft.Network/publicIPAddresses@2023-02-01' = {
   ]
 }
 
-resource gateway1PublicIP2 'Microsoft.Network/publicIPAddresses@2023-02-01' = {
+resource gateway1PublicIP2 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: gateway1PublicIP2Name
   location: location1
   sku: {
@@ -386,7 +386,7 @@ resource gateway1PublicIP2 'Microsoft.Network/publicIPAddresses@2023-02-01' = {
   ]
 }
 
-resource gateway2PublicIP1 'Microsoft.Network/publicIPAddresses@2023-02-01' = {
+resource gateway2PublicIP1 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: gateway2PublicIP1Name
   location: location2
   sku: {
@@ -403,7 +403,7 @@ resource gateway2PublicIP1 'Microsoft.Network/publicIPAddresses@2023-02-01' = {
   ]
 }
 
-resource gateway2PublicIP2 'Microsoft.Network/publicIPAddresses@2023-02-01' = {
+resource gateway2PublicIP2 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: gateway2PublicIP2Name
   location: location2
   sku: {
@@ -420,7 +420,7 @@ resource gateway2PublicIP2 'Microsoft.Network/publicIPAddresses@2023-02-01' = {
   ]
 }
 
-resource gateway1 'Microsoft.Network/virtualNetworkGateways@2023-02-01' = {
+resource gateway1 'Microsoft.Network/virtualNetworkGateways@2024-01-01' = {
   name: gateway1Name
   location: location1
   properties: {
@@ -469,7 +469,7 @@ resource gateway1 'Microsoft.Network/virtualNetworkGateways@2023-02-01' = {
   ]
 }
 
-resource gateway2 'Microsoft.Network/virtualNetworkGateways@2023-02-01' = {
+resource gateway2 'Microsoft.Network/virtualNetworkGateways@2024-01-01' = {
   name: gateway2Name
   location: location2
   properties: {
@@ -518,7 +518,7 @@ resource gateway2 'Microsoft.Network/virtualNetworkGateways@2023-02-01' = {
   ]
 }
 
-resource localGateway11 'Microsoft.Network/localNetworkGateways@2023-02-01' = {
+resource localGateway11 'Microsoft.Network/localNetworkGateways@2024-01-01' = {
   name: localGatewayName11
   location: location2
   properties: {
@@ -531,7 +531,7 @@ resource localGateway11 'Microsoft.Network/localNetworkGateways@2023-02-01' = {
   }
 }
 
-resource localGateway12 'Microsoft.Network/localNetworkGateways@2023-02-01' = {
+resource localGateway12 'Microsoft.Network/localNetworkGateways@2024-01-01' = {
   name: localGatewayName12
   location: location2
   properties: {
@@ -544,7 +544,7 @@ resource localGateway12 'Microsoft.Network/localNetworkGateways@2023-02-01' = {
   }
 }
 
-resource localGateway21 'Microsoft.Network/localNetworkGateways@2023-02-01' = {
+resource localGateway21 'Microsoft.Network/localNetworkGateways@2024-01-01' = {
   name: localGatewayName21
   location: location1
   properties: {
@@ -557,7 +557,7 @@ resource localGateway21 'Microsoft.Network/localNetworkGateways@2023-02-01' = {
   }
 }
 
-resource localGateway22 'Microsoft.Network/localNetworkGateways@2023-02-01' = {
+resource localGateway22 'Microsoft.Network/localNetworkGateways@2024-01-01' = {
   name: localGatewayName22
   location: location1
   properties: {
@@ -570,7 +570,7 @@ resource localGateway22 'Microsoft.Network/localNetworkGateways@2023-02-01' = {
   }
 }
 
-resource connectionName11_21_resource 'Microsoft.Network/connections@2023-02-01' = {
+resource connectionName11_21_resource 'Microsoft.Network/connections@2024-01-01' = {
   name: connectionName11_21
   location: location1
   properties: {
@@ -589,7 +589,7 @@ resource connectionName11_21_resource 'Microsoft.Network/connections@2023-02-01'
   }
 }
 
-resource connectionName12_22_resource 'Microsoft.Network/connections@2023-02-01' = {
+resource connectionName12_22_resource 'Microsoft.Network/connections@2024-01-01' = {
   name: connectionName12_22
   location: location1
   properties: {
@@ -608,7 +608,7 @@ resource connectionName12_22_resource 'Microsoft.Network/connections@2023-02-01'
   }
 }
 
-resource connectionName21_11_resource 'Microsoft.Network/connections@2023-02-01' = {
+resource connectionName21_11_resource 'Microsoft.Network/connections@2024-01-01' = {
   name: connectionName21_11
   location: location2
   properties: {
@@ -627,7 +627,7 @@ resource connectionName21_11_resource 'Microsoft.Network/connections@2023-02-01'
   }
 }
 
-resource connectionName22_12_resource 'Microsoft.Network/connections@2023-02-01' = {
+resource connectionName22_12_resource 'Microsoft.Network/connections@2024-01-01' = {
   name: connectionName22_12
   location: location2
   properties: {
@@ -646,7 +646,7 @@ resource connectionName22_12_resource 'Microsoft.Network/connections@2023-02-01'
   }
 }
 
-resource vm1PublicIP 'Microsoft.Network/publicIPAddresses@2023-02-01' = {
+resource vm1PublicIP 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: vm1PublicIPName
   location: location1
   properties: {
@@ -654,7 +654,7 @@ resource vm1PublicIP 'Microsoft.Network/publicIPAddresses@2023-02-01' = {
   }
 }
 
-resource vm2PublicIP 'Microsoft.Network/publicIPAddresses@2023-02-01' = {
+resource vm2PublicIP 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: vm2PublicIPName
   location: location2
   properties: {
@@ -662,7 +662,7 @@ resource vm2PublicIP 'Microsoft.Network/publicIPAddresses@2023-02-01' = {
   }
 }
 
-resource nic1 'Microsoft.Network/networkInterfaces@2023-02-01' = {
+resource nic1 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: nic1Name
   location: location1
   properties: {
@@ -687,7 +687,7 @@ resource nic1 'Microsoft.Network/networkInterfaces@2023-02-01' = {
   ]
 }
 
-resource nic2 'Microsoft.Network/networkInterfaces@2023-02-01' = {
+resource nic2 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: nic2Name
   location: location2
   properties: {
@@ -712,7 +712,7 @@ resource nic2 'Microsoft.Network/networkInterfaces@2023-02-01' = {
   ]
 }
 
-resource vm1 'Microsoft.Compute/virtualMachines@2023-03-01' = {
+resource vm1 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: vm1Name
   location: location1
   properties: {
@@ -750,7 +750,7 @@ resource vm1 'Microsoft.Compute/virtualMachines@2023-03-01' = {
   }
 }
 
-resource vm2 'Microsoft.Compute/virtualMachines@2023-03-01' = {
+resource vm2 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: vm2Name
   location: location2
   properties: {

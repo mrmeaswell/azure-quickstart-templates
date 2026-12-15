@@ -24,7 +24,7 @@ var publicIpAddressName = '${bastionHostName}-pip'
 var bastionSubnetName = 'AzureBastionSubnet'
 var nsgName = '${bastionHostName}-nsg'
 
-resource publicIp 'Microsoft.Network/publicIPAddresses@2022-07-01' = {
+resource publicIp 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIpAddressName
   location: location
   sku: {
@@ -36,7 +36,7 @@ resource publicIp 'Microsoft.Network/publicIPAddresses@2022-07-01' = {
 }
 
 
-resource nsg 'Microsoft.Network/networkSecurityGroups@2022-07-01' = {
+resource nsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: nsgName
   location: location
   properties: {
@@ -188,7 +188,7 @@ resource nsg 'Microsoft.Network/networkSecurityGroups@2022-07-01' = {
 }
 
 // if vnetNewOrExisting == 'new', create a new vnet and subnet
-resource newVirtualNetwork 'Microsoft.Network/virtualNetworks@2022-07-01' = if (vnetNewOrExisting == 'new') {
+resource newVirtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = if (vnetNewOrExisting == 'new') {
   name: vnetName
   location: location
   properties: {
@@ -212,10 +212,10 @@ resource newVirtualNetwork 'Microsoft.Network/virtualNetworks@2022-07-01' = if (
 }
 
 // if vnetNewOrExisting == 'existing', reference an existing vnet and create a new subnet under it
-resource existingVirtualNetwork 'Microsoft.Network/virtualNetworks@2022-07-01' existing = if (vnetNewOrExisting == 'existing') {
+resource existingVirtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' existing = if (vnetNewOrExisting == 'existing') {
   name: vnetName
 }
-resource subnet 'Microsoft.Network/virtualNetworks/subnets@2022-07-01' = if (vnetNewOrExisting == 'existing') {
+resource subnet 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' = if (vnetNewOrExisting == 'existing') {
   parent: existingVirtualNetwork
   name: bastionSubnetName
   properties: {
@@ -226,7 +226,7 @@ resource subnet 'Microsoft.Network/virtualNetworks/subnets@2022-07-01' = if (vne
   }
 }
 
-resource bastionHost 'Microsoft.Network/bastionHosts@2022-07-01' = {
+resource bastionHost 'Microsoft.Network/bastionHosts@2024-01-01' = {
   name: bastionHostName
   location: location
   dependsOn: [

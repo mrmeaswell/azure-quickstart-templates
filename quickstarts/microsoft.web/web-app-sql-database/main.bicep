@@ -35,7 +35,7 @@ var websiteName = 'website${uniqueString(resourceGroup().id)}'
 var sqlserverName = 'sqlServer${uniqueString(resourceGroup().id)}'
 var databaseName = 'sampledb'
 
-resource sqlServer 'Microsoft.Sql/servers@2021-02-01-preview' = {
+resource sqlServer 'Microsoft.Sql/servers@2023-08-01' = {
   name: sqlserverName
   location: location
   tags: {
@@ -48,7 +48,7 @@ resource sqlServer 'Microsoft.Sql/servers@2021-02-01-preview' = {
   }
 }
 
-resource sqlDatabase 'Microsoft.Sql/servers/databases@2021-02-01-preview' = {
+resource sqlDatabase 'Microsoft.Sql/servers/databases@2023-08-01' = {
   parent: sqlServer
   name: databaseName
   location: location
@@ -64,7 +64,7 @@ resource sqlDatabase 'Microsoft.Sql/servers/databases@2021-02-01-preview' = {
   }
 }
 
-resource allowAllWindowsAzureIps 'Microsoft.Sql/servers/firewallRules@2021-02-01-preview' = {
+resource allowAllWindowsAzureIps 'Microsoft.Sql/servers/firewallRules@2023-08-01' = {
   parent: sqlServer
   name: 'AllowAllWindowsAzureIps'
   properties: {
@@ -73,7 +73,7 @@ resource allowAllWindowsAzureIps 'Microsoft.Sql/servers/firewallRules@2021-02-01
   }
 }
 
-resource hostingPlan 'Microsoft.Web/serverfarms@2020-12-01' = {
+resource hostingPlan 'Microsoft.Web/serverfarms@2023-12-01' = {
   name: hostingPlanName
   location: location
   tags: {
@@ -85,7 +85,7 @@ resource hostingPlan 'Microsoft.Web/serverfarms@2020-12-01' = {
   }
 }
 
-resource website 'Microsoft.Web/sites@2020-12-01' = {
+resource website 'Microsoft.Web/sites@2023-12-01' = {
   name: websiteName
   location: location
   tags: {
@@ -97,7 +97,7 @@ resource website 'Microsoft.Web/sites@2020-12-01' = {
   }
 }
 
-resource webSiteConnectionStrings 'Microsoft.Web/sites/config@2020-12-01' = {
+resource webSiteConnectionStrings 'Microsoft.Web/sites/config@2023-12-01' = {
   parent: website
   name: 'connectionstrings'
   properties: {

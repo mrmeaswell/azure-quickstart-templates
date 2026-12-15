@@ -55,7 +55,7 @@ var applicationInsightsName = functionAppName
 var storageAccountName = '${uniqueString(resourceGroup().id)}azfunctions'
 var isReserved = ((functionPlanOS == 'Linux') ? true : false)
 
-resource vnet 'Microsoft.Network/virtualNetworks@2022-05-01' = {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vnetName
   location: location
   properties: {
@@ -83,7 +83,7 @@ resource vnet 'Microsoft.Network/virtualNetworks@2022-05-01' = {
   }
 }
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2022-05-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageAccountName
   location: location
   sku: {
@@ -92,7 +92,7 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2022-05-01' = {
   kind: 'Storage'
 }
 
-resource hostingPlan 'Microsoft.Web/serverfarms@2022-03-01' = {
+resource hostingPlan 'Microsoft.Web/serverfarms@2023-12-01' = {
   name: hostingPlanName
   location: location
   sku: {
@@ -119,7 +119,7 @@ resource insight 'Microsoft.Insights/components@2020-02-02' = {
   kind: 'web'
 }
 
-resource site 'Microsoft.Web/sites@2022-03-01' = {
+resource site 'Microsoft.Web/sites@2023-12-01' = {
   name: functionAppName
   location: location
   kind: (isReserved ? 'functionapp,linux' : 'functionapp')
@@ -165,7 +165,7 @@ resource site 'Microsoft.Web/sites@2022-03-01' = {
   ]
 }
 
-resource functionAppName_virtualNetwork 'Microsoft.Web/sites/networkConfig@2022-03-01' = {
+resource functionAppName_virtualNetwork 'Microsoft.Web/sites/networkConfig@2023-12-01' = {
   parent: site
   name: 'virtualNetwork'
   properties: {

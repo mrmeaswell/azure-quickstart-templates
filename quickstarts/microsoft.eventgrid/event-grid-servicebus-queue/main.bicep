@@ -13,7 +13,7 @@ param eventGridSubscriptionName string
 @description('The location in which the Event Grid resources should be deployed.')
 param location string = resourceGroup().location
 
-resource serviceBusNamespace 'Microsoft.ServiceBus/namespaces@2017-04-01' = {
+resource serviceBusNamespace 'Microsoft.ServiceBus/namespaces@2024-01-01' = {
   name: serviceBusNamespaceName
   location: location
   sku: {
@@ -21,7 +21,7 @@ resource serviceBusNamespace 'Microsoft.ServiceBus/namespaces@2017-04-01' = {
   }
 }
 
-resource queue 'Microsoft.ServiceBus/namespaces/queues@2017-04-01' = {
+resource queue 'Microsoft.ServiceBus/namespaces/queues@2024-01-01' = {
   name: '${serviceBusNamespace.name}/${serviceBusQueueName}'
   properties: {
     lockDuration: 'PT5M'

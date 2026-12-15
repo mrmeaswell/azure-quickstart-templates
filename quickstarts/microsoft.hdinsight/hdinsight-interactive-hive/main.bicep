@@ -23,7 +23,7 @@ param location string = resourceGroup().location
 
 @description('This is the headnode Azure Virtual Machine size, and will affect the cost. If you don\'t know, just leave the default value.')
 @allowed([
-  'Standard_A4_v2'
+  'Standard_D4s_v5'
   'Standard_A8_v2'
   'Standard_E2_v3'
   'Standard_E4_v3'
@@ -37,7 +37,7 @@ param HeadNodeVirtualMachineSize string = 'Standard_E8_v3'
 
 @description('This is the worerdnode Azure Virtual Machine size, and will affect the cost. If you don\'t know, just leave the default value.')
 @allowed([
-  'Standard_A4_v2'
+  'Standard_D4s_v5'
   'Standard_A8_v2'
   'Standard_E2_v3'
   'Standard_E4_v3'
@@ -51,7 +51,7 @@ param WorkerNodeVirtualMachineSize string = 'Standard_E16_v3'
 
 @description('This is the worerdnode Azure Virtual Machine size, and will affect the cost. If you don\'t know, just leave the default value.')
 @allowed([
-  'Standard_A4_v2'
+  'Standard_D4s_v5'
   'Standard_A8_v2'
   'Standard_E2_v3'
   'Standard_E4_v3'
@@ -68,7 +68,7 @@ var defaultStorageAccount = {
   type: 'Standard_LRS'
 }
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: defaultStorageAccount.name
   location: location
   sku: {

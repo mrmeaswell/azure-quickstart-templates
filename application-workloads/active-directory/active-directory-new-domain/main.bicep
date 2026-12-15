@@ -12,7 +12,7 @@ param domainName string
 param dnsPrefix string
 
 @description('Size of the VM for the controller')
-param vmSize string = 'Standard_D2s_v3'
+param vmSize string = 'Standard_D2s_v5'
 
 @description('The location of resources, such as templates and DSC modules, that the template depends on')
 param _artifactsLocation string = deployment().properties.templateLink.uri
@@ -64,7 +64,7 @@ param availabilitySetName string = 'adAvailabiltySet'
 @description('Load balancer name.')
 param loadBalancerName string = 'adLoadBalancer'
 
-resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2022-07-01' = {
+resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIPAddressName
   location: location
   properties: {
@@ -75,7 +75,7 @@ resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2022-07-01' = {
   }
 }
 
-resource availabilitySet 'Microsoft.Compute/availabilitySets@2022-08-01' = {
+resource availabilitySet 'Microsoft.Compute/availabilitySets@2024-03-01' = {
   location: location
   name: availabilitySetName
   properties: {
@@ -99,7 +99,7 @@ module VNet 'nestedtemplates/vnet.bicep' = {
   }
 }
 
-resource loadBalancer 'Microsoft.Network/loadBalancers@2022-07-01' = {
+resource loadBalancer 'Microsoft.Network/loadBalancers@2024-01-01' = {
   name: loadBalancerName
   location: location
   properties: {
@@ -135,7 +135,7 @@ resource loadBalancer 'Microsoft.Network/loadBalancers@2022-07-01' = {
   }
 }
 
-resource networkInterface 'Microsoft.Network/networkInterfaces@2022-07-01' = {
+resource networkInterface 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: networkInterfaceName
   location: location
   properties: {
@@ -168,7 +168,7 @@ resource networkInterface 'Microsoft.Network/networkInterfaces@2022-07-01' = {
   ]
 }
 
-resource virtualMachine 'Microsoft.Compute/virtualMachines@2022-08-01' = {
+resource virtualMachine 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: virtualMachineName
   location: location
   properties: {
@@ -187,7 +187,7 @@ resource virtualMachine 'Microsoft.Compute/virtualMachines@2022-08-01' = {
       imageReference: {
         publisher: 'MicrosoftWindowsServer'
         offer: 'WindowsServer'
-        sku: '2019-Datacenter'
+        sku: '2022-Datacenter'
         version: 'latest'
       }
       osDisk: {
@@ -224,7 +224,7 @@ resource virtualMachine 'Microsoft.Compute/virtualMachines@2022-08-01' = {
   ]
 }
 
-resource createADForest 'Microsoft.Compute/virtualMachines/extensions@2022-08-01' = {
+resource createADForest 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = {
   parent: virtualMachine
   name: 'CreateADForest'
   location: location

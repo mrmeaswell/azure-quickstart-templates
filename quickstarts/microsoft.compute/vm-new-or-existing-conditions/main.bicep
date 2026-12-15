@@ -19,7 +19,7 @@ param authenticationType string = 'sshPublicKey'
 param adminPasswordOrKey string
 
 @description('Size for the Virtual Machine.')
-param vmSize string = 'Standard_D2s_v3'
+param vmSize string = 'Standard_D2s_v5'
 
 @description('Determines whether or not a new storage account should be provisioned.')
 param storageNewOrExisting string = 'new'
@@ -111,7 +111,7 @@ var publicIpAddressId = {
 }
 var networkSecurityGroupName = 'default-NSG'
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = if (storageNewOrExisting == 'new') {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = if (storageNewOrExisting == 'new') {
   name: storageAccountName
   location: location
   kind: 'Storage'
@@ -120,7 +120,7 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = if (sto
   }
 }
 
-resource publicIp 'Microsoft.Network/publicIPAddresses@2023-05-01' = if (publicIpNewOrExisting == 'new') {
+resource publicIp 'Microsoft.Network/publicIPAddresses@2024-01-01' = if (publicIpNewOrExisting == 'new') {
   name: publicIpName
   location: location
   properties: {
@@ -131,7 +131,7 @@ resource publicIp 'Microsoft.Network/publicIPAddresses@2023-05-01' = if (publicI
   }
 }
 
-resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2023-05-01' = if (virtualNetworkNewOrExisting == 'new') {
+resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2024-01-01' = if (virtualNetworkNewOrExisting == 'new') {
   name: networkSecurityGroupName
   location: location
   properties: {
@@ -153,7 +153,7 @@ resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2023-05-0
   }
 }
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2023-05-01' = if (virtualNetworkNewOrExisting == 'new') {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = if (virtualNetworkNewOrExisting == 'new') {
   name: virtualNetworkName
   location: location
   properties: {
@@ -174,7 +174,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2023-05-01' = if (vir
   }
 }
 
-resource nic 'Microsoft.Network/networkInterfaces@2023-05-01' = {
+resource nic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: nicName
   location: location
   properties: {
@@ -197,7 +197,7 @@ resource nic 'Microsoft.Network/networkInterfaces@2023-05-01' = {
   ]
 }
 
-resource vm 'Microsoft.Compute/virtualMachines@2023-07-01' = {
+resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: vmName
   location: location
   properties: {
@@ -243,7 +243,7 @@ resource vm 'Microsoft.Compute/virtualMachines@2023-07-01' = {
   ]
 }
 
-resource vmName_GuestAttestation 'Microsoft.Compute/virtualMachines/extensions@2023-07-01' = if ((securityType == 'TrustedLaunch') && ((securityProfileJson.uefiSettings.secureBootEnabled == true) && (securityProfileJson.uefiSettings.vTpmEnabled == true))) {
+resource vmName_GuestAttestation 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = if ((securityType == 'TrustedLaunch') && ((securityProfileJson.uefiSettings.secureBootEnabled == true) && (securityProfileJson.uefiSettings.vTpmEnabled == true))) {
   parent: vm
   name: 'GuestAttestation'
   location: location

@@ -11,7 +11,7 @@ param allowedLocations array = [
 ]
 
 var policyDefinitionName = 'LocationRestriction'
-resource policyDef 'Microsoft.Authorization/policyDefinitions@2020-09-01' = {
+resource policyDef 'Microsoft.Authorization/policyDefinitions@2023-04-01' = {
   name: policyDefinitionName  
   properties: {
     policyType: 'Custom'

@@ -68,7 +68,7 @@ resource apimCache 'Microsoft.ApiManagement/service/caches@2021-12-01-preview' =
   }
 }
 
-resource redisCache 'Microsoft.Cache/redis@2022-06-01' = {
+resource redisCache 'Microsoft.Cache/redis@2024-03-01' = {
   name: redisCacheName
   location: location
   properties: {

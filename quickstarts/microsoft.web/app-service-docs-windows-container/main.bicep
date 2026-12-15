@@ -8,7 +8,7 @@ param appServicePlanName string = 'webApp-${uniqueString(resourceGroup().id)}'
 param skuTier string = 'P1v3'
 param location string = resourceGroup().location
 
-resource appServiceWebApp 'Microsoft.Web/sites@2023-01-01' = {
+resource appServiceWebApp 'Microsoft.Web/sites@2023-12-01' = {
   name: appServiceWebAppName
   location: location
   tags: {
@@ -29,7 +29,7 @@ resource appServiceWebApp 'Microsoft.Web/sites@2023-01-01' = {
   }
 }
 
-resource appServicePlan 'Microsoft.Web/serverfarms@2023-01-01' = {
+resource appServicePlan 'Microsoft.Web/serverfarms@2023-12-01' = {
   name: appServicePlanName
   location: location
   sku: {

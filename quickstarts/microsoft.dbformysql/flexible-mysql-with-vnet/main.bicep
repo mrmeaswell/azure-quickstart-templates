@@ -93,13 +93,13 @@ resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   }
 }
 
-resource dnszone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource dnszone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: dnsZoneFqdn
   location: 'global'
   properties: {}
 }
 
-resource vnetLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource vnetLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   name: vnet.name
   parent: dnszone
   location: 'global'

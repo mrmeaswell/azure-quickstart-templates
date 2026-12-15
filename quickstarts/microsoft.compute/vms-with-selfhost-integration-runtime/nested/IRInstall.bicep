@@ -3,7 +3,7 @@ param virtualMachineName string
 param existingVnetLocation string
 param scriptUrl string
 
-resource installGW 'Microsoft.Compute/virtualMachines/extensions@2022-08-01' = {
+resource installGW 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = {
   name: '${virtualMachineName}/${virtualMachineName}installGW'
   location: existingVnetLocation
   tags: {

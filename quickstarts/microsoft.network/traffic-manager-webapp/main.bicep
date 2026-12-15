@@ -11,7 +11,7 @@ param location string = resourceGroup().location
 @description('Name of the trafficManager being created')
 param trafficManagerName string
 
-resource appServicePlan 'Microsoft.Web/serverFarms@2020-12-01' = {
+resource appServicePlan 'Microsoft.Web/serverFarms@2023-12-01' = {
   name: appServicePlanName
   location: location
   sku: {
@@ -20,7 +20,7 @@ resource appServicePlan 'Microsoft.Web/serverFarms@2020-12-01' = {
   }
 }
 
-resource webSite 'Microsoft.Web/sites@2020-12-01' = {
+resource webSite 'Microsoft.Web/sites@2023-12-01' = {
   name: uniqueDnsNameForWebApp
   location: location
   properties: {

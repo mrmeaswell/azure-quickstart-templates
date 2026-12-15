@@ -45,7 +45,7 @@ param diagnosticStorageAccountResourceGroup string = ''
 var lockName = '${logAnalyticsWorkspace.name}-lck'
 var diagnosticsName = '${logAnalyticsWorkspace.name}-dgs'
 
-resource logAnalyticsWorkspace 'Microsoft.OperationalInsights/workspaces@2021-06-01' = {
+resource logAnalyticsWorkspace 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {
   name: name
   location: location
   properties: {
@@ -70,7 +70,7 @@ resource logAnalyticsSolutions 'Microsoft.OperationsManagement/solutions@2015-11
   }
 }]
 
-resource logAnalyticsAutomation 'Microsoft.OperationalInsights/workspaces/linkedServices@2020-08-01' = if (!empty(automationAccountName)) {
+resource logAnalyticsAutomation 'Microsoft.OperationalInsights/workspaces/linkedServices@2023-09-01' = if (!empty(automationAccountName)) {
   parent: logAnalyticsWorkspace
   name: 'Automation'
   properties: {
@@ -78,7 +78,7 @@ resource logAnalyticsAutomation 'Microsoft.OperationalInsights/workspaces/linked
   }
 }
 
-resource logAnalyticsDataSource 'Microsoft.OperationalInsights/workspaces/dataSources@2020-08-01' = [for dataSource in dataSources: {
+resource logAnalyticsDataSource 'Microsoft.OperationalInsights/workspaces/dataSources@2023-09-01' = [for dataSource in dataSources: {
   parent: logAnalyticsWorkspace
   name: dataSource.name
   kind: dataSource.kind

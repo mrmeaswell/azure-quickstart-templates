@@ -125,7 +125,7 @@ var servicePlanPricingTiers = {
   }
 }
 
-resource servicePlan 'Microsoft.Web/serverfarms@2023-01-01' = {
+resource servicePlan 'Microsoft.Web/serverfarms@2023-12-01' = {
   name: servicePlanName
   location: location
   properties: {
@@ -139,7 +139,7 @@ resource servicePlan 'Microsoft.Web/serverfarms@2023-01-01' = {
   kind: 'linux'
 }
 
-resource site 'Microsoft.Web/sites@2023-01-01' = {
+resource site 'Microsoft.Web/sites@2023-12-01' = {
   name: siteName
   location: location
   properties: {
@@ -150,7 +150,7 @@ resource site 'Microsoft.Web/sites@2023-01-01' = {
   }
 }
 
-resource siteAppSettings 'Microsoft.Web/sites/config@2023-01-01' = {
+resource siteAppSettings 'Microsoft.Web/sites/config@2023-12-01' = {
   parent: site
   name: 'appsettings'
   properties: {
@@ -161,7 +161,7 @@ resource siteAppSettings 'Microsoft.Web/sites/config@2023-01-01' = {
   }
 }
 
-resource sqlServer 'Microsoft.Sql/servers@2021-11-01' = {
+resource sqlServer 'Microsoft.Sql/servers@2023-08-01' = {
   location: location
   name: sqlServerName
   properties: {
@@ -171,7 +171,7 @@ resource sqlServer 'Microsoft.Sql/servers@2021-11-01' = {
   }
 }
 
-resource sqlServerFirewall 'Microsoft.Sql/servers/firewallrules@2021-11-01' = {
+resource sqlServerFirewall 'Microsoft.Sql/servers/firewallrules@2023-08-01' = {
   parent: sqlServer
   name: '${sqlServerName}firewall'
   properties: {
@@ -180,7 +180,7 @@ resource sqlServerFirewall 'Microsoft.Sql/servers/firewallrules@2021-11-01' = {
   }
 }
 
-resource sqlDatabase 'Microsoft.Sql/servers/databases@2021-11-01' = {
+resource sqlDatabase 'Microsoft.Sql/servers/databases@2023-08-01' = {
   parent: sqlServer
   name: databaseName
   location: location

@@ -4,7 +4,7 @@ param keyVaultName string
 @description('The object ID of the AzureDatabricks enterprise application.')
 param ObjectID string
 
-resource keyVaultName_add 'Microsoft.KeyVault/vaults/accessPolicies@2022-11-01' = {
+resource keyVaultName_add 'Microsoft.KeyVault/vaults/accessPolicies@2023-07-01' = {
   name: '${keyVaultName}/add'
   properties: {
     accessPolicies: [

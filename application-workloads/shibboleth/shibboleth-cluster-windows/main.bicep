@@ -13,9 +13,9 @@ param uniqueNamePrefix string = take('shc${uniqueString(resourceGroup().id)}', 8
 @allowed([
   '2008-R2-SP1'
   '2012-Datacenter'
-  '2012-R2-Datacenter'
-  '2016-Datacenter'
-  '2019-Datacenter'
+  '2022-Datacenter'
+  '2022-Datacenter'
+  '2022-Datacenter'
   '2022-Datacenter'
 ])
 param windowsOSVersion string = '2022-Datacenter'
@@ -78,7 +78,7 @@ var installCommand = 'powershell.exe -File ${installScriptName} ${uniqueNamePref
 var installBackendScriptName = 'install_backend.ps1'
 var installBackendCommand = 'powershell.exe -File ${installBackendScriptName} "${mySqlPasswordForRootUser}" ${mySqlIdpUser} "${mySqlPasswordForIdpUser}"'
 
-resource availabilitySet 'Microsoft.Compute/availabilitySets@2022-08-01' = {
+resource availabilitySet 'Microsoft.Compute/availabilitySets@2024-03-01' = {
   name: availabilitySetName
   location: location
   sku: {
@@ -90,7 +90,7 @@ resource availabilitySet 'Microsoft.Compute/availabilitySets@2022-08-01' = {
   }
 }
 
-resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2022-05-01' = {
+resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIPAddressName
   location: location
   properties: {
@@ -101,7 +101,7 @@ resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2022-05-01' = {
   }
 }
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2022-05-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   properties: {
@@ -130,7 +130,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2022-05-01' = {
   }
 }
 
-resource nic 'Microsoft.Network/networkInterfaces@2022-05-01' = [for i in range(0, vmCountFrontend): {
+resource nic 'Microsoft.Network/networkInterfaces@2024-01-01' = [for i in range(0, vmCountFrontend): {
   name: '${nicName}${i}'
   location: location
   properties: {
@@ -158,7 +158,7 @@ resource nic 'Microsoft.Network/networkInterfaces@2022-05-01' = [for i in range(
   }
 }]
 
-resource lb 'Microsoft.Network/loadBalancers@2022-05-01' = {
+resource lb 'Microsoft.Network/loadBalancers@2024-01-01' = {
   name: lbName
   location: location
   properties: {
@@ -275,7 +275,7 @@ resource lb 'Microsoft.Network/loadBalancers@2022-05-01' = {
   }
 }
 
-resource vm 'Microsoft.Compute/virtualMachines@2022-08-01' = [for i in range(0, vmCountFrontend): {
+resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = [for i in range(0, vmCountFrontend): {
   name: '${vmName}${i}'
   location: location
   properties: {
@@ -316,7 +316,7 @@ resource vm 'Microsoft.Compute/virtualMachines@2022-08-01' = [for i in range(0, 
   ]
 }]
 
-resource availabilitySetDb 'Microsoft.Compute/availabilitySets@2022-08-01' = {
+resource availabilitySetDb 'Microsoft.Compute/availabilitySets@2024-03-01' = {
   name: '${availabilitySetName}db'
   location: location
   sku: {
@@ -328,7 +328,7 @@ resource availabilitySetDb 'Microsoft.Compute/availabilitySets@2022-08-01' = {
   }
 }
 
-resource publicDBIPAddress 'Microsoft.Network/publicIPAddresses@2022-05-01' = {
+resource publicDBIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicDBIPAddressName
   location: location
   properties: {
@@ -339,7 +339,7 @@ resource publicDBIPAddress 'Microsoft.Network/publicIPAddresses@2022-05-01' = {
   }
 }
 
-resource nicDb 'Microsoft.Network/networkInterfaces@2022-05-01' = {
+resource nicDb 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: '${nicName}db'
   location: location
   properties: {
@@ -363,7 +363,7 @@ resource nicDb 'Microsoft.Network/networkInterfaces@2022-05-01' = {
   }
 }
 
-resource virtualNetworkSg 'Microsoft.Network/networkSecurityGroups@2022-05-01' = {
+resource virtualNetworkSg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: '${virtualNetworkName}-sg'
   location: location
   properties: {
@@ -428,7 +428,7 @@ resource virtualNetworkSg 'Microsoft.Network/networkSecurityGroups@2022-05-01' =
   }
 }
 
-resource vmDb 'Microsoft.Compute/virtualMachines@2022-08-01' = {
+resource vmDb 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: '${vmName}db'
   location: location
   properties: {
@@ -466,7 +466,7 @@ resource vmDb 'Microsoft.Compute/virtualMachines@2022-08-01' = {
   }
 }
 
-resource vmDbCustomScriptExtension 'Microsoft.Compute/virtualMachines/extensions@2022-08-01' = {
+resource vmDbCustomScriptExtension 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = {
   parent: vmDb
   name: 'CustomScriptExtension'
   location: location
@@ -486,7 +486,7 @@ resource vmDbCustomScriptExtension 'Microsoft.Compute/virtualMachines/extensions
   }
 }
 
-resource vmCustomScriptExtension 'Microsoft.Compute/virtualMachines/extensions@2022-08-01' = [for i in range(0, vmCountFrontend): {
+resource vmCustomScriptExtension 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = [for i in range(0, vmCountFrontend): {
   parent: vm[i]
   name: 'customScriptExtension'
   location: location

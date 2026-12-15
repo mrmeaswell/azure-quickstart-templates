@@ -51,61 +51,61 @@ param tags object
 var virtualNetworkName = getVirtualNetworkNameFromSubnetId(subnetId)
 
 // Existing virtual network
-resource vnet 'Microsoft.Network/virtualNetworks@2023-04-01' existing = {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' existing = {
   name: virtualNetworkName
 }
 
 // Private DNS Zones
-resource acrPrivateDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource acrPrivateDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: 'privatelink.${toLower(environment().name) == 'azureusgovernment' ? 'azurecr.us' : 'azurecr.io'}'
   location: 'global'
   tags: tags
 }
 
-resource blobPrivateDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource blobPrivateDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: 'privatelink.blob.${environment().suffixes.storage}'
   location: 'global'
   tags: tags
 }
 
-resource filePrivateDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource filePrivateDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: 'privatelink.file.${environment().suffixes.storage}'
   location: 'global'
   tags: tags
 }
 
-resource keyVaultPrivateDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource keyVaultPrivateDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: 'privatelink.${toLower(environment().name) == 'azureusgovernment' ? 'vaultcore.usgovcloudapi.net' : 'vaultcore.azure.net'}'
   location: 'global'
   tags: tags
 }
 
-resource mlApiPrivateDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource mlApiPrivateDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: 'privatelink.api.${toLower(environment().name) == 'azureusgovernment' ? 'ml.azure.us' : 'azureml.ms'}'
   location: 'global'
   tags: tags
 }
 
-resource mlNotebooksPrivateDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource mlNotebooksPrivateDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: 'privatelink.notebooks.${toLower(environment().name) == 'azureusgovernment' ? 'usgovcloudapi.net' : 'azureml.net'}'
   location: 'global'
   tags: tags
 }
 
-resource cognitiveServicesPrivateDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource cognitiveServicesPrivateDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: 'privatelink.cognitiveservices.${toLower(environment().name) == 'azureusgovernment' ? 'azure.us' : 'azure.com'}'
   location: 'global'
   tags: tags
 }
 
-resource openAiPrivateDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource openAiPrivateDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: 'privatelink.openai.${toLower(environment().name) == 'azureusgovernment' ? 'azure.us' : 'azure.com'}'
   location: 'global'
   tags: tags
 }
 
 // Virtual Network Links
-resource acrPrivateDnsZoneVirtualNetworkLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource acrPrivateDnsZoneVirtualNetworkLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: acrPrivateDnsZone
   name: 'link_to_${toLower(virtualNetworkName)}'
   location: 'global'
@@ -117,7 +117,7 @@ resource acrPrivateDnsZoneVirtualNetworkLink 'Microsoft.Network/privateDnsZones/
   }
 }
 
-resource blobPrivateDnsZoneVirtualNetworkLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource blobPrivateDnsZoneVirtualNetworkLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: blobPrivateDnsZone
   name: 'link_to_${toLower(virtualNetworkName)}'
   location: 'global'
@@ -129,7 +129,7 @@ resource blobPrivateDnsZoneVirtualNetworkLink 'Microsoft.Network/privateDnsZones
   }
 }
 
-resource filePrivateDnsZoneVirtualNetworkLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource filePrivateDnsZoneVirtualNetworkLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: filePrivateDnsZone
   name: 'link_to_${toLower(virtualNetworkName)}'
   location: 'global'
@@ -141,7 +141,7 @@ resource filePrivateDnsZoneVirtualNetworkLink 'Microsoft.Network/privateDnsZones
   }
 }
 
-resource keyVaultPrivateDnsZoneVirtualNetworkLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource keyVaultPrivateDnsZoneVirtualNetworkLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: keyVaultPrivateDnsZone
   name: 'link_to_${toLower(virtualNetworkName)}'
   location: 'global'
@@ -153,7 +153,7 @@ resource keyVaultPrivateDnsZoneVirtualNetworkLink 'Microsoft.Network/privateDnsZ
   }
 }
 
-resource mlApiPrivateDnsZoneVirtualNetworkLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource mlApiPrivateDnsZoneVirtualNetworkLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: mlApiPrivateDnsZone
   name: 'link_to_${toLower(virtualNetworkName)}'
   location: 'global'
@@ -165,7 +165,7 @@ resource mlApiPrivateDnsZoneVirtualNetworkLink 'Microsoft.Network/privateDnsZone
   }
 }
 
-resource mlNotebooksPrivateDnsZoneVirtualNetworkLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource mlNotebooksPrivateDnsZoneVirtualNetworkLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: mlNotebooksPrivateDnsZone
   name: 'link_to_${toLower(virtualNetworkName)}'
   location: 'global'
@@ -177,7 +177,7 @@ resource mlNotebooksPrivateDnsZoneVirtualNetworkLink 'Microsoft.Network/privateD
   }
 }
 
-resource cognitiveServicesPrivateDnsZoneVirtualNetworkLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource cognitiveServicesPrivateDnsZoneVirtualNetworkLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: cognitiveServicesPrivateDnsZone
   name: 'link_to_${toLower(virtualNetworkName)}'
   location: 'global'
@@ -189,7 +189,7 @@ resource cognitiveServicesPrivateDnsZoneVirtualNetworkLink 'Microsoft.Network/pr
   }
 }
 
-resource openAiPrivateDnsZoneVirtualNetworkLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource openAiPrivateDnsZoneVirtualNetworkLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: openAiPrivateDnsZone
   name: 'link_to_${toLower(virtualNetworkName)}'
   location: 'global'
@@ -202,7 +202,7 @@ resource openAiPrivateDnsZoneVirtualNetworkLink 'Microsoft.Network/privateDnsZon
 }
 
 // Private Endpoints
-resource blobStorageAccountPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-04-01' = {
+resource blobStorageAccountPrivateEndpoint 'Microsoft.Network/privateEndpoints@2024-01-01' = {
   name: blobStorageAccountPrivateEndpointName
   location: location
   tags: tags
@@ -224,7 +224,7 @@ resource blobStorageAccountPrivateEndpoint 'Microsoft.Network/privateEndpoints@2
   }
 }
 
-resource blobStorageAccountPrivateDnsZoneGroupName 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2023-04-01' = {
+resource blobStorageAccountPrivateDnsZoneGroupName 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-01-01' = {
   parent: blobStorageAccountPrivateEndpoint
   name: 'PrivateDnsZoneGroupName'
   properties: {
@@ -239,7 +239,7 @@ resource blobStorageAccountPrivateDnsZoneGroupName 'Microsoft.Network/privateEnd
   }
 }
 
-resource fileStorageAccountPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-04-01' = {
+resource fileStorageAccountPrivateEndpoint 'Microsoft.Network/privateEndpoints@2024-01-01' = {
   name: fileStorageAccountPrivateEndpointName
   location: location
   tags: tags
@@ -261,7 +261,7 @@ resource fileStorageAccountPrivateEndpoint 'Microsoft.Network/privateEndpoints@2
   }
 }
 
-resource fileStorageAccountPrivateDnsZoneGroupName 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2023-04-01' = {
+resource fileStorageAccountPrivateDnsZoneGroupName 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-01-01' = {
   parent: fileStorageAccountPrivateEndpoint
   name: 'PrivateDnsZoneGroupName'
   properties: {
@@ -276,7 +276,7 @@ resource fileStorageAccountPrivateDnsZoneGroupName 'Microsoft.Network/privateEnd
   }
 }
 
-resource keyVaultPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-04-01' = {
+resource keyVaultPrivateEndpoint 'Microsoft.Network/privateEndpoints@2024-01-01' = {
   name: keyVaultPrivateEndpointName
   location: location
   tags: tags
@@ -298,7 +298,7 @@ resource keyVaultPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-04-01'
   }
 }
 
-resource keyVaultPrivateDnsZoneGroupName 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2023-04-01' = {
+resource keyVaultPrivateDnsZoneGroupName 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-01-01' = {
   parent: keyVaultPrivateEndpoint
   name: 'PrivateDnsZoneGroupName'
   properties: {
@@ -313,7 +313,7 @@ resource keyVaultPrivateDnsZoneGroupName 'Microsoft.Network/privateEndpoints/pri
   }
 }
 
-resource acrPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-04-01' = if (createAcrPrivateEndpoint) {
+resource acrPrivateEndpoint 'Microsoft.Network/privateEndpoints@2024-01-01' = if (createAcrPrivateEndpoint) {
   name: acrPrivateEndpointName
   location: location
   tags: tags
@@ -335,7 +335,7 @@ resource acrPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-04-01' = if
   }
 }
 
-resource acrPrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2023-04-01' = if (createAcrPrivateEndpoint) {
+resource acrPrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-01-01' = if (createAcrPrivateEndpoint) {
   parent: acrPrivateEndpoint
   name: 'acrPrivateDnsZoneGroup'
   properties: {
@@ -350,7 +350,7 @@ resource acrPrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZo
   }
 }
 
-resource hubWorkspacePrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-11-01' = {
+resource hubWorkspacePrivateEndpoint 'Microsoft.Network/privateEndpoints@2024-01-01' = {
   name: hubWorkspacePrivateEndpointName
   location: location
   tags: tags
@@ -372,7 +372,7 @@ resource hubWorkspacePrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-11
   }
 }
 
-resource hubWorkspacePrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2023-11-01' = {
+resource hubWorkspacePrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-01-01' = {
   parent: hubWorkspacePrivateEndpoint
   name: 'hubWorkspacePrivateDnsZoneGroup'
   properties: {
@@ -397,7 +397,7 @@ resource hubWorkspacePrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/pri
   ]
 }
 
-resource aiServicesPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-11-01' = {
+resource aiServicesPrivateEndpoint 'Microsoft.Network/privateEndpoints@2024-01-01' = {
   name: aiServicesPrivateEndpointName
   location: location
   tags: tags
@@ -419,7 +419,7 @@ resource aiServicesPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-11-0
   }
 }
 
-resource aiServicesPrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2023-11-01' = {
+resource aiServicesPrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-01-01' = {
   parent: aiServicesPrivateEndpoint
   name: 'default'
   properties:{

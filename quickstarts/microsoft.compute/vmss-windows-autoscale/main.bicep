@@ -1,14 +1,14 @@
 @description('Size of VMs in the VM Scale Set.')
-param vmSku string = 'Standard_A1_v2'
+param vmSku string = 'Standard_D2s_v5'
 
 @description('The Windows version for the VM. This will pick a fully patched image of this given Windows version.')
 @allowed([
-  '2019-Datacenter'
-  '2016-Datacenter'
-  '2012-R2-Datacenter'
+  '2022-Datacenter'
+  '2022-Datacenter'
+  '2022-Datacenter'
   '2012-Datacenter'
 ])
-param windowsOSVersion string = '2019-Datacenter'
+param windowsOSVersion string = '2022-Datacenter'
 
 @description('String used as a base for naming resources. Must be 3-61 characters in length and globally unique across Azure. A hash is prepended to this string for some resources, and resource-specific information is appended.')
 @maxLength(61)
@@ -55,7 +55,7 @@ var osType = {
 }
 var imageReference = osType
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2021-02-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   properties: {
@@ -75,7 +75,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2021-02-01' = {
   }
 }
 
-resource publicIP 'Microsoft.Network/publicIPAddresses@2021-02-01' = {
+resource publicIP 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIPAddressName
   location: location
   properties: {
@@ -86,7 +86,7 @@ resource publicIP 'Microsoft.Network/publicIPAddresses@2021-02-01' = {
   }
 }
 
-resource loadBalancer 'Microsoft.Network/loadBalancers@2021-02-01' = {
+resource loadBalancer 'Microsoft.Network/loadBalancers@2024-01-01' = {
   name: loadBalancerName
   location: location
   properties: {
@@ -122,7 +122,7 @@ resource loadBalancer 'Microsoft.Network/loadBalancers@2021-02-01' = {
   }
 }
 
-resource vmss 'Microsoft.Compute/virtualMachineScaleSets@2021-03-01' = {
+resource vmss 'Microsoft.Compute/virtualMachineScaleSets@2024-03-01' = {
   name: vmssName
   location: location
   sku: {

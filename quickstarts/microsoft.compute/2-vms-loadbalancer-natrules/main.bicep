@@ -27,10 +27,10 @@ param imagePublisher string = 'MicrosoftWindowsServer'
 param imageOffer string = 'WindowsServer'
 
 @description('Image SKU')
-param imageSKU string = '2019-Datacenter'
+param imageSKU string = '2022-Datacenter'
 
 @description('VM Size')
-param vmSize string = 'Standard_D2s_v3'
+param vmSize string = 'Standard_D2s_v5'
 
 @description('Resource location')
 param location string = resourceGroup().location
@@ -49,7 +49,7 @@ var numberOfInstances = 2
 var networkSecurityGroupName = '${subnetName}-nsg'
 
 
-resource availabilitySet 'Microsoft.Compute/availabilitySets@2022-11-01' = {
+resource availabilitySet 'Microsoft.Compute/availabilitySets@2024-03-01' = {
   name: availabilitySetName
   location: location
   sku: {
@@ -61,7 +61,7 @@ resource availabilitySet 'Microsoft.Compute/availabilitySets@2022-11-01' = {
   }
 }
 
-resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2022-07-01' = {
+resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIPAddressName
   location: location
   sku: {
@@ -73,7 +73,7 @@ resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2022-07-01' = {
   }
 }
 
-resource natPublicIP 'Microsoft.Network/publicIPAddresses@2022-07-01' = {
+resource natPublicIP 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: natGatewayPublicIPName
   location: location
   sku: {
@@ -85,7 +85,7 @@ resource natPublicIP 'Microsoft.Network/publicIPAddresses@2022-07-01' = {
   }
 }
 
-resource natGateway 'Microsoft.Network/natGateways@2022-07-01' = {
+resource natGateway 'Microsoft.Network/natGateways@2024-01-01' = {
   name: natGatewayName
   location: location
   sku: {
@@ -100,13 +100,13 @@ resource natGateway 'Microsoft.Network/natGateways@2022-07-01' = {
   }
 }
 
-resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2022-07-01' = {
+resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: networkSecurityGroupName
   location: location
   properties: {}
 }
 
-resource vnet 'Microsoft.Network/virtualNetworks@2022-07-01' = {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vnetName
   location: location
   properties: {
@@ -132,7 +132,7 @@ resource vnet 'Microsoft.Network/virtualNetworks@2022-07-01' = {
   }
 }
 
-resource networkInterfaces 'Microsoft.Network/networkInterfaces@2022-07-01' = [
+resource networkInterfaces 'Microsoft.Network/networkInterfaces@2024-01-01' = [
   for i in range(0, numberOfInstances): {
     name: '${nicNamePrefix}${i}'
     location: location
@@ -167,7 +167,7 @@ resource networkInterfaces 'Microsoft.Network/networkInterfaces@2022-07-01' = [
   }
 ]
 
-resource lb 'Microsoft.Network/loadBalancers@2022-07-01' = {
+resource lb 'Microsoft.Network/loadBalancers@2024-01-01' = {
   name: lbName
   location: location
   sku: {
@@ -192,7 +192,7 @@ resource lb 'Microsoft.Network/loadBalancers@2022-07-01' = {
   }
 }
 
-resource lbName_RDP_VM 'Microsoft.Network/loadBalancers/inboundNatRules@2022-07-01' = [
+resource lbName_RDP_VM 'Microsoft.Network/loadBalancers/inboundNatRules@2024-01-01' = [
   for i in range(0, numberOfInstances): {
     parent: lb
     name: 'RDP-VM${i}'
@@ -208,7 +208,7 @@ resource lbName_RDP_VM 'Microsoft.Network/loadBalancers/inboundNatRules@2022-07-
   }
 ]
 
-resource virtualMachines 'Microsoft.Compute/virtualMachines@2022-11-01' = [
+resource virtualMachines 'Microsoft.Compute/virtualMachines@2024-03-01' = [
   for i in range(0, numberOfInstances): {
     name: '${vmNamePrefix}${i}'
     location: location

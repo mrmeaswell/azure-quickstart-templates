@@ -1,18 +1,18 @@
 @description('Name of CDN Profile. For chaining, use output from parent module')
 param cdnProfileName string
 
-resource cdn 'Microsoft.Cdn/profiles@2021-06-01' existing = {
+resource cdn 'Microsoft.Cdn/profiles@2024-02-01' existing = {
   name: cdnProfileName
 }
 
 @description('Default ruleset')
-resource global_rulesets 'Microsoft.Cdn/profiles/rulesets@2021-06-01' = {
+resource global_rulesets 'Microsoft.Cdn/profiles/rulesets@2024-02-01' = {
   parent: cdn
   name: 'Global'
 }
 
 @description('Modify other request-response headers and add to global rulesets')
-resource drs_global_overwriteResponseHeaders_rule 'Microsoft.Cdn/profiles/rulesets/rules@2021-06-01' = {
+resource drs_global_overwriteResponseHeaders_rule 'Microsoft.Cdn/profiles/rulesets/rules@2024-02-01' = {
   parent: global_rulesets
   name: 'OverwriteResponseHeaders'
   properties: {

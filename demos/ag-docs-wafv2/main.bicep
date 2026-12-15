@@ -23,7 +23,7 @@ var ag_subnet_prefix = '10.0.0.0/24'
 var backend_subnet_prefix = '10.0.1.0/24'
 var AppGW_AppFW_Pol_name = 'WafPol01'
 
-resource nsg 'Microsoft.Network/networkSecurityGroups@2021-08-01' = [for i in range(0, 2): {
+resource nsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = [for i in range(0, 2): {
   name: '${nsg_name}${(i + 1)}'
   location: location
   properties: {
@@ -45,7 +45,7 @@ resource nsg 'Microsoft.Network/networkSecurityGroups@2021-08-01' = [for i in ra
   }
 }]
 
-resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2021-08-01' = [for i in range(0, 3): {
+resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = [for i in range(0, 3): {
   name: '${publicIPAddress_name}${i}'
   location: location
   sku: {
@@ -58,7 +58,7 @@ resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2021-08-01' = [for
   }
 }]
 
-resource myVNet 'Microsoft.Network/virtualNetworks@2021-08-01' = {
+resource myVNet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworks_myVNet_name
   location: location
   properties: {
@@ -90,7 +90,7 @@ resource myVNet 'Microsoft.Network/virtualNetworks@2021-08-01' = {
   }
 }
 
-resource myVM 'Microsoft.Compute/virtualMachines@2021-11-01' = [for i in range(0, 2): {
+resource myVM 'Microsoft.Compute/virtualMachines@2024-03-01' = [for i in range(0, 2): {
   name: '${virtualMachines_myVM_name}${(i + 1)}'
   location: location
   properties: {
@@ -101,7 +101,7 @@ resource myVM 'Microsoft.Compute/virtualMachines@2021-11-01' = [for i in range(0
       imageReference: {
         publisher: 'MicrosoftWindowsServer'
         offer: 'WindowsServer'
-        sku: '2019-Datacenter'
+        sku: '2022-Datacenter'
         version: 'latest'
       }
       osDisk: {
@@ -137,7 +137,7 @@ resource myVM 'Microsoft.Compute/virtualMachines@2021-11-01' = [for i in range(0
   ]
 }]
 
-resource myVM_IIS 'Microsoft.Compute/virtualMachines/extensions@2021-11-01' = [for i in range(0, 2): {
+resource myVM_IIS 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = [for i in range(0, 2): {
   name: '${virtualMachines_myVM_name}${(i + 1)}/IIS'
   location: location
   properties: {
@@ -154,7 +154,7 @@ resource myVM_IIS 'Microsoft.Compute/virtualMachines/extensions@2021-11-01' = [f
   ]
 }]
 
-resource myAppGateway 'Microsoft.Network/applicationGateways@2021-08-01' = {
+resource myAppGateway 'Microsoft.Network/applicationGateways@2024-01-01' = {
   name: applicationGateways_myAppGateway_name
   location: location
   properties: {
@@ -301,7 +301,7 @@ resource AppGW_AppFW_Pol 'Microsoft.Network/ApplicationGatewayWebApplicationFire
   }
 }
 
-resource myNic 'Microsoft.Network/networkInterfaces@2021-08-01' = [for i in range(0, 2): {
+resource myNic 'Microsoft.Network/networkInterfaces@2024-01-01' = [for i in range(0, 2): {
   name: '${myNic_name}${(i + 1)}'
   location: location
   properties: {

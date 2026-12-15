@@ -18,7 +18,7 @@ var vnet2Config = {
   subnetPrefix: '192.168.0.0/24'
 }
 
-resource vnet1 'Microsoft.Network/virtualNetworks@2020-05-01' = {
+resource vnet1 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vnet1Name
   location: location
   properties: {
@@ -38,7 +38,7 @@ resource vnet1 'Microsoft.Network/virtualNetworks@2020-05-01' = {
   }
 }
 
-resource VnetPeering1 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2020-05-01' = {
+resource VnetPeering1 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2024-01-01' = {
   parent: vnet1
   name: '${vnet1Name}-${vnet2Name}'
   properties: {
@@ -52,7 +52,7 @@ resource VnetPeering1 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@
   }
 }
 
-resource vnet2 'Microsoft.Network/virtualNetworks@2020-05-01' = {
+resource vnet2 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vnet2Name
   location: location
   properties: {
@@ -72,7 +72,7 @@ resource vnet2 'Microsoft.Network/virtualNetworks@2020-05-01' = {
   }
 }
 
-resource vnetPeering2 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2020-05-01' = {
+resource vnetPeering2 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2024-01-01' = {
   parent: vnet2
   name: '${vnet2Name}-${vnet1Name}'
   properties: {

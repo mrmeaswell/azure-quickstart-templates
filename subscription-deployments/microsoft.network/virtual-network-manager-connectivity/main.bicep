@@ -30,7 +30,7 @@ param connectivityTopology string = 'meshWithHubAndSpoke'
 param networkGroupMembershipType string = 'static'
 
 /*** RESOURCE GROUP ***/
-resource resourceGroup 'Microsoft.Resources/resourceGroups@2022-09-01' = {
+resource resourceGroup 'Microsoft.Resources/resourceGroups@2024-03-01' = {
   name: resourceGroupName
   location: location
 }

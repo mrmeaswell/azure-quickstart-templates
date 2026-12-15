@@ -11,7 +11,7 @@ param nsgId string
 var nicName = '${virtualMachineName}Nic'
 var publicIPAddressName = '${virtualMachineName}-ip'
 
-resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2022-05-01' = {
+resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIPAddressName
   location: existingVnetLocation
   properties: {
@@ -19,7 +19,7 @@ resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2022-05-01' = {
   }
 }
 
-resource nic 'Microsoft.Network/networkInterfaces@2022-05-01' = {
+resource nic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: nicName
   location: existingVnetLocation
   properties: {
@@ -43,7 +43,7 @@ resource nic 'Microsoft.Network/networkInterfaces@2022-05-01' = {
   }
 }
 
-resource virtualMachine 'Microsoft.Compute/virtualMachines@2022-08-01' = {
+resource virtualMachine 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: virtualMachineName
   location: existingVnetLocation
   properties: {

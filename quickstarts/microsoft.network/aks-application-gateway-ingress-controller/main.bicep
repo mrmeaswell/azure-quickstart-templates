@@ -85,7 +85,7 @@ param aksClusterEnablePrivateCluster bool = false
 param systemNodePoolName string = 'system'
 
 @description('Specifies the vm size of nodes in the system node pool.')
-param systemNodePoolVmSize string = 'Standard_D16s_v3'
+param systemNodePoolVmSize string = 'Standard_D16s_v5'
 
 @description('Specifies the OS Disk Size in GB to be used to specify the disk size for every machine in the system agent pool. If you specify 0, it will apply the default osDisk size according to the vmSize specified..')
 param systemNodePoolOsDiskSizeGB int = 100
@@ -137,7 +137,7 @@ param systemNodePoolType string = 'VirtualMachineScaleSets'
 param userNodePoolName string = 'user'
 
 @description('Specifies the vm size of nodes in the user node pool.')
-param userNodePoolVmSize string = 'Standard_D16s_v3'
+param userNodePoolVmSize string = 'Standard_D16s_v5'
 
 @description('Specifies the OS Disk Size in GB to be used to specify the disk size for every machine in the system agent pool. If you specify 0, it will apply the default osDisk size according to the vmSize specified..')
 param userNodePoolOsDiskSizeGB int = 100
@@ -267,7 +267,7 @@ param applicationGatewaySubnetAddressPrefix string = '10.2.0.0/24'
 param vmName string = 'TestVm'
 
 @description('Specifies the size of the virtual machine.')
-param vmSize string = 'Standard_D4s_v3'
+param vmSize string = 'Standard_D4s_v5'
 
 @description('The publisher of the image from which to launch the virtual machine.')
 param imagePublisher string = 'Canonical'

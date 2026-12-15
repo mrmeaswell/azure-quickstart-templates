@@ -20,7 +20,7 @@ param managedIdentityName string
 var databaseName = 'sampledb'
 
 // Data resources
-resource sqlserver 'Microsoft.Sql/servers@2020-11-01-preview' = {
+resource sqlserver 'Microsoft.Sql/servers@2023-08-01' = {
   name: 'sqlserver${uniqueString(resourceGroup().id)}'
   location: location
   properties: {
@@ -51,7 +51,7 @@ resource sqlserver 'Microsoft.Sql/servers@2020-11-01-preview' = {
 }
 
 // Web App resources
-resource hostingPlan 'Microsoft.Web/serverfarms@2020-12-01' = {
+resource hostingPlan 'Microsoft.Web/serverfarms@2023-12-01' = {
   name: 'hostingplan${uniqueString(resourceGroup().id)}'
   location: location
   sku: {
@@ -60,7 +60,7 @@ resource hostingPlan 'Microsoft.Web/serverfarms@2020-12-01' = {
   }
 }
 
-resource webSite 'Microsoft.Web/sites@2020-12-01' = {
+resource webSite 'Microsoft.Web/sites@2023-12-01' = {
   name: 'webSite${uniqueString(resourceGroup().id)}'
   location: location
   tags: {
@@ -89,12 +89,12 @@ resource webSite 'Microsoft.Web/sites@2020-12-01' = {
 }
 
 // Managed Identity resources
-resource msi 'Microsoft.ManagedIdentity/userAssignedIdentities@2018-11-30' = {
+resource msi 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
   name: managedIdentityName
   location: location
 }
 
-resource roleassignment 'Microsoft.Authorization/roleAssignments@2020-04-01-preview' = {
+resource roleassignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   name: guid(msi.id, resourceGroup().id, 'b24988ac-6180-42a0-ab88-20f7382dd24c')
   properties: {
     principalType: 'ServicePrincipal'

@@ -41,12 +41,12 @@ resource batchAccount 'Microsoft.Batch/batchAccounts@2022-10-01' = {
   }
 }
 
-resource privateDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource privateDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: privateDnsZoneName
   location: 'global'
 }
 
-resource nsg 'Microsoft.Network/networkSecurityGroups@2022-05-01' = {
+resource nsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: nsgName
   location: location
   properties: {
@@ -68,7 +68,7 @@ resource nsg 'Microsoft.Network/networkSecurityGroups@2022-05-01' = {
   }
 }
 
-resource vnet 'Microsoft.Network/virtualNetworks@2022-05-01' = {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vnetName
   location: location
   properties: {
@@ -91,7 +91,7 @@ resource vnet 'Microsoft.Network/virtualNetworks@2022-05-01' = {
   }
 }
 
-resource vnetDnsZoneLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource vnetDnsZoneLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   name: vnetName
   location: 'global'
   parent: privateDnsZone
@@ -103,7 +103,7 @@ resource vnetDnsZoneLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@
   }
 }
 
-resource nodeManagementPrivateEndpoint 'Microsoft.Network/privateEndpoints@2022-05-01' = {
+resource nodeManagementPrivateEndpoint 'Microsoft.Network/privateEndpoints@2024-01-01' = {
   name: nodeManagementPrivateEndpointName
   location: location
   properties: {
@@ -124,7 +124,7 @@ resource nodeManagementPrivateEndpoint 'Microsoft.Network/privateEndpoints@2022-
   }
 }
 
-resource privateEndpointDnsIntegration 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2022-05-01' = {
+resource privateEndpointDnsIntegration 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-01-01' = {
   name: 'default'
   parent: nodeManagementPrivateEndpoint
   properties: {

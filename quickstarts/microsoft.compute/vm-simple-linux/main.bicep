@@ -22,14 +22,15 @@ param dnsLabelPrefix string = toLower('${vmName}-${uniqueString(resourceGroup().
 @allowed([
   'Ubuntu-2004'
   'Ubuntu-2204'
+  'Ubuntu-2404'
 ])
-param ubuntuOSVersion string = 'Ubuntu-2004'
+param ubuntuOSVersion string = 'Ubuntu-2404'
 
 @description('Location for all resources.')
 param location string = resourceGroup().location
 
 @description('The size of the VM')
-param vmSize string = 'Standard_D2s_v3'
+param vmSize string = 'Standard_D2s_v5'
 
 @description('Name of the VNET')
 param virtualNetworkName string = 'vNet'
@@ -58,6 +59,12 @@ var imageReference = {
     publisher: 'Canonical'
     offer: '0001-com-ubuntu-server-jammy'
     sku: '22_04-lts-gen2'
+    version: 'latest'
+  }
+  'Ubuntu-2404': {
+    publisher: 'Canonical'
+    offer: 'ubuntu-24_04-lts'
+    sku: 'server'
     version: 'latest'
   }
 }
@@ -90,7 +97,7 @@ var extensionVersion = '1.0'
 var maaTenantName = 'GuestAttestation'
 var maaEndpoint = substring('emptystring', 0, 0)
 
-resource networkInterface 'Microsoft.Network/networkInterfaces@2023-09-01' = {
+resource networkInterface 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: networkInterfaceName
   location: location
   properties: {
@@ -114,7 +121,7 @@ resource networkInterface 'Microsoft.Network/networkInterfaces@2023-09-01' = {
   }
 }
 
-resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2023-09-01' = {
+resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: networkSecurityGroupName
   location: location
   properties: {
@@ -136,7 +143,7 @@ resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2023-09-0
   }
 }
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2023-09-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   properties: {
@@ -161,7 +168,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2023-09-01' = {
   }
 }
 
-resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
+resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIPAddressName
   location: location
   sku: {
@@ -177,7 +184,7 @@ resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
   }
 }
 
-resource vm 'Microsoft.Compute/virtualMachines@2023-09-01' = {
+resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: vmName
   location: location
   properties: {
@@ -210,7 +217,7 @@ resource vm 'Microsoft.Compute/virtualMachines@2023-09-01' = {
   }
 }
 
-resource vmExtension 'Microsoft.Compute/virtualMachines/extensions@2023-09-01' = if (securityType == 'TrustedLaunch' && securityProfileJson.uefiSettings.secureBootEnabled && securityProfileJson.uefiSettings.vTpmEnabled) {
+resource vmExtension 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = if (securityType == 'TrustedLaunch' && securityProfileJson.uefiSettings.secureBootEnabled && securityProfileJson.uefiSettings.vTpmEnabled) {
   parent: vm
   name: extensionName
   location: location

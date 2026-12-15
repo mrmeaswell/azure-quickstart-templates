@@ -15,12 +15,12 @@ var roleAssignmentsToCreate = [for roleDefinitionId in roleDefinitionIds: {
   roleDefinitionId: roleDefinitionId
 }]
 
-resource managedIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2018-11-30' = {
+resource managedIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
   name: managedIdentityName
   location: location
 }
 
-resource roleAssignment 'Microsoft.Authorization/roleAssignments@2020-04-01-preview' = [for roleAssignmentToCreate in roleAssignmentsToCreate: {
+resource roleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = [for roleAssignmentToCreate in roleAssignmentsToCreate: {
   name: roleAssignmentToCreate.name
   scope: resourceGroup()
   properties: {

@@ -90,7 +90,7 @@ param aadProfileEnableAzureRBAC bool = true
 param systemNodePoolName string = 'system'
 
 @description('Specifies the vm size of nodes in the system node pool.')
-param systemNodePoolVmSize string = 'Standard_D16s_v3'
+param systemNodePoolVmSize string = 'Standard_D16s_v5'
 
 @description('Specifies the OS Disk Size in GB to be used to specify the disk size for every machine in the system agent pool. If you specify 0, it will apply the default osDisk size according to the vmSize specified..')
 param systemNodePoolOsDiskSizeGB int = 100
@@ -152,7 +152,7 @@ param systemNodePoolAvailabilityZones array = []
 param userNodePoolName string = 'user'
 
 @description('Specifies the vm size of nodes in the user node pool.')
-param userNodePoolVmSize string = 'Standard_D16s_v3'
+param userNodePoolVmSize string = 'Standard_D16s_v5'
 
 @description('Specifies the OS Disk Size in GB to be used to specify the disk size for every machine in the system agent pool. If you specify 0, it will apply the default osDisk size according to the vmSize specified..')
 param userNodePoolOsDiskSizeGB int = 100
@@ -307,10 +307,10 @@ param vmSize string = 'Standard_DS3_v2'
 param imagePublisher string = 'Canonical'
 
 @description('Specifies the offer of the platform image or marketplace image used to create the virtual machine.')
-param imageOffer string = 'UbuntuServer'
+param imageOffer string = '0001-com-ubuntu-server-jammy'
 
 @description('Specifies the Ubuntu version for the VM. This will pick a fully patched image of this given Ubuntu version.')
-param imageSku string = '18.04-LTS'
+param imageSku string = '22_04-lts-gen2'
 
 @description('Specifies the type of authentication when accessing the Virtual Machine. SSH key is recommended.')
 @allowed([
@@ -515,7 +515,7 @@ var applicationGatewayBackendAddressPoolId = resourceId('Microsoft.Network/appli
 var applicationGatewayBackendHttpSettingsName = 'applicationGatewayBackendHttpSettings'
 var applicationGatewayBackendHttpSettingsId = resourceId('Microsoft.Network/applicationGateways/backendHttpSettingsCollection', applicationGatewayName, applicationGatewayBackendHttpSettingsName)
 
-resource publicIPPrefix 'Microsoft.Network/publicIPPrefixes@2022-05-01'= {
+resource publicIPPrefix 'Microsoft.Network/publicIPPrefixes@2024-01-01'= {
   name: publicIPPrefixName
   location: location
   sku: {
@@ -528,7 +528,7 @@ resource publicIPPrefix 'Microsoft.Network/publicIPPrefixes@2022-05-01'= {
   }
 }
 
-resource natGateway 'Microsoft.Network/natGateways@2022-05-01' = {
+resource natGateway 'Microsoft.Network/natGateways@2024-01-01' = {
   name: natGatewayName
   location: location
   sku: {
@@ -544,7 +544,7 @@ resource natGateway 'Microsoft.Network/natGateways@2022-05-01' = {
   }
 }
 
-resource bastionPublicIpAddress 'Microsoft.Network/publicIPAddresses@2022-05-01' = {
+resource bastionPublicIpAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: '${bastionHostName}PublicIp'
   location: location
   sku: {
@@ -555,7 +555,7 @@ resource bastionPublicIpAddress 'Microsoft.Network/publicIPAddresses@2022-05-01'
   }
 }
 
-resource bastionHost 'Microsoft.Network/bastionHosts@2022-05-01' = {
+resource bastionHost 'Microsoft.Network/bastionHosts@2024-01-01' = {
   name: bastionHostName
   location: location
   properties: {
@@ -592,7 +592,7 @@ resource bastionHostDiagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-0
   }
 }
 
-resource blobStorageAccount 'Microsoft.Storage/storageAccounts@2022-05-01' = {
+resource blobStorageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: blobStorageAccountName
   location: location
   sku: {
@@ -601,7 +601,7 @@ resource blobStorageAccount 'Microsoft.Storage/storageAccounts@2022-05-01' = {
   kind: 'StorageV2'
 }
 
-resource vmNic 'Microsoft.Network/networkInterfaces@2022-05-01' = {
+resource vmNic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: '${vmName}Nic'
   location: location
   properties: {
@@ -622,7 +622,7 @@ resource vmNic 'Microsoft.Network/networkInterfaces@2022-05-01' = {
   ]
 }
 
-resource vm 'Microsoft.Compute/virtualMachines@2022-08-01' = {
+resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: vmName
   location: location
   properties: {
@@ -678,7 +678,7 @@ resource vm 'Microsoft.Compute/virtualMachines@2022-08-01' = {
   }
 }
 
-resource vmName_omsAgentForLinux 'Microsoft.Compute/virtualMachines/extensions@2022-08-01' = {
+resource vmName_omsAgentForLinux 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = {
   parent: vm
   name: 'LogAnalytics'
   location: location
@@ -696,7 +696,7 @@ resource vmName_omsAgentForLinux 'Microsoft.Compute/virtualMachines/extensions@2
   }
 }
 
-resource vmName_omsDependencyAgentForLinux 'Microsoft.Compute/virtualMachines/extensions@2022-08-01' = {
+resource vmName_omsDependencyAgentForLinux 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = {
   parent: vm
   name: 'DependencyAgent'
   location: location
@@ -712,7 +712,7 @@ resource vmName_omsDependencyAgentForLinux 'Microsoft.Compute/virtualMachines/ex
   ]
 }
 
-resource vmSubnetNsg 'Microsoft.Network/networkSecurityGroups@2022-05-01' = {
+resource vmSubnetNsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: '${vmSubnetName}Nsg'
   location: location
   properties: {
@@ -760,7 +760,7 @@ resource vmSubnetNsgDiagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-0
   }
 }
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2022-05-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   properties: {
@@ -826,17 +826,17 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2022-05-01' = {
   }
 }
 
-resource aksClusterUserDefinedManagedIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2022-01-31-preview' = {
+resource aksClusterUserDefinedManagedIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
   name: '${aksClusterName}ManagedIdentity'
   location: location
 }
 
-resource applicationGatewayUserDefinedManagedIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2022-01-31-preview' = {
+resource applicationGatewayUserDefinedManagedIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
   name: '${applicationGatewayName}ManagedIdentity'
   location: location
 }
 
-resource aadPodIdentityUserDefinedManagedIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2022-01-31-preview' = {
+resource aadPodIdentityUserDefinedManagedIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
   name: '${aksClusterName}AadPodManagedIdentity'
   location: location
 }
@@ -869,7 +869,7 @@ resource acrPullRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-
   }
 }
 
-resource vault 'Microsoft.KeyVault/vaults@2022-07-01' = {
+resource vault 'Microsoft.KeyVault/vaults@2023-07-01' = {
   name: keyVaultName
   location: location
   properties: {
@@ -937,7 +937,7 @@ resource vaultDiagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-01-prev
   }
 }
 
-resource acr 'Microsoft.ContainerRegistry/registries@2022-02-01-preview' = {
+resource acr 'Microsoft.ContainerRegistry/registries@2023-07-01' = {
   name: acrName
   location: location
   tags: {
@@ -999,7 +999,7 @@ resource acrDiagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-01-previe
   }
 }
 
-resource aksCluster 'Microsoft.ContainerService/managedClusters@2022-09-02-preview' = {
+resource aksCluster 'Microsoft.ContainerService/managedClusters@2024-02-01' = {
   name: aksClusterName
   location: location
   identity: {
@@ -1190,7 +1190,7 @@ resource aksClusterDiagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-01
   }
 }
 
-resource logAnalyticsWorkspace 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
+resource logAnalyticsWorkspace 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {
   name: logAnalyticsWorkspaceName
   location: location
   properties: {
@@ -1215,25 +1215,25 @@ resource containerInsightsSolution 'Microsoft.OperationsManagement/solutions@201
   }
 }
 
-resource blobPrivateDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource blobPrivateDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: blobPrivateDnsZoneName
   location: 'global'
   properties: {}
 }
 
-resource keyVaultPrivateDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource keyVaultPrivateDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: keyVaultPrivateDnsZoneName
   location: 'global'
   properties: {}
 }
 
-resource acrPrivateDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = if (acrSku == 'Premium') {
+resource acrPrivateDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' = if (acrSku == 'Premium') {
   name: acrPrivateDnsZoneName
   location: 'global'
   properties: {}
 }
 
-resource blobToVirtualNetwork 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource blobToVirtualNetwork 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: blobPrivateDnsZone
   name: 'link_to_${toLower(virtualNetworkName)}'
   location: 'global'
@@ -1245,7 +1245,7 @@ resource blobToVirtualNetwork 'Microsoft.Network/privateDnsZones/virtualNetworkL
   }
 }
 
-resource keyVaultToVirtualNetwork 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource keyVaultToVirtualNetwork 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: keyVaultPrivateDnsZone
   name: 'link_to_${toLower(virtualNetworkName)}'
   location: 'global'
@@ -1257,7 +1257,7 @@ resource keyVaultToVirtualNetwork 'Microsoft.Network/privateDnsZones/virtualNetw
   }
 }
 
-resource acrToVirtualNetwork 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = if (acrSku == 'Premium') {
+resource acrToVirtualNetwork 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = if (acrSku == 'Premium') {
   parent: acrPrivateDnsZone
   name: 'link_to_${toLower(virtualNetworkName)}'
   location: 'global'
@@ -1269,7 +1269,7 @@ resource acrToVirtualNetwork 'Microsoft.Network/privateDnsZones/virtualNetworkLi
   }
 }
 
-resource blobStorageAccountPrivateEndpoint 'Microsoft.Network/privateEndpoints@2022-05-01' = {
+resource blobStorageAccountPrivateEndpoint 'Microsoft.Network/privateEndpoints@2024-01-01' = {
   name: blobStorageAccountPrivateEndpointName
   location: location
   properties: {
@@ -1293,7 +1293,7 @@ resource blobStorageAccountPrivateEndpoint 'Microsoft.Network/privateEndpoints@2
   ]
 }
 
-resource blobPrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2022-05-01' = {
+resource blobPrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-01-01' = {
   parent: blobStorageAccountPrivateEndpoint
   name: blobPrivateDnsZoneGroupName
   properties: {
@@ -1308,7 +1308,7 @@ resource blobPrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZ
   }
 }
 
-resource keyVaultPrivateEndpoint 'Microsoft.Network/privateEndpoints@2022-05-01' = {
+resource keyVaultPrivateEndpoint 'Microsoft.Network/privateEndpoints@2024-01-01' = {
   name: keyVaultPrivateEndpointName
   location: location
   properties: {
@@ -1332,7 +1332,7 @@ resource keyVaultPrivateEndpoint 'Microsoft.Network/privateEndpoints@2022-05-01'
   ]
 }
 
-resource keyVaultPrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2022-05-01' = {
+resource keyVaultPrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-01-01' = {
   parent: keyVaultPrivateEndpoint
   name: keyVaultPrivateDnsZoneGroupName
   properties: {
@@ -1350,7 +1350,7 @@ resource keyVaultPrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/private
   ]
 }
 
-resource acrPrivateEndpoint 'Microsoft.Network/privateEndpoints@2022-05-01' = if (acrSku == 'Premium') {
+resource acrPrivateEndpoint 'Microsoft.Network/privateEndpoints@2024-01-01' = if (acrSku == 'Premium') {
   name: acrPrivateEndpointName
   location: location
   properties: {
@@ -1374,7 +1374,7 @@ resource acrPrivateEndpoint 'Microsoft.Network/privateEndpoints@2022-05-01' = if
   ]
 }
 
-resource acrPrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2022-05-01' = if (acrSku == 'Premium') {
+resource acrPrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-01-01' = if (acrSku == 'Premium') {
   parent: acrPrivateEndpoint
   name: acrPrivateDnsZoneGroupName
   properties: {
@@ -1439,7 +1439,7 @@ resource AllAzureAdvisorAlert 'Microsoft.Insights/activityLogAlerts@2020-10-01' 
   }
 }
 
-resource applicationGatewayPublicIPAddress 'Microsoft.Network/publicIPAddresses@2022-05-01' = {
+resource applicationGatewayPublicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: '${applicationGatewayName}PublicIp'
   location: location
   sku: {
@@ -1518,7 +1518,7 @@ resource wafPolicy 'Microsoft.Network/ApplicationGatewayWebApplicationFirewallPo
   }
 }
 
-resource applicationGateway 'Microsoft.Network/applicationGateways@2022-05-01' = {
+resource applicationGateway 'Microsoft.Network/applicationGateways@2024-01-01' = {
   name: applicationGatewayName
   location: location
   identity: {

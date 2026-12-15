@@ -9,7 +9,7 @@ param adminPassword string
 param location string = resourceGroup().location
 
 @description('Size of the virtual machine.')
-param vmSize string = 'Standard_D2_v3'
+param vmSize string = 'Standard_D2s_v5'
 
 resource virtualWan 'Microsoft.Network/virtualWans@2021-08-01' = {
   name: 'VWan-01'
@@ -63,7 +63,7 @@ resource hubVNetconnection 'Microsoft.Network/virtualHubs/hubVirtualNetworkConne
   }
 }
 
-resource policy 'Microsoft.Network/firewallPolicies@2021-08-01' = {
+resource policy 'Microsoft.Network/firewallPolicies@2024-01-01' = {
   name: 'Policy-01'
   location: location
   properties: {
@@ -71,7 +71,7 @@ resource policy 'Microsoft.Network/firewallPolicies@2021-08-01' = {
   }
 }
 
-resource ruleCollectionGroup 'Microsoft.Network/firewallPolicies/ruleCollectionGroups@2021-08-01' = {
+resource ruleCollectionGroup 'Microsoft.Network/firewallPolicies/ruleCollectionGroups@2024-01-01' = {
   parent: policy
   name: 'DefaultApplicationRuleCollectionGroup'
   properties: {
@@ -111,7 +111,7 @@ resource ruleCollectionGroup 'Microsoft.Network/firewallPolicies/ruleCollectionG
   }
 }
 
-resource firewall 'Microsoft.Network/azureFirewalls@2021-08-01' = {
+resource firewall 'Microsoft.Network/azureFirewalls@2024-01-01' = {
   name: 'AzfwTest'
   location: location
   properties: {
@@ -133,7 +133,7 @@ resource firewall 'Microsoft.Network/azureFirewalls@2021-08-01' = {
   }
 }
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2021-08-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: 'Spoke-01'
   location: location
   properties: {
@@ -147,7 +147,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2021-08-01' = {
   }
 }
 
-resource subnet_Workload_SN 'Microsoft.Network/virtualNetworks/subnets@2021-08-01' = {
+resource subnet_Workload_SN 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' = {
   parent: virtualNetwork
   name: 'Workload-SN'
   properties: {
@@ -157,7 +157,7 @@ resource subnet_Workload_SN 'Microsoft.Network/virtualNetworks/subnets@2021-08-0
   }
 }
 
-resource subnet_Jump_SN 'Microsoft.Network/virtualNetworks/subnets@2021-08-01' = {
+resource subnet_Jump_SN 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' = {
   parent: virtualNetwork
   name: 'Jump-SN'
   dependsOn: [
@@ -173,7 +173,7 @@ resource subnet_Jump_SN 'Microsoft.Network/virtualNetworks/subnets@2021-08-01' =
   }
 }
 
-resource Jump_Srv 'Microsoft.Compute/virtualMachines@2022-03-01' = {
+resource Jump_Srv 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: 'Jump-Srv'
   location: location
   properties: {
@@ -184,7 +184,7 @@ resource Jump_Srv 'Microsoft.Compute/virtualMachines@2022-03-01' = {
       imageReference: {
         publisher: 'MicrosoftWindowsServer'
         offer: 'WindowsServer'
-        sku: '2019-Datacenter'
+        sku: '2022-Datacenter'
         version: 'latest'
       }
       osDisk: {
@@ -217,7 +217,7 @@ resource Jump_Srv 'Microsoft.Compute/virtualMachines@2022-03-01' = {
   }
 }
 
-resource Workload_Srv 'Microsoft.Compute/virtualMachines@2022-03-01' = {
+resource Workload_Srv 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: 'Workload-Srv'
   location: location
   properties: {
@@ -228,7 +228,7 @@ resource Workload_Srv 'Microsoft.Compute/virtualMachines@2022-03-01' = {
       imageReference: {
         publisher: 'MicrosoftWindowsServer'
         offer: 'WindowsServer'
-        sku: '2019-Datacenter'
+        sku: '2022-Datacenter'
         version: 'latest'
       }
       osDisk: {
@@ -261,7 +261,7 @@ resource Workload_Srv 'Microsoft.Compute/virtualMachines@2022-03-01' = {
   }
 }
 
-resource netInterface_workload_srv 'Microsoft.Network/networkInterfaces@2021-08-01' = {
+resource netInterface_workload_srv 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: 'netInterface-workload-srv'
   location: location
   properties: {
@@ -286,7 +286,7 @@ resource netInterface_workload_srv 'Microsoft.Network/networkInterfaces@2021-08-
   }
 }
 
-resource netInterface_jump_srv 'Microsoft.Network/networkInterfaces@2021-08-01' = {
+resource netInterface_jump_srv 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: 'netInterface-jump-srv'
   location: location
   properties: {
@@ -314,7 +314,7 @@ resource netInterface_jump_srv 'Microsoft.Network/networkInterfaces@2021-08-01' 
   }
 }
 
-resource nsg_jump_srv 'Microsoft.Network/networkSecurityGroups@2021-08-01' = {
+resource nsg_jump_srv 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: 'nsg-jump-srv'
   location: location
   properties: {
@@ -336,13 +336,13 @@ resource nsg_jump_srv 'Microsoft.Network/networkSecurityGroups@2021-08-01' = {
   }
 }
 
-resource nsg_workload_srv 'Microsoft.Network/networkSecurityGroups@2021-08-01' = {
+resource nsg_workload_srv 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: 'nsg-workload-srv'
   location: location
   properties: {}
 }
 
-resource publicIP_jump_srv 'Microsoft.Network/publicIPAddresses@2021-08-01' = {
+resource publicIP_jump_srv 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: 'publicIP-jump-srv'
   location: location
   sku: {
@@ -355,7 +355,7 @@ resource publicIP_jump_srv 'Microsoft.Network/publicIPAddresses@2021-08-01' = {
   }
 }
 
-resource routeTable 'Microsoft.Network/routeTables@2021-08-01' = {
+resource routeTable 'Microsoft.Network/routeTables@2024-01-01' = {
   name: 'RT-01'
   location: location
   properties: {

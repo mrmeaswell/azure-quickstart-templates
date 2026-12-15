@@ -54,7 +54,7 @@ var issuer = 'https://sts.windows.net/${tenantId}/'
 var gatewaySubnetRef = resourceId('Microsoft.Network/virtualNetworks/subnets', virtualNetworkName, 'GatewaySubnet')
 var publicIPAddressRef =  resourceId('Microsoft.Network/publicIPAddresses', gatewayPublicIPName)
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2021-02-01'= {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01'= {
   name: virtualNetworkName
   location: location
   properties: {
@@ -81,7 +81,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2021-02-01'= {
 
 }
 
-resource vpnGateway 'Microsoft.Network/virtualNetworkGateways@2021-02-01' = {
+resource vpnGateway 'Microsoft.Network/virtualNetworkGateways@2024-01-01' = {
   name: gatewayName
   location: location
   dependsOn: [
@@ -128,7 +128,7 @@ resource vpnGateway 'Microsoft.Network/virtualNetworkGateways@2021-02-01' = {
   }
 }
 
-resource publicIp 'Microsoft.Network/publicIPAddresses@2021-02-01' = {
+resource publicIp 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: gatewayPublicIPName
   location: location
   properties: {

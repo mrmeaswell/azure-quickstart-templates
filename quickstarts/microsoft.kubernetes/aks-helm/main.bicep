@@ -18,7 +18,7 @@ param osDiskSizeGB int = 0
 param agentCount int = 3
 
 @description('The size of the Virtual Machine.')
-param agentVMSize string = 'Standard_D2s_v3'
+param agentVMSize string = 'Standard_D2s_v5'
 
 @description('User name for the Linux Virtual Machines.')
 param linuxAdminUsername string
@@ -45,7 +45,7 @@ param helmApp string = 'azure-marketplace/wordpress'
 @description('Public Helm App Name')
 param helmAppName string = 'my-wordpress'
 
-resource aks 'Microsoft.ContainerService/managedClusters@2020-09-01' = {
+resource aks 'Microsoft.ContainerService/managedClusters@2024-02-01' = {
   name: clusterName
   location: location
   identity: {

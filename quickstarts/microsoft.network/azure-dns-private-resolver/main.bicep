@@ -144,7 +144,7 @@ resource fwRules 'Microsoft.Network/dnsForwardingRulesets/forwardingRules@2022-0
   }
 }
 
-resource resolverVnet 'Microsoft.Network/virtualNetworks@2022-01-01' = {
+resource resolverVnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: resolverVNETName
   location: location
   properties: {

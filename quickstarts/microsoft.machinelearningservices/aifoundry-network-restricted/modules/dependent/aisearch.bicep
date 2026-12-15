@@ -56,7 +56,7 @@ resource searchService 'Microsoft.Search/searchServices@2024-06-01-preview' = {
   }
 }
 
-resource searchPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-11-01' = {
+resource searchPrivateEndpoint 'Microsoft.Network/privateEndpoints@2024-01-01' = {
   name: searchPrivateLinkName
   location: location
   tags: tags
@@ -83,12 +83,12 @@ resource searchPrivateEndpoint 'Microsoft.Network/privateEndpoints@2023-11-01' =
   }
 }
 
-resource searchPrivateDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource searchPrivateDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: searchPrivateDnsZoneName
   location: 'global'
 }
 
-resource searchPrivateEndpointDns 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2023-11-01' = {
+resource searchPrivateEndpointDns 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-01-01' = {
   parent: searchPrivateEndpoint
   name: 'search-PrivateDnsZoneGroup'
   properties: {
@@ -103,7 +103,7 @@ resource searchPrivateEndpointDns 'Microsoft.Network/privateEndpoints/privateDns
   }
 }
 
-resource searchPrivateDnsZoneVnetLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource searchPrivateDnsZoneVnetLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: searchPrivateDnsZone
   name: uniqueString(searchService.id)
   location: 'global'

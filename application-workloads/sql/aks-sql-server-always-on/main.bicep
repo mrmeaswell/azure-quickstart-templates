@@ -48,7 +48,7 @@ param sqlMasterkeyPassword string
 @secure()
 param sqlSaPassword string
 
-resource cnabStateStorageAccount 'Microsoft.Storage/storageAccounts@2022-09-01' = if (cnabStateStorageAccountResourceGroupName == resourceGroup().name) {
+resource cnabStateStorageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = if (cnabStateStorageAccountResourceGroupName == resourceGroup().name) {
   name: cnabStateStorageAccountName
   location: location
   sku: {

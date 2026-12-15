@@ -27,7 +27,7 @@ var frontDoorOriginGroupName = 'MyOriginGroup'
 var frontDoorOriginName = 'MyAppServiceOrigin'
 var frontDoorRouteName = 'MyRoute'
 
-resource frontDoorProfile 'Microsoft.Cdn/profiles@2021-06-01' = {
+resource frontDoorProfile 'Microsoft.Cdn/profiles@2024-02-01' = {
   name: frontDoorProfileName
   location: 'global'
   sku: {
@@ -35,7 +35,7 @@ resource frontDoorProfile 'Microsoft.Cdn/profiles@2021-06-01' = {
   }
 }
 
-resource appServicePlan 'Microsoft.Web/serverFarms@2020-06-01' = {
+resource appServicePlan 'Microsoft.Web/serverFarms@2023-12-01' = {
   name: appServicePlanName
   location: location
   sku: {
@@ -45,7 +45,7 @@ resource appServicePlan 'Microsoft.Web/serverFarms@2020-06-01' = {
   kind: 'app'
 }
 
-resource app 'Microsoft.Web/sites@2020-06-01' = {
+resource app 'Microsoft.Web/sites@2023-12-01' = {
   name: appName
   location: location
   kind: 'app'
@@ -79,7 +79,7 @@ resource app 'Microsoft.Web/sites@2020-06-01' = {
   }
 }
 
-resource frontDoorEndpoint 'Microsoft.Cdn/profiles/afdEndpoints@2021-06-01' = {
+resource frontDoorEndpoint 'Microsoft.Cdn/profiles/afdEndpoints@2024-02-01' = {
   name: frontDoorEndpointName
   parent: frontDoorProfile
   location: 'global'
@@ -88,7 +88,7 @@ resource frontDoorEndpoint 'Microsoft.Cdn/profiles/afdEndpoints@2021-06-01' = {
   }
 }
 
-resource frontDoorOriginGroup 'Microsoft.Cdn/profiles/originGroups@2021-06-01' = {
+resource frontDoorOriginGroup 'Microsoft.Cdn/profiles/originGroups@2024-02-01' = {
   name: frontDoorOriginGroupName
   parent: frontDoorProfile
   properties: {
@@ -105,7 +105,7 @@ resource frontDoorOriginGroup 'Microsoft.Cdn/profiles/originGroups@2021-06-01' =
   }
 }
 
-resource frontDoorOrigin 'Microsoft.Cdn/profiles/originGroups/origins@2021-06-01' = {
+resource frontDoorOrigin 'Microsoft.Cdn/profiles/originGroups/origins@2024-02-01' = {
   name: frontDoorOriginName
   parent: frontDoorOriginGroup
   properties: {
@@ -118,7 +118,7 @@ resource frontDoorOrigin 'Microsoft.Cdn/profiles/originGroups/origins@2021-06-01
   }
 }
 
-resource frontDoorRoute 'Microsoft.Cdn/profiles/afdEndpoints/routes@2021-06-01' = {
+resource frontDoorRoute 'Microsoft.Cdn/profiles/afdEndpoints/routes@2024-02-01' = {
   name: frontDoorRouteName
   parent: frontDoorEndpoint
   dependsOn: [

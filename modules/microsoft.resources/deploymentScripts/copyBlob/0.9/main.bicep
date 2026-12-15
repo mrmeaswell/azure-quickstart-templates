@@ -19,11 +19,11 @@ param storageAccountKey string = ''
 var csvFilename = first(split(last(split(contentUri, '/')), '?'))
 
 // storageAccount must exist, container will be created
-resource storageAccount 'Microsoft.Storage/storageAccounts@2022-05-01' existing = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' existing = {
   name: storageAccountName
 }
 
-resource runPowerShellInlineWithOutput 'Microsoft.Resources/deploymentScripts@2020-10-01' = {
+resource runPowerShellInlineWithOutput 'Microsoft.Resources/deploymentScripts@2023-08-01' = {
   name: 'copyFile'
   location: location
   kind: 'AzurePowerShell'

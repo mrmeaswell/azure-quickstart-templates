@@ -19,7 +19,7 @@ var storageAccountName = 'fnstor${uniqueString(resourceGroup().id, appName)}'
 var functionPlanKind = (functionPlanSkuName == 'Y1') ? 'functionapp' : 'elastic'
 var functionName = 'MyHttpTriggeredFunction'
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2021-08-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageAccountName
   location: location
   sku: {
@@ -56,7 +56,7 @@ resource appInsights 'Microsoft.Insights/components@2020-02-02' = {
   }
 }
 
-resource functionPlan 'Microsoft.Web/serverFarms@2020-06-01' = {
+resource functionPlan 'Microsoft.Web/serverFarms@2023-12-01' = {
   name: appServicePlanName
   location: location
   kind: functionPlanKind
@@ -66,7 +66,7 @@ resource functionPlan 'Microsoft.Web/serverFarms@2020-06-01' = {
   properties: {}
 }
 
-resource functionApp 'Microsoft.Web/sites@2020-06-01' = {
+resource functionApp 'Microsoft.Web/sites@2023-12-01' = {
   name: appName
   location: location
   kind: 'functionapp'
@@ -122,7 +122,7 @@ resource functionApp 'Microsoft.Web/sites@2020-06-01' = {
   }
 }
 
-resource function 'Microsoft.Web/sites/functions@2021-03-01' = {
+resource function 'Microsoft.Web/sites/functions@2023-12-01' = {
   name: functionName
   parent: functionApp
   properties: {

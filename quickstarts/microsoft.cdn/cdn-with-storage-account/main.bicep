@@ -6,7 +6,7 @@ var endpointName = 'endpoint-${uniqueString(resourceGroup().id)}'
 var profileName = 'cdn-${uniqueString(resourceGroup().id)}'
 var storageAccountHostName = replace(replace(storageAccount.properties.primaryEndpoints.blob, 'https://', ''), '/', '')
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2021-01-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageAccountName
   location: location
   tags: {
@@ -18,7 +18,7 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2021-01-01' = {
   }
 }
 
-resource cdnProfile 'Microsoft.Cdn/profiles@2021-06-01' = {
+resource cdnProfile 'Microsoft.Cdn/profiles@2024-02-01' = {
   name: profileName
   location: location
   tags: {
@@ -29,7 +29,7 @@ resource cdnProfile 'Microsoft.Cdn/profiles@2021-06-01' = {
   }
 }
 
-resource endpoint 'Microsoft.Cdn/profiles/endpoints@2021-06-01' = {
+resource endpoint 'Microsoft.Cdn/profiles/endpoints@2024-02-01' = {
   parent: cdnProfile
   name: endpointName
   location: location

@@ -9,7 +9,7 @@ param adminPassword string
 param location string = resourceGroup().location
 
 @description('Size of client and server VMs.')
-param vmSize string = 'Standard_D2s_v3'
+param vmSize string = 'Standard_D2s_v5'
 param routeTableName string = 'route-table'
 param virtualNetworkName string = 'vnet'
 param clientVirtualMachineName string = 'client-vm'
@@ -31,7 +31,7 @@ var firewallPrivateIP = '10.0.1.4'
 var serverPrivateIP = '10.0.2.4'
 var clientPrivateIP = '10.0.2.5'
 
-resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2023-09-01' = {
+resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: networkSecurityGroupName
   location: location
   properties: {
@@ -53,7 +53,7 @@ resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2023-09-0
   }
 }
 
-resource clientPublicIp 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
+resource clientPublicIp 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: clientPublicIpName
   location: location
   sku: {
@@ -66,7 +66,7 @@ resource clientPublicIp 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
   }
 }
 
-resource firewallPublicIp 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
+resource firewallPublicIp 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: firewallPublicIpName
   location: location
   sku: {
@@ -79,7 +79,7 @@ resource firewallPublicIp 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
   }
 }
 
-resource serverPublicIp 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
+resource serverPublicIp 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: serverPublicIpName
   location: location
   sku: {
@@ -92,7 +92,7 @@ resource serverPublicIp 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
   }
 }
 
-resource routeTable 'Microsoft.Network/routeTables@2023-09-01' = {
+resource routeTable 'Microsoft.Network/routeTables@2024-01-01' = {
   name: routeTableName
   location: location
   properties: {
@@ -117,7 +117,7 @@ resource routeTable 'Microsoft.Network/routeTables@2023-09-01' = {
   }
 }
 
-resource clientVirtualMachine 'Microsoft.Compute/virtualMachines@2023-09-01' = {
+resource clientVirtualMachine 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: clientVirtualMachineName
   location: location
   tags: { 
@@ -171,7 +171,7 @@ resource clientVirtualMachine 'Microsoft.Compute/virtualMachines@2023-09-01' = {
   }
 }
 
-resource serverVirtualMachine 'Microsoft.Compute/virtualMachines@2023-09-01' = {
+resource serverVirtualMachine 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: serverVirtualMachineName
   location: location
   tags: { 
@@ -225,7 +225,7 @@ resource serverVirtualMachine 'Microsoft.Compute/virtualMachines@2023-09-01' = {
   }
 }
 
-resource toClientRoute 'Microsoft.Network/routeTables/routes@2023-09-01' = {
+resource toClientRoute 'Microsoft.Network/routeTables/routes@2024-01-01' = {
   parent: routeTable
   name: 'to-client'
   properties: {
@@ -235,7 +235,7 @@ resource toClientRoute 'Microsoft.Network/routeTables/routes@2023-09-01' = {
   }
 }
 
-resource toServerRoute 'Microsoft.Network/routeTables/routes@2023-09-01' = {
+resource toServerRoute 'Microsoft.Network/routeTables/routes@2024-01-01' = {
   parent: routeTable
   name: 'to-server'
   properties: {
@@ -245,7 +245,7 @@ resource toServerRoute 'Microsoft.Network/routeTables/routes@2023-09-01' = {
   }
 }
 
-resource firewall 'Microsoft.Network/azureFirewalls@2023-09-01' = {
+resource firewall 'Microsoft.Network/azureFirewalls@2024-01-01' = {
   name: firewallName
   location: location
   properties: {
@@ -298,7 +298,7 @@ resource firewall 'Microsoft.Network/azureFirewalls@2023-09-01' = {
   }
 }
 
-resource clientNetworkInterface 'Microsoft.Network/networkInterfaces@2023-09-01' = {
+resource clientNetworkInterface 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: clientNetworkInterfaceName
   location: location
   properties: {
@@ -320,7 +320,7 @@ resource clientNetworkInterface 'Microsoft.Network/networkInterfaces@2023-09-01'
   }
 }
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2023-09-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   properties: {
@@ -352,7 +352,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2023-09-01' = {
   }
 }
 
-resource firewallSubnet 'Microsoft.Network/virtualNetworks/subnets@2023-09-01' = {
+resource firewallSubnet 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' = {
   parent: virtualNetwork
   name: 'AzureFirewallSubnet'
   properties: {
@@ -360,7 +360,7 @@ resource firewallSubnet 'Microsoft.Network/virtualNetworks/subnets@2023-09-01' =
   }
 }
 
-resource serverNetworkInterface 'Microsoft.Network/networkInterfaces@2023-09-01' = {
+resource serverNetworkInterface 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: serverNetworkInterfaceName
   location: location
   properties: {
@@ -382,7 +382,7 @@ resource serverNetworkInterface 'Microsoft.Network/networkInterfaces@2023-09-01'
   }
 }
 
-resource serverSubnet 'Microsoft.Network/virtualNetworks/subnets@2023-09-01' = {
+resource serverSubnet 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' = {
   parent: virtualNetwork
   name: 'ServerSubnet'
   properties: {

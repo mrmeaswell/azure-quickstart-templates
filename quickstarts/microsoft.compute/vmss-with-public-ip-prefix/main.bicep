@@ -51,7 +51,7 @@ param location string = resourceGroup().location
 param publicIPPrefixLength int = 28
 
 @description('Size of VMs in the VM Scale Set.')
-param vmSku string = 'Standard_D2s_v3'
+param vmSku string = 'Standard_D2s_v5'
 
 @description('String used as a base for naming resources (9 characters or less). A hash is prepended to this string for some resources, and resource-specific information is appended.')
 @maxLength(9)
@@ -95,7 +95,7 @@ var bePoolName = '${vmssName}bepool'
 var nicName = '${vmssName}nic'
 var ipConfigName = '${vmssName}ipconfig'
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2021-02-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   properties: {
@@ -115,7 +115,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2021-02-01' = {
   }
 }
 
-resource publicIPPrefix 'Microsoft.Network/publicIPPrefixes@2021-02-01' = {
+resource publicIPPrefix 'Microsoft.Network/publicIPPrefixes@2024-01-01' = {
   name: publicIPPrefixName
   location: location
   sku: {
@@ -128,7 +128,7 @@ resource publicIPPrefix 'Microsoft.Network/publicIPPrefixes@2021-02-01' = {
   }
 }
 
-resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2021-02-01' = {
+resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIPAddressName
   location: location
   sku: {
@@ -143,7 +143,7 @@ resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2021-02-01' = {
   }
 }
 
-resource loadBalancer 'Microsoft.Network/loadBalancers@2020-05-01' = {
+resource loadBalancer 'Microsoft.Network/loadBalancers@2024-01-01' = {
   name: loadBalancerName
   location: location
   sku: {
@@ -182,7 +182,7 @@ resource loadBalancer 'Microsoft.Network/loadBalancers@2020-05-01' = {
   }
 }
 
-resource vmss 'Microsoft.Compute/virtualMachineScaleSets@2022-11-01' = {
+resource vmss 'Microsoft.Compute/virtualMachineScaleSets@2024-03-01' = {
   name: vmssName
   location: location
   sku: {

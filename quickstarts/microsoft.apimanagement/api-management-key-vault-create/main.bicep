@@ -38,12 +38,12 @@ param gatewayCustomHostname string
 var identityName = 'id-${uniqueString(resourceGroup().id)}'
 var keyVaultSecretsUserRoleDefinitionId = '4633458b-17de-408a-b874-0445c86b69e6'
 
-resource userIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2018-11-30' = {
+resource userIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
   name: identityName
   location: location
 }
 
-resource kv 'Microsoft.KeyVault/vaults@2021-06-01-preview' = {
+resource kv 'Microsoft.KeyVault/vaults@2023-07-01' = {
   name: keyVaultName
   location: location
   properties: {
@@ -57,7 +57,7 @@ resource kv 'Microsoft.KeyVault/vaults@2021-06-01-preview' = {
   }
 }
 
-resource sslCertSecret 'Microsoft.KeyVault/vaults/secrets@2019-09-01' = {
+resource sslCertSecret 'Microsoft.KeyVault/vaults/secrets@2023-07-01' = {
   name: '${kv.name}/sslCert'
   properties: {
     value: sslCertValue
@@ -68,7 +68,7 @@ resource sslCertSecret 'Microsoft.KeyVault/vaults/secrets@2019-09-01' = {
   }
 }
 
-resource kvRoleAssignment 'Microsoft.Authorization/roleAssignments@2020-04-01-preview' = {
+resource kvRoleAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   name: guid(keyVaultSecretsUserRoleDefinitionId,userIdentity.id,kv.id)
   scope: kv
   properties: {

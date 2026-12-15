@@ -33,7 +33,7 @@ param ddosProtectionMode string = 'Enabled'
 @description('Specify a location for the resources.')
 param location string = resourceGroup().location
 
-resource publicIp 'Microsoft.Network/publicIPAddresses@2022-05-01' = {
+resource publicIp 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIpName
   location: location
   sku: {

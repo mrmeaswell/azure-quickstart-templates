@@ -11,13 +11,13 @@ resource aseConfig 'Microsoft.Web/hostingEnvironments/configurations@2021-01-15'
   name: '${aseName}/networking'
   }
 
-resource privatezone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource privatezone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: privateDNSZoneName
   location: 'global'
   properties: {}
 }
 
-resource vnetlink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource vnetlink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: privatezone
   name: 'vnetLink'
   location: 'global'
@@ -29,7 +29,7 @@ resource vnetlink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06
   }
 }
 
-resource webrecord 'Microsoft.Network/privateDnsZones/A@2020-06-01' = {
+resource webrecord 'Microsoft.Network/privateDnsZones/A@2024-06-01' = {
   parent: privatezone
   name: '*'
   properties: {
@@ -42,7 +42,7 @@ resource webrecord 'Microsoft.Network/privateDnsZones/A@2020-06-01' = {
   }
 }
 
-resource scmrecord 'Microsoft.Network/privateDnsZones/A@2020-06-01' = {
+resource scmrecord 'Microsoft.Network/privateDnsZones/A@2024-06-01' = {
   parent: privatezone
   name: '*.scm'
   properties: {
@@ -55,7 +55,7 @@ resource scmrecord 'Microsoft.Network/privateDnsZones/A@2020-06-01' = {
   }
 }
 
-resource atrecord 'Microsoft.Network/privateDnsZones/A@2020-06-01' = {
+resource atrecord 'Microsoft.Network/privateDnsZones/A@2024-06-01' = {
   parent: privatezone
   name: '@'
   properties: {

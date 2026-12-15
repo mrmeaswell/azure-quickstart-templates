@@ -10,10 +10,10 @@ param namePrefix string
 param diskType string = 'Premium_LRS'
 
 @description('Size of the SQL VMs to be created')
-param sqlVMSize string = 'Standard_D4s_v3'
+param sqlVMSize string = 'Standard_D4s_v5'
 
 @description('Size of the Witness VM to be created')
-param sqlWitnessVMSize string = 'Standard_D2s_v3'
+param sqlWitnessVMSize string = 'Standard_D2s_v5'
 
 @description('DNS domain name for existing Active Directory domain')
 param existingDomainName string

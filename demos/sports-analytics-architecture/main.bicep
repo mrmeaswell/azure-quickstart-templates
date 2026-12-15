@@ -76,7 +76,7 @@ var akvRoleIdMapping = {
   'Key Vault Secrets User': '4633458b-17de-408a-b874-0445c86b69e6'
 }
 
-resource eventHubNamespace 'Microsoft.EventHub/namespaces@2021-11-01' = if(deployEventHub) {
+resource eventHubNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = if(deployEventHub) {
   name: '${eventHubName}ns'
   location: location
   sku: {
@@ -90,7 +90,7 @@ resource eventHubNamespace 'Microsoft.EventHub/namespaces@2021-11-01' = if(deplo
   }
 }
 
-resource eventHub 'Microsoft.EventHub/namespaces/eventhubs@2021-11-01' = if(deployEventHub) {
+resource eventHub 'Microsoft.EventHub/namespaces/eventhubs@2024-01-01' = if(deployEventHub) {
   parent: eventHubNamespace
   name: eventHubName
   properties: {
@@ -99,7 +99,7 @@ resource eventHub 'Microsoft.EventHub/namespaces/eventhubs@2021-11-01' = if(depl
   }
 }
 
-resource sqlServer 'Microsoft.Sql/servers@2021-11-01' = if(deploySqlDb) {
+resource sqlServer 'Microsoft.Sql/servers@2023-08-01' = if(deploySqlDb) {
   name: azureSqlServerName
   location: location
   properties: {
@@ -116,7 +116,7 @@ resource sqlServer 'Microsoft.Sql/servers@2021-11-01' = if(deploySqlDb) {
   }
 }
 
-resource sqlDB 'Microsoft.Sql/servers/databases@2021-11-01' = if(deploySqlDb) {
+resource sqlDB 'Microsoft.Sql/servers/databases@2023-08-01' = if(deploySqlDb) {
   parent: sqlServer
   name: azureSqlDatabaseName
   location: location
@@ -128,7 +128,7 @@ resource sqlDB 'Microsoft.Sql/servers/databases@2021-11-01' = if(deploySqlDb) {
   }
 }
 
-resource sqlServerFirewallRules 'Microsoft.Sql/servers/firewallRules@2020-11-01-preview' = if(deploySqlDb) {
+resource sqlServerFirewallRules 'Microsoft.Sql/servers/firewallRules@2023-08-01' = if(deploySqlDb) {
   parent: sqlServer
   name: 'Allow Azure Services'
   properties: {
@@ -143,7 +143,7 @@ resource sbdcRoleDefinitionResourceId 'Microsoft.Authorization/roleDefinitions@2
   name: 'ba92f5b4-2d11-453d-a403-e96b0029c9fe'
 }
 
-resource adlsAccount 'Microsoft.Storage/storageAccounts@2021-09-01' = {
+resource adlsAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: azureDataLakeStoreAccountName
   location: location
   sku: {name:'Standard_LRS'}
@@ -222,12 +222,12 @@ resource databricksWorkspace 'Microsoft.Databricks/workspaces@2018-04-01' = {
   }
 }
 
-resource managedResourceGroup 'Microsoft.Resources/resourceGroups@2021-04-01' existing = {
+resource managedResourceGroup 'Microsoft.Resources/resourceGroups@2024-03-01' existing = {
   scope: subscription()
   name: 'databricks-rg-${azureDatabricksName}-${uniqueString(azureDatabricksName, resourceGroup().id)}'
 }
 
-resource akv 'Microsoft.KeyVault/vaults@2022-07-01' = if (deployAzureKeyVault) {
+resource akv 'Microsoft.KeyVault/vaults@2023-07-01' = if (deployAzureKeyVault) {
   name: azureKeyVaultName
   location: location
   properties: {

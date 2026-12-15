@@ -69,7 +69,7 @@ var privateEndpointStorageQueueName = '${functionStorageAccountName}-queue-priva
 var functionContentShareName = 'function-content-share'
 var isReserved = ((functionPlanOS == 'Linux') ? true : false)
 
-resource vnet 'Microsoft.Network/virtualNetworks@2022-05-01' = {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vnetName
   location: location
   properties: {
@@ -107,27 +107,27 @@ resource vnet 'Microsoft.Network/virtualNetworks@2022-05-01' = {
   }
 }
 
-resource privateStorageFileDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource privateStorageFileDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: privateStorageFileDnsZoneName
   location: 'global'
 }
 
-resource privateStorageBlobDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource privateStorageBlobDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: privateStorageBlobDnsZoneName
   location: 'global'
 }
 
-resource privateStorageQueueDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource privateStorageQueueDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: privateStorageQueueDnsZoneName
   location: 'global'
 }
 
-resource privateStorageTableDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource privateStorageTableDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: privateStorageTableDnsZoneName
   location: 'global'
 }
 
-resource privateStorageFileDnsZoneLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource privateStorageFileDnsZoneLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: privateStorageFileDnsZone
   name: '${privateStorageFileDnsZoneName}-link'
   location: 'global'
@@ -139,7 +139,7 @@ resource privateStorageFileDnsZoneLink 'Microsoft.Network/privateDnsZones/virtua
   }
 }
 
-resource privateStorageBlobDnsZoneLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource privateStorageBlobDnsZoneLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: privateStorageBlobDnsZone
   name: '${privateStorageBlobDnsZoneName}-link'
   location: 'global'
@@ -151,7 +151,7 @@ resource privateStorageBlobDnsZoneLink 'Microsoft.Network/privateDnsZones/virtua
   }
 }
 
-resource privateStorageTableDnsZoneLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource privateStorageTableDnsZoneLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: privateStorageTableDnsZone
   name: '${privateStorageTableDnsZoneName}-link'
   location: 'global'
@@ -163,7 +163,7 @@ resource privateStorageTableDnsZoneLink 'Microsoft.Network/privateDnsZones/virtu
   }
 }
 
-resource privateStorageQueueDnsZoneLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource privateStorageQueueDnsZoneLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: privateStorageQueueDnsZone
   name: '${privateStorageQueueDnsZoneName}-link'
   location: 'global'
@@ -175,7 +175,7 @@ resource privateStorageQueueDnsZoneLink 'Microsoft.Network/privateDnsZones/virtu
   }
 }
 
-resource privateEndpointStorageFile 'Microsoft.Network/privateEndpoints@2022-05-01' = {
+resource privateEndpointStorageFile 'Microsoft.Network/privateEndpoints@2024-01-01' = {
   name: privateEndpointStorageFileName
   location: location
   properties: {
@@ -199,7 +199,7 @@ resource privateEndpointStorageFile 'Microsoft.Network/privateEndpoints@2022-05-
   ]
 }
 
-resource privateEndpointStorageBlob 'Microsoft.Network/privateEndpoints@2022-05-01' = {
+resource privateEndpointStorageBlob 'Microsoft.Network/privateEndpoints@2024-01-01' = {
   name: privateEndpointStorageBlobName
   location: location
   properties: {
@@ -223,7 +223,7 @@ resource privateEndpointStorageBlob 'Microsoft.Network/privateEndpoints@2022-05-
   ]
 }
 
-resource privateEndpointStorageTable 'Microsoft.Network/privateEndpoints@2022-05-01' = {
+resource privateEndpointStorageTable 'Microsoft.Network/privateEndpoints@2024-01-01' = {
   name: privateEndpointStorageTableName
   location: location
   properties: {
@@ -247,7 +247,7 @@ resource privateEndpointStorageTable 'Microsoft.Network/privateEndpoints@2022-05
   ]
 }
 
-resource privateEndpointStorageQueue 'Microsoft.Network/privateEndpoints@2022-05-01' = {
+resource privateEndpointStorageQueue 'Microsoft.Network/privateEndpoints@2024-01-01' = {
   name: privateEndpointStorageQueueName
   location: location
   properties: {
@@ -271,7 +271,7 @@ resource privateEndpointStorageQueue 'Microsoft.Network/privateEndpoints@2022-05
   ]
 }
 
-resource privateEndpointStorageFilePrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2022-05-01' = {
+resource privateEndpointStorageFilePrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-01-01' = {
   parent: privateEndpointStorageFile
   name: 'filePrivateDnsZoneGroup'
   properties: {
@@ -286,7 +286,7 @@ resource privateEndpointStorageFilePrivateDnsZoneGroup 'Microsoft.Network/privat
   }
 }
 
-resource privateEndpointStorageBlobPrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2022-05-01' = {
+resource privateEndpointStorageBlobPrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-01-01' = {
   parent: privateEndpointStorageBlob
   name: 'blobPrivateDnsZoneGroup'
   properties: {
@@ -301,7 +301,7 @@ resource privateEndpointStorageBlobPrivateDnsZoneGroup 'Microsoft.Network/privat
   }
 }
 
-resource privateEndpointStorageTablePrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2022-05-01' = {
+resource privateEndpointStorageTablePrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-01-01' = {
   parent: privateEndpointStorageTable
   name: 'tablePrivateDnsZoneGroup'
   properties: {
@@ -316,7 +316,7 @@ resource privateEndpointStorageTablePrivateDnsZoneGroup 'Microsoft.Network/priva
   }
 }
 
-resource privateEndpointStorageQueuePrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2022-05-01' = {
+resource privateEndpointStorageQueuePrivateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-01-01' = {
   parent: privateEndpointStorageQueue
   name: 'queuePrivateDnsZoneGroup'
   properties: {
@@ -331,7 +331,7 @@ resource privateEndpointStorageQueuePrivateDnsZoneGroup 'Microsoft.Network/priva
   }
 }
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2022-05-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: functionStorageAccountName
   location: location
   kind: 'StorageV2'
@@ -348,7 +348,7 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2022-05-01' = {
   }
 }
 
-resource fileService 'Microsoft.Storage/storageAccounts/fileServices/shares@2022-05-01' = {
+resource fileService 'Microsoft.Storage/storageAccounts/fileServices/shares@2023-05-01' = {
   name: '${functionStorageAccountName}/default/${functionContentShareName}'
   dependsOn: [
     storageAccount
@@ -364,7 +364,7 @@ resource applicationInsight 'Microsoft.Insights/components@2020-02-02' = {
   }
 }
 
-resource functionAppPlan 'Microsoft.Web/serverfarms@2022-03-01' = {
+resource functionAppPlan 'Microsoft.Web/serverfarms@2023-12-01' = {
   name: functionAppPlanName
   location: location
   sku: {
@@ -380,7 +380,7 @@ resource functionAppPlan 'Microsoft.Web/serverfarms@2022-03-01' = {
   }
 }
 
-resource site 'Microsoft.Web/sites@2022-03-01' = {
+resource site 'Microsoft.Web/sites@2023-12-01' = {
   name: functionAppName
   location: location
   kind: (isReserved ? 'functionapp,linux' : 'functionapp')
@@ -443,7 +443,7 @@ resource site 'Microsoft.Web/sites@2022-03-01' = {
   ]
 }
 
-resource networkConfig 'Microsoft.Web/sites/networkConfig@2022-03-01' = {
+resource networkConfig 'Microsoft.Web/sites/networkConfig@2023-12-01' = {
   parent: site
   name: 'virtualNetwork'
   properties: {
@@ -455,12 +455,12 @@ resource networkConfig 'Microsoft.Web/sites/networkConfig@2022-03-01' = {
   ]
 }
 
-resource privateFunctionAppDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource privateFunctionAppDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: privateFunctionAppDnsZoneName
   location: 'global'
 }
 
-resource privateDnsZoneLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource privateDnsZoneLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: privateFunctionAppDnsZone
   name: '${privateFunctionAppDnsZoneName}-link'
   location: 'global'
@@ -472,7 +472,7 @@ resource privateDnsZoneLink 'Microsoft.Network/privateDnsZones/virtualNetworkLin
   }
 }
 
-resource privateEndpoint 'Microsoft.Network/privateEndpoints@2022-05-01' = {
+resource privateEndpoint 'Microsoft.Network/privateEndpoints@2024-01-01' = {
   name: privateEndpointFunctionAppName
   location: location
   properties: {
@@ -496,7 +496,7 @@ resource privateEndpoint 'Microsoft.Network/privateEndpoints@2022-05-01' = {
   ]
 }
 
-resource privateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2022-05-01' = {
+resource privateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-01-01' = {
   parent: privateEndpoint
   name: 'funcPrivateDnsZoneGroup'
   properties: {

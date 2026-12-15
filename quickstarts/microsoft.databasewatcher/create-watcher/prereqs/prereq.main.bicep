@@ -14,7 +14,7 @@ param administratorLoginPassword string
 @description('The name of the key vault')
 param keyVaultName string = uniqueString('akv', resourceGroup().id)
 
-resource server 'Microsoft.Sql/servers@2023-08-01-preview' = {
+resource server 'Microsoft.Sql/servers@2023-08-01' = {
   name: serverName
   location: location
   properties: {

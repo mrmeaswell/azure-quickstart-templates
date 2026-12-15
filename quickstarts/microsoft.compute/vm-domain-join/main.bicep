@@ -1,5 +1,5 @@
 @description('Size of VM')
-param vmSize string = 'Standard_A2_v2'
+param vmSize string = 'Standard_D2s_v5'
 
 @description('Existing VNET that contains the domain controller')
 param existingVnetName string
@@ -46,19 +46,19 @@ param location string = resourceGroup().location
 
 var imagePublisher = 'MicrosoftWindowsServer'
 var imageOffer = 'WindowsServer'
-var windowsOSVersion = '2019-Datacenter'
+var windowsOSVersion = '2022-Datacenter'
 var nicName = '${dnsLabelPrefix}-nic'
 
-resource existingVirtualNetwork 'Microsoft.Network/virtualNetworks@2021-02-01' existing = {
+resource existingVirtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' existing = {
   name: existingVnetName
 }
 
-resource existingSubnet 'Microsoft.Network/virtualNetworks/subnets@2021-02-01' existing = {
+resource existingSubnet 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' existing = {
   parent: existingVirtualNetwork
   name: existingSubnetName
 }
 
-resource publicIp 'Microsoft.Network/publicIPAddresses@2021-02-01' = {
+resource publicIp 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIPAddressName
   location: location
   properties: {
@@ -69,7 +69,7 @@ resource publicIp 'Microsoft.Network/publicIPAddresses@2021-02-01' = {
   }
 }
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2021-04-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageAccountName
   location: location
   kind: 'StorageV2'
@@ -78,7 +78,7 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2021-04-01' = {
   }
 }
 
-resource nic 'Microsoft.Network/networkInterfaces@2021-02-01' = {
+resource nic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: nicName
   location: location
   properties: {
@@ -99,7 +99,7 @@ resource nic 'Microsoft.Network/networkInterfaces@2021-02-01' = {
   }
 }
 
-resource virtualMachine 'Microsoft.Compute/virtualMachines@2021-03-01' = {
+resource virtualMachine 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: dnsLabelPrefix
   location: location
   properties: {
@@ -149,7 +149,7 @@ resource virtualMachine 'Microsoft.Compute/virtualMachines@2021-03-01' = {
   }
 }
 
-resource virtualMachineExtension 'Microsoft.Compute/virtualMachines/extensions@2021-03-01' = {
+resource virtualMachineExtension 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = {
   parent: virtualMachine
   name: 'joindomain'
   location: location

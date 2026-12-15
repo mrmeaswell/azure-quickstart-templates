@@ -35,7 +35,7 @@ var frontDoorOriginName = 'MyAppServiceOrigin'
 var secondaryFrontDoorOriginName = 'MySecondaryAppServiceOrigin'
 var frontDoorRouteName = 'MyRoute'
 
-resource frontDoorProfile 'Microsoft.Cdn/profiles@2021-06-01' = {
+resource frontDoorProfile 'Microsoft.Cdn/profiles@2024-02-01' = {
   name: frontDoorProfileName
   location: 'global'
   sku: {
@@ -43,7 +43,7 @@ resource frontDoorProfile 'Microsoft.Cdn/profiles@2021-06-01' = {
   }
 }
 
-resource appServicePlan 'Microsoft.Web/serverFarms@2020-06-01' = {
+resource appServicePlan 'Microsoft.Web/serverFarms@2023-12-01' = {
   name: appServicePlanName
   location: location
   sku: {
@@ -56,7 +56,7 @@ resource appServicePlan 'Microsoft.Web/serverFarms@2020-06-01' = {
   }
 }
 
-resource secondaryAppServicePlan 'Microsoft.Web/serverFarms@2020-06-01' = {
+resource secondaryAppServicePlan 'Microsoft.Web/serverFarms@2023-12-01' = {
   name: secondaryAppServicePlanName
   location: secondaryLocation
   sku: {
@@ -69,7 +69,7 @@ resource secondaryAppServicePlan 'Microsoft.Web/serverFarms@2020-06-01' = {
   }
 }
 
-resource app 'Microsoft.Web/sites@2020-06-01' = {
+resource app 'Microsoft.Web/sites@2023-12-01' = {
   name: webAppName
   location: location
   kind: 'app'
@@ -104,7 +104,7 @@ resource app 'Microsoft.Web/sites@2020-06-01' = {
   }
 }
 
-resource ftpPolicy 'Microsoft.Web/sites/basicPublishingCredentialsPolicies@2022-03-01' = {
+resource ftpPolicy 'Microsoft.Web/sites/basicPublishingCredentialsPolicies@2023-12-01' = {
   name: 'ftp'
   location: location
   kind: 'string'
@@ -114,7 +114,7 @@ resource ftpPolicy 'Microsoft.Web/sites/basicPublishingCredentialsPolicies@2022-
   }
 }
 
-resource scmPolicy 'Microsoft.Web/sites/basicPublishingCredentialsPolicies@2022-03-01' = {
+resource scmPolicy 'Microsoft.Web/sites/basicPublishingCredentialsPolicies@2023-12-01' = {
   name: 'scm'
   location: location
   kind: 'string'
@@ -124,7 +124,7 @@ resource scmPolicy 'Microsoft.Web/sites/basicPublishingCredentialsPolicies@2022-
   }
 }
 
-resource appSlot 'Microsoft.Web/sites/slots@2020-06-01' = {
+resource appSlot 'Microsoft.Web/sites/slots@2023-12-01' = {
   name: '${webAppName}/stage'
   location: location
   kind: 'app'
@@ -161,7 +161,7 @@ resource appSlot 'Microsoft.Web/sites/slots@2020-06-01' = {
   }
 }
 
-resource ftpPolicySlot 'Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies@2022-03-01' = {
+resource ftpPolicySlot 'Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies@2023-12-01' = {
   name: 'ftp'
   location: location
   kind: 'string'
@@ -171,7 +171,7 @@ resource ftpPolicySlot 'Microsoft.Web/sites/slots/basicPublishingCredentialsPoli
   }
 }
 
-resource scmPolicySlot 'Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies@2022-03-01' = {
+resource scmPolicySlot 'Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies@2023-12-01' = {
   name: 'scm'
   location: location
   kind: 'string'
@@ -181,7 +181,7 @@ resource scmPolicySlot 'Microsoft.Web/sites/slots/basicPublishingCredentialsPoli
   }
 }
 
-resource secondaryApp 'Microsoft.Web/sites@2020-06-01' = {
+resource secondaryApp 'Microsoft.Web/sites@2023-12-01' = {
   name: secondaryWebAppName
   location: secondaryLocation
   kind: 'app'
@@ -216,7 +216,7 @@ resource secondaryApp 'Microsoft.Web/sites@2020-06-01' = {
   }
 }
 
-resource secondaryFtpPolicy 'Microsoft.Web/sites/basicPublishingCredentialsPolicies@2022-03-01' = {
+resource secondaryFtpPolicy 'Microsoft.Web/sites/basicPublishingCredentialsPolicies@2023-12-01' = {
   name: 'ftp'
   location: secondaryLocation
   kind: 'string'
@@ -226,7 +226,7 @@ resource secondaryFtpPolicy 'Microsoft.Web/sites/basicPublishingCredentialsPolic
   }
 }
 
-resource secondaryScmPolicy 'Microsoft.Web/sites/basicPublishingCredentialsPolicies@2022-03-01' = {
+resource secondaryScmPolicy 'Microsoft.Web/sites/basicPublishingCredentialsPolicies@2023-12-01' = {
   name: 'scm'
   location: secondaryLocation
   kind: 'string'
@@ -236,7 +236,7 @@ resource secondaryScmPolicy 'Microsoft.Web/sites/basicPublishingCredentialsPolic
   }
 }
 
-resource secondaryAppSlot 'Microsoft.Web/sites/slots@2020-06-01' = {
+resource secondaryAppSlot 'Microsoft.Web/sites/slots@2023-12-01' = {
   name: '${secondaryWebAppName}/stage'
   location: secondaryLocation
   kind: 'app'
@@ -273,7 +273,7 @@ resource secondaryAppSlot 'Microsoft.Web/sites/slots@2020-06-01' = {
   }
 }
 
-resource secondaryFtpPolicySlot 'Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies@2022-03-01' = {
+resource secondaryFtpPolicySlot 'Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies@2023-12-01' = {
   name: 'ftp'
   location: secondaryLocation
   kind: 'string'
@@ -283,7 +283,7 @@ resource secondaryFtpPolicySlot 'Microsoft.Web/sites/slots/basicPublishingCreden
   }
 }
 
-resource secondaryScmPolicySlot 'Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies@2022-03-01' = {
+resource secondaryScmPolicySlot 'Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies@2023-12-01' = {
   name: 'scm'
   location: secondaryLocation
   kind: 'string'
@@ -293,7 +293,7 @@ resource secondaryScmPolicySlot 'Microsoft.Web/sites/slots/basicPublishingCreden
   }
 }
 
-resource frontDoorEndpoint 'Microsoft.Cdn/profiles/afdEndpoints@2021-06-01' = {
+resource frontDoorEndpoint 'Microsoft.Cdn/profiles/afdEndpoints@2024-02-01' = {
   name: frontDoorEndpointName
   location: 'global'
   parent: frontDoorProfile
@@ -302,7 +302,7 @@ resource frontDoorEndpoint 'Microsoft.Cdn/profiles/afdEndpoints@2021-06-01' = {
   }
 }
 
-resource frontDoorOriginGroup 'Microsoft.Cdn/profiles/originGroups@2021-06-01' = {
+resource frontDoorOriginGroup 'Microsoft.Cdn/profiles/originGroups@2024-02-01' = {
   name: frontDoorOriginGroupName
   parent: frontDoorProfile
   properties: {
@@ -319,7 +319,7 @@ resource frontDoorOriginGroup 'Microsoft.Cdn/profiles/originGroups@2021-06-01' =
   }
 }
 
-resource frontDoorOrigin 'Microsoft.Cdn/profiles/originGroups/origins@2021-06-01' = {
+resource frontDoorOrigin 'Microsoft.Cdn/profiles/originGroups/origins@2024-02-01' = {
   name: frontDoorOriginName
   parent: frontDoorOriginGroup
   properties: {
@@ -332,7 +332,7 @@ resource frontDoorOrigin 'Microsoft.Cdn/profiles/originGroups/origins@2021-06-01
   }
 }
 
-resource secondaryFrontDoorOrigin 'Microsoft.Cdn/profiles/originGroups/origins@2021-06-01' = {
+resource secondaryFrontDoorOrigin 'Microsoft.Cdn/profiles/originGroups/origins@2024-02-01' = {
   name: secondaryFrontDoorOriginName
   parent: frontDoorOriginGroup
   properties: {
@@ -345,7 +345,7 @@ resource secondaryFrontDoorOrigin 'Microsoft.Cdn/profiles/originGroups/origins@2
   }
 }
 
-resource frontDoorRoute 'Microsoft.Cdn/profiles/afdEndpoints/routes@2021-06-01' = {
+resource frontDoorRoute 'Microsoft.Cdn/profiles/afdEndpoints/routes@2024-02-01' = {
   name: frontDoorRouteName
   parent: frontDoorEndpoint
   dependsOn: [

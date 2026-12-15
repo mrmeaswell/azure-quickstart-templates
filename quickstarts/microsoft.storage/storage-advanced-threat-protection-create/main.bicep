@@ -20,7 +20,7 @@ param storageAccountReplication string = 'Standard_LRS'
 @description('Enable or disable Advanced Threat Protection.')
 param advancedThreatProtectionEnabled bool = true
 
-resource sa 'Microsoft.Storage/storageAccounts@2021-04-01' = {
+resource sa 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageAccountName
   location: location
   sku: {

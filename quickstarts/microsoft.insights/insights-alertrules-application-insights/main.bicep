@@ -14,7 +14,7 @@ param location string = resourceGroup().location
 
 var responseAlertName = 'ResponseTime-${toLower(applicationInsightsName)}'
 
-resource workspace 'Microsoft.OperationalInsights/workspaces@2020-10-01' = {
+resource workspace 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {
   name: workspaceName
   location: location
   properties: {

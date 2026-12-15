@@ -129,7 +129,7 @@ var bastionMetrics = [for category in bastionMetricCategories: {
 var bastionSubnetName = 'AzureBastionSubnet'
 
 // Virtual Network
-resource vnet 'Microsoft.Network/virtualNetworks@2023-11-01' = {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   tags: tags
@@ -168,7 +168,7 @@ resource vnet 'Microsoft.Network/virtualNetworks@2023-11-01' = {
 }
 
 // Network Security Groups
-resource bastionSubnetNsg 'Microsoft.Network/networkSecurityGroups@2023-04-01' = if (bastionHostEnabled) {
+resource bastionSubnetNsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = if (bastionHostEnabled) {
   name: bastionSubnetNsgName
   location: location
   tags: tags
@@ -320,7 +320,7 @@ resource bastionSubnetNsg 'Microsoft.Network/networkSecurityGroups@2023-04-01' =
   }
 }
 
-resource vmSubnetNsg 'Microsoft.Network/networkSecurityGroups@2023-04-01' = {
+resource vmSubnetNsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: vmSubnetNsgName
   location: location
   tags: tags
@@ -357,7 +357,7 @@ resource vmSubnetNsg 'Microsoft.Network/networkSecurityGroups@2023-04-01' = {
 }
 
 // NAT Gateway
-resource natGatewayPublicIp 'Microsoft.Network/publicIPAddresses@2023-04-01' =  [for i in range(0, natGatewayPublicIps): {
+resource natGatewayPublicIp 'Microsoft.Network/publicIPAddresses@2024-01-01' =  [for i in range(0, natGatewayPublicIps): {
   name: natGatewayPublicIps == 1 ? '${natGatewayName}PublicIp' : '${natGatewayName}PublicIp${i + 1}'
   location: location
   sku: {
@@ -369,7 +369,7 @@ resource natGatewayPublicIp 'Microsoft.Network/publicIPAddresses@2023-04-01' =  
   }
 }]
 
-resource natGateway 'Microsoft.Network/natGateways@2023-11-01' = {
+resource natGateway 'Microsoft.Network/natGateways@2024-01-01' = {
   name: natGatewayName
   location: location
   sku: {
@@ -388,7 +388,7 @@ resource natGateway 'Microsoft.Network/natGateways@2023-11-01' = {
 }
 
 // Azure Bastion Host
-resource bastionPublicIpAddress 'Microsoft.Network/publicIPAddresses@2023-04-01' = if (bastionHostEnabled) {
+resource bastionPublicIpAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = if (bastionHostEnabled) {
   name: bastionPublicIpAddressName
   location: location
   tags: tags
@@ -400,7 +400,7 @@ resource bastionPublicIpAddress 'Microsoft.Network/publicIPAddresses@2023-04-01'
   }
 }
 
-resource bastionHost 'Microsoft.Network/bastionHosts@2023-04-01' = if (bastionHostEnabled) {
+resource bastionHost 'Microsoft.Network/bastionHosts@2024-01-01' = if (bastionHostEnabled) {
   name: bastionHostName
   location: location
   tags: tags

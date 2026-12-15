@@ -21,7 +21,7 @@ param eventHubNamespaceName string = 'eventHub${uniqueString(resourceGroup().id)
 @description('Name of Event Hub')
 param eventHubName string = 'kustoHub'
 
-resource eventHubNamespace 'Microsoft.EventHub/namespaces@2021-11-01' = {
+resource eventHubNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {
   name: eventHubNamespaceName
   location: location
   sku: {
@@ -108,7 +108,7 @@ var fullDataReceiverId = subscriptionResourceId('Microsoft.Authorization/roleDef
 var eventHubRoleAssignmentName = '${resourceGroup().id}${cluster.name}${dataReceiverId}${eventHubNamespace::eventHub.name}'
 var roleAssignmentName = guid(eventHubRoleAssignmentName, eventHubName, dataReceiverId, clusterName)
 
-resource clusterEventHubAuthorization 'Microsoft.Authorization/roleAssignments@2021-04-01-preview' = {
+resource clusterEventHubAuthorization 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   name: roleAssignmentName
   //  See https://docs.microsoft.com/en-us/azure/azure-resource-manager/bicep/scope-extension-resources
   //  for scope for extension

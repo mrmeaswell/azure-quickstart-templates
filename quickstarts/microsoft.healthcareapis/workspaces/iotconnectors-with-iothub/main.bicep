@@ -258,12 +258,12 @@ var fhirContributorRoleId = resourceId('Microsoft.Authorization/roleDefinitions'
 var eventHubSenderRoleId = resourceId('Microsoft.Authorization/roleDefinitions', '2b629674-e913-4c01-ae53-ef4638d8f975')
 var eventHubReceiverRoleId = resourceId('Microsoft.Authorization/roleDefinitions', 'a638d3c7-ab3a-418d-83e6-5f17a39d4fde')
 
-resource identity 'Microsoft.ManagedIdentity/userAssignedIdentities@2018-11-30' = {
+resource identity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
   name: 'id-${basename}'
   location: location
 }
 
-resource eventhubNamespace 'Microsoft.EventHub/namespaces@2021-11-01' = {
+resource eventhubNamespace 'Microsoft.EventHub/namespaces@2024-01-01' = {
   name: 'en-${basename}'
   location: location
   sku: {
@@ -280,7 +280,7 @@ resource eventhubNamespace 'Microsoft.EventHub/namespaces@2021-11-01' = {
   }
 }
 
-resource eventHub 'Microsoft.EventHub/namespaces/eventhubs@2021-11-01' = {
+resource eventHub 'Microsoft.EventHub/namespaces/eventhubs@2024-01-01' = {
   name: 'devicedata'
   parent: eventhubNamespace
   properties: {

@@ -4,7 +4,7 @@ param keyvaultName string
 param UAIPrincipalId string
 param suffix string
 
-resource keyvault 'Microsoft.KeyVault/vaults@2022-07-01' existing = {
+resource keyvault 'Microsoft.KeyVault/vaults@2023-07-01' existing = {
   name: keyvaultName
   scope: resourceGroup()
 }

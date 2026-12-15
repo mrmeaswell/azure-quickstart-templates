@@ -47,18 +47,18 @@ param existingVnetName string
 @description('Name of the existing subnet to deploy the Disk Pool into.')
 param existingSubnetName string
 
-resource vnet 'Microsoft.Network/virtualNetworks@2020-05-01' existing = {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' existing = {
   scope: resourceGroup(existingResourceGroupName)
   name: existingVnetName
 }
 
-resource subnet 'Microsoft.Network/virtualNetworks/subnets@2020-05-01' existing = {
+resource subnet 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' existing = {
   name: existingSubnetName
   parent: vnet
 }
 var subnetId = subnet.id
 
-resource disk 'Microsoft.Compute/disks@2021-04-01' existing =  {
+resource disk 'Microsoft.Compute/disks@2024-03-02' existing =  {
   scope: resourceGroup(existingResourceGroupName)
   name: existingManagedDiskName
 }

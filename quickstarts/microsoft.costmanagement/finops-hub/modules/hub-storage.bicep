@@ -53,7 +53,7 @@ var hasFiles = fileCount > 0
 //==============================================================================
 
 // Get storage account instance
-resource storageAccount 'Microsoft.Storage/storageAccounts@2022-09-01' existing = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' existing = {
   name: storageAccountName
   
   resource blobService 'blobServices@2022-09-01' = {
@@ -75,7 +75,7 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2022-09-01' existing 
 // Upload schema file to storage
 //------------------------------------------------------------------------------
 
-resource scriptStorageAccount 'Microsoft.Storage/storageAccounts@2022-09-01' existing =  if (hasFiles && !enablePublicAccess) {
+resource scriptStorageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' existing =  if (hasFiles && !enablePublicAccess) {
   name: scriptStorageAccountName
 }
 

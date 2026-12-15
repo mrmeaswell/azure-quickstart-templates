@@ -34,7 +34,7 @@ param protectWithLocks bool = true
 
 var diagnosticStorageAccountName = 'diagst${uniqueString(subscription().id,resourceGroup().id)}'
 
-resource kv 'Microsoft.KeyVault/vaults@2021-04-01-preview' = {
+resource kv 'Microsoft.KeyVault/vaults@2023-07-01' = {
   name: keyVaultName
   location: location
   tags: {
@@ -59,7 +59,7 @@ resource kv 'Microsoft.KeyVault/vaults@2021-04-01-preview' = {
   }
 }
 
-resource sto 'Microsoft.Storage/storageAccounts@2021-06-01' = {
+resource sto 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: diagnosticStorageAccountName
   location: location
   sku: {

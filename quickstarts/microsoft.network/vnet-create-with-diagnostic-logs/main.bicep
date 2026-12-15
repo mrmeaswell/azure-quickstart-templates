@@ -37,7 +37,7 @@ param logAnalyticsWorkspaceId string = ''
 var lockName = '${vnet.name}-lck'
 var diagnosticsName = '${vnet.name}-dgs'
 
-resource vnet 'Microsoft.Network/virtualNetworks@2021-02-01' = {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vnetName
   location: location
   properties: {

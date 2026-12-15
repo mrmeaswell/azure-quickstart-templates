@@ -48,12 +48,12 @@ var managedResourceGroupId = '${subscription().id}/resourceGroups/${trimmedMRGNa
 var nsgId = nsg.id
 var vnetId = vnet.id
 
-resource nsg 'Microsoft.Network/networkSecurityGroups@2023-09-01' = {
+resource nsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   location: location
   name: nsgName
 }
 
-resource natGatewayPublicIp 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
+resource natGatewayPublicIp 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: natGatewayPublicIpName
   location: location
   sku: {
@@ -66,7 +66,7 @@ resource natGatewayPublicIp 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
   }
 }
 
-resource natGateway 'Microsoft.Network/natGateways@2023-09-01' = {
+resource natGateway 'Microsoft.Network/natGateways@2024-01-01' = {
   name: natGatewayName
   location: location
   sku: {
@@ -82,7 +82,7 @@ resource natGateway 'Microsoft.Network/natGateways@2023-09-01' = {
   }
 }
 
-resource vnet 'Microsoft.Network/virtualNetworks@2023-09-01' = {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   location: location
   name: vnetName
   properties: {

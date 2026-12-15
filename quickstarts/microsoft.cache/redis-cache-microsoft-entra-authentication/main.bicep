@@ -63,7 +63,7 @@ param customAccessPolicyAssignmentObjectId string = newGuid()
 @description('Specify human readable name of principal Id of the Microsoft Entra Application name or Managed Identity name used for custom policy assignment.')
 param customAccessPolicyAssignmentObjectAlias string = 'customAccessPolicyApplication-${uniqueString(resourceGroup().id)}'
 
-resource redisCache 'Microsoft.Cache/redis@2023-08-01' = {
+resource redisCache 'Microsoft.Cache/redis@2024-03-01' = {
   name: redisCacheName
   location: location
   properties: {
@@ -80,7 +80,7 @@ resource redisCache 'Microsoft.Cache/redis@2023-08-01' = {
   }
 }
 
-resource redisCacheBuiltInAccessPolicyAssignment 'Microsoft.Cache/redis/accessPolicyAssignments@2023-08-01' = {
+resource redisCacheBuiltInAccessPolicyAssignment 'Microsoft.Cache/redis/accessPolicyAssignments@2024-03-01' = {
   name: builtInAccessPolicyAssignmentName
   parent: redisCache
   properties: {
@@ -90,7 +90,7 @@ resource redisCacheBuiltInAccessPolicyAssignment 'Microsoft.Cache/redis/accessPo
   }
 }
 
-resource redisCacheCustomAccessPolicy 'Microsoft.Cache/redis/accessPolicies@2023-08-01' = {
+resource redisCacheCustomAccessPolicy 'Microsoft.Cache/redis/accessPolicies@2024-03-01' = {
   name: customAccessPolicyName
   parent: redisCache
   properties: {
@@ -101,7 +101,7 @@ resource redisCacheCustomAccessPolicy 'Microsoft.Cache/redis/accessPolicies@2023
   ]
 }
 
-resource redisCacheCustomAccessPolicyAssignment 'Microsoft.Cache/redis/accessPolicyAssignments@2023-08-01' = {
+resource redisCacheCustomAccessPolicyAssignment 'Microsoft.Cache/redis/accessPolicyAssignments@2024-03-01' = {
   name: customAccessPolicyAssignmentName
   parent: redisCache
   properties: {

@@ -13,7 +13,7 @@ param webAppName string = 'web-${uniqueString(resourceGroup().id)}'
 @description('Location for all resources.')
 param location string = resourceGroup().location
 
-resource serverFarm 'Microsoft.Web/serverfarms@2021-02-01' = {
+resource serverFarm 'Microsoft.Web/serverfarms@2023-12-01' = {
   name: serverFarmName
   location: location
   tags: {
@@ -25,7 +25,7 @@ resource serverFarm 'Microsoft.Web/serverfarms@2021-02-01' = {
   }
 }
 
-resource webApp 'Microsoft.Web/sites@2021-02-01' = {
+resource webApp 'Microsoft.Web/sites@2023-12-01' = {
   name: webAppName
   location: location
   tags: {
@@ -45,7 +45,7 @@ resource webApp 'Microsoft.Web/sites@2021-02-01' = {
   }
 }
 
-resource profile 'Microsoft.Cdn/profiles@2021-06-01' = {
+resource profile 'Microsoft.Cdn/profiles@2024-02-01' = {
   name: profileName
   location: location
   tags: {
@@ -57,7 +57,7 @@ resource profile 'Microsoft.Cdn/profiles@2021-06-01' = {
   properties: {}
 }
 
-resource endpoint 'Microsoft.Cdn/profiles/endpoints@2021-06-01' = {
+resource endpoint 'Microsoft.Cdn/profiles/endpoints@2024-02-01' = {
   parent: profile
   name: endpointName
   location: location

@@ -8,16 +8,16 @@ param adminUsername string
 param customData string = 'echo customData'
 
 @description('VM size')
-param vmSize string = 'Standard_D2_v3'
+param vmSize string = 'Standard_D2s_v5'
 
 @description('The Ubuntu version for the VM. This will pick a fully patched image of this given Ubuntu version. Allowed values: 14.04-LTS,16.04-LTS,18.04-LTS,20.04-LTS.')
 @allowed([
-  '14.04-LTS'
-  '16.04-LTS'
-  '18.04-LTS'
+  '22_04-lts-gen2'
+  '22_04-lts-gen2'
+  '22_04-lts-gen2'
   '20.04-LTS'
 ])
-param ubuntuOSVersion string = '18.04-LTS'
+param ubuntuOSVersion string = '22_04-lts-gen2'
 
 @description('Location for all resources.')
 param location string = resourceGroup().location
@@ -35,7 +35,7 @@ param adminPasswordOrKey string
 
 var storageAccountName = '${uniqueString(resourceGroup().id)}sacustmdata'
 var imagePublisher = 'Canonical'
-var imageOffer = 'UbuntuServer'
+var imageOffer = '0001-com-ubuntu-server-jammy'
 var nicName = 'networkInterface1'
 var vmName = 'vm1'
 var virtualNetworkName = 'virtualNetwork1'
@@ -58,7 +58,7 @@ var linuxConfiguration = {
 }
 var networkSecurityGroupName = 'default-NSG'
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageAccountName
   location: location
   kind: 'StorageV2'
@@ -67,7 +67,7 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
   }
 }
 
-resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2023-05-01' = {
+resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIPAddressName
   location: location
   properties: {
@@ -78,7 +78,7 @@ resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2023-05-01' = {
   }
 }
 
-resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2023-05-01' = {
+resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: networkSecurityGroupName
   location: location
   properties: {
@@ -100,7 +100,7 @@ resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2023-05-0
   }
 }
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2023-05-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   properties: {
@@ -123,12 +123,12 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2023-05-01' = {
   }
 }
 
-resource subnet 'Microsoft.Network/virtualNetworks/subnets@2023-05-01' existing = {
+resource subnet 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' existing = {
   parent: virtualNetwork
   name: subnet1Name
 }
 
-resource nic 'Microsoft.Network/networkInterfaces@2023-05-01' = {
+resource nic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: nicName
   location: location
   properties: {
@@ -149,7 +149,7 @@ resource nic 'Microsoft.Network/networkInterfaces@2023-05-01' = {
   }
 }
 
-resource vm 'Microsoft.Compute/virtualMachines@2023-07-01' = {
+resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: vmName
   location: location
   properties: {

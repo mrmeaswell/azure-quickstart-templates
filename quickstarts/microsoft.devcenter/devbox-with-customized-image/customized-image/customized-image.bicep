@@ -112,7 +112,7 @@ resource imageDefinition 'Microsoft.Compute/galleries/images@2022-03-03' = {
   }
 }
 
-resource templateIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2022-01-31-preview' = {
+resource templateIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
   name: templateIdentityName
   location: location
 }
@@ -182,7 +182,7 @@ resource imageTemplate 'Microsoft.VirtualMachineImages/imageTemplates@2022-02-14
   properties: {
     buildTimeoutInMinutes: 180
     vmProfile: {
-      vmSize: 'Standard_DS2_v2'
+      vmSize: 'Standard_D2s_v5'
       osDiskSizeGB: 127
     }
     source: {
@@ -211,7 +211,7 @@ resource imageTemplate 'Microsoft.VirtualMachineImages/imageTemplates@2022-02-14
   ]
 }
 
-resource imageTemplateBuild 'Microsoft.Resources/deploymentScripts@2020-10-01' = {
+resource imageTemplateBuild 'Microsoft.Resources/deploymentScripts@2023-08-01' = {
   name: imageBuildName
   location: location
   kind: 'AzurePowerShell'
@@ -235,7 +235,7 @@ resource imageTemplateBuild 'Microsoft.Resources/deploymentScripts@2020-10-01' =
   }
 }
 
-resource imageTemplateStatusQuery 'Microsoft.Resources/deploymentScripts@2020-10-01' = {
+resource imageTemplateStatusQuery 'Microsoft.Resources/deploymentScripts@2023-08-01' = {
   name: queryTemplateProgress
   location: location
   kind: 'AzurePowerShell'

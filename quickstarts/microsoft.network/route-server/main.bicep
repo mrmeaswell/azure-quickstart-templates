@@ -43,7 +43,7 @@ param location string = resourceGroup().location
 var ipconfigName = 'ipconfig1'
 var routeServerSubnetName = 'RouteServerSubnet'
 
-resource vnet 'Microsoft.Network/virtualNetworks@2020-05-01' = if (vnetNew_or_Existing == 'New') {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' = if (vnetNew_or_Existing == 'New') {
   name: vnetName
   location: location
   properties: {
@@ -55,7 +55,7 @@ resource vnet 'Microsoft.Network/virtualNetworks@2020-05-01' = if (vnetNew_or_Ex
   }
 }
 
-resource routeserverSubnet 'Microsoft.Network/virtualNetworks/subnets@2020-05-01' = {
+resource routeserverSubnet 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' = {
   name: routeServerSubnetName
   parent: vnet
   properties: {
@@ -63,7 +63,7 @@ resource routeserverSubnet 'Microsoft.Network/virtualNetworks/subnets@2020-05-01
   }
 }
 
-resource publicIp 'Microsoft.Network/publicIPAddresses@2020-05-01' = if (publicIpNew_or_Existing == 'New') {
+resource publicIp 'Microsoft.Network/publicIPAddresses@2024-01-01' = if (publicIpNew_or_Existing == 'New') {
   name: publicIpName
   location: location
   sku: {

@@ -8,7 +8,7 @@ param retentionInDays int = 90
 var workspaceName = '${location}-${sentinelName}-${uniqueString(resourceGroup().id)}'
 var solutionName = 'SecurityInsights(${sentinelWorkspace.name})'
 
-resource sentinelWorkspace 'Microsoft.OperationalInsights/workspaces@2020-08-01' = {
+resource sentinelWorkspace 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {
   name: workspaceName
   location: location
   properties: {

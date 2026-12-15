@@ -2,7 +2,7 @@
 param location string = resourceGroup().location
 param cacheAccountName string
 
-resource cacheAccount 'Microsoft.Storage/storageAccounts@2019-06-01' = {
+resource cacheAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: cacheAccountName
   location: location
   tags: {
@@ -24,7 +24,7 @@ resource cacheAccount 'Microsoft.Storage/storageAccounts@2019-06-01' = {
   }
 }
 
-resource diagsAccount 'Microsoft.Storage/storageAccounts@2019-06-01' = {
+resource diagsAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: 'diags${uniqueString(resourceGroup().id)}'
   location: location
   tags: {

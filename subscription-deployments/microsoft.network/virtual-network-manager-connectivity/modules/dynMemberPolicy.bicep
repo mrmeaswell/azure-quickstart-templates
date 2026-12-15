@@ -4,7 +4,7 @@ param networkGroupId string
 param resourceGroupName string
 
 @description('This is a Policy definition for dyanamic group membership')
-resource policyDefinition 'Microsoft.Authorization/policyDefinitions@2021-06-01' = {
+resource policyDefinition 'Microsoft.Authorization/policyDefinitions@2023-04-01' = {
   name: uniqueString(networkGroupId)
   properties: {
     description: 'AVNM quickstart dynamic group membership Policy'

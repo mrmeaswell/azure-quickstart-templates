@@ -31,7 +31,7 @@ param authenticationType string = 'sshPublicKey'
 param adminPasswordOrKey string
 
 @description('Size of the virtual machine')
-param vmSize string = 'Standard_D2s_v3'
+param vmSize string = 'Standard_D2s_v5'
 
 @description('Security Type of the Virtual Machine.')
 @allowed([
@@ -99,7 +99,7 @@ var linuxConfiguration = {
   }
 }
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageAccountName
   location: location
   sku: {
@@ -109,7 +109,7 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
   properties: {}
 }
 
-resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
+resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIPAddressName
   location: location
   sku: {
@@ -123,7 +123,7 @@ resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
   }
 }
 
-resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2023-09-01' = {
+resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: networkSecurityGroupName
   location: location
   properties: {
@@ -146,7 +146,7 @@ resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2023-09-0
   }
 }
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2023-09-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   properties: {
@@ -169,7 +169,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2023-09-01' = {
   }
 }
 
-resource nic 'Microsoft.Network/networkInterfaces@2023-09-01' = [for i in range(0, numberOfVms): {
+resource nic 'Microsoft.Network/networkInterfaces@2024-01-01' = [for i in range(0, numberOfVms): {
   name: '${nicName}${i}'
   location: location
   properties: {
@@ -202,7 +202,7 @@ resource nic 'Microsoft.Network/networkInterfaces@2023-09-01' = [for i in range(
   ]
 }]
 
-resource lb 'Microsoft.Network/loadBalancers@2023-09-01' = {
+resource lb 'Microsoft.Network/loadBalancers@2024-01-01' = {
   name: lbName
   location: location
   sku: {
@@ -257,7 +257,7 @@ resource lb 'Microsoft.Network/loadBalancers@2023-09-01' = {
   }
 }
 
-resource inboundNatRule 'Microsoft.Network/loadBalancers/inboundNatRules@2023-09-01' = [for i in range(0, numberOfVms): {
+resource inboundNatRule 'Microsoft.Network/loadBalancers/inboundNatRules@2024-01-01' = [for i in range(0, numberOfVms): {
   parent: lb
   name: '${inboundNatRuleName}${i}'
   properties: {
@@ -272,7 +272,7 @@ resource inboundNatRule 'Microsoft.Network/loadBalancers/inboundNatRules@2023-09
 
 }]
 
-resource dns 'Microsoft.Compute/virtualMachines@2023-09-01' = [for i in range(0, numberOfVms): {
+resource dns 'Microsoft.Compute/virtualMachines@2024-03-01' = [for i in range(0, numberOfVms): {
   name: '${dnsName}${i}'
   zones: split(string(((i % 3) + 1)), ',')
   location: location
@@ -312,7 +312,7 @@ resource dns 'Microsoft.Compute/virtualMachines@2023-09-01' = [for i in range(0,
   ]
 }]
 
-resource guestAttestation 'Microsoft.Compute/virtualMachines/extensions@2023-09-01' = [for i in range(0, numberOfVms): if ((securityType == 'TrustedLaunch') && ((securityProfileJson.uefiSettings.secureBootEnabled == true) && (securityProfileJson.uefiSettings.vTpmEnabled == true))) {
+resource guestAttestation 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = [for i in range(0, numberOfVms): if ((securityType == 'TrustedLaunch') && ((securityProfileJson.uefiSettings.secureBootEnabled == true) && (securityProfileJson.uefiSettings.vTpmEnabled == true))) {
   parent: dns[i]
   name: 'guestAttestation'
   location: location

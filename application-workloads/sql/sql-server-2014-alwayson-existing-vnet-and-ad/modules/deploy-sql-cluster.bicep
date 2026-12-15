@@ -52,7 +52,7 @@ var sqlAOEPName = '${namePrefix}-agep'
 var sqlAOAGName1 = '${namePrefix}-ag1'
 var sqlAOListener1 = '${namePrefix}-agl1'
 
-resource sqlAvailabilitySet 'Microsoft.Compute/availabilitySets@2023-09-01' = {
+resource sqlAvailabilitySet 'Microsoft.Compute/availabilitySets@2024-03-01' = {
   name: sqlAvailabilitySetName
   location: location
   properties: {
@@ -64,7 +64,7 @@ resource sqlAvailabilitySet 'Microsoft.Compute/availabilitySets@2023-09-01' = {
   }
 }
 
-resource sqlLB 'Microsoft.Network/loadBalancers@2023-09-01' = {
+resource sqlLB 'Microsoft.Network/loadBalancers@2024-01-01' = {
   name: sqlLBName
   location: location
   properties: {
@@ -119,7 +119,7 @@ resource sqlLB 'Microsoft.Network/loadBalancers@2023-09-01' = {
   }
 }
 
-resource sqlNic 'Microsoft.Network/networkInterfaces@2023-09-01' = [for i in range(0, 2): {
+resource sqlNic 'Microsoft.Network/networkInterfaces@2024-01-01' = [for i in range(0, 2): {
   name: '${sqlNamePrefix}${i}-nic'
   location: location
   properties: {
@@ -145,7 +145,7 @@ resource sqlNic 'Microsoft.Network/networkInterfaces@2023-09-01' = [for i in ran
   ]
 }]
 
-resource sqlWitnessVMNic 'Microsoft.Network/networkInterfaces@2023-09-01' = {
+resource sqlWitnessVMNic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: '${sqlWitnessVMName}-nic'
   location: location
   properties: {
@@ -163,7 +163,7 @@ resource sqlWitnessVMNic 'Microsoft.Network/networkInterfaces@2023-09-01' = {
   }
 }
 
-resource sqlVm 'Microsoft.Compute/virtualMachines@2023-09-01' = [for i in range(0, 2): {
+resource sqlVm 'Microsoft.Compute/virtualMachines@2024-03-01' = [for i in range(0, 2): {
   name: '${sqlNamePrefix}${i}'
   location: location
   properties: {
@@ -226,7 +226,7 @@ resource sqlVm 'Microsoft.Compute/virtualMachines@2023-09-01' = [for i in range(
   }
 }]
 
-resource sqlWitnessVM 'Microsoft.Compute/virtualMachines@2023-09-01' = {
+resource sqlWitnessVM 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: sqlWitnessVMName
   location: location
   properties: {

@@ -30,7 +30,7 @@ param isMSDevOpsAuditEnabled bool = false
 
 var diagnosticSettingsName = 'SQLSecurityAuditEvents_3d229c42-c7e7-4c97-9a99-ec0d0d8b86c1'
 
-resource omsWorkspace 'Microsoft.OperationalInsights/workspaces@2020-08-01' = {
+resource omsWorkspace 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {
   name: omsWorkspaceName
   location: workspaceRegion
   properties: {
@@ -40,7 +40,7 @@ resource omsWorkspace 'Microsoft.OperationalInsights/workspaces@2020-08-01' = {
   }
 }
 
-resource sqlServer 'Microsoft.Sql/servers@2021-11-01-preview' = {
+resource sqlServer 'Microsoft.Sql/servers@2023-08-01' = {
   location: location
   name: sqlServerName
   properties: {
@@ -53,7 +53,7 @@ resource sqlServer 'Microsoft.Sql/servers@2021-11-01-preview' = {
   }
 }
 
-resource masterDb 'Microsoft.Sql/servers/databases@2021-11-01-preview' = {
+resource masterDb 'Microsoft.Sql/servers/databases@2023-08-01' = {
   parent: sqlServer
   location: location
   name: 'master'
@@ -86,7 +86,7 @@ resource diagnosticSettings 'Microsoft.Insights/diagnosticSettings@2021-05-01-pr
   }
 }
 
-resource auditingSettings 'Microsoft.Sql/servers/auditingSettings@2021-11-01-preview' = {
+resource auditingSettings 'Microsoft.Sql/servers/auditingSettings@2023-08-01' = {
   parent: sqlServer
   name: 'default'
   properties: {
@@ -95,7 +95,7 @@ resource auditingSettings 'Microsoft.Sql/servers/auditingSettings@2021-11-01-pre
   }
 }
 
-resource devOpsAuditingSettings 'Microsoft.Sql/servers/devOpsAuditingSettings@2021-11-01-preview' = if (isMSDevOpsAuditEnabled) {
+resource devOpsAuditingSettings 'Microsoft.Sql/servers/devOpsAuditingSettings@2023-08-01' = if (isMSDevOpsAuditEnabled) {
   parent: sqlServer
   name: 'default'
   properties: {

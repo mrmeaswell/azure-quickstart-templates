@@ -53,11 +53,11 @@ var privateDnsZoneName = ((toLower(environment().name) == 'azureusgovernment')
   : 'privatelink.servicebus.windows.net')
 var vnetResourceId = resourceId('Microsoft.Network/virtualNetworks', existingVNETName)
 
-resource existingVNET 'Microsoft.Network/virtualNetworks@2023-05-01' existing = {
+resource existingVNET 'Microsoft.Network/virtualNetworks@2024-01-01' existing = {
   name: existingVNETName
 }
 
-resource containerSubnet 'Microsoft.Network/virtualNetworks/subnets@2023-05-01' = {
+resource containerSubnet 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' = {
   parent: existingVNET
   name: containerSubnetName
   properties: {
@@ -84,12 +84,12 @@ resource containerSubnet 'Microsoft.Network/virtualNetworks/subnets@2023-05-01' 
   }
 }
 
-resource networkSecurityGroupDefaultRules 'Microsoft.Network/networkSecurityGroups/defaultSecurityRules@2023-05-01' existing = {
+resource networkSecurityGroupDefaultRules 'Microsoft.Network/networkSecurityGroups/defaultSecurityRules@2024-01-01' existing = {
   name: nsgName
   parent: networkSecurityGroup
 }
 
-resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2023-05-01' = {
+resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: nsgName
   location: location
   properties: {
@@ -166,7 +166,7 @@ resource relayNamespace_roleAssignment 'Microsoft.Authorization/roleAssignments@
   }
 }
 
-resource relaySubnet 'Microsoft.Network/virtualNetworks/subnets@2023-05-01' = {
+resource relaySubnet 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' = {
   parent: existingVNET
   name: relaySubnetName
   properties: {
@@ -182,7 +182,7 @@ resource relaySubnet 'Microsoft.Network/virtualNetworks/subnets@2023-05-01' = {
   ]
 }
 
-resource privateEndpoint 'Microsoft.Network/privateEndpoints@2023-05-01' = {
+resource privateEndpoint 'Microsoft.Network/privateEndpoints@2024-01-01' = {
   name: privateEndpointName
   tags: tagName
   location: location
@@ -204,7 +204,7 @@ resource privateEndpoint 'Microsoft.Network/privateEndpoints@2023-05-01' = {
   }
 }
 
-resource storageSubnet 'Microsoft.Network/virtualNetworks/subnets@2023-05-01' = {
+resource storageSubnet 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' = {
   parent: existingVNET
   name: storageSubnetName
   properties: {
@@ -226,13 +226,13 @@ resource storageSubnet 'Microsoft.Network/virtualNetworks/subnets@2023-05-01' = 
   ]
 }
 
-resource privateDnsZone 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource privateDnsZone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: privateDnsZoneName
   tags: tagName
   location: 'global'
 }
 
-resource privateDnsZoneARecord 'Microsoft.Network/privateDnsZones/A@2020-06-01' = {
+resource privateDnsZoneARecord 'Microsoft.Network/privateDnsZones/A@2024-06-01' = {
   parent: privateDnsZone
   name: relayNamespaceName
   properties: {
@@ -245,7 +245,7 @@ resource privateDnsZoneARecord 'Microsoft.Network/privateDnsZones/A@2020-06-01' 
   }
 }
 
-resource privateDnsZoneVnetLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource privateDnsZoneVnetLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: privateDnsZone
   name: relayNamespaceName
   tags: tagName

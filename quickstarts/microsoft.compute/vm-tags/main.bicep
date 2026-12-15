@@ -12,14 +12,14 @@ param dnsLabelPrefix string = 'vm-${uniqueString(resourceGroup().id)}'
 
 @description('The Windows version for the VM.')
 @allowed([
-  '2016-Datacenter'
+  '2022-Datacenter'
   '2016-Datacenter-Server-Core'
   '2016-Datacenter-Server-Core-smalldisk'
   '2016-Datacenter-smalldisk'
   '2016-Datacenter-with-Containers'
   '2016-Datacenter-with-RDSH'
   '2016-Datacenter-zhcn'
-  '2019-Datacenter'
+  '2022-Datacenter'
   '2019-Datacenter-Core'
   '2019-Datacenter-Core-smalldisk'
   '2019-Datacenter-Core-with-Containers'
@@ -33,7 +33,7 @@ param dnsLabelPrefix string = 'vm-${uniqueString(resourceGroup().id)}'
   'Datacenter-Core-1809-with-Containers-smalldisk'
   'Datacenter-Core-1903-with-Containers-smalldisk'
 ])
-param windowSOSVersion string = '2019-Datacenter'
+param windowSOSVersion string = '2022-Datacenter'
 
 @description('Department Tag.')
 param departmentName string = 'MyDepartment'
@@ -45,7 +45,7 @@ param applicationName string = 'MyApp'
 param createdBy string = 'MyName'
 
 @description('Size for the Virtual Machine')
-param vmSize string = 'Standard_D2_v3'
+param vmSize string = 'Standard_D2s_v5'
 
 @description('Location for all resources')
 param location string = resourceGroup().location
@@ -70,7 +70,7 @@ var resourceTags = {
   CreatedBy: createdBy
 }
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2022-09-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageAccountName
   location: location
   kind: 'StorageV2'
@@ -80,7 +80,7 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2022-09-01' = {
   tags: resourceTags
 }
 
-resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2023-04-01' = {
+resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIPAddressName
   location: location
   tags: resourceTags
@@ -92,7 +92,7 @@ resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2023-04-01' = {
   }
 }
 
-resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2023-04-01' = {
+resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: networkSecurityGroupName
   location: location
   tags: resourceTags
@@ -115,7 +115,7 @@ resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2023-04-0
   }
 }
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2023-04-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   tags: resourceTags
@@ -129,7 +129,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2023-04-01' = {
   }
 }
 
-resource subnet 'Microsoft.Network/virtualNetworks/subnets@2023-04-01' = {
+resource subnet 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' = {
   name: subnetName
   parent: virtualNetwork
   properties: {
@@ -140,7 +140,7 @@ resource subnet 'Microsoft.Network/virtualNetworks/subnets@2023-04-01' = {
   }
 }
 
-resource networkInterface 'Microsoft.Network/networkInterfaces@2023-04-01' = {
+resource networkInterface 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: nicName
   location: location
   tags: resourceTags
@@ -162,7 +162,7 @@ resource networkInterface 'Microsoft.Network/networkInterfaces@2023-04-01' = {
   }
 }
 
-resource virtualMachine 'Microsoft.Compute/virtualMachines@2023-03-01' = {
+resource virtualMachine 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: vmName
   location: location
   tags: resourceTags

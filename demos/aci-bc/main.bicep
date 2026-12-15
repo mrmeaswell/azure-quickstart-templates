@@ -60,7 +60,7 @@ var image = bcRelease
 var publicdnsname = '${dnsPrefix}.${location}${azurecontainerSuffix}'
 var foldersZipUri = uri(_artifactsLocation, 'scripts/SetupCertificate.zip${_artifactsLocationSasToken}')
 
-resource contGroup 'Microsoft.ContainerInstance/containerGroups@2021-09-01' = {
+resource contGroup 'Microsoft.ContainerInstance/containerGroups@2023-05-01' = {
   name: contGroupName
   location: location
   properties: {

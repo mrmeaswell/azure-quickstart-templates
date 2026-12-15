@@ -13,7 +13,7 @@ param endpoint string
 @description('Provide a name for the system topic.')
 param systemTopicName string = 'mystoragesystemtopic'
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageAccountName
   location: location
   sku: {

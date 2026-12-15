@@ -50,7 +50,7 @@ param location string = resourceGroup().location
 param storageAccountName string = 'storage${uniqueString(resourceGroup().id)}'
 
 @description('Size of the virtual machine.')
-param vmSize string = 'Standard_D2s_v3'
+param vmSize string = 'Standard_D2s_v5'
 
 var extensionName = 'GuestAttestation'
 var extensionPublisher = 'Microsoft.Azure.Security.WindowsAttestation'
@@ -80,7 +80,7 @@ var subnetPrefix = '10.0.0.0/24'
 var vmName = 'myVM'
 var vnetName = 'myVNET'
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageAccountName
   location: location
   sku: {
@@ -89,7 +89,7 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
   kind: 'StorageV2'
 }
 
-resource lb 'Microsoft.Network/loadBalancers@2023-05-01' = {
+resource lb 'Microsoft.Network/loadBalancers@2024-01-01' = {
   name: lbName
   location: location
   properties: {
@@ -125,23 +125,23 @@ resource lb 'Microsoft.Network/loadBalancers@2023-05-01' = {
   }
 }
 
-resource backendAddressPool 'Microsoft.Network/loadBalancers/backendAddressPools@2023-05-01' existing = {
+resource backendAddressPool 'Microsoft.Network/loadBalancers/backendAddressPools@2024-01-01' existing = {
   parent: lb
   name: 'BackendPool1'
 }
 
-resource inboundNatRule 'Microsoft.Network/loadBalancers/inboundNatRules@2023-05-01' existing = {
+resource inboundNatRule 'Microsoft.Network/loadBalancers/inboundNatRules@2024-01-01' existing = {
   parent: lb
   name: 'RDP-VM0'
 }
 
-resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2023-05-01' = {
+resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: networkSecurityGroupName
   location: location
   properties: {}
 }
 
-resource nic1 'Microsoft.Network/networkInterfaces@2023-05-01' = {
+resource nic1 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: nic1Name
   location: location
   properties: {
@@ -169,7 +169,7 @@ resource nic1 'Microsoft.Network/networkInterfaces@2023-05-01' = {
   }
 }
 
-resource nic2 'Microsoft.Network/networkInterfaces@2023-05-01' = {
+resource nic2 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: nic2Name
   location: location
   properties: {
@@ -187,7 +187,7 @@ resource nic2 'Microsoft.Network/networkInterfaces@2023-05-01' = {
   }
 }
 
-resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2023-05-01' = {
+resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: publicIPAddressName
   location: location
   properties: {
@@ -198,7 +198,7 @@ resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2023-05-01' = {
   }
 }
 
-resource vm 'Microsoft.Compute/virtualMachines@2023-07-01' = {
+resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: vmName
   location: location
   properties: {
@@ -247,7 +247,7 @@ resource vm 'Microsoft.Compute/virtualMachines@2023-07-01' = {
   }
 }
 
-resource guestAttestation 'Microsoft.Compute/virtualMachines/extensions@2023-07-01' = if ((securityType == 'TrustedLaunch') && ((securityProfileJson.uefiSettings.secureBootEnabled == true) && (securityProfileJson.uefiSettings.vTpmEnabled == true))) {
+resource guestAttestation 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = if ((securityType == 'TrustedLaunch') && ((securityProfileJson.uefiSettings.secureBootEnabled == true) && (securityProfileJson.uefiSettings.vTpmEnabled == true))) {
   parent: vm
   name: 'GuestAttestation'
   location: location
@@ -268,7 +268,7 @@ resource guestAttestation 'Microsoft.Compute/virtualMachines/extensions@2023-07-
   }
 }
 
-resource vnet 'Microsoft.Network/virtualNetworks@2023-05-01' = {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vnetName
   location: location
   properties: {
@@ -291,7 +291,7 @@ resource vnet 'Microsoft.Network/virtualNetworks@2023-05-01' = {
   }
 }
 
-resource subnet 'Microsoft.Network/virtualNetworks/subnets@2023-05-01' existing = {
+resource subnet 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' existing = {
   parent: vnet
   name: subnetName
 }

@@ -67,7 +67,7 @@ var databaseName = '${siteName}-database'
 var serverName = '${siteName}-server'
 var hostingPlanName = '${siteName}-serviceplan'
 
-resource hostingPlan 'Microsoft.Web/serverfarms@2020-06-01' = {
+resource hostingPlan 'Microsoft.Web/serverfarms@2023-12-01' = {
   name: hostingPlanName
   location: location
   properties: {
@@ -79,7 +79,7 @@ resource hostingPlan 'Microsoft.Web/serverfarms@2020-06-01' = {
   }
 }
 
-resource website 'Microsoft.Web/sites@2020-06-01' = {
+resource website 'Microsoft.Web/sites@2023-12-01' = {
   name: siteName
   location: location
   properties: {
@@ -87,7 +87,7 @@ resource website 'Microsoft.Web/sites@2020-06-01' = {
   }
 }
 
-resource connectionString 'Microsoft.Web/sites/config@2020-06-01' = {
+resource connectionString 'Microsoft.Web/sites/config@2023-12-01' = {
   parent: website
   name: 'connectionstrings'
   properties: {

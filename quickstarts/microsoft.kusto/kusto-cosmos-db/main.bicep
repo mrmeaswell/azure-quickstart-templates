@@ -28,7 +28,7 @@ param cosmosDbContainerName string = 'mycontainer'
 var cosmosDataReader = '00000000-0000-0000-0000-000000000001'
 
 //  Cosmos DB account, DB, container and role assignment
-resource cosmosDbAccount 'Microsoft.DocumentDB/databaseAccounts@2022-08-15' = {
+resource cosmosDbAccount 'Microsoft.DocumentDB/databaseAccounts@2024-05-15' = {
   name: cosmosDbAccountName
   location: location
   kind: 'GlobalDocumentDB'

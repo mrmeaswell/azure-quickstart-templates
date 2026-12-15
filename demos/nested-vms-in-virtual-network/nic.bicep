@@ -12,7 +12,7 @@ param ipAllocationMethod string = 'Dynamic'
 param staticIpAddress string = ''
 param enableIPForwarding bool = false
 
-resource nic 'Microsoft.Network/networkInterfaces@2020-06-01' = {
+resource nic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: nicName
   location: location
   properties: {

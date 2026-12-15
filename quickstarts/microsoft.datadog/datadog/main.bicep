@@ -16,7 +16,7 @@ var guidValue = guid(deployment().name, 'datadog')
 var monitorDeploymentName = 'DatadogMonitor_${substring(guidValue, 0, 8)}'
 var roleAssignmentName = guidValue
 
-resource resourceGroup 'Microsoft.Resources/resourceGroups@2023-07-01' = {
+resource resourceGroup 'Microsoft.Resources/resourceGroups@2024-03-01' = {
   name: resourceGroupName
   location: location
   properties: {}

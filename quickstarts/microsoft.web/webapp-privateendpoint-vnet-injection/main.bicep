@@ -62,7 +62,7 @@ var webapp_dns_name = '.azurewebsites.net'
 var privateDNSZoneName = 'privatelink.azurewebsites.net'
 var SKU_tier = 'PremiumV2'
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2020-06-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   properties: {
@@ -98,7 +98,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2020-06-01' = {
   }
 }
 
-resource serverFarm 'Microsoft.Web/serverfarms@2020-06-01' = {
+resource serverFarm 'Microsoft.Web/serverfarms@2023-12-01' = {
   name: serverFarmName
   location: location
   sku: {
@@ -111,7 +111,7 @@ resource serverFarm 'Microsoft.Web/serverfarms@2020-06-01' = {
   kind: 'app'
 }
 
-resource webApp1 'Microsoft.Web/sites@2022-03-01' = {
+resource webApp1 'Microsoft.Web/sites@2023-12-01' = {
   name: site1_Name
   location: location
   kind: 'app'
@@ -120,7 +120,7 @@ resource webApp1 'Microsoft.Web/sites@2022-03-01' = {
   }
 }
 
-resource webApp2 'Microsoft.Web/sites@2022-03-01' = {
+resource webApp2 'Microsoft.Web/sites@2023-12-01' = {
   name: site2_Name
   location: location
   kind: 'app'
@@ -131,7 +131,7 @@ resource webApp2 'Microsoft.Web/sites@2022-03-01' = {
   }
 }
 
-resource webApp1Config 'Microsoft.Web/sites/config@2020-06-01' = {
+resource webApp1Config 'Microsoft.Web/sites/config@2023-12-01' = {
   parent: webApp1
   name: 'web'
   properties: {
@@ -139,7 +139,7 @@ resource webApp1Config 'Microsoft.Web/sites/config@2020-06-01' = {
   }
 }
 
-resource webApp2Config 'Microsoft.Web/sites/config@2020-06-01' = {
+resource webApp2Config 'Microsoft.Web/sites/config@2023-12-01' = {
   parent: webApp2
   name: 'web'
   properties: {
@@ -147,7 +147,7 @@ resource webApp2Config 'Microsoft.Web/sites/config@2020-06-01' = {
   }
 }
 
-resource webApp1Binding 'Microsoft.Web/sites/hostNameBindings@2019-08-01' = {
+resource webApp1Binding 'Microsoft.Web/sites/hostNameBindings@2023-12-01' = {
   parent: webApp1
   name: '${webApp1.name}${webapp_dns_name}'
   properties: {
@@ -156,7 +156,7 @@ resource webApp1Binding 'Microsoft.Web/sites/hostNameBindings@2019-08-01' = {
   }
 }
 
-resource webApp2Binding 'Microsoft.Web/sites/hostNameBindings@2019-08-01' = {
+resource webApp2Binding 'Microsoft.Web/sites/hostNameBindings@2023-12-01' = {
   parent: webApp2
   name: '${webApp2.name}${webapp_dns_name}'
   properties: {
@@ -165,7 +165,7 @@ resource webApp2Binding 'Microsoft.Web/sites/hostNameBindings@2019-08-01' = {
   }
 }
 
-resource privateEndpoint 'Microsoft.Network/privateEndpoints@2020-06-01' = {
+resource privateEndpoint 'Microsoft.Network/privateEndpoints@2024-01-01' = {
   name: privateEndpointName
   location: location
   properties: {
@@ -186,7 +186,7 @@ resource privateEndpoint 'Microsoft.Network/privateEndpoints@2020-06-01' = {
   }
 }
 
-resource privateDnsZones 'Microsoft.Network/privateDnsZones@2018-09-01' = {
+resource privateDnsZones 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: privateDNSZoneName
   location: 'global'
   dependsOn: [
@@ -194,7 +194,7 @@ resource privateDnsZones 'Microsoft.Network/privateDnsZones@2018-09-01' = {
   ]
 }
 
-resource privateDnsZoneLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2018-09-01' = {
+resource privateDnsZoneLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: privateDnsZones
   name: '${privateDnsZones.name}-link'
   location: 'global'
@@ -206,7 +206,7 @@ resource privateDnsZoneLink 'Microsoft.Network/privateDnsZones/virtualNetworkLin
   }
 }
 
-resource privateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2020-03-01' = {
+resource privateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-01-01' = {
   parent: privateEndpoint
   name: 'dnsgroupname'
   properties: {

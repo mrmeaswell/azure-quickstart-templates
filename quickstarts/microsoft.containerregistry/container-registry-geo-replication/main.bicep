@@ -18,7 +18,7 @@ param acrSku string = 'Premium'
 @description('Short name for registry replica location.')
 param acrReplicaLocation string
 
-resource acr 'Microsoft.ContainerRegistry/registries@2019-12-01-preview' = {
+resource acr 'Microsoft.ContainerRegistry/registries@2023-07-01' = {
   name: acrName
   location: location
   sku: {
@@ -33,7 +33,7 @@ resource acr 'Microsoft.ContainerRegistry/registries@2019-12-01-preview' = {
   }
 }
 
-resource acrReplica 'Microsoft.ContainerRegistry/registries/replications@2019-12-01-preview' = {
+resource acrReplica 'Microsoft.ContainerRegistry/registries/replications@2023-07-01' = {
   parent: acr
   name: acrReplicaLocation
   location: acrReplicaLocation

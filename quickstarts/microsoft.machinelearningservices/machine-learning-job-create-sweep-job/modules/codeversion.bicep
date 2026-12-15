@@ -20,7 +20,7 @@ param codeVersion string = '1'
 param codeId string = 'code'
 
 // fetching existing storage account
-resource storage 'Microsoft.Storage/storageAccounts@2021-04-01' existing = {
+resource storage 'Microsoft.Storage/storageAccounts@2023-05-01' existing = {
   name: storageAccountName
   // creating blob service in storage account
   resource blobService 'blobServices' = {
@@ -36,7 +36,7 @@ resource storage 'Microsoft.Storage/storageAccounts@2021-04-01' existing = {
 }
 
 // creating deployment script to upload hyperdrive script 'main.py' to blob container
-resource deploymentScript 'Microsoft.Resources/deploymentScripts@2020-10-01' = {
+resource deploymentScript 'Microsoft.Resources/deploymentScripts@2023-08-01' = {
   name: 'deployscript-upload-blob-${uniqueString(storage::blobService::container.id)}'
   location: location
   kind: 'AzureCLI'

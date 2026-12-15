@@ -13,7 +13,7 @@ param vmNamePrefix string = 'BackendVM'
 param location string = resourceGroup().location
 
 @description('Size of VM')
-param vmSize string = 'Standard_D2s_v3'
+param vmSize string = 'Standard_D2s_v5'
 
 @description('Virtual network address prefix')
 param vNetAddressPrefix string = '10.0.0.0/16'
@@ -41,7 +41,7 @@ var bastionName = 'lb-bastion'
 var bastionSubnetName = 'AzureBastionSubnet'
 var bastionPublicIPAddressName = 'lb-bastion-ip'
 
-resource natGateway 'Microsoft.Network/natGateways@2023-09-01' = {
+resource natGateway 'Microsoft.Network/natGateways@2024-01-01' = {
   name: natGatewayName
   location: location
   sku: {
@@ -57,7 +57,7 @@ resource natGateway 'Microsoft.Network/natGateways@2023-09-01' = {
   }
 }
 
-resource natGatewayPublicIPAddress 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
+resource natGatewayPublicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: natGatewayPublicIPAddressName
   location: location
   sku: {
@@ -70,7 +70,7 @@ resource natGatewayPublicIPAddress 'Microsoft.Network/publicIPAddresses@2023-09-
   }
 }
 
-resource vNet 'Microsoft.Network/virtualNetworks@2023-09-01' = {
+resource vNet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vNetName
   location: location
   properties: {
@@ -82,7 +82,7 @@ resource vNet 'Microsoft.Network/virtualNetworks@2023-09-01' = {
   }
 }
 
-resource vNetName_bastionSubnet 'Microsoft.Network/virtualNetworks/subnets@2023-09-01' = {
+resource vNetName_bastionSubnet 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' = {
   parent: vNet
   name: bastionSubnetName
   properties: {
@@ -90,7 +90,7 @@ resource vNetName_bastionSubnet 'Microsoft.Network/virtualNetworks/subnets@2023-
   }
 }
 
-resource vNetName_vNetSubnetName 'Microsoft.Network/virtualNetworks/subnets@2023-09-01' = {
+resource vNetName_vNetSubnetName 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' = {
   parent: vNet
   name: vNetSubnetName
   properties: {
@@ -101,7 +101,7 @@ resource vNetName_vNetSubnetName 'Microsoft.Network/virtualNetworks/subnets@2023
   }
 }
 
-resource bastion 'Microsoft.Network/bastionHosts@2023-09-01' = {
+resource bastion 'Microsoft.Network/bastionHosts@2024-01-01' = {
   name: bastionName
   location: location
   properties: {
@@ -122,7 +122,7 @@ resource bastion 'Microsoft.Network/bastionHosts@2023-09-01' = {
   }
 }
 
-resource bastionPublicIPAddress 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
+resource bastionPublicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: bastionPublicIPAddressName
   location: location
   sku: {
@@ -134,7 +134,7 @@ resource bastionPublicIPAddress 'Microsoft.Network/publicIPAddresses@2023-09-01'
   }
 }
 
-resource networkInterface 'Microsoft.Network/networkInterfaces@2023-09-01' = [for i in range(0, numberOfInstances): {
+resource networkInterface 'Microsoft.Network/networkInterfaces@2024-01-01' = [for i in range(0, numberOfInstances): {
   name: '${networkInterfaceName}${i}'
   location: location
   properties: {
@@ -161,7 +161,7 @@ resource networkInterface 'Microsoft.Network/networkInterfaces@2023-09-01' = [fo
   ]
 }]
 
-resource loadBalancer 'Microsoft.Network/loadBalancers@2023-09-01' = {
+resource loadBalancer 'Microsoft.Network/loadBalancers@2024-01-01' = {
   name: loadBalancerName
   location: location
   sku: {
@@ -219,7 +219,7 @@ resource loadBalancer 'Microsoft.Network/loadBalancers@2023-09-01' = {
   }
 }
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageAccountName
   location: location
   sku: {
@@ -228,7 +228,7 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
   kind: 'StorageV2'
 }
 
-resource vm 'Microsoft.Compute/virtualMachines@2023-09-01' = [for i in range(0, numberOfInstances): {
+resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = [for i in range(0, numberOfInstances): {
   name: '${vmNamePrefix}${i}'
   location: location
   properties: {
@@ -244,7 +244,7 @@ resource vm 'Microsoft.Compute/virtualMachines@2023-09-01' = [for i in range(0, 
       imageReference: {
         publisher: 'MicrosoftWindowsServer'
         offer: 'WindowsServer'
-        sku: '2019-Datacenter'
+        sku: '2022-Datacenter'
         version: 'latest'
       }
       osDisk: {

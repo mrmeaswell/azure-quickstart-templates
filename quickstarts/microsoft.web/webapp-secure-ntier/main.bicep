@@ -68,7 +68,7 @@ var webappDnsName = '.azurewebsites.net'
 var privateDNSZoneName = 'privatelink.azurewebsites.net'
 var skuTier = 'PremiumV2'
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2020-06-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   properties: {
@@ -104,7 +104,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2020-06-01' = {
   }
 }
 
-resource serverFarm 'Microsoft.Web/serverfarms@2020-06-01' = {
+resource serverFarm 'Microsoft.Web/serverfarms@2023-12-01' = {
   name: serverFarmName
   location: location
   sku: {
@@ -120,7 +120,7 @@ resource serverFarm 'Microsoft.Web/serverfarms@2020-06-01' = {
   }
 }
 
-resource webAppBackend 'Microsoft.Web/sites@2022-03-01' = {
+resource webAppBackend 'Microsoft.Web/sites@2023-12-01' = {
   name: webAppNameBackend
   location: location
   kind: 'app'
@@ -137,7 +137,7 @@ resource webAppBackend 'Microsoft.Web/sites@2022-03-01' = {
   }
 }
 
-resource ftpPolicyBackend 'Microsoft.Web/sites/basicPublishingCredentialsPolicies@2022-03-01' = {
+resource ftpPolicyBackend 'Microsoft.Web/sites/basicPublishingCredentialsPolicies@2023-12-01' = {
   name: 'ftp'
   location: location
   kind: 'string'
@@ -147,7 +147,7 @@ resource ftpPolicyBackend 'Microsoft.Web/sites/basicPublishingCredentialsPolicie
   }
 }
 
-resource scmPolicyBackend 'Microsoft.Web/sites/basicPublishingCredentialsPolicies@2022-03-01' = {
+resource scmPolicyBackend 'Microsoft.Web/sites/basicPublishingCredentialsPolicies@2023-12-01' = {
   name: 'scm'
   location: location
   kind: 'string'
@@ -157,7 +157,7 @@ resource scmPolicyBackend 'Microsoft.Web/sites/basicPublishingCredentialsPolicie
   }
 }
 
-resource webAppSlotBackend 'Microsoft.Web/sites/slots@2022-03-01' = {
+resource webAppSlotBackend 'Microsoft.Web/sites/slots@2023-12-01' = {
   name: '${webAppNameBackend}/stage'
   location: location
   kind: 'app'
@@ -177,7 +177,7 @@ resource webAppSlotBackend 'Microsoft.Web/sites/slots@2022-03-01' = {
   }
 }
 
-resource ftpPolicySlotBackend 'Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies@2022-03-01' = {
+resource ftpPolicySlotBackend 'Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies@2023-12-01' = {
   name: 'ftp'
   location: location
   kind: 'string'
@@ -187,7 +187,7 @@ resource ftpPolicySlotBackend 'Microsoft.Web/sites/slots/basicPublishingCredenti
   }
 }
 
-resource scmPolicySlotBackend 'Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies@2022-03-01' = {
+resource scmPolicySlotBackend 'Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies@2023-12-01' = {
   name: 'scm'
   location: location
   kind: 'string'
@@ -197,7 +197,7 @@ resource scmPolicySlotBackend 'Microsoft.Web/sites/slots/basicPublishingCredenti
   }
 }
 
-resource webAppFrontend 'Microsoft.Web/sites@2022-03-01' = {
+resource webAppFrontend 'Microsoft.Web/sites@2023-12-01' = {
   name: webAppNameFrontend
   location: location
   kind: 'app'
@@ -216,7 +216,7 @@ resource webAppFrontend 'Microsoft.Web/sites@2022-03-01' = {
   }
 }
 
-resource ftpPolicyFrontend 'Microsoft.Web/sites/basicPublishingCredentialsPolicies@2022-03-01' = {
+resource ftpPolicyFrontend 'Microsoft.Web/sites/basicPublishingCredentialsPolicies@2023-12-01' = {
   name: 'ftp'
   location: location
   kind: 'string'
@@ -226,7 +226,7 @@ resource ftpPolicyFrontend 'Microsoft.Web/sites/basicPublishingCredentialsPolici
   }
 }
 
-resource scmPolicyFrontend 'Microsoft.Web/sites/basicPublishingCredentialsPolicies@2022-03-01' = {
+resource scmPolicyFrontend 'Microsoft.Web/sites/basicPublishingCredentialsPolicies@2023-12-01' = {
   name: 'scm'
   location: location
   kind: 'string'
@@ -236,7 +236,7 @@ resource scmPolicyFrontend 'Microsoft.Web/sites/basicPublishingCredentialsPolici
   }
 }
 
-resource webAppSlotFrontend 'Microsoft.Web/sites/slots@2022-03-01' = {
+resource webAppSlotFrontend 'Microsoft.Web/sites/slots@2023-12-01' = {
   name: '${webAppNameFrontend}/stage'
   location: location
   kind: 'app'
@@ -258,7 +258,7 @@ resource webAppSlotFrontend 'Microsoft.Web/sites/slots@2022-03-01' = {
   }
 }
 
-resource ftpPolicySlotFrontend 'Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies@2022-03-01' = {
+resource ftpPolicySlotFrontend 'Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies@2023-12-01' = {
   name: 'ftp'
   location: location
   kind: 'string'
@@ -268,7 +268,7 @@ resource ftpPolicySlotFrontend 'Microsoft.Web/sites/slots/basicPublishingCredent
   }
 }
 
-resource scmPolicySlotFrontend 'Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies@2022-03-01' = {
+resource scmPolicySlotFrontend 'Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies@2023-12-01' = {
   name: 'scm'
   location: location
   kind: 'string'
@@ -278,7 +278,7 @@ resource scmPolicySlotFrontend 'Microsoft.Web/sites/slots/basicPublishingCredent
   }
 }
 
-resource webAppBindingBackend 'Microsoft.Web/sites/hostNameBindings@2019-08-01' = {
+resource webAppBindingBackend 'Microsoft.Web/sites/hostNameBindings@2023-12-01' = {
   name: '${webAppBackend.name}${webappDnsName}'
   parent: webAppBackend
   properties: {
@@ -287,7 +287,7 @@ resource webAppBindingBackend 'Microsoft.Web/sites/hostNameBindings@2019-08-01' 
   }
 }
 
-resource webAppBindingFrontend 'Microsoft.Web/sites/hostNameBindings@2019-08-01' = {
+resource webAppBindingFrontend 'Microsoft.Web/sites/hostNameBindings@2023-12-01' = {
   name: '${webAppFrontend.name}${webappDnsName}'
   parent: webAppFrontend
   properties: {
@@ -296,7 +296,7 @@ resource webAppBindingFrontend 'Microsoft.Web/sites/hostNameBindings@2019-08-01'
   }
 }
 
-resource privateEndpoint 'Microsoft.Network/privateEndpoints@2020-06-01' = {
+resource privateEndpoint 'Microsoft.Network/privateEndpoints@2024-01-01' = {
   name: privateEndpointName
   location: location
   properties: {
@@ -317,7 +317,7 @@ resource privateEndpoint 'Microsoft.Network/privateEndpoints@2020-06-01' = {
   }
 }
 
-resource privateEndpointSlot 'Microsoft.Network/privateEndpoints@2020-06-01' = {
+resource privateEndpointSlot 'Microsoft.Network/privateEndpoints@2024-01-01' = {
   name: privateEndpointSlotName
   location: location
   dependsOn: [
@@ -341,7 +341,7 @@ resource privateEndpointSlot 'Microsoft.Network/privateEndpoints@2020-06-01' = {
   }
 }
 
-resource privateDnsZones 'Microsoft.Network/privateDnsZones@2018-09-01' = {
+resource privateDnsZones 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: privateDNSZoneName
   location: 'global'
   dependsOn: [
@@ -349,7 +349,7 @@ resource privateDnsZones 'Microsoft.Network/privateDnsZones@2018-09-01' = {
   ]
 }
 
-resource privateDnsZoneLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2018-09-01' = {
+resource privateDnsZoneLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   name: '${privateDnsZones.name}-link'
   parent: privateDnsZones
   location: 'global'
@@ -361,7 +361,7 @@ resource privateDnsZoneLink 'Microsoft.Network/privateDnsZones/virtualNetworkLin
   }
 }
 
-resource privateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2020-03-01' = {
+resource privateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-01-01' = {
   name: 'dnsgroupname'
   parent: privateEndpoint
   properties: {
@@ -376,7 +376,7 @@ resource privateDnsZoneGroup 'Microsoft.Network/privateEndpoints/privateDnsZoneG
   }
 }
 
-resource privateDnsZoneGroupSlot 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2020-03-01' = {
+resource privateDnsZoneGroupSlot 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-01-01' = {
   name: 'slotdnsgroupname'
   parent: privateEndpointSlot
   properties: {

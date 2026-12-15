@@ -109,7 +109,7 @@ resource backupPolicy 'Microsoft.DataProtection/backupVaults/backupPolicies@2021
   }
 }
 
-resource computeDisk 'Microsoft.Compute/disks@2020-12-01' = {
+resource computeDisk 'Microsoft.Compute/disks@2024-03-02' = {
   name: diskName
   location: location
   properties: {
@@ -120,7 +120,7 @@ resource computeDisk 'Microsoft.Compute/disks@2020-12-01' = {
   }
 }
 
-resource roleAssignmentForDisk 'Microsoft.Authorization/roleAssignments@2020-04-01-preview' = {
+resource roleAssignmentForDisk 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   name: roleNameGuidForDisk
   properties: {
     roleDefinitionId: roleDefinitionIdForDisk
@@ -132,7 +132,7 @@ resource roleAssignmentForDisk 'Microsoft.Authorization/roleAssignments@2020-04-
   ]
 }
 
-resource roleAssignmentForSnapshotRG 'Microsoft.Authorization/roleAssignments@2020-04-01-preview' = {
+resource roleAssignmentForSnapshotRG 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   name: roleNameGuidForSnapshotRG
   properties: {
     roleDefinitionId: roleDefinitionIdForSnapshotRG

@@ -53,15 +53,15 @@ param HostVirtualMachineName string = 'HVHOST'
 
 @description('Size of the Host Virtual Machine')
 @allowed([
-  'Standard_D2_v3'
+  'Standard_D2s_v5'
   'Standard_D4_v3'
   'Standard_D8_v3'
   'Standard_D16_v3'
   'Standard_D32_v3'
-  'Standard_D2s_v3'
-  'Standard_D4s_v3'
-  'Standard_D8s_v3'
-  'Standard_D16s_v3'
+  'Standard_D2s_v5'
+  'Standard_D4s_v5'
+  'Standard_D8s_v5'
+  'Standard_D16s_v5'
   'Standard_D32s_v3'
   'Standard_D64_v3'
   'Standard_E2_v3'
@@ -78,7 +78,7 @@ param HostVirtualMachineName string = 'HVHOST'
   'Standard_E32s_v3'
   'Standard_E64s_v3'
 ])
-param HostVirtualMachineSize string = 'Standard_D4s_v3'
+param HostVirtualMachineSize string = 'Standard_D4s_v5'
 
 @description('Admin Username for the Host Virtual Machine')
 param HostAdminUsername string
@@ -95,7 +95,7 @@ var azureVMsSubnetUDRName = '${azureVMsSubnetName}UDR'
 var DSCInstallWindowsFeaturesUri = uri(_artifactsLocation, 'dsc/dscinstallwindowsfeatures.zip${_artifactsLocationSasToken}')
 var HVHostSetupScriptUri = uri(_artifactsLocation, 'hvhostsetup.ps1${_artifactsLocationSasToken}')
 
-resource publicIp 'Microsoft.Network/publicIPAddresses@2021-02-01' = {
+resource publicIp 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: HostPublicIPAddressName
   location: location
   sku: {
@@ -109,31 +109,31 @@ resource publicIp 'Microsoft.Network/publicIPAddresses@2021-02-01' = {
   }
 }
 
-resource natNsg 'Microsoft.Network/networkSecurityGroups@2021-02-01' = {
+resource natNsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: NATSubnetNSGName
   location: location
   properties: {}
 }
 
-resource hyperVNsg 'Microsoft.Network/networkSecurityGroups@2021-02-01' = {
+resource hyperVNsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: hyperVSubnetNSGName
   location: location
   properties: {}
 }
 
-resource ghostedNsg 'Microsoft.Network/networkSecurityGroups@2021-02-01' = {
+resource ghostedNsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: ghostedSubnetNSGName
   location: location
   properties: {}
 }
 
-resource azureVmsSubnet 'Microsoft.Network/networkSecurityGroups@2021-02-01' = {
+resource azureVmsSubnet 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: azureVMsSubnetNSGName
   location: location
   properties: {}
 }
 
-resource vnet 'Microsoft.Network/virtualNetworks@2021-02-01' = {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   properties: {
@@ -250,7 +250,7 @@ module updateAzureVmUdr './udr.bicep' = {
   }
 }
 
-resource hostVm 'Microsoft.Compute/virtualMachines@2021-03-01' = {
+resource hostVm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: HostVirtualMachineName
   location: location
   properties: {
@@ -261,7 +261,7 @@ resource hostVm 'Microsoft.Compute/virtualMachines@2021-03-01' = {
       imageReference: {
         publisher: 'MicrosoftWindowsServer'
         offer: 'WindowsServer'
-        sku: '2016-Datacenter'
+        sku: '2022-Datacenter'
         version: 'latest'
       }
       osDisk: {
@@ -309,7 +309,7 @@ resource hostVm 'Microsoft.Compute/virtualMachines@2021-03-01' = {
   }
 }
 
-resource vmExtension 'Microsoft.Compute/virtualMachines/extensions@2021-03-01' = {
+resource vmExtension 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = {
   parent: hostVm
   name: 'InstallWindowsFeatures'
   location: location
@@ -329,7 +329,7 @@ resource vmExtension 'Microsoft.Compute/virtualMachines/extensions@2021-03-01' =
   }
 }
 
-resource hostVmSetupExtension 'Microsoft.Compute/virtualMachines/extensions@2021-03-01' = {
+resource hostVmSetupExtension 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = {
   parent: hostVm
   name: 'HVHOSTSetup'
   location: location

@@ -45,7 +45,7 @@ var afdEndpointIds = [{id: afd_endpoint.id}]
 var endPointIdsForWaf = union(customDomainIds, afdEndpointIds)
 
 @description('Create CDN Profile')
-resource cdn 'Microsoft.Cdn/profiles@2021-06-01' = {
+resource cdn 'Microsoft.Cdn/profiles@2024-02-01' = {
   name: cdnProfileName
   location: 'Global'
   tags: cdnProfileTags
@@ -58,7 +58,7 @@ resource cdn 'Microsoft.Cdn/profiles@2021-06-01' = {
 }
 
 @description('Create AFD Endpoint')
-resource afd_endpoint 'Microsoft.Cdn/profiles/afdEndpoints@2021-06-01' = {
+resource afd_endpoint 'Microsoft.Cdn/profiles/afdEndpoints@2024-02-01' = {
   parent: cdn
   name: afdEndpointName
   location: 'Global'
@@ -68,7 +68,7 @@ resource afd_endpoint 'Microsoft.Cdn/profiles/afdEndpoints@2021-06-01' = {
 }
 
 @description('Create Custom Domains to be used for CDN profile')
-resource custom_domains 'Microsoft.Cdn/profiles/customdomains@2021-06-01' = [for (customdomain, index) in customDomains: {
+resource custom_domains 'Microsoft.Cdn/profiles/customdomains@2024-02-01' = [for (customdomain, index) in customDomains: {
   parent: cdn
   name: replace(customdomain.hostname, '.', '-')
   properties: {
@@ -81,7 +81,7 @@ resource custom_domains 'Microsoft.Cdn/profiles/customdomains@2021-06-01' = [for
 }]
 
 @description('List of Origin Groups')
-resource origin_groups 'Microsoft.Cdn/profiles/originGroups@2021-06-01' = [for (group, index) in origins: {
+resource origin_groups 'Microsoft.Cdn/profiles/originGroups@2024-02-01' = [for (group, index) in origins: {
   parent: cdn
   name: group.originGroupName
   properties: {
@@ -101,7 +101,7 @@ resource origin_groups 'Microsoft.Cdn/profiles/originGroups@2021-06-01' = [for (
 }]
 
 @description('List of origin and mapping to Origin Groups')
-resource cdn_origins 'Microsoft.Cdn/profiles/originGroups/origins@2021-06-01' = [for (origin, index) in origins: {
+resource cdn_origins 'Microsoft.Cdn/profiles/originGroups/origins@2024-02-01' = [for (origin, index) in origins: {
   parent: origin_groups[index]
   name: replace(origin.hostname, '.', '-')
   properties: {
@@ -117,7 +117,7 @@ resource cdn_origins 'Microsoft.Cdn/profiles/originGroups/origins@2021-06-01' = 
 }]
 
 @description('Attach WAF for Security policy')
-resource cdn_waf_security_policy 'Microsoft.Cdn/profiles/securitypolicies@2021-06-01' = {
+resource cdn_waf_security_policy 'Microsoft.Cdn/profiles/securitypolicies@2024-02-01' = {
   parent: cdn
   name: wafPolicyName
   properties: {

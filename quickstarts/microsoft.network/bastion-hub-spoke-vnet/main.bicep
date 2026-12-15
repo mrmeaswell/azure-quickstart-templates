@@ -11,7 +11,7 @@ param vNetSpokeName string = 'vnet-spoke'
 param vmName string = 'vm1'
 
 @description('The size of the Virtual Machine')
-param vmSize string = 'Standard_D2s_v3'
+param vmSize string = 'Standard_D2s_v5'
 
 @description('The administrator username')
 param adminUsername string
@@ -29,7 +29,7 @@ var vNetSpokePrefix = '10.1.0.0/16'
 var subnetSpokeName = 'Subnet-1'
 var subnetSpokePrefix = '10.1.0.0/24'
 
-resource vNetHub 'Microsoft.Network/virtualNetworks@2022-07-01' = {
+resource vNetHub 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vNetHubName
   location: location
   properties: {
@@ -49,7 +49,7 @@ resource vNetHub 'Microsoft.Network/virtualNetworks@2022-07-01' = {
   }
 }
 
-resource vNetSpoke 'Microsoft.Network/virtualNetworks@2022-07-01' = {
+resource vNetSpoke 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vNetSpokeName
   location: location
   properties: {
@@ -69,7 +69,7 @@ resource vNetSpoke 'Microsoft.Network/virtualNetworks@2022-07-01' = {
   }
 }
 
-resource vNetHubSpokePeering 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2022-07-01' = {
+resource vNetHubSpokePeering 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2024-01-01' = {
   parent: vNetHub
   name: 'peering-to-${vNetSpokeName}'
   properties: {
@@ -83,7 +83,7 @@ resource vNetHubSpokePeering 'Microsoft.Network/virtualNetworks/virtualNetworkPe
   }
 }
 
-resource vNetSpokeHubPeering 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2022-07-01' = {
+resource vNetSpokeHubPeering 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2024-01-01' = {
   parent: vNetSpoke
   name: 'peering-to-${vNetHubName}'
   properties: {
@@ -97,7 +97,7 @@ resource vNetSpokeHubPeering 'Microsoft.Network/virtualNetworks/virtualNetworkPe
   }
 }
 
-resource bastionPublicIP 'Microsoft.Network/publicIPAddresses@2022-07-01' = {
+resource bastionPublicIP 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: '${bastionHostName}-pip'
   location: location
   properties: {
@@ -108,7 +108,7 @@ resource bastionPublicIP 'Microsoft.Network/publicIPAddresses@2022-07-01' = {
   }
 }
 
-resource bastionHost 'Microsoft.Network/bastionHosts@2022-07-01' = {
+resource bastionHost 'Microsoft.Network/bastionHosts@2024-01-01' = {
   name: bastionHostName
   location: location
   properties: {
@@ -129,7 +129,7 @@ resource bastionHost 'Microsoft.Network/bastionHosts@2022-07-01' = {
   }
 }
 
-resource vmNic 'Microsoft.Network/networkInterfaces@2022-07-01' = {
+resource vmNic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
   name: '${vmName}-nic-01'
   location: location
   properties: {
@@ -147,7 +147,7 @@ resource vmNic 'Microsoft.Network/networkInterfaces@2022-07-01' = {
   }
 }
 
-resource vm 'Microsoft.Compute/virtualMachines@2022-08-01' = {
+resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
   name: vmName
   location: location
   properties: {

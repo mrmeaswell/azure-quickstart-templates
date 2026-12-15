@@ -79,7 +79,7 @@ module vnet 'modules/vnet.bicep' = if(empty(existingSubnetId)) {
   }
 }
 
-resource managedIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2022-01-31-preview' = {
+resource managedIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
   name: idName
   location: location
 }

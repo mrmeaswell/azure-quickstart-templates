@@ -45,12 +45,12 @@ param numberOfWorkers int = 1
 ])
 param workerPool string = '1'
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2021-02-01' existing = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' existing = {
   scope: resourceGroup(vnetResourceGroupName)
   name: virtualNetworkName
 }
 
-resource subnet 'Microsoft.Network/virtualNetworks/subnets@2021-02-01' existing = {
+resource subnet 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' existing = {
   parent: virtualNetwork
   name: subnetName
 }
@@ -75,7 +75,7 @@ resource hostingEnvironment 'Microsoft.Web/hostingEnvironments@2020-12-01' = {
   }
 }
 
-resource serverFarm 'Microsoft.Web/serverFarms@2020-12-01' = {
+resource serverFarm 'Microsoft.Web/serverFarms@2023-12-01' = {
   name: appServicePlanName
   location: location
   tags: {
@@ -98,7 +98,7 @@ resource serverFarm 'Microsoft.Web/serverFarms@2020-12-01' = {
   }
 }
 
-resource website 'Microsoft.Web/sites@2020-12-01' = {
+resource website 'Microsoft.Web/sites@2023-12-01' = {
   name: siteName
   location: location
   tags: {

@@ -7,7 +7,7 @@ param eventHubName string
 @description('Event Hub Namespace location')
 param eventHubLocation string
 
-resource eventhub_namespace 'Microsoft.EventHub/namespaces@2022-01-01-preview' = {
+resource eventhub_namespace 'Microsoft.EventHub/namespaces@2024-01-01' = {
   name: eventHubNameSpace
   location: eventHubLocation
   sku: {
@@ -26,7 +26,7 @@ resource eventhub_namespace 'Microsoft.EventHub/namespaces@2022-01-01-preview' =
   }
 }
 
-resource eventhub_auth_rule 'Microsoft.EventHub/namespaces/AuthorizationRules@2022-01-01-preview' = {
+resource eventhub_auth_rule 'Microsoft.EventHub/namespaces/AuthorizationRules@2024-01-01' = {
   parent: eventhub_namespace
   name: 'RootManageSharedAccessKey'
   properties: {
@@ -38,7 +38,7 @@ resource eventhub_auth_rule 'Microsoft.EventHub/namespaces/AuthorizationRules@20
   }
 }
 
-resource eventhub_instance 'Microsoft.EventHub/namespaces/eventhubs@2022-01-01-preview' = {
+resource eventhub_instance 'Microsoft.EventHub/namespaces/eventhubs@2024-01-01' = {
   parent: eventhub_namespace
   name: eventHubName
   properties: {
@@ -48,7 +48,7 @@ resource eventhub_instance 'Microsoft.EventHub/namespaces/eventhubs@2022-01-01-p
   }
 }
 
-resource eventhub_namespace_nw_rulesets 'Microsoft.EventHub/namespaces/networkRuleSets@2022-01-01-preview' = {
+resource eventhub_namespace_nw_rulesets 'Microsoft.EventHub/namespaces/networkRuleSets@2024-01-01' = {
   parent: eventhub_namespace
   name: 'default'
   properties: {
@@ -57,7 +57,7 @@ resource eventhub_namespace_nw_rulesets 'Microsoft.EventHub/namespaces/networkRu
   }
 }
 
-resource consumer_group 'Microsoft.EventHub/namespaces/eventhubs/consumergroups@2022-01-01-preview' = {
+resource consumer_group 'Microsoft.EventHub/namespaces/eventhubs/consumergroups@2024-01-01' = {
   parent: eventhub_instance
   name: '$Default'
 }

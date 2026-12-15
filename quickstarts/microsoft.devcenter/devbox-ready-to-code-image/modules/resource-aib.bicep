@@ -155,7 +155,7 @@ var scripts = [
   loadTextContent('../tools/run-image-build.ps1')
 ]
 
-resource buildImageTemplateScript 'Microsoft.Resources/deploymentScripts@2020-10-01' = {
+resource buildImageTemplateScript 'Microsoft.Resources/deploymentScripts@2023-08-01' = {
   name: '${imageName}-build'
   location: location
   tags: tags
@@ -200,7 +200,7 @@ resource buildImageTemplateScript 'Microsoft.Resources/deploymentScripts@2020-10
   }
 }
 
-resource logs 'Microsoft.Resources/deploymentScripts/logs@2020-10-01' existing = {
+resource logs 'Microsoft.Resources/deploymentScripts/logs@2023-08-01' existing = {
   parent: buildImageTemplateScript
   name: 'default'
 }

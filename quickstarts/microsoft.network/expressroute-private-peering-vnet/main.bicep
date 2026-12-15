@@ -112,7 +112,7 @@ resource peering 'Microsoft.Network/expressRouteCircuits/peerings@2023-09-01' = 
   }
 }
 
-resource nsg 'Microsoft.Network/networkSecurityGroups@2023-09-01' = {
+resource nsg 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
   name: nsgName
   location: location
   properties: {
@@ -149,7 +149,7 @@ resource nsg 'Microsoft.Network/networkSecurityGroups@2023-09-01' = {
   }
 }
 
-resource vnet 'Microsoft.Network/virtualNetworks@2023-09-01' = {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vnetName
   location: location
   properties: {
@@ -178,7 +178,7 @@ resource vnet 'Microsoft.Network/virtualNetworks@2023-09-01' = {
   }
 }
 
-resource gatewayPublicIP 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
+resource gatewayPublicIP 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
   name: gatewayPublicIPName
   location: location
   sku: {
@@ -190,7 +190,7 @@ resource gatewayPublicIP 'Microsoft.Network/publicIPAddresses@2023-09-01' = {
   }
 }
 
-resource gateway 'Microsoft.Network/virtualNetworkGateways@2023-09-01' = {
+resource gateway 'Microsoft.Network/virtualNetworkGateways@2024-01-01' = {
   name: gatewayName
   location: location
   properties: {

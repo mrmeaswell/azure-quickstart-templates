@@ -20,7 +20,7 @@ var pubSubAppEnvVars = [{
   value: keyvault.properties.vaultUri
 }]
 
-resource acr 'Microsoft.ContainerRegistry/registries@2022-02-01-preview' = {
+resource acr 'Microsoft.ContainerRegistry/registries@2023-07-01' = {
   name: containerRegistryName
   location: location
   sku: {
@@ -32,7 +32,7 @@ resource acr 'Microsoft.ContainerRegistry/registries@2022-02-01-preview' = {
   }
 }
 
-resource keyvault 'Microsoft.KeyVault/vaults@2022-07-01' = {
+resource keyvault 'Microsoft.KeyVault/vaults@2023-07-01' = {
   name: keyvaultName
   location: location
   properties: {

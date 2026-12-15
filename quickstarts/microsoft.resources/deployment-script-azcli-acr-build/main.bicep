@@ -21,7 +21,7 @@ param imageTag string = '4.8-windowsservercore-ltsc2019'
 @description('The ACR compute platform needed to build the image')
 param acrBuildPlatform string = 'windows'
 
-resource acr 'Microsoft.ContainerRegistry/registries@2021-12-01-preview' = {
+resource acr 'Microsoft.ContainerRegistry/registries@2023-07-01' = {
   name: AcrName
   location: location
   sku: {

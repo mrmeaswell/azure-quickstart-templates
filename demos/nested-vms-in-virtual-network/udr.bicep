@@ -3,7 +3,7 @@ param location string
 param addressPrefix string = ''
 param nextHopAddress string = ''
 
-resource udr 'Microsoft.Network/routeTables@2020-06-01' = {
+resource udr 'Microsoft.Network/routeTables@2024-01-01' = {
   name: udrName
   location: location
   properties: {

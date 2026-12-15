@@ -46,16 +46,16 @@ param originPath string = '/${storageBlobContainerName}'
 
 param originForwardingProtocol string = 'HttpsOnly'
 
-resource profile 'Microsoft.Cdn/profiles@2021-06-01' existing ={
+resource profile 'Microsoft.Cdn/profiles@2024-02-01' existing ={
   name: frontDoorName
 }
 
-resource endpoint 'Microsoft.Cdn/profiles/afdEndpoints@2021-06-01' existing = {
+resource endpoint 'Microsoft.Cdn/profiles/afdEndpoints@2024-02-01' existing = {
   name: endpointName
   parent: profile
 }
 
-resource originGroup 'Microsoft.Cdn/profiles/originGroups@2021-06-01' = {
+resource originGroup 'Microsoft.Cdn/profiles/originGroups@2024-02-01' = {
   name: originGroupName
   parent: profile
 
@@ -74,7 +74,7 @@ resource originGroup 'Microsoft.Cdn/profiles/originGroups@2021-06-01' = {
   }
 }
 
-resource origin 'Microsoft.Cdn/profiles/originGroups/origins@2021-06-01' = {
+resource origin 'Microsoft.Cdn/profiles/originGroups/origins@2024-02-01' = {
   name: originGroupName
   parent: originGroup
   properties: {
@@ -88,12 +88,12 @@ resource origin 'Microsoft.Cdn/profiles/originGroups/origins@2021-06-01' = {
     }
   }
 
-  resource ruleSet 'Microsoft.Cdn/profiles/ruleSets@2021-06-01' = {
+  resource ruleSet 'Microsoft.Cdn/profiles/ruleSets@2024-02-01' = {
     name: 'rs${originGroupName}'
     parent: profile
   }
   
-  resource urlRewriteRule 'Microsoft.Cdn/profiles/rulesets/rules@2021-06-01' = {
+  resource urlRewriteRule 'Microsoft.Cdn/profiles/rulesets/rules@2024-02-01' = {
     name: 'rewrite'
     parent: ruleSet
     properties: {
@@ -128,7 +128,7 @@ resource origin 'Microsoft.Cdn/profiles/originGroups/origins@2021-06-01' = {
     }
   }
 
-resource route 'Microsoft.Cdn/profiles/afdEndpoints/routes@2021-06-01' = {
+resource route 'Microsoft.Cdn/profiles/afdEndpoints/routes@2024-02-01' = {
   name: originGroupName
   parent: endpoint
   dependsOn: [

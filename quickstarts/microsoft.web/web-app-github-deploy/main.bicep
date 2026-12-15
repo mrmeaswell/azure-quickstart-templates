@@ -37,7 +37,7 @@ param branch string = 'master'
 
 var hostingPlanName = 'hpn-${resourceGroup().name}'
 
-resource hostingPlan 'Microsoft.Web/serverfarms@2023-01-01' = {
+resource hostingPlan 'Microsoft.Web/serverfarms@2023-12-01' = {
   name: hostingPlanName
   location: location
   sku: {
@@ -48,14 +48,14 @@ resource hostingPlan 'Microsoft.Web/serverfarms@2023-01-01' = {
   }
 }
 
-resource site 'Microsoft.Web/sites@2023-01-01' = {
+resource site 'Microsoft.Web/sites@2023-12-01' = {
   name: siteName
   location: location
   properties: {
   }
 }
 
-resource sourceControl 'Microsoft.Web/sites/sourcecontrols@2023-01-01' = {
+resource sourceControl 'Microsoft.Web/sites/sourcecontrols@2023-12-01' = {
   parent: site
   name: 'web'
   properties: {

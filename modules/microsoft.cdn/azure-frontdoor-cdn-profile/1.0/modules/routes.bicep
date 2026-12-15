@@ -58,26 +58,26 @@ var contentTypeCompressionList = [
   'text/x-java-source'
 ]
 
-resource cdn 'Microsoft.Cdn/profiles@2021-06-01' existing = {
+resource cdn 'Microsoft.Cdn/profiles@2024-02-01' existing = {
   name: cdnProfileName
 }
 
-resource afd_endpoint 'Microsoft.Cdn/profiles/afdendpoints@2021-06-01' existing = {
+resource afd_endpoint 'Microsoft.Cdn/profiles/afdendpoints@2024-02-01' existing = {
   parent: cdn
   name: afdEndpointName
 }
 
-resource custom_domains 'Microsoft.Cdn/profiles/customdomains@2021-06-01' existing = [for config in customDomains: {
+resource custom_domains 'Microsoft.Cdn/profiles/customdomains@2024-02-01' existing = [for config in customDomains: {
   parent: cdn
   name: replace(config.hostname, '.', '-')
 }]
 
-resource origin_group 'Microsoft.Cdn/profiles/originGroups@2021-06-01' existing = [for (group, index) in origins: {
+resource origin_group 'Microsoft.Cdn/profiles/originGroups@2024-02-01' existing = [for (group, index) in origins: {
   parent: cdn
   name: group.originGroupName
 }]
 
-resource origin_routes 'Microsoft.Cdn/profiles/afdendpoints/routes@2021-06-01' = [ for (group, index) in origins: {
+resource origin_routes 'Microsoft.Cdn/profiles/afdendpoints/routes@2024-02-01' = [ for (group, index) in origins: {
   parent: afd_endpoint
   name: '${group.originGroupName}-route'
   properties: {

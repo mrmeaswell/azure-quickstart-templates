@@ -13,7 +13,7 @@ var containerInsights = {
 var environmentName = 'Production'
 var costCenterName = 'IT'
 
-resource logAnalyticsWorkspace 'Microsoft.OperationalInsights/workspaces@2020-03-01-preview' = {
+resource logAnalyticsWorkspace 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {
   name: logAnalyticsWorkspaceName
   location: location
   tags: {

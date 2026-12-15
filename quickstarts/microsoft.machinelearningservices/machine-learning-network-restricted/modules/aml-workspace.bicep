@@ -94,7 +94,7 @@ resource amlWorkspace 'Microsoft.MachineLearningServices/workspaces@2023-10-01' 
   }
 }
 
-resource privateEndpoint 'Microsoft.Network/privateEndpoints@2023-11-01' = {
+resource privateEndpoint 'Microsoft.Network/privateEndpoints@2024-01-01' = {
   name: privateEndpointName
   location: location
   properties: {
@@ -115,21 +115,21 @@ resource privateEndpoint 'Microsoft.Network/privateEndpoints@2023-11-01' = {
 
 }
 
-resource privateLinkApi 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource privateLinkApi 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: 'privatelink.api.azureml.ms'
   location: 'global'
   tags: {}
   properties: {}
 }
 
-resource privateLinkNotebooks 'Microsoft.Network/privateDnsZones@2020-06-01' = {
+resource privateLinkNotebooks 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: 'privatelink.notebooks.azure.net'
   location: 'global'
   tags: {}
   properties: {}
 }
 
-resource vnetLinkApi 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource vnetLinkApi 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: privateLinkApi
   name: '${uniqueString(vnetResourceId)}-api'
   location: 'global'
@@ -141,7 +141,7 @@ resource vnetLinkApi 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020
   }
 }
 
-resource vnetLinkNotebooks 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2020-06-01' = {
+resource vnetLinkNotebooks 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = {
   parent: privateLinkNotebooks
   name: '${uniqueString(vnetResourceId)}-notebooks'
   location: 'global'
@@ -155,7 +155,7 @@ resource vnetLinkNotebooks 'Microsoft.Network/privateDnsZones/virtualNetworkLink
 
 
 
-resource dnsZoneGroupamlWorkspace 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2023-11-01' = {
+resource dnsZoneGroupamlWorkspace 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-01-01' = {
   parent: privateEndpoint
   name: 'default'
   properties: {

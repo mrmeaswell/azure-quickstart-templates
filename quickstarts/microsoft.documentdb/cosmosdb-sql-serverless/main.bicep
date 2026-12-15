@@ -44,7 +44,7 @@ var consistencyPolicy = {
   }
 }
 
-resource account 'Microsoft.DocumentDB/databaseAccounts@2022-05-15' = {
+resource account 'Microsoft.DocumentDB/databaseAccounts@2024-05-15' = {
   name: accountName
   location: location
   kind: 'GlobalDocumentDB'

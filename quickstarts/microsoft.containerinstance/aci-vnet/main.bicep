@@ -35,7 +35,7 @@ var networkProfileName = 'aci-networkProfile'
 var interfaceConfigName = 'eth0'
 var interfaceIpConfig = 'ipconfigprofile1'
 
-resource vnet 'Microsoft.Network/virtualNetworks@2020-11-01' = {
+resource vnet 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: vnetName
   location: location
   properties: {
@@ -47,7 +47,7 @@ resource vnet 'Microsoft.Network/virtualNetworks@2020-11-01' = {
   }
 }
 
-resource subnet 'Microsoft.Network/virtualNetworks/subnets@2020-11-01' = {
+resource subnet 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' = {
   name: subnetName
   parent: vnet
   properties: {
@@ -87,7 +87,7 @@ resource networkProfile 'Microsoft.Network/networkProfiles@2020-11-01' = {
   }
 }
 
-resource containerGroup 'Microsoft.ContainerInstance/containerGroups@2019-12-01' = {
+resource containerGroup 'Microsoft.ContainerInstance/containerGroups@2023-05-01' = {
   name: containerGroupName
   location: location
   properties: {

@@ -31,15 +31,15 @@ param instanceCount int = 2
 param clusterPort string = '5701'
 
 @description('The size of each instance VM')
-param vmSize string = 'Standard_D2s_v3'
+param vmSize string = 'Standard_D2s_v5'
 
 @description('The Ubuntu OS version for the Hazelcast VM. This will pick a fully patched image of this given Ubuntu version.')
 @allowed([
   '15.10'
-  '16.04-LTS'
-  '18.04-LTS'
+  '22_04-lts-gen2'
+  '22_04-lts-gen2'
 ])
-param ubuntuOSVersion string = '16.04-LTS'
+param ubuntuOSVersion string = '22_04-lts-gen2'
 
 @description('The base URL for the bootstrap files')
 param _artifactsLocation string = deployment().properties.templateLink.uri
@@ -52,7 +52,7 @@ param _artifactsLocationSasToken string = ''
 param location string = resourceGroup().location
 
 var imagePublisher = 'Canonical'
-var imageOffer = 'UbuntuServer'
+var imageOffer = '0001-com-ubuntu-server-jammy'
 var nicName = 'hazelcastNic'
 var addressPrefix = '10.0.0.0/16'
 var subnetName = 'Subnet'
@@ -88,7 +88,7 @@ var bootstrapFiles = [
   uri(_artifactsLocation, 'scripts/pom.xml${_artifactsLocationSasToken}')
 ]
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2022-09-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
   name: virtualNetworkName
   location: location
   properties: {
@@ -108,7 +108,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2022-09-01' = {
   }
 }
 
-resource publicIPAddressName_1 'Microsoft.Network/publicIPAddresses@2022-09-01' = [for i in range(0, instanceCount): {
+resource publicIPAddressName_1 'Microsoft.Network/publicIPAddresses@2024-01-01' = [for i in range(0, instanceCount): {
   name: '${publicIPAddressName}${(i + 1)}'
   location: location
   properties: {
@@ -119,7 +119,7 @@ resource publicIPAddressName_1 'Microsoft.Network/publicIPAddresses@2022-09-01' 
   }
 }]
 
-resource nicName_1 'Microsoft.Network/networkInterfaces@2022-09-01' = [for i in range(0, instanceCount): {
+resource nicName_1 'Microsoft.Network/networkInterfaces@2024-01-01' = [for i in range(0, instanceCount): {
   name: '${nicName}${(i + 1)}'
   location: location
   properties: {
@@ -144,7 +144,7 @@ resource nicName_1 'Microsoft.Network/networkInterfaces@2022-09-01' = [for i in 
   ]
 }]
 
-resource vmName_1 'Microsoft.Compute/virtualMachines@2022-11-01' = [for i in range(0, instanceCount): {
+resource vmName_1 'Microsoft.Compute/virtualMachines@2024-03-01' = [for i in range(0, instanceCount): {
   name: '${vmName}${(i + 1)}'
   location: location
   identity: {
@@ -198,7 +198,7 @@ resource roleAssignmentName_1 'Microsoft.Authorization/roleAssignments@2022-04-0
   ]
 }]
 
-resource vmName_1_initHazelcast 'Microsoft.Compute/virtualMachines/extensions@2022-11-01' = [for i in range(0, instanceCount): {
+resource vmName_1_initHazelcast 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = [for i in range(0, instanceCount): {
   name: '${vmName}${(i + 1)}/initHazelcast'
   location: location
   properties: {
