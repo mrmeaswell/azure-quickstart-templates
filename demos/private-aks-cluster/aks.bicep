@@ -168,7 +168,7 @@ resource aksSubnet 'Microsoft.Network/virtualNetworks/subnets@2024-01-01' existi
   name: aksSubnetName
 }
 
-resource aksCluster 'Microsoft.ContainerService/managedClusters@2024-02-01' = {
+resource aksCluster 'Microsoft.ContainerService/managedClusters@2021-02-01' = {
   name: aksClusterName
   location: location
   identity: {

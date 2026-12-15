@@ -937,7 +937,7 @@ resource vaultDiagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-01-prev
   }
 }
 
-resource acr 'Microsoft.ContainerRegistry/registries@2023-07-01' = {
+resource acr 'Microsoft.ContainerRegistry/registries@2022-02-01-preview' = {
   name: acrName
   location: location
   tags: {
@@ -999,7 +999,7 @@ resource acrDiagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-01-previe
   }
 }
 
-resource aksCluster 'Microsoft.ContainerService/managedClusters@2024-02-01' = {
+resource aksCluster 'Microsoft.ContainerService/managedClusters@2022-09-02-preview' = {
   name: aksClusterName
   location: location
   identity: {

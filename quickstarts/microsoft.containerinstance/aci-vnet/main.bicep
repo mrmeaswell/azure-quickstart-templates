@@ -87,7 +87,7 @@ resource networkProfile 'Microsoft.Network/networkProfiles@2020-11-01' = {
   }
 }
 
-resource containerGroup 'Microsoft.ContainerInstance/containerGroups@2023-05-01' = {
+resource containerGroup 'Microsoft.ContainerInstance/containerGroups@2019-12-01' = {
   name: containerGroupName
   location: location
   properties: {

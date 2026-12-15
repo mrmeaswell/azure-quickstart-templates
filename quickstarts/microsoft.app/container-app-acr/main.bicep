@@ -56,7 +56,7 @@ module acrImportImage 'br/public:deployment-scripts/import-acr:3.0.1' =  {
   }
 }
 
-resource containerAppEnv 'Microsoft.App/managedEnvironments@2024-03-01' = {
+resource containerAppEnv 'Microsoft.App/managedEnvironments@2022-06-01-preview' = {
   name: containerAppEnvName
   location: location
   sku: {
@@ -88,7 +88,7 @@ resource uaiRbac 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   }
 }
 
-resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
+resource containerApp 'Microsoft.App/containerApps@2022-06-01-preview' = {
   name: containerAppName
   location: location
   identity: {
