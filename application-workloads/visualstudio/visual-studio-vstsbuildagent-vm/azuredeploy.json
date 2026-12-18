@@ -1,6 +1,13 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "10904030258516407966"
+    }
+  },
   "parameters": {
     "storageType": {
       "type": "string",
@@ -33,10 +40,10 @@
     },
     "vmSize": {
       "type": "string",
+      "defaultValue": "Standard_D2s_v5",
       "metadata": {
         "description": "Desired Size of the VM. Any valid option accepted but if you choose premium storage type you must choose a DS class VM size."
-      },
-      "defaultValue": "Standard_D2_v3"
+      }
     },
     "vmVisualStudioVersion": {
       "type": "string",
@@ -91,17 +98,17 @@
     },
     "_artifactsLocation": {
       "type": "string",
+      "defaultValue": "[deployment().properties.templateLink.uri]",
       "metadata": {
         "description": "The base URI where artifacts required by this template are located. When the template is deployed using the accompanying scripts, a private location in the subscription will be used and this value will be automatically generated."
-      },
-      "defaultValue": "[deployment().properties.templateLink.uri]"
+      }
     },
     "_artifactsLocationSasToken": {
       "type": "securestring",
+      "defaultValue": "",
       "metadata": {
         "description": "The sasToken required to access _artifactsLocation.  When the template is deployed using the accompanying scripts, a sasToken will be automatically generated."
-      },
-      "defaultValue": ""
+      }
     },
     "location": {
       "type": "string",
@@ -112,24 +119,24 @@
     }
   },
   "variables": {
-    "storageAccountName": "[concat(uniquestring(resourceGroup().id),'storage')]",
+    "storageAccountName": "[format('{0}storage', uniqueString(resourceGroup().id))]",
     "vnet01Prefix": "10.0.0.0/16",
     "vnet01Subnet1Name": "Subnet-1",
     "vnet01Subnet1Prefix": "10.0.0.0/24",
     "vmImagePublisher": "MicrosoftVisualStudio",
     "vmImageOffer": "VisualStudio",
     "vmSubnetRef": "[resourceId('Microsoft.Network/virtualNetworks/subnets', 'Vnet01', variables('vnet01Subnet1Name'))]",
-    "vmNicName": "[concat(parameters('vmName'), 'NetworkInterface')]",
+    "vmNicName": "[format('{0}NetworkInterface', parameters('vmName'))]",
     "vmIP01Name": "VMIP01",
-    "vstsAgentName": "[concat('agent-', parameters('vmName'))]",
-    "vstsParameters": "[concat('-vstsAccount ', parameters('vstsAccount'), ' -personalAccessToken ', parameters('personalAccessToken'), ' -AgentName ', variables('vstsAgentName'),' -PoolName ', parameters('poolName'), ' -runAsAutoLogon ', parameters('enableAutologon'), ' -vmAdminUserName ', parameters('vmAdminUsername'), ' -vmAdminPassword ', parameters('vmAdminPassword'))]"
+    "vstsAgentName": "[format('agent-{0}', parameters('vmName'))]",
+    "vstsParameters": "[format('-vstsAccount {0} -personalAccessToken {1} -AgentName {2} -PoolName {3} -runAsAutoLogon {4} -vmAdminUserName {5} -vmAdminPassword {6}', parameters('vstsAccount'), parameters('personalAccessToken'), variables('vstsAgentName'), parameters('poolName'), parameters('enableAutologon'), parameters('vmAdminUserName'), parameters('vmAdminPassword'))]"
   },
   "resources": [
     {
-      "name": "[variables('storageAccountName')]",
       "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-05-01",
+      "name": "[variables('storageAccountName')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2021-01-01",
       "tags": {
         "displayName": "Storage01"
       },
@@ -138,10 +145,10 @@
       }
     },
     {
-      "name": "VNet01",
       "type": "Microsoft.Network/virtualNetworks",
+      "apiVersion": "2024-01-01",
+      "name": "VNet01",
       "location": "[parameters('location')]",
-      "apiVersion": "2020-07-01",
       "tags": {
         "displayName": "Vnet01"
       },
@@ -162,14 +169,10 @@
       }
     },
     {
-      "name": "[variables('vmNicName')]",
       "type": "Microsoft.Network/networkInterfaces",
+      "apiVersion": "2024-01-01",
+      "name": "[variables('vmNicName')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2020-07-01",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/virtualNetworks/', 'Vnet01')]",
-        "[resourceId('Microsoft.Network/publicIPAddresses/', variables('vmIP01Name'))]"
-      ],
       "tags": {
         "displayName": "VMNic01"
       },
@@ -188,17 +191,17 @@
             }
           }
         ]
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/publicIPAddresses', variables('vmIP01Name'))]",
+        "[resourceId('Microsoft.Network/virtualNetworks', 'VNet01')]"
+      ]
     },
     {
-      "name": "[parameters('vmName')]",
       "type": "Microsoft.Compute/virtualMachines",
+      "apiVersion": "2024-03-01",
+      "name": "[parameters('vmName')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2020-12-01",
-      "dependsOn": [
-        "[resourceId('Microsoft.Storage/storageAccounts/', variables('storageAccountName'))]",
-        "[resourceId('Microsoft.Network/networkInterfaces/', variables('vmNicName'))]"
-      ],
       "tags": {
         "displayName": "VM01"
       },
@@ -219,7 +222,7 @@
             "version": "latest"
           },
           "osDisk": {
-            "name": "[concat(parameters('vmName'),'_OSDisk')]",
+            "name": "[format('{0}_OSDisk', parameters('vmName'))]",
             "caching": "ReadWrite",
             "createOption": "FromImage"
           }
@@ -232,34 +235,36 @@
           ]
         }
       },
-      "resources": [
-        {
-          "name": "CustomScript",
-          "type": "extensions",
-          "location": "[parameters('location')]",
-          "apiVersion": "2020-12-01",
-          "dependsOn": [
-            "[resourceId('Microsoft.Compute/virtualMachines/', parameters('vmName'))]"
-          ],
-          "properties": {
-            "publisher": "Microsoft.Compute",
-            "type": "CustomScriptExtension",
-            "typeHandlerVersion": "1.4",
-            "settings": {
-              "fileUris": [
-                "[uri(parameters('_artifactsLocation'), concat('InstallVSTSAgent.ps1', parameters('_artifactsLocationSasToken')))]"
-              ],
-              "commandToExecute": "[concat('powershell.exe -ExecutionPolicy Unrestricted -Command \"& {', './', 'InstallVstsAgent.ps1', ' ', variables('vstsParameters'), '}\"')]"
-            }
-          }
-        }
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName'))]",
+        "[resourceId('Microsoft.Network/networkInterfaces', variables('vmNicName'))]"
       ]
     },
     {
-      "name": "[variables('vmIP01Name')]",
-      "type": "Microsoft.Network/publicIPAddresses",
+      "type": "Microsoft.Compute/virtualMachines/extensions",
+      "apiVersion": "2024-03-01",
+      "name": "[format('{0}/{1}', parameters('vmName'), 'CustomScript')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2020-07-01",
+      "properties": {
+        "publisher": "Microsoft.Compute",
+        "type": "CustomScriptExtension",
+        "typeHandlerVersion": "1.4",
+        "settings": {
+          "fileUris": [
+            "[uri(parameters('_artifactsLocation'), format('InstallVSTSAgent.ps1{0}', parameters('_artifactsLocationSasToken')))]"
+          ],
+          "commandToExecute": "[format('powershell.exe -ExecutionPolicy Unrestricted -Command \"& {{./InstallVstsAgent.ps1 {0}}}\"', variables('vstsParameters'))]"
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Compute/virtualMachines', parameters('vmName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Network/publicIPAddresses",
+      "apiVersion": "2024-01-01",
+      "name": "[variables('vmIP01Name')]",
+      "location": "[parameters('location')]",
       "tags": {
         "displayName": "VMIP01"
       },
@@ -270,7 +275,5 @@
         }
       }
     }
-  ],
-  "outputs": {}
+  ]
 }
-

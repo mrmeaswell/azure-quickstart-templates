@@ -1,22 +1,28 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "7656359865715730447"
+    }
+  },
   "parameters": {
     "_artifactsLocation": {
       "type": "string",
+      "defaultValue": "[deployment().properties.templateLink.uri]",
       "metadata": {
         "description": "The base URI where artifacts required by this template are located. When the template is deployed using the accompanying scripts, a private location in the subscription will be used and this value will be automatically generated."
-      },
-      "defaultValue": "[deployment().properties.templateLink.uri]"
+      }
     },
     "_artifactsLocationSasToken": {
       "type": "securestring",
+      "defaultValue": "",
       "metadata": {
         "description": "The sasToken required to access _artifactsLocation.  When the template is deployed using the accompanying scripts, a sasToken will be automatically generated."
-      },
-      "defaultValue": ""
+      }
     },
-
     "vmPrefix": {
       "type": "string",
       "metadata": {
@@ -33,12 +39,12 @@
     },
     "glassfishVersion": {
       "type": "int",
-      "minValue": 3,
-      "maxValue": 4,
       "allowedValues": [
         3,
         4
       ],
+      "minValue": 3,
+      "maxValue": 4,
       "metadata": {
         "description": "Release number for the GlassFish package to be deployed"
       }
@@ -72,25 +78,23 @@
     }
   },
   "variables": {
-    "location": "[parameters('location')]",
+    "location_var": "[parameters('location')]",
     "deploymentScriptFolder": "scripts/",
     "deploymentScriptFileName": "deployGlassFish.sh",
     "deploymentScriptUrl": "[uri(parameters('_artifactsLocation'), concat(variables('deploymentScriptFolder'), variables('deploymentScriptFileName'), parameters('_artifactsLocationSasToken')))]"
-
-
   },
   "resources": [
     {
+      "copy": {
+        "name": "vmPrefix_deployGlassFish",
+        "count": "[length(range(0, parameters('numberOfInstances')))]"
+      },
       "type": "Microsoft.Compute/virtualMachines/extensions",
-      "name": "[concat(parameters('vmPrefix'), copyIndex(), '/deployGlassFish')]",
-      "location": "[variables('location')]",
-      "apiVersion": "2020-12-01",
+      "apiVersion": "2024-03-01",
+      "name": "[format('{0}{1}/deployGlassFish', parameters('vmPrefix'), range(0, parameters('numberOfInstances'))[copyIndex()])]",
+      "location": "[variables('location_var')]",
       "tags": {
         "displayName": "deployGlassFish"
-      },
-      "copy": {
-        "name": "vmDeploymentScriptLoop",
-        "count": "[parameters('numberOfInstances')]"
       },
       "properties": {
         "publisher": "Microsoft.Azure.Extensions",
@@ -101,13 +105,11 @@
           "fileUris": [
             "[variables('deploymentScriptUrl')]"
           ]
-
         },
         "protectedSettings": {
-          "commandToExecute": "[concat('sudo bash ', variables('deploymentScriptFileName'), ' ', parameters('glassfishVersion'), ' ', parameters('glassfishRelease'), ' ', parameters('glassfishAdminPassword'))]"
+          "commandToExecute": "[format('sudo bash {0} {1} {2} {3}', variables('deploymentScriptFileName'), parameters('glassfishVersion'), parameters('glassfishRelease'), parameters('glassfishAdminPassword'))]"
         }
       }
     }
-  ],
-  "outputs": {}
+  ]
 }

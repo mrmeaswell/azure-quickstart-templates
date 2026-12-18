@@ -1,6 +1,13 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "15327421086785478033"
+    }
+  },
   "parameters": {
     "location": {
       "type": "string",
@@ -24,10 +31,10 @@
     "vmssName": {
       "type": "string",
       "defaultValue": "lustre",
+      "maxLength": 9,
       "metadata": {
         "description": "String used as a base for naming resources (9 characters or less). A hash is prepended to this string for some resources, and resource-specific information is appended."
-      },
-      "maxLength": 9
+      }
     },
     "adminUsername": {
       "type": "string",
@@ -56,7 +63,7 @@
     },
     "clientVmSize": {
       "type": "string",
-      "defaultValue": "Standard_D2_v3",
+      "defaultValue": "Standard_D2s_v5",
       "metadata": {
         "description": "Size of the Lustre client VM"
       }
@@ -141,10 +148,10 @@
     },
     "_artifactsLocationSasToken": {
       "type": "securestring",
+      "defaultValue": "",
       "metadata": {
         "description": "The sasToken required to access _artifactsLocation.  When the template is deployed using the accompanying scripts, a sasToken will be automatically generated."
-      },
-      "defaultValue": ""
+      }
     },
     "NewOrScaleExisting": {
       "type": "string",
@@ -159,16 +166,16 @@
     }
   },
   "variables": {
-    "publicIPAddressName": "[concat(parameters('vmssName'), 'pip')]",
-    "loadBalancerName": "[concat(parameters('vmssName'), 'lb')]",
-    "publicIPAddressID": "[resourceId('Microsoft.Network/publicIPAddresses',variables('publicIPAddressName'))]",
-    "natPoolName": "[concat(parameters('vmssName'), 'natpool')]",
-    "bePoolName": "[concat(parameters('vmssName'), 'bepool')]",
+    "publicIPAddressName": "[format('{0}pip', parameters('vmssName'))]",
+    "loadBalancerName": "[format('{0}lb', parameters('vmssName'))]",
+    "publicIPAddressID": "[resourceId('Microsoft.Network/publicIPAddresses', variables('publicIPAddressName'))]",
+    "natPoolName": "[format('{0}natpool', parameters('vmssName'))]",
+    "bePoolName": "[format('{0}bepool', parameters('vmssName'))]",
     "natStartPort": 50000,
     "natEndPort": 50119,
     "natBackendPort": 22,
-    "nicName": "[concat(parameters('vmssName'), 'nic')]",
-    "ipConfigName": "[concat(parameters('vmssName'), 'ipconfig')]",
+    "nicName": "[format('{0}nic', parameters('vmssName'))]",
+    "ipConfigName": "[format('{0}ipconfig', parameters('vmssName'))]",
     "frontEndIPConfigID": "[resourceId('Microsoft.Network/loadBalancers/frontendIPConfigurations', variables('loadBalancerName'), 'loadBalancerFrontEnd')]",
     "osType": {
       "publisher": "openlogic",
@@ -177,7 +184,7 @@
       "version": "latest"
     },
     "imageReference": "[variables('osType')]",
-    "sshKeyPath": "[concat('/home/',parameters('adminUsername'),'/.ssh/authorized_keys')]",
+    "sshKeyPath": "[format('/home/{0}/.ssh/authorized_keys', parameters('adminUsername'))]",
     "linuxConfiguration": {
       "disablePasswordAuthentication": true,
       "ssh": {
@@ -190,13 +197,13 @@
       }
     },
     "subnetClientsID": "[resourceId(parameters('vnetResourceGroupName'), 'Microsoft.Network/virtualNetworks/subnets', parameters('vnetName'), parameters('subnetName'))]",
-    "scriptUrlLustreClient": "[uri(parameters('_artifactsLocation'), concat('lustre_client.sh', parameters('_artifactsLocationSasToken')))]"
+    "scriptUrlLustreClient": "[uri(parameters('_artifactsLocation'), format('lustre_client.sh{0}', parameters('_artifactsLocationSasToken')))]"
   },
   "resources": [
     {
       "condition": "[equals(parameters('vnetNewOrExisting'), 'new')]",
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2019-11-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('vnetName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -216,25 +223,22 @@
     {
       "condition": "[equals(parameters('NewOrScaleExisting'), 'Deploy New ScaleSet')]",
       "type": "Microsoft.Network/publicIPAddresses",
+      "apiVersion": "2024-01-01",
       "name": "[variables('publicIPAddressName')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2019-11-01",
       "properties": {
         "publicIPAllocationMethod": "Dynamic",
         "dnsSettings": {
-          "domainNameLabel": "[concat('vmss-',parameters('vmssName'),'-',uniqueString(resourceGroup().id))]"
+          "domainNameLabel": "[format('vmss-{0}-{1}', parameters('vmssName'), uniqueString(resourceGroup().id))]"
         }
       }
     },
     {
       "condition": "[equals(parameters('NewOrScaleExisting'), 'Deploy New ScaleSet')]",
       "type": "Microsoft.Network/loadBalancers",
+      "apiVersion": "2024-01-01",
       "name": "[variables('loadBalancerName')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2019-11-01",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/publicIPAddresses', variables('publicIPAddressName'))]"
-      ],
       "properties": {
         "frontendIPConfigurations": [
           {
@@ -265,17 +269,17 @@
             }
           }
         ]
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/publicIPAddresses', variables('publicIPAddressName'))]"
+      ]
     },
     {
       "condition": "[equals(parameters('NewOrScaleExisting'), 'Deploy New ScaleSet')]",
       "type": "Microsoft.Compute/virtualMachineScaleSets",
+      "apiVersion": "2024-03-01",
       "name": "[if(equals(parameters('NewOrScaleExisting'), 'Deploy New ScaleSet'), parameters('vmssName'), 'none')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2019-12-01",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/loadBalancers', variables('loadBalancerName'))]"
-      ],
       "sku": {
         "name": "[parameters('clientVmSize')]",
         "tier": "Standard",
@@ -342,7 +346,7 @@
                     "fileUris": [
                       "[variables('scriptUrlLustreClient')]"
                     ],
-                    "commandToExecute": "[concat('bash lustre_client.sh', ' -n CLIENTCENTOS', parameters('imageSku'), ' -i ', '0', ' -d 0', ' -m ', parameters('mgsIpAddress'), ' -l ', '0.0.0.0', ' -f ', parameters('filesystemName'))]"
+                    "commandToExecute": "[format('bash lustre_client.sh -n CLIENTCENTOS{0} -i 0 -d 0 -m {1} -l 0.0.0.0 -f {2}', parameters('imageSku'), parameters('mgsIpAddress'), parameters('filesystemName'))]"
                   }
                 }
               }
@@ -350,12 +354,15 @@
           }
         },
         "overprovision": true
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/loadBalancers', variables('loadBalancerName'))]"
+      ]
     },
     {
       "condition": "[equals(parameters('NewOrScaleExisting'), 'Scale Existing VMSS')]",
       "type": "Microsoft.Compute/virtualMachineScaleSets",
-      "apiVersion": "2019-12-01",
+      "apiVersion": "2024-03-01",
       "name": "[if(equals(parameters('NewOrScaleExisting'), 'Scale Existing VMSS'), parameters('vmssName'), 'none')]",
       "location": "[parameters('location')]",
       "sku": {

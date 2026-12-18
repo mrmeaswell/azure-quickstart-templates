@@ -1,10 +1,17 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2018-05-01/subscriptionDeploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "15971280286917929198"
+    }
+  },
   "parameters": {
     "blueprintName": {
+      "type": "string",
       "defaultValue": "sample-blueprint",
-      "type": "String",
       "metadata": {
         "description": "The name of the blueprint definition."
       }
@@ -39,11 +46,8 @@
     {
       "type": "Microsoft.Blueprint/blueprints/artifacts",
       "apiVersion": "2018-11-01-preview",
-      "name": "[concat(parameters('blueprintName'), '/policyArtifact')]",
+      "name": "[format('{0}/{1}', parameters('blueprintName'), 'policyArtifact')]",
       "kind": "policyAssignment",
-      "dependsOn": [
-        "[parameters('blueprintName')]"
-      ],
       "properties": {
         "displayName": "Blocked Resource Types policy definition",
         "description": "Block certain resource types",
@@ -54,7 +58,10 @@
             "value": "[[parameters('listOfResourceTypesNotAllowed')]"
           }
         }
-      }
+      },
+      "dependsOn": [
+        "[subscriptionResourceId('Microsoft.Blueprint/blueprints', parameters('blueprintName'))]"
+      ]
     }
   ]
 }

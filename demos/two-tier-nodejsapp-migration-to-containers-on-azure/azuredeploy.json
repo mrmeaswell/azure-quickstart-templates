@@ -1,6 +1,13 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "2144588713827919647"
+    }
+  },
   "parameters": {
     "virtualMachineName": {
       "type": "string",
@@ -16,24 +23,24 @@
     },
     "appGitLocation": {
       "type": "string",
+      "defaultValue": "https://github.com/evillgenius75/gbb-todo",
       "metadata": {
         "description": "The Git Url of the app"
-      },
-      "defaultValue": "https://github.com/evillgenius75/gbb-todo"
+      }
     },
     "_artifactsLocation": {
       "type": "string",
+      "defaultValue": "[deployment().properties.templateLink.uri]",
       "metadata": {
         "description": "The base URI where artifacts required by this template are located. When the template is deployed using the accompanying scripts, a private location in the subscription will be used and this value will be automatically generated."
-      },
-      "defaultValue": "[deployment().properties.templateLink.uri]"
+      }
     },
     "_artifactsLocationSasToken": {
       "type": "securestring",
+      "defaultValue": "",
       "metadata": {
         "description": "The sasToken required to access _artifactsLocation.  When the template is deployed using the accompanying scripts, a sasToken will be automatically generated."
-      },
-      "defaultValue": ""
+      }
     },
     "location": {
       "type": "string",
@@ -63,9 +70,9 @@
       "type": "string",
       "defaultValue": "Standard_F1",
       "metadata": {
-        "description":"Default VM Size"
+        "description": "Default VM Size"
       }
-    }     
+    }
   },
   "variables": {
     "nicName": "nicCard",
@@ -73,8 +80,8 @@
     "publicIPAddressType": "Dynamic",
     "nsgName": "nsg",
     "virtualNetworkName": "vnet",
-    "newStorageAccountName": "[concat('storage',uniqueString(resourceGroup().id))]",
-    "dnsNameForPublicIP": "[concat('pip',uniqueString(resourceGroup().id))]",
+    "newStorageAccountName": "[format('storage{0}', uniqueString(resourceGroup().id))]",
+    "dnsNameForPublicIP": "[format('pip{0}', uniqueString(resourceGroup().id))]",
     "customExtensionScriptFileName": "mongo_nodejs.sh",
     "todoAppTags": {
       "provider": "NA"
@@ -87,7 +94,7 @@
       "ssh": {
         "publicKeys": [
           {
-            "path": "[concat('/home/', parameters('adminUsername'), '/.ssh/authorized_keys')]",
+            "path": "[format('/home/{0}/.ssh/authorized_keys', parameters('adminUsername'))]",
             "keyData": "[parameters('adminPasswordOrKey')]"
           }
         ]
@@ -97,8 +104,8 @@
   "resources": [
     {
       "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-05-01",
       "name": "[variables('newStorageAccountName')]",
-      "apiVersion": "2021-01-01",
       "location": "[parameters('location')]",
       "tags": {
         "displayName": "Storage Account",
@@ -111,8 +118,8 @@
       }
     },
     {
-      "apiVersion": "2020-07-01",
       "type": "Microsoft.Network/publicIPAddresses",
+      "apiVersion": "2024-01-01",
       "name": "[variables('publicIPAddressName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -129,10 +136,9 @@
     },
     {
       "type": "Microsoft.Network/networkSecurityGroups",
+      "apiVersion": "2024-01-01",
       "name": "[variables('nsgName')]",
-      "apiVersion": "2020-07-01",
       "location": "[parameters('location')]",
-      "comments": "NSG for Subnet",
       "tags": {
         "displayName": "Network Security Group",
         "quickstartName": "[variables('quickstartTags').name]",
@@ -170,13 +176,10 @@
       }
     },
     {
-      "apiVersion": "2020-07-01",
       "type": "Microsoft.Network/virtualNetworks",
+      "apiVersion": "2024-01-01",
       "name": "[variables('virtualNetworkName')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/networkSecurityGroups/', variables('nsgName'))]"
-      ],
       "tags": {
         "displayName": "Virtual Network",
         "quickstartName": "[variables('quickstartTags').name]",
@@ -199,17 +202,16 @@
             }
           }
         ]
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkSecurityGroups', variables('nsgName'))]"
+      ]
     },
     {
-      "apiVersion": "2020-07-01",
       "type": "Microsoft.Network/networkInterfaces",
+      "apiVersion": "2024-01-01",
       "name": "[variables('nicName')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/publicIPAddresses/', variables('publicIPAddressName'))]",
-        "[resourceId('Microsoft.Network/virtualNetworks/', variables('virtualNetworkName'))]"
-      ],
       "tags": {
         "displayName": "Network Interface Card",
         "quickstartName": "[variables('quickstartTags').name]",
@@ -222,25 +224,25 @@
             "properties": {
               "privateIPAllocationMethod": "Dynamic",
               "publicIPAddress": {
-                "id": "[resourceId('Microsoft.Network/publicIPAddresses',variables('publicIPAddressName'))]"
+                "id": "[resourceId('Microsoft.Network/publicIPAddresses', variables('publicIPAddressName'))]"
               },
               "subnet": {
-                "id": "[resourceId('Microsoft.Network/virtualNetworks/subnets/',variables('virtualNetworkName'), 'subnet')]"
+                "id": "[resourceId('Microsoft.Network/virtualNetworks/subnets/', variables('virtualNetworkName'), 'subnet')]"
               }
             }
           }
         ]
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/publicIPAddresses', variables('publicIPAddressName'))]",
+        "[resourceId('Microsoft.Network/virtualNetworks', variables('virtualNetworkName'))]"
+      ]
     },
     {
-      "apiVersion": "2020-12-01",
       "type": "Microsoft.Compute/virtualMachines",
+      "apiVersion": "2024-03-01",
       "name": "[parameters('virtualMachineName')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Storage/storageAccounts/', variables('newStorageAccountName'))]",
-        "[resourceId('Microsoft.Network/networkInterfaces/', variables('nicName'))]"
-      ],
       "tags": {
         "displayName": "Virtual Machine",
         "quickstartName": "[variables('quickstartTags').name]",
@@ -259,12 +261,12 @@
         "storageProfile": {
           "imageReference": {
             "publisher": "Canonical",
-            "offer": "UbuntuServer",
-            "sku": "16.04.0-LTS",
+            "offer": "0001-com-ubuntu-server-jammy",
+            "sku": "22_04-lts-gen2",
             "version": "latest"
           },
           "osDisk": {
-            "name": "[concat(parameters('virtualMachineName'),'_OSDisk')]",
+            "name": "[format('{0}_OSDisk', parameters('virtualMachineName'))]",
             "caching": "ReadWrite",
             "createOption": "FromImage"
           }
@@ -272,36 +274,38 @@
         "networkProfile": {
           "networkInterfaces": [
             {
-              "id": "[resourceId('Microsoft.Network/networkInterfaces',variables('nicName'))]"
+              "id": "[resourceId('Microsoft.Network/networkInterfaces', variables('nicName'))]"
             }
           ]
         }
       },
-      "resources": [
-        {
-          "name": "customExtension",
-          "type": "extensions",
-          "location": "[parameters('location')]",
-          "apiVersion": "2020-12-01",
-          "dependsOn": [
-            "[resourceId('Microsoft.Compute/virtualMachines', parameters('virtualMachineName'))]"
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', variables('newStorageAccountName'))]",
+        "[resourceId('Microsoft.Network/networkInterfaces', variables('nicName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Compute/virtualMachines/extensions",
+      "apiVersion": "2024-03-01",
+      "name": "[format('{0}/{1}', parameters('virtualMachineName'), 'customExtension')]",
+      "location": "[parameters('location')]",
+      "tags": {
+        "displayName": "customExtension"
+      },
+      "properties": {
+        "publisher": "Microsoft.Azure.Extensions",
+        "type": "CustomScript",
+        "typeHandlerVersion": "2.0",
+        "autoUpgradeMinorVersion": true,
+        "settings": {
+          "fileUris": [
+            "[uri(parameters('_artifactsLocation'), format('scripts/{0}{1}', variables('customExtensionScriptFileName'), parameters('_artifactsLocationSasToken')))]"
           ],
-          "tags": {
-            "displayName": "customExtension"
-          },
-          "properties": {
-            "publisher": "Microsoft.Azure.Extensions",
-            "type": "CustomScript",
-            "typeHandlerVersion": "2.0",
-            "autoUpgradeMinorVersion": true,
-            "settings": {
-              "fileUris": [
-                "[uri(parameters('_artifactsLocation'),concat('scripts/',variables('customExtensionScriptFileName'), parameters('_artifactsLocationSasToken')))]"
-              ],
-              "commandToExecute": "[concat('sh ', variables('customExtensionScriptFileName'), ' ', parameters('appGitLocation'))]"
-            }
-          }
+          "commandToExecute": "[format('sh {0} {1}', variables('customExtensionScriptFileName'), parameters('appGitLocation'))]"
         }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Compute/virtualMachines', parameters('virtualMachineName'))]"
       ]
     }
   ],
@@ -311,8 +315,8 @@
       "value": "[parameters('adminUsername')]"
     },
     "publicIP": {
-      "value": "[reference(resourceId('Microsoft.Network/publicIPAddresses',variables('publicIPAddressName'))).dnsSettings.fqdn]",
-      "type": "string"
+      "type": "string",
+      "value": "[reference(resourceId('Microsoft.Network/publicIPAddresses', variables('publicIPAddressName')), '2024-01-01').dnsSettings.fqdn]"
     }
   }
 }

@@ -1,6 +1,13 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "11752835220970146763"
+    }
+  },
   "parameters": {
     "location": {
       "type": "string",
@@ -18,11 +25,11 @@
     },
     "windowsOSVersion": {
       "type": "string",
-      "defaultValue": "2016-Datacenter",
+      "defaultValue": "2022-Datacenter",
       "allowedValues": [
         "2012-Datacenter",
-        "2012-R2-Datacenter",
-        "2016-Datacenter",
+        "2022-Datacenter",
+        "2022-Datacenter",
         "2016-Datacenter-Server-Core",
         "2016-Datacenter-with-Containers"
       ],
@@ -32,20 +39,20 @@
     },
     "vmssName": {
       "type": "string",
+      "minLength": 3,
+      "maxLength": 61,
       "metadata": {
         "description": "String used as a base for naming resources. Must be 3-61 characters in length and globally unique across Azure."
-      },
-      "minLength": 3,
-      "maxLength": 61
+      }
     },
     "instanceCount": {
       "type": "int",
       "defaultValue": 2,
+      "minValue": 1,
+      "maxValue": 1000,
       "metadata": {
         "description": "Number of VM instances (1000 or less)."
-      },
-      "minValue":  1,
-      "maxValue": 1000
+      }
     },
     "adminUsername": {
       "type": "string",
@@ -60,31 +67,31 @@
       }
     },
     "minimumCapacity": {
-      "type": "Int",
+      "type": "int",
       "defaultValue": 2,
+      "minValue": 1,
+      "maxValue": 1000,
       "metadata": {
         "description": "The minimum capacity.  Autoscale engine will ensure the instance count is at least this value."
-      },
-      "minValue": 1,
-      "maxValue": 1000
+      }
     },
     "maximumCapacity": {
-      "type": "Int",
+      "type": "int",
       "defaultValue": 10,
+      "minValue": 1,
+      "maxValue": 1000,
       "metadata": {
         "description": "The maximum capacity.  Autoscale engine will ensure the instance count is not greater than this value."
-      },
-      "minValue": 1,
-      "maxValue": 1000
+      }
     },
     "defaultCapacity": {
-      "type": "Int",
+      "type": "int",
       "defaultValue": 10,
+      "minValue": 1,
+      "maxValue": 1000,
       "metadata": {
         "description": "The default capacity.  Autoscale engine will preventively set the instance count to be this value if it can not find any metric data."
-      },
-      "minValue": 1,
-      "maxValue": 1000
+      }
     },
     "metricName": {
       "type": "string",
@@ -94,57 +101,57 @@
       }
     },
     "metricThresholdToScaleOut": {
-      "type": "Int",
+      "type": "int",
       "defaultValue": 60,
       "metadata": {
         "description": "The metric upper threshold.  If the metric value is above this threshold then autoscale engine will initiate scale out action."
       }
     },
     "metricThresholdToScaleIn": {
-      "type": "Int",
+      "type": "int",
       "defaultValue": 20,
       "metadata": {
         "description": "The metric lower threshold.  If the metric value is below this threshold then autoscale engine will initiate scale in action."
       }
     },
     "changePercentScaleOut": {
-      "type": "Int",
+      "type": "int",
       "defaultValue": 20,
       "metadata": {
         "description": "The percentage to increase the instance count when autoscale engine is initiating scale out action."
       }
     },
     "changePercentScaleIn": {
-      "type": "Int",
+      "type": "int",
       "defaultValue": 10,
       "metadata": {
         "description": "The percentage to decrease the instance count when autoscale engine is initiating scale in action."
       }
     },
     "autoscaleEnabled": {
-      "type": "Bool",
+      "type": "bool",
       "metadata": {
         "description": "A boolean to indicate whether the autoscale policy is enabled or disabled."
       }
     }
   },
   "variables": {
-    "settingName": "[concat(toLower(variables('namingInfix')), '-setting')]",
-    "namingInfix": "[toLower(substring(concat(parameters('vmssName'), uniqueString(resourceGroup().id)), 0, 9))]",
+    "settingName": "[format('{0}-setting', toLower(variables('namingInfix_var')))]",
+    "namingInfix_var": "[toLower(substring(concat(parameters('vmssName'), uniqueString(resourceGroup().id)), 0, 9))]",
     "longNamingInfix": "[toLower(parameters('vmssName'))]",
     "addressPrefix": "10.0.0.0/16",
     "subnetPrefix": "10.0.0.0/24",
-    "virtualNetworkName": "[concat(variables('namingInfix'), 'vnet')]",
-    "publicIPAddressName": "[concat(variables('namingInfix'), 'pip')]",
-    "subnetName": "[concat(variables('namingInfix'), 'subnet')]",
-    "loadBalancerName": "[concat(variables('namingInfix'), 'lb')]",
-    "natPoolName": "[concat(variables('namingInfix'), 'natpool')]",
-    "bePoolName": "[concat(variables('namingInfix'), 'bepool')]",
+    "virtualNetworkName": "[format('{0}vnet', variables('namingInfix_var'))]",
+    "publicIPAddressName": "[format('{0}pip', variables('namingInfix_var'))]",
+    "subnetName": "[format('{0}subnet', variables('namingInfix_var'))]",
+    "loadBalancerName": "[format('{0}lb', variables('namingInfix_var'))]",
+    "natPoolName": "[format('{0}natpool', variables('namingInfix_var'))]",
+    "bePoolName": "[format('{0}bepool', variables('namingInfix_var'))]",
     "natStartPort": 50000,
     "natEndPort": 50119,
     "natBackendPort": 3389,
-    "nicName": "[concat(variables('namingInfix'), 'nic')]",
-    "ipConfigName": "[concat(variables('namingInfix'), 'ipconfig')]",
+    "nicName": "[format('{0}nic', variables('namingInfix_var'))]",
+    "ipConfigName": "[format('{0}ipconfig', variables('namingInfix_var'))]",
     "frontEndIPConfigID": "[resourceId('Microsoft.Network/loadBalancers/frontendIpConfigurations', variables('loadBalancerName'), 'loadBalancerFrontEnd')]",
     "osType": {
       "publisher": "MicrosoftWindowsServer",
@@ -157,9 +164,9 @@
   "resources": [
     {
       "type": "Microsoft.Network/virtualNetworks",
+      "apiVersion": "2024-01-01",
       "name": "[variables('virtualNetworkName')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2020-11-01",
       "properties": {
         "addressSpace": {
           "addressPrefixes": [
@@ -178,9 +185,9 @@
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
+      "apiVersion": "2024-01-01",
       "name": "[variables('publicIPAddressName')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2020-11-01",
       "properties": {
         "publicIPAllocationMethod": "Dynamic",
         "dnsSettings": {
@@ -190,19 +197,16 @@
     },
     {
       "type": "Microsoft.Network/loadBalancers",
+      "apiVersion": "2024-01-01",
       "name": "[variables('loadBalancerName')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2020-11-01",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/publicIPAddresses/', variables('publicIPAddressName'))]"
-      ],
       "properties": {
         "frontendIPConfigurations": [
           {
             "name": "LoadBalancerFrontEnd",
             "properties": {
               "publicIPAddress": {
-                "id": "[resourceId('Microsoft.Network/publicIPAddresses',variables('publicIPAddressName'))]"
+                "id": "[resourceId('Microsoft.Network/publicIPAddresses', variables('publicIPAddressName'))]"
               }
             }
           }
@@ -226,17 +230,16 @@
             }
           }
         ]
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/publicIPAddresses', variables('publicIPAddressName'))]"
+      ]
     },
     {
       "type": "Microsoft.Compute/virtualMachineScaleSets",
-      "name": "[variables('namingInfix')]",
+      "apiVersion": "2024-03-01",
+      "name": "[variables('namingInfix_var')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2020-12-01",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/loadBalancers/', variables('loadBalancerName'))]",
-        "[resourceId('Microsoft.Network/virtualNetworks/', variables('virtualNetworkName'))]"
-      ],
       "sku": {
         "name": "[parameters('vmSku')]",
         "tier": "Standard",
@@ -256,7 +259,7 @@
             "imageReference": "[variables('imageReference')]"
           },
           "osProfile": {
-            "computerNamePrefix": "[variables('namingInfix')]",
+            "computerNamePrefix": "[variables('namingInfix_var')]",
             "adminUsername": "[parameters('adminUsername')]",
             "adminPassword": "[parameters('adminPassword')]"
           },
@@ -291,15 +294,16 @@
             ]
           }
         }
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/loadBalancers', variables('loadBalancerName'))]",
+        "[resourceId('Microsoft.Network/virtualNetworks', variables('virtualNetworkName'))]"
+      ]
     },
     {
       "type": "Microsoft.Insights/autoscalesettings",
-      "name": "[variables('settingName')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Compute/virtualMachineScaleSets', variables('namingInfix'))]"
-      ],
       "apiVersion": "2015-04-01",
+      "name": "[variables('settingName')]",
       "location": "[parameters('location')]",
       "properties": {
         "profiles": [
@@ -314,7 +318,7 @@
               {
                 "metricTrigger": {
                   "metricName": "[parameters('metricName')]",
-                  "metricResourceUri": "[resourceId('Microsoft.Compute/virtualMachineScaleSets', variables('namingInfix'))]",
+                  "metricResourceUri": "[resourceId('Microsoft.Compute/virtualMachineScaleSets', variables('namingInfix_var'))]",
                   "timeGrain": "PT5M",
                   "statistic": "Average",
                   "timeWindow": "PT10M",
@@ -332,7 +336,7 @@
               {
                 "metricTrigger": {
                   "metricName": "[parameters('metricName')]",
-                  "metricResourceUri": "[resourceId('Microsoft.Compute/virtualMachineScaleSets', variables('namingInfix'))]",
+                  "metricResourceUri": "[resourceId('Microsoft.Compute/virtualMachineScaleSets', variables('namingInfix_var'))]",
                   "timeGrain": "PT5M",
                   "statistic": "Average",
                   "timeWindow": "PT10M",
@@ -351,10 +355,11 @@
           }
         ],
         "enabled": "[parameters('autoscaleEnabled')]",
-        "targetResourceUri": "[resourceId('Microsoft.Compute/virtualMachineScaleSets', variables('namingInfix'))]"
-      }
+        "targetResourceUri": "[resourceId('Microsoft.Compute/virtualMachineScaleSets', variables('namingInfix_var'))]"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Compute/virtualMachineScaleSets', variables('namingInfix_var'))]"
+      ]
     }
-  ],
-  "outputs": {
-  }
+  ]
 }

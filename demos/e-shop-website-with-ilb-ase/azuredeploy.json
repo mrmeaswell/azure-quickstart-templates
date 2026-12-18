@@ -1,6 +1,13 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "6505108664384000177"
+    }
+  },
   "parameters": {
     "existingASEName": {
       "type": "string",
@@ -58,61 +65,61 @@
     }
   },
   "variables": {
-    "location": "[parameters('existingAseLocation')]",
-    "vnetName": "[concat(parameters('existingAseName'), '-vnet')]",
-    "aseSubnetName": "[concat(parameters('existingAseName'), '-subnet')]",
+    "location": "[parameters('existingASELocation')]",
+    "vnetName": "[format('{0}-vnet', parameters('existingASEName'))]",
+    "aseSubnetName": "[format('{0}-subnet', parameters('existingASEName'))]",
     "aseSubnetAddressPrefix": "192.168.251.64/26",
     "agSubnetName": "app-gateway-subnet",
-    "aspName": "[concat(parameters('existingAseName'), '-asp')]",
-    "webAppName": "[concat(parameters('existingAseName'), '-web')]",
-    "contentAppName": "[concat(parameters('existingAseName'), '-content')]",
-    "apiAppName": "[concat(parameters('existingAseName'), '-api')]",
-    "adminAppName": "[concat(parameters('existingAseName'), '-admin')]",
-    "appInsightsName": "[concat(parameters('existingAseName'), '-app-insights')]",
-    "sqlServerName": "[concat(parameters('existingAseName'), '-sql-server')]",
-    "storageAccountName": "[concat(replace(parameters('existingAseName'), '-', ''), '')]",
-    "redisCacheName": "[concat(parameters('existingAseName'), '-cache')]",
+    "aspName": "[format('{0}-asp', parameters('existingASEName'))]",
+    "webAppName": "[format('{0}-web', parameters('existingASEName'))]",
+    "contentAppName": "[format('{0}-content', parameters('existingASEName'))]",
+    "apiAppName": "[format('{0}-api', parameters('existingASEName'))]",
+    "adminAppName": "[format('{0}-admin', parameters('existingASEName'))]",
+    "appInsightsName": "[format('{0}-app-insights', parameters('existingASEName'))]",
+    "sqlServerName": "[format('{0}-sql-server', parameters('existingASEName'))]",
+    "storageAccountName": "[replace(parameters('existingASEName'), '-', '')]",
+    "redisCacheName": "[format('{0}-cache', parameters('existingASEName'))]",
     "redisCacheSubnetName": "redis-cache-subnet",
     "redisCacheSubnetAddressPrefix": "192.168.251.0/26",
     "redisCacheStaticIP": "192.168.251.62",
-    "appGatewayName": "[concat(parameters('existingAseName'), '-waf')]",
-    "appGatewayPublicIPName": "[concat(parameters('existingAseName'), '-waf-ip')]",
-    "appGatewayPublicIPDnsPrefix": "[concat(parameters('existingAseName'), '-waf')]",
-    "cdnName": "[concat(parameters('existingAseName'), '-cdn')]",
-    "cdnWebAppEndpointName": "[concat(parameters('existingAseName'), '-cdn-web')]",
-    "cdnStorageEndpointName": "[concat(parameters('existingAseName'), '-cdn-storage')]",
-    "webAppExternalHostName": "[concat(variables('webAppName'), '.', parameters('dnsSuffix'))]",
-    "webAppInternalHostName": "[concat(variables('webAppName'), '.', parameters('existingASEDNSSuffix'))]",
-    "apiAppInternalHostName": "[concat(variables('apiAppName'), '.', parameters('existingASEDNSSuffix'))]",
-    "contentAppExternalHostName": "[concat(variables('contentAppName'), '.', parameters('dnsSuffix'))]",
-    "contentAppInternalHostName": "[concat(variables('contentAppName'), '.', parameters('existingASEDNSSuffix'))]",
-    "adminAppExternalHostName": "[concat(variables('adminAppName'), '.', parameters('dnsSuffix'))]",
-    "adminAppInternalHostName": "[concat(variables('adminAppName'), '.', parameters('existingASEDNSSuffix'))]",
+    "appGatewayName": "[format('{0}-waf', parameters('existingASEName'))]",
+    "appGatewayPublicIPName": "[format('{0}-waf-ip', parameters('existingASEName'))]",
+    "appGatewayPublicIPDnsPrefix": "[format('{0}-waf', parameters('existingASEName'))]",
+    "cdnName": "[format('{0}-cdn', parameters('existingASEName'))]",
+    "cdnWebAppEndpointName": "[format('{0}-cdn-web', parameters('existingASEName'))]",
+    "cdnStorageEndpointName": "[format('{0}-cdn-storage', parameters('existingASEName'))]",
+    "webAppExternalHostName": "[format('{0}.{1}', variables('webAppName'), parameters('dnsSuffix'))]",
+    "webAppInternalHostName": "[format('{0}.{1}', variables('webAppName'), parameters('existingASEDNSSuffix'))]",
+    "apiAppInternalHostName": "[format('{0}.{1}', variables('apiAppName'), parameters('existingASEDNSSuffix'))]",
+    "contentAppExternalHostName": "[format('{0}.{1}', variables('contentAppName'), parameters('dnsSuffix'))]",
+    "contentAppInternalHostName": "[format('{0}.{1}', variables('contentAppName'), parameters('existingASEDNSSuffix'))]",
+    "adminAppExternalHostName": "[format('{0}.{1}', variables('adminAppName'), parameters('dnsSuffix'))]",
+    "adminAppInternalHostName": "[format('{0}.{1}', variables('adminAppName'), parameters('existingASEDNSSuffix'))]",
     "sourceCodeRepositoryURL": "https://github.com/OGCanviz/e-shop-website-with-ilb-ase/"
   },
   "resources": [
     {
-      "apiVersion": "2020-11-01",
       "type": "Microsoft.Network/virtualNetworks/subnets",
-      "name": "[concat(variables('vnetName'), '/', variables('redisCacheSubnetName'))]",
+      "apiVersion": "2024-01-01",
+      "name": "[format('{0}/{1}', variables('vnetName'), variables('redisCacheSubnetName'))]",
       "properties": {
         "addressPrefix": "[variables('redisCacheSubnetAddressPrefix')]"
       }
     },
     {
-      "apiVersion": "2020-11-01",
       "type": "Microsoft.Network/virtualNetworks/subnets",
-      "name": "[concat(variables('vnetName'), '/', variables('agSubnetName'))]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/virtualNetworks/subnets/', variables('vnetName'), variables('redisCacheSubnetName'))]"
-      ],
+      "apiVersion": "2024-01-01",
+      "name": "[format('{0}/{1}', variables('vnetName'), variables('agSubnetName'))]",
       "properties": {
         "addressPrefix": "[variables('aseSubnetAddressPrefix')]"
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/virtualNetworks/subnets', split(format('{0}/{1}', variables('vnetName'), variables('redisCacheSubnetName')), '/')[0], split(format('{0}/{1}', variables('vnetName'), variables('redisCacheSubnetName')), '/')[1])]"
+      ]
     },
     {
+      "type": "Microsoft.Insights/components",
       "apiVersion": "2020-02-02",
-      "type": "microsoft.insights/components",
       "name": "[variables('appInsightsName')]",
       "location": "[parameters('appInsightsLocation')]",
       "properties": {
@@ -121,8 +128,8 @@
       }
     },
     {
-      "apiVersion": "2021-04-01",
       "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-05-01",
       "name": "[variables('storageAccountName')]",
       "location": "[variables('location')]",
       "sku": {
@@ -146,27 +153,27 @@
       }
     },
     {
-      "apiVersion": "2020-06-01",
-      "type": "Microsoft.Cache/Redis",
+      "type": "Microsoft.Cache/redis",
+      "apiVersion": "2024-03-01",
       "name": "[variables('redisCacheName')]",
       "location": "[variables('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/virtualNetworks/subnets/', variables('vnetName'), variables('redisCacheSubnetName'))]"
-      ],
       "properties": {
         "sku": {
           "name": "Premium",
           "family": "P",
           "capacity": 1
         },
-        "subnetId": "[resourceId('Microsoft.Network/virtualNetworks/subnets/', variables('vnetName'), variables('redisCacheSubnetName'))]",
+        "subnetId": "[resourceId('Microsoft.Network/virtualNetworks/subnets', split(format('{0}/{1}', variables('vnetName'), variables('redisCacheSubnetName')), '/')[0], split(format('{0}/{1}', variables('vnetName'), variables('redisCacheSubnetName')), '/')[1])]",
         "staticIP": "[variables('redisCacheStaticIP')]",
         "enableNonSslPort": true
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/virtualNetworks/subnets', split(format('{0}/{1}', variables('vnetName'), variables('redisCacheSubnetName')), '/')[0], split(format('{0}/{1}', variables('vnetName'), variables('redisCacheSubnetName')), '/')[1])]"
+      ]
     },
     {
-      "apiVersion": "2019-08-01",
       "type": "Microsoft.Web/serverfarms",
+      "apiVersion": "2019-08-01",
       "name": "[variables('aspName')]",
       "location": "[variables('location')]",
       "kind": "app",
@@ -176,7 +183,7 @@
         "workerSizeId": "0",
         "numberOfWorkers": "1",
         "reserved": false,
-        "hostingEnvironment": "[parameters('existingAseName')]"
+        "hostingEnvironment": "[parameters('existingASEName')]"
       },
       "sku": {
         "tier": "Isolated",
@@ -184,17 +191,14 @@
       }
     },
     {
-      "apiVersion": "2019-08-01",
       "type": "Microsoft.Web/sites",
+      "apiVersion": "2019-08-01",
       "name": "[variables('contentAppName')]",
       "location": "[variables('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Web/serverfarms/', variables('aspName'))]"
-      ],
       "properties": {
         "name": "[variables('contentAppName')]",
-        "serverFarmId": "[resourceId('Microsoft.Web/serverfarms/', variables('aspName'))]",
-        "hostingEnvironment": "[parameters('existingAseName')]",
+        "serverFarmId": "[resourceId('Microsoft.Web/serverfarms', variables('aspName'))]",
+        "hostingEnvironment": "[parameters('existingASEName')]",
         "siteConfig": {
           "alwaysOn": true,
           "appSettings": [
@@ -205,85 +209,81 @@
           ]
         }
       },
-      "resources": [
-        {
-          "apiVersion": "2019-08-01",
-          "name": "web",
-          "type": "sourcecontrols",
-          "dependsOn": [
-            "[resourceId('Microsoft.Web/sites/', variables('contentAppName'))]"
-          ],
-          "properties": {
-            "RepoUrl": "[variables('sourceCodeRepositoryURL')]",
-            "branch": "master",
-            "IsManualIntegration": true
-          }
-        }
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/serverfarms', variables('aspName'))]"
       ]
     },
     {
+      "type": "Microsoft.Web/sites/sourcecontrols",
       "apiVersion": "2019-08-01",
+      "name": "[format('{0}/{1}', variables('contentAppName'), 'web')]",
+      "properties": {
+        "repoUrl": "[variables('sourceCodeRepositoryURL')]",
+        "branch": "master",
+        "isManualIntegration": true
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/sites', variables('contentAppName'))]"
+      ]
+    },
+    {
       "type": "Microsoft.Web/sites",
+      "apiVersion": "2019-08-01",
       "name": "[variables('apiAppName')]",
       "location": "[variables('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Web/serverfarms/', variables('aspName'))]",
-        "[resourceId('microsoft.insights/components/', variables('appInsightsName'))]"
-      ],
       "properties": {
         "name": "[variables('apiAppName')]",
-        "serverFarmId": "[resourceId('Microsoft.Web/serverfarms/', variables('aspName'))]",
-        "hostingEnvironment": "[parameters('existingAseName')]",
+        "serverFarmId": "[resourceId('Microsoft.Web/serverfarms', variables('aspName'))]",
+        "hostingEnvironment": "[parameters('existingASEName')]",
         "siteConfig": {
           "alwaysOn": true,
           "appSettings": [
             {
               "name": "ApplicationInsights:InstrumentationKey",
-              "value": "[reference(resourceId('microsoft.insights/components/', variables('appInsightsName')), '2020-02-02').InstrumentationKey]"
+              "value": "[reference(resourceId('Microsoft.Insights/components', variables('appInsightsName')), '2020-02-02').InstrumentationKey]"
             },
             {
               "name": "project",
               "value": "src/API/API.csproj"
             }
           ],
-          "connectionstrings": [
+          "connectionStrings": [
             {
               "name": "SalesConnection",
               "type": "SQLAzure",
-              "connectionString": "[concat('Server=tcp:', reference(variables('sqlServerName')).fullyQualifiedDomainName, ',1433;Initial Catalog=Sales;Persist Security Info=False;User ID=', parameters('sqlServerAdministratorLogin'), ';Password=', parameters('sqlServerAdministratorLoginPassword'), ';MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;')]"
+              "connectionString": "[format('Server=tcp:{0},1433;Initial Catalog=Sales;Persist Security Info=False;User ID={1};Password={2};MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;', reference(resourceId('Microsoft.Sql/servers', variables('sqlServerName')), '2023-08-01').fullyQualifiedDomainName, parameters('sqlServerAdministratorLogin'), parameters('sqlServerAdministratorLoginPassword'))]"
             }
           ]
         }
       },
-      "resources": [
-        {
-          "apiVersion": "2019-08-01",
-          "name": "web",
-          "type": "sourcecontrols",
-          "dependsOn": [
-            "[resourceId('Microsoft.Web/sites/', variables('apiAppName'))]"
-          ],
-          "properties": {
-            "RepoUrl": "[variables('sourceCodeRepositoryURL')]",
-            "branch": "master",
-            "IsManualIntegration": true
-          }
-        }
+      "dependsOn": [
+        "[resourceId('Microsoft.Insights/components', variables('appInsightsName'))]",
+        "[resourceId('Microsoft.Web/serverfarms', variables('aspName'))]",
+        "[resourceId('Microsoft.Sql/servers', variables('sqlServerName'))]"
       ]
     },
     {
+      "type": "Microsoft.Web/sites/sourcecontrols",
       "apiVersion": "2019-08-01",
+      "name": "[format('{0}/{1}', variables('apiAppName'), 'web')]",
+      "properties": {
+        "repoUrl": "[variables('sourceCodeRepositoryURL')]",
+        "branch": "master",
+        "isManualIntegration": true
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/sites', variables('apiAppName'))]"
+      ]
+    },
+    {
       "type": "Microsoft.Web/sites",
+      "apiVersion": "2019-08-01",
       "name": "[variables('adminAppName')]",
       "location": "[variables('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Web/serverfarms/', variables('aspName'))]",
-        "[resourceId('microsoft.insights/components/', variables('appInsightsName'))]"
-      ],
       "properties": {
         "name": "[variables('adminAppName')]",
-        "serverFarmId": "[resourceId('Microsoft.Web/serverfarms/', variables('aspName'))]",
-        "hostingEnvironment": "[parameters('existingAseName')]",
+        "serverFarmId": "[resourceId('Microsoft.Web/serverfarms', variables('aspName'))]",
+        "hostingEnvironment": "[parameters('existingASEName')]",
         "siteConfig": {
           "alwaysOn": true,
           "appSettings": [
@@ -301,11 +301,11 @@
             },
             {
               "name": "ODataServiceBaseUrl",
-              "value": "[concat('http://', variables('apiAppInternalHostName'))]"
+              "value": "[format('http://{0}', variables('apiAppInternalHostName'))]"
             },
             {
               "name": "ApplicationInsights:InstrumentationKey",
-              "value": "[reference(resourceId('microsoft.insights/components/', variables('appInsightsName')), '2020-02-02').InstrumentationKey]"
+              "value": "[reference(resourceId('Microsoft.Insights/components', variables('appInsightsName')), '2020-02-02').InstrumentationKey]"
             },
             {
               "name": "project",
@@ -314,183 +314,179 @@
           ]
         }
       },
-      "resources": [
-        {
-          "apiVersion": "2019-08-01",
-          "name": "web",
-          "type": "sourcecontrols",
-          "dependsOn": [
-            "[resourceId('Microsoft.Web/sites/', variables('adminAppName'))]",
-            "[resourceId('Microsoft.Web/sites/sourcecontrols/', variables('apiAppName'), 'web')]"
-          ],
-          "properties": {
-            "RepoUrl": "[variables('sourceCodeRepositoryURL')]",
-            "branch": "master",
-            "IsManualIntegration": true
-          }
-        }
+      "dependsOn": [
+        "[resourceId('Microsoft.Insights/components', variables('appInsightsName'))]",
+        "[resourceId('Microsoft.Web/serverfarms', variables('aspName'))]"
       ]
     },
     {
+      "type": "Microsoft.Web/sites/sourcecontrols",
       "apiVersion": "2019-08-01",
+      "name": "[format('{0}/{1}', variables('adminAppName'), 'web')]",
+      "properties": {
+        "repoUrl": "[variables('sourceCodeRepositoryURL')]",
+        "branch": "master",
+        "isManualIntegration": true
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/sites', variables('adminAppName'))]",
+        "[resourceId('Microsoft.Web/sites/sourcecontrols', variables('apiAppName'), 'web')]"
+      ]
+    },
+    {
       "type": "Microsoft.Web/sites",
+      "apiVersion": "2019-08-01",
       "name": "[variables('webAppName')]",
       "location": "[variables('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Web/serverfarms/', variables('aspName'))]",
-        "[resourceId('microsoft.insights/components/', variables('appInsightsName'))]",
-        "[resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName'))]",
-        "[resourceId('Microsoft.Cache/Redis/', variables('redisCacheName'))]"
-      ],
       "properties": {
         "name": "[variables('webAppName')]",
-        "serverFarmId": "[resourceId('Microsoft.Web/serverfarms/', variables('aspName'))]",
-        "hostingEnvironment": "[parameters('existingAseName')]",
+        "serverFarmId": "[resourceId('Microsoft.Web/serverfarms', variables('aspName'))]",
+        "hostingEnvironment": "[parameters('existingASEName')]",
         "siteConfig": {
           "alwaysOn": true,
           "appSettings": [
             {
               "name": "ODataServiceBaseUrl",
-              "value": "[concat('http://', variables('apiAppInternalHostName'))]"
+              "value": "[format('http://{0}', variables('apiAppInternalHostName'))]"
             },
             {
               "name": "cdn:url",
-              "value": "[concat('http://', reference(resourceId('microsoft.cdn/profiles/endpoints/', variables('cdnName'), variables('cdnWebAppEndpointName')), '2020-09-01').hostName)]"
+              "value": "[format('http://{0}', reference(resourceId('Microsoft.Cdn/profiles/endpoints', variables('cdnName'), format('{0}', variables('cdnWebAppEndpointName'))), '2020-09-01').hostName)]"
             },
             {
               "name": "CatalogBaseUrl",
-              "value": "[concat('https://', variables('cdnStorageEndpointName'), '.azureedge.net')]"
+              "value": "[format('https://{0}.azureedge.net', variables('cdnStorageEndpointName'))]"
             },
             {
               "name": "ApplicationInsights:InstrumentationKey",
-              "value": "[reference(resourceId('microsoft.insights/components/', variables('appInsightsName')), '2020-02-02').InstrumentationKey]"
+              "value": "[reference(resourceId('Microsoft.Insights/components', variables('appInsightsName')), '2020-02-02').InstrumentationKey]"
             },
             {
               "name": "project",
               "value": "src/Web/Web.csproj"
             }
           ],
-          "connectionstrings": [
+          "connectionStrings": [
             {
               "name": "CatalogConnection",
               "type": "SQLAzure",
-              "connectionString": "[concat('Server=tcp:', reference(variables('sqlServerName')).fullyQualifiedDomainName, ',1433;Initial Catalog=Catalog;Persist Security Info=False;User ID=', parameters('sqlServerAdministratorLogin'), ';Password=', parameters('sqlServerAdministratorLoginPassword'), ';MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;')]"
+              "connectionString": "[format('Server=tcp:{0},1433;Initial Catalog=Catalog;Persist Security Info=False;User ID={1};Password={2};MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;', reference(resourceId('Microsoft.Sql/servers', variables('sqlServerName')), '2023-08-01').fullyQualifiedDomainName, parameters('sqlServerAdministratorLogin'), parameters('sqlServerAdministratorLoginPassword'))]"
             },
             {
               "name": "SalesConnection",
               "type": "SQLAzure",
-              "connectionString": "[concat('Server=tcp:', reference(variables('sqlServerName')).fullyQualifiedDomainName, ',1433;Initial Catalog=Sales;Persist Security Info=False;User ID=', parameters('sqlServerAdministratorLogin'), ';Password=', parameters('sqlServerAdministratorLoginPassword'), ';MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;')]"
+              "connectionString": "[format('Server=tcp:{0},1433;Initial Catalog=Sales;Persist Security Info=False;User ID={1};Password={2};MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;', reference(resourceId('Microsoft.Sql/servers', variables('sqlServerName')), '2023-08-01').fullyQualifiedDomainName, parameters('sqlServerAdministratorLogin'), parameters('sqlServerAdministratorLoginPassword'))]"
             },
             {
               "name": "IdentityConnection",
               "type": "SQLAzure",
-              "connectionString": "[concat('Server=tcp:', reference(variables('sqlServerName')).fullyQualifiedDomainName, ',1433;Initial Catalog=Identity;Persist Security Info=False;User ID=', parameters('sqlServerAdministratorLogin'), ';Password=', parameters('sqlServerAdministratorLoginPassword'), ';MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;')]"
+              "connectionString": "[format('Server=tcp:{0},1433;Initial Catalog=Identity;Persist Security Info=False;User ID={1};Password={2};MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;', reference(resourceId('Microsoft.Sql/servers', variables('sqlServerName')), '2023-08-01').fullyQualifiedDomainName, parameters('sqlServerAdministratorLogin'), parameters('sqlServerAdministratorLoginPassword'))]"
             },
             {
               "name": "StorageConnection",
               "type": "Custom",
-              "connectionString": "[concat('DefaultEndpointsProtocol=https;AccountName=',variables('storageAccountName'),';AccountKey=',listkeys(resourceId('Microsoft.Storage/storageAccounts/', variables('storageAccountName')), '2021-04-01').keys[0].value,';')]"
+              "connectionString": "[format('DefaultEndpointsProtocol=https;AccountName={0};AccountKey={1};', variables('storageAccountName'), listkeys(resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName')), '2021-04-01').keys[0].value)]"
             },
             {
               "name": "RedisConnection",
               "type": "Custom",
-              "connectionString": "[concat(variables('redisCacheName'), '.redis.cache.windows.net:6380,password=', listKeys(resourceId('Microsoft.Cache/Redis/', variables('redisCacheName')), '2020-06-01').primaryKey, ',ssl=True,abortConnect=False')]"
+              "connectionString": "[format('{0}.redis.cache.windows.net:6380,password={1},ssl=True,abortConnect=False', variables('redisCacheName'), listKeys(resourceId('Microsoft.Cache/redis', variables('redisCacheName')), '2020-06-01').primaryKey)]"
             }
           ]
         }
       },
-      "resources": [
-        {
-          "apiVersion": "2019-08-01",
-          "name": "web",
-          "type": "sourcecontrols",
-          "dependsOn": [
-            "[resourceId('Microsoft.Web/sites/', variables('webAppName'))]",
-            "[resourceId('Microsoft.Web/sites/sourcecontrols/', variables('adminAppName'), 'web')]"
-          ],
-          "properties": {
-            "RepoUrl": "[variables('sourceCodeRepositoryURL')]",
-            "branch": "master",
-            "IsManualIntegration": true
-          }
-        }
+      "dependsOn": [
+        "[resourceId('Microsoft.Insights/components', variables('appInsightsName'))]",
+        "[resourceId('Microsoft.Web/serverfarms', variables('aspName'))]",
+        "[resourceId('Microsoft.Cdn/profiles/endpoints', variables('cdnName'), format('{0}', variables('cdnWebAppEndpointName')))]",
+        "[resourceId('Microsoft.Cache/redis', variables('redisCacheName'))]",
+        "[resourceId('Microsoft.Sql/servers', variables('sqlServerName'))]",
+        "[resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName'))]"
       ]
     },
     {
-      "apiVersion": "2020-11-01-preview",
+      "type": "Microsoft.Web/sites/sourcecontrols",
+      "apiVersion": "2019-08-01",
+      "name": "[format('{0}/{1}', variables('webAppName'), 'web')]",
+      "properties": {
+        "repoUrl": "[variables('sourceCodeRepositoryURL')]",
+        "branch": "master",
+        "isManualIntegration": true
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/sites/sourcecontrols', variables('adminAppName'), 'web')]",
+        "[resourceId('Microsoft.Web/sites', variables('webAppName'))]"
+      ]
+    },
+    {
       "type": "Microsoft.Sql/servers",
-      "location": "[variables('location')]",
+      "apiVersion": "2023-08-01",
       "name": "[variables('sqlServerName')]",
+      "location": "[variables('location')]",
       "properties": {
         "administratorLogin": "[parameters('sqlServerAdministratorLogin')]",
         "administratorLoginPassword": "[parameters('sqlServerAdministratorLoginPassword')]",
         "version": "12.0"
+      }
+    },
+    {
+      "type": "Microsoft.Sql/servers/databases",
+      "apiVersion": "2023-08-01",
+      "name": "[format('{0}/{1}', variables('sqlServerName'), 'Catalog')]",
+      "location": "[variables('location')]",
+      "properties": {
+        "collation": "SQL_Latin1_General_CP1_CI_AS",
+        "edition": "Basic",
+        "zoneRedundant": false
       },
-      "resources": [
-        {
-          "apiVersion": "2020-11-01-preview",
-          "type": "databases",
-          "location": "[variables('location')]",
-          "name": "Catalog",
-          "dependsOn": [
-            "[resourceId('Microsoft.Sql/servers/', variables('sqlServerName'))]"
-          ],
-          "properties": {
-            "collation": "SQL_Latin1_General_CP1_CI_AS",
-            "edition": "Basic",
-            "zoneRedundant": false
-          }
-        },
-        {
-          "apiVersion": "2020-11-01-preview",
-          "type": "databases",
-          "location": "[variables('location')]",
-          "name": "Sales",
-          "dependsOn": [
-            "[resourceId('Microsoft.Sql/servers/', variables('sqlServerName'))]"
-          ],
-          "properties": {
-            "collation": "SQL_Latin1_General_CP1_CI_AS",
-            "edition": "Basic",
-            "zoneRedundant": false
-          }
-        },
-        {
-          "apiVersion": "2020-11-01-preview",
-          "type": "databases",
-          "location": "[variables('location')]",
-          "name": "Identity",
-          "dependsOn": [
-            "[resourceId('Microsoft.Sql/servers/', variables('sqlServerName'))]"
-          ],
-          "properties": {
-            "collation": "SQL_Latin1_General_CP1_CI_AS",
-            "edition": "Basic",
-            "zoneRedundant": false
-          }
-        },
-        {
-          "apiVersion": "2020-11-01-preview",
-          "type": "virtualNetworkRules",
-          "name": "[concat('allow-access-from-', variables('aseSubnetName'))]",
-          "dependsOn": [
-            "[resourceId('Microsoft.Sql/servers/', variables('sqlServerName'))]"
-          ],
-          "properties": {
-            "virtualNetworkSubnetId": "[resourceId('Microsoft.Network/virtualNetworks/subnets/', variables('vnetName'), variables('aseSubnetName'))]"
-          }
-        }
+      "dependsOn": [
+        "[resourceId('Microsoft.Sql/servers', variables('sqlServerName'))]"
       ]
     },
     {
-      "apiVersion": "2020-11-01",
+      "type": "Microsoft.Sql/servers/databases",
+      "apiVersion": "2023-08-01",
+      "name": "[format('{0}/{1}', variables('sqlServerName'), 'Sales')]",
+      "location": "[variables('location')]",
+      "properties": {
+        "collation": "SQL_Latin1_General_CP1_CI_AS",
+        "edition": "Basic",
+        "zoneRedundant": false
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Sql/servers', variables('sqlServerName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Sql/servers/databases",
+      "apiVersion": "2023-08-01",
+      "name": "[format('{0}/{1}', variables('sqlServerName'), 'Identity')]",
+      "location": "[variables('location')]",
+      "properties": {
+        "collation": "SQL_Latin1_General_CP1_CI_AS",
+        "edition": "Basic",
+        "zoneRedundant": false
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Sql/servers', variables('sqlServerName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Sql/servers/virtualNetworkRules",
+      "apiVersion": "2023-08-01",
+      "name": "[format('{0}/{1}', variables('sqlServerName'), format('allow-access-from-{0}', variables('aseSubnetName')))]",
+      "properties": {
+        "virtualNetworkSubnetId": "[resourceId('Microsoft.Network/virtualNetworks/subnets/', variables('vnetName'), variables('aseSubnetName'))]"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Sql/servers', variables('sqlServerName'))]"
+      ]
+    },
+    {
       "type": "Microsoft.Network/applicationGateways",
+      "apiVersion": "2024-01-01",
       "name": "[variables('appGatewayName')]",
       "location": "[variables('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/virtualNetworks/subnets/', variables('vnetName'), variables('agSubnetName'))]",
-        "[resourceId('Microsoft.Network/publicIPAddresses/', variables('appGatewayPublicIPName'))]"
-      ],
       "properties": {
         "sku": {
           "name": "WAF_Medium",
@@ -502,7 +498,7 @@
             "name": "appGatewayIpConfig",
             "properties": {
               "subnet": {
-                "id": "[resourceId('Microsoft.Network/virtualNetworks/subnets/', variables('vnetName'), variables('agSubnetName'))]"
+                "id": "[resourceId('Microsoft.Network/virtualNetworks/subnets', split(format('{0}/{1}', variables('vnetName'), variables('agSubnetName')), '/')[0], split(format('{0}/{1}', variables('vnetName'), variables('agSubnetName')), '/')[1])]"
               }
             }
           }
@@ -511,8 +507,8 @@
           {
             "name": "appGatewayFrontendIP",
             "properties": {
-              "PublicIPAddress": {
-                "id": "[resourceId('Microsoft.Network/publicIPAddresses/', variables('appGatewayPublicIPName'))]"
+              "publicIPAddress": {
+                "id": "[resourceId('Microsoft.Network/publicIPAddresses', variables('appGatewayPublicIPName'))]"
               }
             }
           }
@@ -521,7 +517,7 @@
           {
             "name": "appGatewayFrontendPort",
             "properties": {
-              "Port": 80
+              "port": 80
             }
           }
         ],
@@ -529,7 +525,7 @@
           {
             "name": "webAppBackendPool",
             "properties": {
-              "BackendAddresses": [
+              "backendAddresses": [
                 {
                   "fqdn": "[variables('webAppInternalHostName')]"
                 }
@@ -539,7 +535,7 @@
           {
             "name": "contentAppBackendPool",
             "properties": {
-              "BackendAddresses": [
+              "backendAddresses": [
                 {
                   "fqdn": "[variables('contentAppInternalHostName')]"
                 }
@@ -549,7 +545,7 @@
           {
             "name": "adminAppBackendPool",
             "properties": {
-              "BackendAddresses": [
+              "backendAddresses": [
                 {
                   "fqdn": "[variables('adminAppInternalHostName')]"
                 }
@@ -561,10 +557,10 @@
           {
             "name": "webAppBackendHttpSettings",
             "properties": {
-              "Port": 80,
-              "Protocol": "Http",
-              "CookieBasedAffinity": "Disabled",
-              "PickHostNameFromBackendAddress": false,
+              "port": 80,
+              "protocol": "Http",
+              "cookieBasedAffinity": "Disabled",
+              "pickHostNameFromBackendAddress": false,
               "probe": {
                 "id": "[resourceId('Microsoft.Network/applicationGateways/probes', variables('appGatewayName'), 'webAppProbe')]"
               }
@@ -573,10 +569,10 @@
           {
             "name": "contentAppBackendHttpSettings",
             "properties": {
-              "Port": 80,
-              "Protocol": "Http",
-              "CookieBasedAffinity": "Disabled",
-              "PickHostNameFromBackendAddress": false,
+              "port": 80,
+              "protocol": "Http",
+              "cookieBasedAffinity": "Disabled",
+              "pickHostNameFromBackendAddress": false,
               "probe": {
                 "id": "[resourceId('Microsoft.Network/applicationGateways/probes', variables('appGatewayName'), 'contentAppProbe')]"
               }
@@ -585,10 +581,10 @@
           {
             "name": "adminAppBackendHttpSettings",
             "properties": {
-              "Port": 80,
-              "Protocol": "Http",
-              "CookieBasedAffinity": "Disabled",
-              "PickHostNameFromBackendAddress": false,
+              "port": 80,
+              "protocol": "Http",
+              "cookieBasedAffinity": "Disabled",
+              "pickHostNameFromBackendAddress": false,
               "probe": {
                 "id": "[resourceId('Microsoft.Network/applicationGateways/probes', variables('appGatewayName'), 'adminAppProbe')]"
               }
@@ -599,48 +595,48 @@
           {
             "name": "webAppHttpListener",
             "properties": {
-              "FrontendIPConfiguration": {
+              "frontendIPConfiguration": {
                 "id": "[resourceId('Microsoft.Network/applicationGateways/frontendIPConfigurations', variables('appGatewayName'), 'appGatewayFrontendIP')]"
               },
-              "FrontendPort": {
+              "frontendPort": {
                 "id": "[resourceId('Microsoft.Network/applicationGateways/frontendPorts', variables('appGatewayName'), 'appGatewayFrontendPort')]"
               },
-              "Protocol": "Http",
-              "HostName": "[variables('webAppExternalHostName')]"
+              "protocol": "Http",
+              "hostName": "[variables('webAppExternalHostName')]"
             }
           },
           {
             "name": "contentAppHttpListener",
             "properties": {
-              "FrontendIPConfiguration": {
+              "frontendIPConfiguration": {
                 "id": "[resourceId('Microsoft.Network/applicationGateways/frontendIPConfigurations', variables('appGatewayName'), 'appGatewayFrontendIP')]"
               },
-              "FrontendPort": {
+              "frontendPort": {
                 "id": "[resourceId('Microsoft.Network/applicationGateways/frontendPorts', variables('appGatewayName'), 'appGatewayFrontendPort')]"
               },
-              "Protocol": "Http",
-              "HostName": "[variables('contentAppExternalHostName')]"
+              "protocol": "Http",
+              "hostName": "[variables('contentAppExternalHostName')]"
             }
           },
           {
             "name": "adminAppHttpListener",
             "properties": {
-              "FrontendIPConfiguration": {
+              "frontendIPConfiguration": {
                 "id": "[resourceId('Microsoft.Network/applicationGateways/frontendIPConfigurations', variables('appGatewayName'), 'appGatewayFrontendIP')]"
               },
-              "FrontendPort": {
+              "frontendPort": {
                 "id": "[resourceId('Microsoft.Network/applicationGateways/frontendPorts', variables('appGatewayName'), 'appGatewayFrontendPort')]"
               },
-              "Protocol": "Http",
-              "HostName": "[variables('adminAppExternalHostName')]"
+              "protocol": "Http",
+              "hostName": "[variables('adminAppExternalHostName')]"
             }
           }
         ],
         "requestRoutingRules": [
           {
-            "Name": "webAppRule",
+            "name": "webAppRule",
             "properties": {
-              "RuleType": "Basic",
+              "ruleType": "Basic",
               "httpListener": {
                 "id": "[resourceId('Microsoft.Network/applicationGateways/httpListeners', variables('appGatewayName'), 'webAppHttpListener')]"
               },
@@ -653,9 +649,9 @@
             }
           },
           {
-            "Name": "contentAppRule",
+            "name": "contentAppRule",
             "properties": {
-              "RuleType": "Basic",
+              "ruleType": "Basic",
               "httpListener": {
                 "id": "[resourceId('Microsoft.Network/applicationGateways/httpListeners', variables('appGatewayName'), 'contentAppHttpListener')]"
               },
@@ -668,18 +664,16 @@
             }
           },
           {
-            "Name": "adminAppRule",
+            "name": "adminAppRule",
             "properties": {
-              "RuleType": "Basic",
+              "ruleType": "Basic",
               "httpListener": {
-
                 "id": "[resourceId('Microsoft.Network/applicationGateways/httpListeners', variables('appGatewayName'), 'adminAppHttpListener')]"
               },
               "backendAddressPool": {
                 "id": "[resourceId('Microsoft.Network/applicationGateways/backendAddressPools', variables('appGatewayName'), 'adminAppBackendPool')]"
               },
               "backendHttpSettings": {
-
                 "id": "[resourceId('Microsoft.Network/applicationGateways/backendHttpSettingsCollection', variables('appGatewayName'), 'adminAppBackendHttpSettings')]"
               }
             }
@@ -750,11 +744,15 @@
             }
           ]
         }
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/publicIPAddresses', variables('appGatewayPublicIPName'))]",
+        "[resourceId('Microsoft.Network/virtualNetworks/subnets', split(format('{0}/{1}', variables('vnetName'), variables('agSubnetName')), '/')[0], split(format('{0}/{1}', variables('vnetName'), variables('agSubnetName')), '/')[1])]"
+      ]
     },
     {
-      "apiVersion": "2020-11-01",
       "type": "Microsoft.Network/publicIPAddresses",
+      "apiVersion": "2024-01-01",
       "name": "[variables('appGatewayPublicIPName')]",
       "location": "[variables('location')]",
       "properties": {
@@ -765,102 +763,100 @@
       }
     },
     {
+      "type": "Microsoft.Cdn/profiles",
       "apiVersion": "2020-09-01",
-      "type": "microsoft.cdn/profiles",
       "name": "[variables('cdnName')]",
       "location": "[variables('location')]",
       "sku": {
         "name": "standard_verizon"
+      }
+    },
+    {
+      "type": "Microsoft.Cdn/profiles/endpoints",
+      "apiVersion": "2020-09-01",
+      "name": "[format('{0}/{1}', variables('cdnName'), format('{0}', variables('cdnWebAppEndpointName')))]",
+      "location": "[variables('location')]",
+      "properties": {
+        "isHttpAllowed": true,
+        "isHttpsAllowed": false,
+        "origins": [
+          {
+            "name": "contentApp",
+            "properties": {
+              "hostName": "[variables('contentAppExternalHostName')]"
+            }
+          }
+        ],
+        "isCompressionEnabled": true,
+        "contentTypesToCompress": [
+          "text/plain",
+          "text/html",
+          "text/css",
+          "text/javascript",
+          "application/x-javascript",
+          "application/javascript",
+          "application/json",
+          "application/xml"
+        ],
+        "optimizationType": "GeneralWebDelivery",
+        "originHostHeader": "[variables('contentAppExternalHostName')]"
       },
-      "resources": [
-        {
-          "apiVersion": "2020-09-01",
-          "type": "endpoints",
-          "name": "[variables('cdnWebAppEndpointName')]",
-          "location": "[variables('location')]",
-          "dependsOn": [
-            "[resourceId('microsoft.cdn/profiles/', variables('cdnName'))]"
-          ],
-          "properties": {
-            "isHttpAllowed": true,
-            "isHttpsAllowed": false,
-            "origins": [
-              {
-                "name": "contentApp",
-                "properties": {
-                  "hostName": "[variables('contentAppExternalHostName')]"
-                }
-              }
-            ],
-            "isCompressionEnabled": true,
-            "contentTypesToCompress": [
-              "text/plain",
-              "text/html",
-              "text/css",
-              "text/javascript",
-              "application/x-javascript",
-              "application/javascript",
-              "application/json",
-              "application/xml"
-            ],
-            "optimizationType": "GeneralWebDelivery",
-            "originHostHeader": "[variables('contentAppExternalHostName')]"
+      "dependsOn": [
+        "[resourceId('Microsoft.Cdn/profiles', variables('cdnName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Cdn/profiles/endpoints",
+      "apiVersion": "2020-09-01",
+      "name": "[format('{0}/{1}', variables('cdnName'), format('{0}', variables('cdnStorageEndpointName')))]",
+      "location": "[variables('location')]",
+      "properties": {
+        "isHttpAllowed": true,
+        "isHttpsAllowed": true,
+        "origins": [
+          {
+            "name": "Storage",
+            "properties": {
+              "hostName": "[replace(replace(reference(resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName')), '2021-04-01').primaryEndpoints.blob, 'https://', ''), '/', '')]"
+            }
           }
-        },
-        {
-          "apiVersion": "2020-09-01",
-          "type": "endpoints",
-          "name": "[variables('cdnStorageEndpointName')]",
-          "location": "[variables('location')]",
-          "dependsOn": [
-            "[resourceId('microsoft.cdn/profiles/', variables('cdnName'))]",
-            "[resourceId('Microsoft.Storage/storageAccounts/', variables('storageAccountName'))]"
-          ],
-          "properties": {
-            "isHttpAllowed": true,
-            "isHttpsAllowed": true,
-            "origins": [
-              {
-                "name": "Storage",
-                "properties": {
-                  "hostName": "[replace(replace(reference(resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName')), '2021-04-01').primaryEndpoints.blob, 'https://', ''), '/', '')]"
-                }
-              }
-            ],
-            "isCompressionEnabled": true,
-            "contentTypesToCompress": [
-              "text/plain",
-              "text/html",
-              "text/css",
-              "text/javascript",
-              "application/x-javascript",
-              "application/javascript",
-              "application/json",
-              "application/xml"
-            ],
-            "optimizationType": "GeneralWebDelivery",
-            "originHostHeader": "[replace(replace(reference(resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName')), '2021-04-01').primaryEndpoints.blob, 'https://', ''), '/', '')]"
-          }
-        }
+        ],
+        "isCompressionEnabled": true,
+        "contentTypesToCompress": [
+          "text/plain",
+          "text/html",
+          "text/css",
+          "text/javascript",
+          "application/x-javascript",
+          "application/javascript",
+          "application/json",
+          "application/xml"
+        ],
+        "optimizationType": "GeneralWebDelivery",
+        "originHostHeader": "[replace(replace(reference(resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName')), '2021-04-01').primaryEndpoints.blob, 'https://', ''), '/', '')]"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Cdn/profiles', variables('cdnName'))]",
+        "[resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName'))]"
       ]
     }
   ],
   "outputs": {
     "webAppURL": {
       "type": "string",
-      "value": "[concat('http://', variables('webAppExternalHostName'))]"
+      "value": "[format('http://{0}', variables('webAppExternalHostName'))]"
     },
     "adminAppURL": {
       "type": "string",
-      "value": "[concat('http://', variables('adminAppExternalHostName'))]"
+      "value": "[format('http://{0}', variables('adminAppExternalHostName'))]"
     },
     "adminAppRedirectURL": {
       "type": "string",
-      "value": "[concat('http://', variables('adminAppExternalHostName'), '/signin-oidc')]"
+      "value": "[format('http://{0}/signin-oidc', variables('adminAppExternalHostName'))]"
     },
     "appGatewayPublicIPFqdn": {
       "type": "string",
-      "value": "[reference(resourceId('Microsoft.Network/publicIPAddresses/', variables('appGatewayPublicIPName')), '2020-11-01').dnsSettings.fqdn]"
+      "value": "[reference(resourceId('Microsoft.Network/publicIPAddresses', variables('appGatewayPublicIPName')), '2020-11-01').dnsSettings.fqdn]"
     }
   }
 }

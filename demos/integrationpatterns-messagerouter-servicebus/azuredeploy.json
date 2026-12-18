@@ -1,6 +1,13 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "12503801101676189851"
+    }
+  },
   "parameters": {
     "IncomingDeliveryRequestsTopicname": {
       "type": "string",
@@ -25,13 +32,13 @@
     }
   },
   "variables": {
-    "serviceBusnamespacename": "[concat(parameters('MessageRouterServiceBusnamespacePrefix'), '-', uniquestring(resourceGroup().id))]"
+    "serviceBusnamespacename_var": "[format('{0}-{1}', parameters('MessageRouterServiceBusnamespacePrefix'), uniqueString(resourceGroup().id))]"
   },
   "resources": [
     {
       "type": "Microsoft.ServiceBus/namespaces",
       "apiVersion": "2018-01-01-preview",
-      "name": "[variables('serviceBusnamespacename')]",
+      "name": "[variables('serviceBusnamespacename_var')]",
       "location": "[parameters('location')]",
       "kind": "Messaging",
       "sku": {
@@ -43,11 +50,8 @@
     {
       "type": "Microsoft.ServiceBus/namespaces/topics",
       "apiVersion": "2015-08-01",
-      "name": "[concat(variables('serviceBusnamespacename'), '/', parameters('IncomingDeliveryRequestsTopicname'))]",
+      "name": "[format('{0}/{1}', variables('serviceBusnamespacename_var'), format('{0}', parameters('IncomingDeliveryRequestsTopicname')))]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.ServiceBus/namespaces', variables('serviceBusnamespacename'))]"
-      ],
       "properties": {
         "defaultMessageTimeToLive": "14.00:00:00",
         "enableBatchedOperations": false,
@@ -61,51 +65,16 @@
         "requiresDuplicateDetection": false,
         "sizeInBytes": 0,
         "supportOrdering": false
-      }
-    },
-    {
-      "type": "Microsoft.ServiceBus/namespaces/topics/subscriptions",
-      "apiVersion": "2015-08-01",
-      "name": "[concat(variables('serviceBusnamespacename'), '/', parameters('IncomingDeliveryRequestsTopicname'), '/HighPriority')]",
-      "location": "[parameters('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.ServiceBus/namespaces', variables('serviceBusnamespacename'))]",
-        "[resourceId('Microsoft.ServiceBus/namespaces/topics', variables('serviceBusnamespacename'), parameters('IncomingDeliveryRequestsTopicname'))]"
-      ],
-      "properties": {
-        "deadLetteringOnFilterEvaluationExceptions": false,
-        "deadLetteringOnMessageExpiration": true,
-        "defaultMessageTimeToLive": "14.00:00:00",
-        "enableBatchedOperations": false,
-        "lockDuration": "00:00:30",
-        "maxDeliveryCount": 10,
-        "requiresSession": false
       },
-      "resources": [
-        {
-          "type": "Rules",
-          "apiVersion": "2015-08-01",
-          "name": "HighPriority",
-          "dependsOn": [
-            "[resourceId('Microsoft.ServiceBus/namespaces/topics/subscriptions', variables('serviceBusnamespacename'), parameters('IncomingDeliveryRequestsTopicname'), 'HighPriority')]"
-          ],
-          "properties": {
-            "filter": {
-              "sqlExpression": "Priority='High'"
-            }
-          }
-        }
+      "dependsOn": [
+        "[resourceId('Microsoft.ServiceBus/namespaces', variables('serviceBusnamespacename_var'))]"
       ]
     },
     {
       "type": "Microsoft.ServiceBus/namespaces/topics/subscriptions",
       "apiVersion": "2015-08-01",
-      "name": "[concat(variables('serviceBusnamespacename'), '/', parameters('IncomingDeliveryRequestsTopicname'), '/Log')]",
+      "name": "[format('{0}/{1}/{2}', variables('serviceBusnamespacename_var'), format('{0}', parameters('IncomingDeliveryRequestsTopicname')), 'HighPriority')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.ServiceBus/namespaces', variables('serviceBusnamespacename'))]",
-        "[resourceId('Microsoft.ServiceBus/namespaces/topics', variables('serviceBusnamespacename'), parameters('IncomingDeliveryRequestsTopicname'))]"
-      ],
       "properties": {
         "deadLetteringOnFilterEvaluationExceptions": false,
         "deadLetteringOnMessageExpiration": true,
@@ -115,31 +84,29 @@
         "maxDeliveryCount": 10,
         "requiresSession": false
       },
-      "resources": [
-        {
-          "type": "Rules",
-          "apiVersion": "2015-08-01",
-          "name": "LogAll",
-          "dependsOn": [
-            "[resourceId('Microsoft.ServiceBus/namespaces/topics/subscriptions', variables('serviceBusnamespacename'), parameters('IncomingDeliveryRequestsTopicname'), 'Log')]"
-          ],
-          "properties": {
-            "filter": {
-              "sqlExpression": "1=1"
-            }
-          }
+      "dependsOn": [
+        "[resourceId('Microsoft.ServiceBus/namespaces', variables('serviceBusnamespacename_var'))]",
+        "[resourceId('Microsoft.ServiceBus/namespaces/topics', variables('serviceBusnamespacename_var'), format('{0}', parameters('IncomingDeliveryRequestsTopicname')))]"
+      ]
+    },
+    {
+      "type": "Microsoft.ServiceBus/namespaces/topics/subscriptions/Rules",
+      "apiVersion": "2015-08-01",
+      "name": "[format('{0}/{1}/{2}/{3}', variables('serviceBusnamespacename_var'), format('{0}', parameters('IncomingDeliveryRequestsTopicname')), 'HighPriority', 'HighPriority')]",
+      "properties": {
+        "filter": {
+          "sqlExpression": "Priority='High'"
         }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.ServiceBus/namespaces/topics/subscriptions', variables('serviceBusnamespacename_var'), format('{0}', parameters('IncomingDeliveryRequestsTopicname')), 'HighPriority')]"
       ]
     },
     {
       "type": "Microsoft.ServiceBus/namespaces/topics/subscriptions",
       "apiVersion": "2015-08-01",
-      "name": "[concat(variables('serviceBusnamespacename'), '/', parameters('IncomingDeliveryRequestsTopicname'), '/LowPriority')]",
+      "name": "[format('{0}/{1}/{2}', variables('serviceBusnamespacename_var'), format('{0}', parameters('IncomingDeliveryRequestsTopicname')), 'Log')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.ServiceBus/namespaces', variables('serviceBusnamespacename'))]",
-        "[resourceId('Microsoft.ServiceBus/namespaces/topics', variables('serviceBusnamespacename'), parameters('IncomingDeliveryRequestsTopicname'))]"
-      ],
       "properties": {
         "deadLetteringOnFilterEvaluationExceptions": false,
         "deadLetteringOnMessageExpiration": true,
@@ -149,31 +116,29 @@
         "maxDeliveryCount": 10,
         "requiresSession": false
       },
-      "resources": [
-        {
-          "type": "Rules",
-          "apiVersion": "2015-08-01",
-          "name": "LowPriority",
-          "dependsOn": [
-            "[resourceId('Microsoft.ServiceBus/namespaces/topics/subscriptions', variables('serviceBusnamespacename'), parameters('IncomingDeliveryRequestsTopicname'), 'LowPriority')]"
-          ],
-          "properties": {
-            "filter": {
-              "sqlExpression": "Priority='Low'"
-            }
-          }
+      "dependsOn": [
+        "[resourceId('Microsoft.ServiceBus/namespaces', variables('serviceBusnamespacename_var'))]",
+        "[resourceId('Microsoft.ServiceBus/namespaces/topics', variables('serviceBusnamespacename_var'), format('{0}', parameters('IncomingDeliveryRequestsTopicname')))]"
+      ]
+    },
+    {
+      "type": "Microsoft.ServiceBus/namespaces/topics/subscriptions/Rules",
+      "apiVersion": "2015-08-01",
+      "name": "[format('{0}/{1}/{2}/{3}', variables('serviceBusnamespacename_var'), format('{0}', parameters('IncomingDeliveryRequestsTopicname')), 'Log', 'LogAll')]",
+      "properties": {
+        "filter": {
+          "sqlExpression": "1=1"
         }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.ServiceBus/namespaces/topics/subscriptions', variables('serviceBusnamespacename_var'), format('{0}', parameters('IncomingDeliveryRequestsTopicname')), 'Log')]"
       ]
     },
     {
       "type": "Microsoft.ServiceBus/namespaces/topics/subscriptions",
       "apiVersion": "2015-08-01",
-      "name": "[concat(variables('serviceBusnamespacename'), '/', parameters('IncomingDeliveryRequestsTopicname'), '/NormalPriority')]",
+      "name": "[format('{0}/{1}/{2}', variables('serviceBusnamespacename_var'), format('{0}', parameters('IncomingDeliveryRequestsTopicname')), 'LowPriority')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.ServiceBus/namespaces', variables('serviceBusnamespacename'))]",
-        "[resourceId('Microsoft.ServiceBus/namespaces/topics', variables('serviceBusnamespacename'), parameters('IncomingDeliveryRequestsTopicname'))]"
-      ],
       "properties": {
         "deadLetteringOnFilterEvaluationExceptions": false,
         "deadLetteringOnMessageExpiration": true,
@@ -183,20 +148,54 @@
         "maxDeliveryCount": 10,
         "requiresSession": false
       },
-      "resources": [
-        {
-          "type": "Rules",
-          "apiVersion": "2015-08-01",
-          "name": "NormalPriority",
-          "dependsOn": [
-            "[resourceId('Microsoft.ServiceBus/namespaces/topics/subscriptions', variables('serviceBusnamespacename'), parameters('IncomingDeliveryRequestsTopicname'), 'NormalPriority')]"
-          ],
-          "properties": {
-            "filter": {
-              "sqlExpression": "Priority='Normal'"
-            }
-          }
+      "dependsOn": [
+        "[resourceId('Microsoft.ServiceBus/namespaces', variables('serviceBusnamespacename_var'))]",
+        "[resourceId('Microsoft.ServiceBus/namespaces/topics', variables('serviceBusnamespacename_var'), format('{0}', parameters('IncomingDeliveryRequestsTopicname')))]"
+      ]
+    },
+    {
+      "type": "Microsoft.ServiceBus/namespaces/topics/subscriptions/Rules",
+      "apiVersion": "2015-08-01",
+      "name": "[format('{0}/{1}/{2}/{3}', variables('serviceBusnamespacename_var'), format('{0}', parameters('IncomingDeliveryRequestsTopicname')), 'LowPriority', 'LowPriority')]",
+      "properties": {
+        "filter": {
+          "sqlExpression": "Priority='Low'"
         }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.ServiceBus/namespaces/topics/subscriptions', variables('serviceBusnamespacename_var'), format('{0}', parameters('IncomingDeliveryRequestsTopicname')), 'LowPriority')]"
+      ]
+    },
+    {
+      "type": "Microsoft.ServiceBus/namespaces/topics/subscriptions",
+      "apiVersion": "2015-08-01",
+      "name": "[format('{0}/{1}/{2}', variables('serviceBusnamespacename_var'), format('{0}', parameters('IncomingDeliveryRequestsTopicname')), 'NormalPriority')]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "deadLetteringOnFilterEvaluationExceptions": false,
+        "deadLetteringOnMessageExpiration": true,
+        "defaultMessageTimeToLive": "14.00:00:00",
+        "enableBatchedOperations": false,
+        "lockDuration": "00:00:30",
+        "maxDeliveryCount": 10,
+        "requiresSession": false
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.ServiceBus/namespaces', variables('serviceBusnamespacename_var'))]",
+        "[resourceId('Microsoft.ServiceBus/namespaces/topics', variables('serviceBusnamespacename_var'), format('{0}', parameters('IncomingDeliveryRequestsTopicname')))]"
+      ]
+    },
+    {
+      "type": "Microsoft.ServiceBus/namespaces/topics/subscriptions/Rules",
+      "apiVersion": "2015-08-01",
+      "name": "[format('{0}/{1}/{2}/{3}', variables('serviceBusnamespacename_var'), format('{0}', parameters('IncomingDeliveryRequestsTopicname')), 'NormalPriority', 'NormalPriority')]",
+      "properties": {
+        "filter": {
+          "sqlExpression": "Priority='Normal'"
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.ServiceBus/namespaces/topics/subscriptions', variables('serviceBusnamespacename_var'), format('{0}', parameters('IncomingDeliveryRequestsTopicname')), 'NormalPriority')]"
       ]
     }
   ]

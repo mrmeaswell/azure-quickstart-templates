@@ -1,12 +1,19 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "15825922045549953543"
+    }
+  },
   "parameters": {
     "ClusterName": {
       "type": "string",
-	    "defaultValue": "[concat('hdi-', uniqueString(resourceGroup().id))]",
-		  "maxLength": 59,
-	    "metadata": {
+      "defaultValue": "[format('hdi-{0}', uniqueString(resourceGroup().id))]",
+      "maxLength": 59,
+      "metadata": {
         "description": "The name of the HDInsight cluster to create. This must be unique, less than 59 characters, can contain letters, numbers, and hyphens (the first and last characters must be a letter or number).  The name cannot contain a reserved keyword."
       }
     },
@@ -37,32 +44,32 @@
     },
     "clusterLoginUserName": {
       "type": "string",
-	    "minLength": 2,
-	    "maxLength": 20,
-	    "defaultValue": "admin",
-	    "metadata": {
+      "defaultValue": "admin",
+      "minLength": 2,
+      "maxLength": 20,
+      "metadata": {
         "description": "These credentials can be used to submit jobs to the cluster and to log into cluster dashboards. The cluster login username must be 2-20 characters and consist of digits, lowercase letters, and/or the following special characters: (!#$%&'()-^_`{}~).  The name cannot contain a reserved keyword."
       }
     },
     "clusterLoginPassword": {
       "type": "securestring",
-	    "minLength": 10,
-	    "metadata": {
+      "minLength": 10,
+      "metadata": {
         "description": "The password must be at least 10 characters in length and must contain at least one digit, one upper case letter, one lower case letter, and one non-alphanumeric character.  The following characters are not allowed (single-quote, double-quote, backslash, right-bracket, full-stop). Also, the password must not contain 3 consecutive characters from the cluster username or SSH username."
       }
     },
     "sshUserName": {
       "type": "string",
-	    "minLength":2,
-	    "metadata": {
+      "minLength": 2,
+      "metadata": {
         "description": "These credentials can be used to remotely access the cluster. The SSH username can only consist of digits, upper or lowercase letters, and/or the following special characters (%&'^_`{}~). Also, it cannot be the same as the cluster login username or a reserved word."
       }
     },
     "sshPassword": {
       "type": "securestring",
-	    "minLength": 6,
-	    "maxLength": 72,
-	    "metadata": {
+      "minLength": 6,
+      "maxLength": 72,
+      "metadata": {
         "description": "SSH password must be 6-72 characters long and must contain at least one digit, one upper case letter, and one lower case letter.  It must not contain any 3 consecutive characters from the SSH username."
       }
     },
@@ -72,7 +79,7 @@
         "description": "The existing linked storage resource groupname"
       }
     },
-      "storageAccountName": {
+    "storageAccountName": {
       "type": "string",
       "metadata": {
         "description": "The short name of the linked Azure storage account name. This account needs to be secure transfer enabled."
@@ -82,7 +89,7 @@
       "type": "string",
       "defaultValue": "Standard_E4_v3",
       "allowedValues": [
-        "Standard_A4_v2",
+        "Standard_D4s_v5",
         "Standard_A8_v2",
         "Standard_E2_v3",
         "Standard_E4_v3",
@@ -100,7 +107,7 @@
       "type": "string",
       "defaultValue": "Standard_E4_v3",
       "allowedValues": [
-        "Standard_A4_v2",
+        "Standard_D4s_v5",
         "Standard_A8_v2",
         "Standard_E2_v3",
         "Standard_E4_v3",
@@ -119,7 +126,7 @@
       "metadata": {
         "description": "Name for the storage account"
       }
-    },            
+    },
     "location": {
       "type": "string",
       "defaultValue": "[resourceGroup().location]",
@@ -130,24 +137,24 @@
   },
   "variables": {
     "defaultStorageAccountType": "Standard_LRS",
-    "defaultStorageKind": "Storagev2"    
+    "defaultStorageKind": "Storagev2"
   },
   "resources": [
     {
       "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-05-01",
       "name": "[parameters('defaultStorageAccountName')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2021-04-01",
       "sku": {
         "name": "[variables('defaultStorageAccountType')]"
       },
-      "kind": "[variables('defaultStorageKind')]",
+      "kind": "[variables('defaultStorageKind')]"
     },
     {
       "type": "Microsoft.HDInsight/clusters",
-      "name": "[parameters('clusterName')]",
-      "location": "[parameters('location')]",
       "apiVersion": "2018-06-01-preview",
+      "name": "[parameters('ClusterName')]",
+      "location": "[parameters('location')]",
       "properties": {
         "clusterVersion": "[parameters('clusterVersion')]",
         "osType": "Linux",
@@ -165,13 +172,13 @@
         "storageProfile": {
           "storageaccounts": [
             {
-              "name": "[replace(replace(reference(resourceId('Microsoft.Storage/storageAccounts/', parameters('defaultStorageAccountName')), '2021-04-01').primaryEndpoints.blob,'https:',''),'/','')]",
+              "name": "[replace(replace(reference(resourceId('Microsoft.Storage/storageAccounts', parameters('defaultStorageAccountName')), '2021-04-01').primaryEndpoints.blob, 'https:', ''), '/', '')]",
               "isDefault": true,
-              "container": "[parameters('clusterName')]",
+              "container": "[parameters('ClusterName')]",
               "key": "[listKeys(resourceId('Microsoft.Storage/storageAccounts', parameters('defaultStorageAccountName')), '2021-04-01').keys[0].value]"
             },
             {
-              "name": "[replace(replace(reference(resourceId(parameters('storageAccountResourceGroup'), 'Microsoft.Storage/storageAccounts/', parameters('storageAccountName')), '2021-04-01').primaryEndpoints.blob,'https:',''),'/','')]",              
+              "name": "[replace(replace(reference(resourceId(parameters('storageAccountResourceGroup'), 'Microsoft.Storage/storageAccounts/', parameters('storageAccountName')), '2021-04-01').primaryEndpoints.blob, 'https:', ''), '/', '')]",
               "isDefault": false,
               "container": "[parameters('ClusterName')]",
               "key": "[listKeys(resourceId(parameters('storageAccountResourceGroup'), 'Microsoft.Storage/storageAccounts', parameters('storageAccountName')), '2021-04-01').keys[0].value]"
@@ -208,17 +215,20 @@
             }
           ]
         }
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('defaultStorageAccountName'))]"
+      ]
     }
   ],
   "outputs": {
     "storage": {
       "type": "object",
-      "value": "[reference(resourceId('Microsoft.Storage/storageAccounts', parameters('defaultStorageAccountName')))]"
+      "value": "[reference(resourceId('Microsoft.Storage/storageAccounts', parameters('defaultStorageAccountName')), '2023-05-01')]"
     },
     "cluster": {
       "type": "object",
-      "value": "[reference(resourceId('Microsoft.HDInsight/clusters',parameters('clusterName')))]"
+      "value": "[reference(resourceId('Microsoft.HDInsight/clusters', parameters('ClusterName')), '2018-06-01-preview')]"
     }
   }
 }

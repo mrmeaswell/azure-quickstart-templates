@@ -1,6 +1,13 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "1728619976943829501"
+    }
+  },
   "parameters": {
     "appVMName": {
       "type": "string",
@@ -24,11 +31,11 @@
     },
     "appVMWindowsOSVersion": {
       "type": "string",
-      "defaultValue": "2012-R2-Datacenter",
+      "defaultValue": "2022-Datacenter",
       "allowedValues": [
         "2008-R2-SP1",
         "2012-Datacenter",
-        "2012-R2-Datacenter",
+        "2022-Datacenter",
         "Windows-Server-Technical-Preview"
       ],
       "metadata": {
@@ -58,10 +65,10 @@
     },
     "appVMVmSize": {
       "type": "string",
-      "defaultValue": "Standard_D2_v3",
+      "defaultValue": "Standard_D2s_v5",
       "allowedValues": [
-        "Standard_D2_v3",
-        "Standard_D2_v3",
+        "Standard_D2s_v5",
+        "Standard_D2s_v5",
         "Standard_D4_v3",
         "Standard_D8_v3",
         "Standard_D5"
@@ -134,20 +141,20 @@
     "appVnetSubnet2Prefix": "10.0.1.0/24",
     "appVMImagePublisher": "MicrosoftWindowsServer",
     "appVMImageOffer": "WindowsServer",
-    "appVMVmSize": "[parameters('appVMVmSize')]",
+    "appVMVmSize_var": "[parameters('appVMVmSize')]",
     "appVMVnetID": "[resourceId('Microsoft.Network/virtualNetworks', 'appVnet')]",
-    "appVMSubnetRef" : "appVMresourceId('Microsoft.Network/virtualNetworks/subnets', parameters('virtualNetworkName'), variables('appVMVnetID'), '/subnets/', variables('appVnetSubnet1Name'))]",
-    "appVMNicName": "[concat(parameters('appVMName'), 'NetworkInterface')]",
+    "appVMSubnetRef": "appVMresourceId('Microsoft.Network/virtualNetworks/subnets', parameters('virtualNetworkName'), variables('appVMVnetID'), '/subnets/', variables('appVnetSubnet1Name'))]",
+    "appVMNicName": "[format('{0}NetworkInterface', parameters('appVMName'))]",
     "appPublicIPName": "appPublicIP",
     "appDSCArchiveFolder": "dsc",
     "appDSCArchiveFileName": "appDSC.zip",
-      "appDSCSqlArchiveFolder": "dsc",
+    "appDSCSqlArchiveFolder": "dsc",
     "appDSCSqlArchiveFileName": "appDSCSql.zip"
   },
   "resources": [
     {
-      "apiVersion": "2015-06-15",
       "type": "Microsoft.Network/networkSecurityGroups",
+      "apiVersion": "2024-01-01",
       "name": "appNetworkSecurityGroup",
       "location": "[parameters('location')]",
       "properties": {
@@ -198,13 +205,10 @@
       }
     },
     {
-      "name": "appVnet",
       "type": "Microsoft.Network/virtualNetworks",
+      "apiVersion": "2024-01-01",
+      "name": "appVnet",
       "location": "[parameters('location')]",
-      "apiVersion": "2015-06-15",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/networkSecurityGroups', 'appNetworkSecurityGroup')]"
-      ],
       "tags": {
         "displayName": "appVnet"
       },
@@ -231,17 +235,16 @@
             }
           }
         ]
-      }
-    },
-   {
-      "name": "[variables('appVMNicName')]",
-      "type": "Microsoft.Network/networkInterfaces",
-      "location": "[parameters('location')]",
-      "apiVersion": "2015-06-15",
+      },
       "dependsOn": [
-        "[resourceId('Microsoft.Network/virtualNetworks', 'appVnet')]",
-        "[resourceId('Microsoft.Network/publicIPAddresses', variables('appPublicIPName'))]"
-      ],
+        "[resourceId('Microsoft.Network/networkSecurityGroups', 'appNetworkSecurityGroup')]"
+      ]
+    },
+    {
+      "type": "Microsoft.Network/networkInterfaces",
+      "apiVersion": "2024-01-01",
+      "name": "[variables('appVMNicName')]",
+      "location": "[parameters('location')]",
       "tags": {
         "displayName": "appVMNic"
       },
@@ -260,26 +263,27 @@
             }
           }
         ]
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/publicIPAddresses', variables('appPublicIPName'))]",
+        "[resourceId('Microsoft.Network/virtualNetworks', 'appVnet')]"
+      ]
     },
     {
-      "name": "[parameters('appVMName')]",
       "type": "Microsoft.Compute/virtualMachines",
+      "apiVersion": "2024-03-01",
+      "name": "[parameters('appVMName')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2017-03-30",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/networkInterfaces', variables('appVMNicName'))]"
-      ],
       "tags": {
         "displayName": "appVM"
       },
       "properties": {
         "hardwareProfile": {
-          "vmSize": "[variables('appVMVmSize')]"
+          "vmSize": "[variables('appVMVmSize_var')]"
         },
         "osProfile": {
           "computerName": "[parameters('appVMName')]",
-          "adminUsername": "[parameters('appVMAdminUsername')]",
+          "adminUsername": "[parameters('appVMAdminUserName')]",
           "adminPassword": "[parameters('appVMAdminPassword')]",
           "secrets": [
             {
@@ -303,7 +307,7 @@
             "version": "latest"
           },
           "osDisk": {
-            "name": "[concat(parameters('appVMName'),'_OSDisk')]",
+            "name": "[format('{0}_OSDisk', parameters('appVMName'))]",
             "caching": "ReadWrite",
             "createOption": "FromImage"
           }
@@ -316,50 +320,50 @@
           ]
         }
       },
-      "resources": [
-        {
-          "name": "Microsoft.Powershell.DSC",
-          "type": "extensions",
-          "location": "[parameters('location')]",
-          "apiVersion": "2015-06-15",
-          "dependsOn": [
-            "[resourceId('Microsoft.Compute/virtualMachines', parameters('appVMName'))]"
-          ],
-          "tags": {
-            "displayName": "appDSC"
-          },
-          "properties": {
-            "publisher": "Microsoft.Powershell",
-            "type": "DSC",
-            "typeHandlerVersion": "2.9",
-            "autoUpgradeMinorVersion": true,
-            "forceUpdateTag": "[parameters('appDSCUpdateTagVersion')]",
-            "settings": {
-              "configuration": {
-                "url": "[concat(parameters('_artifactsLocation'), '/', variables('appDSCArchiveFolder'), '/', variables('appDSCArchiveFileName'))]",
-                "script": "appDSC.ps1",
-                "function": "Main"
-              },
-              "configurationArguments": {
-                "nodeName": "[parameters('appVMName')]",
-                "webDeployPackage": "[parameters('appWebPackage')]",
-                "certStoreName": "[parameters('certificateStore')]",
-                "certDomain": "[parameters('certificateDomain')]"
-              }
-            },
-            "protectedSettings": {
-              "configurationUrlSasToken": "[parameters('_artifactsLocationSasToken')]"
-            }
-          }
-        }
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkInterfaces', variables('appVMNicName'))]"
       ]
     },
     {
-      "name": "[variables('appPublicIPName')]",
-      "type": "Microsoft.Network/publicIPAddresses",
+      "type": "Microsoft.Compute/virtualMachines/extensions",
+      "apiVersion": "2024-03-01",
+      "name": "[format('{0}/{1}', parameters('appVMName'), 'Microsoft.Powershell.DSC')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2015-06-15",
-      "dependsOn": [],
+      "tags": {
+        "displayName": "appDSC"
+      },
+      "properties": {
+        "publisher": "Microsoft.Powershell",
+        "type": "DSC",
+        "typeHandlerVersion": "2.9",
+        "autoUpgradeMinorVersion": true,
+        "forceUpdateTag": "[parameters('appDSCUpdateTagVersion')]",
+        "settings": {
+          "configuration": {
+            "url": "[format('{0}/{1}/{2}', parameters('_artifactsLocation'), variables('appDSCArchiveFolder'), variables('appDSCArchiveFileName'))]",
+            "script": "appDSC.ps1",
+            "function": "Main"
+          },
+          "configurationArguments": {
+            "nodeName": "[parameters('appVMName')]",
+            "webDeployPackage": "[parameters('appWebPackage')]",
+            "certStoreName": "[parameters('certificateStore')]",
+            "certDomain": "[parameters('certificateDomain')]"
+          }
+        },
+        "protectedSettings": {
+          "configurationUrlSasToken": "[parameters('_artifactsLocationSasToken')]"
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Compute/virtualMachines', parameters('appVMName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Network/publicIPAddresses",
+      "apiVersion": "2024-01-01",
+      "name": "[variables('appPublicIPName')]",
+      "location": "[parameters('location')]",
       "tags": {
         "displayName": "appPublicIP"
       },
@@ -370,7 +374,5 @@
         }
       }
     }
-  ],
-  "outputs": {}
+  ]
 }
-

@@ -1,21 +1,27 @@
 {
-  "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "16947898024364776952"
+    }
+  },
   "parameters": {
     "logic_app_name": {
-      "type": "String",
+      "type": "string",
       "metadata": {
         "Description": "Name of the Logicapp"
       }
     },
     "catalogId": {
-      "type": "String",
+      "type": "string",
       "metadata": {
         "Description": "Catalog Id from Entitlement Management"
       }
     }
   },
-  "variables": {},
   "resources": [
     {
       "type": "Microsoft.Logic/workflows",
@@ -204,7 +210,7 @@
                   "claims": [
                     {
                       "name": "iss",
-                      "value": "[concat('https://sts.windows.net/', subscription().tenantId, '/')]"
+                      "value": "[format('https://sts.windows.net/{0}/', subscription().tenantId)]"
                     },
                     {
                       "name": "aud",
@@ -224,7 +230,7 @@
                     },
                     {
                       "name": "p",
-                      "value": "[concat(resourceGroup().id,'/providers/Microsoft.Logic/workflows/', parameters('logic_app_name'))]"
+                      "value": "[format('{0}/providers/Microsoft.Logic/workflows/{1}', resourceGroup().id, parameters('logic_app_name'))]"
                     }
                   ]
                 }

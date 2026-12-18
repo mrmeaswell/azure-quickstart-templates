@@ -1,28 +1,36 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "3044152429973907754"
+    }
+  },
   "parameters": {
     "appName": {
       "type": "string",
-      "defaultValue": "[concat('umbraco', uniqueString(resourceGroup().id))]",
+      "defaultValue": "[format('umbraco{0}', uniqueString(resourceGroup().id))]",
       "metadata": {
         "description": "Name of azure web app"
       }
     },
     "servicePlanTier": {
       "type": "string",
+      "defaultValue": "PremiumV2",
       "allowedValues": [
         "Standard",
         "Premium",
         "PremiumV2"
       ],
-      "defaultValue": "PremiumV2",
       "metadata": {
         "description": "Tier for Service Plan"
       }
     },
     "servicePlanSku": {
       "type": "string",
+      "defaultValue": "P1V2",
       "allowedValues": [
         "S1",
         "S2",
@@ -34,14 +42,13 @@
         "P2V2",
         "P3V3"
       ],
-      "defaultValue": "P1V2",
       "metadata": {
         "description": "Size for Service Plan"
       }
     },
     "dbServerName": {
       "type": "string",
-      "defaultValue": "[concat('umbraco', uniqueString(resourceGroup().id))]",
+      "defaultValue": "[format('umbraco{0}', uniqueString(resourceGroup().id))]",
       "metadata": {
         "description": "SQL Azure DB Server name"
       }
@@ -79,13 +86,13 @@
     },
     "storageAccountType": {
       "type": "string",
+      "defaultValue": "Standard_LRS",
       "allowedValues": [
         "Standard_LRS",
         "Standard_GRS",
         "Standard_RAGRS",
         "Standard_ZRS"
       ],
-      "defaultValue": "Standard_LRS",
       "metadata": {
         "description": "Storage Account Type : Standard-LRS, Standard-GRS,Standard-RAGRS,Standard-ZRS"
       }
@@ -99,70 +106,68 @@
     },
     "_artifactsLocation": {
       "type": "string",
+      "defaultValue": "[deployment().properties.templateLink.uri]",
       "metadata": {
         "description": "The base URI where artifacts required by this template are located. When the template is deployed using the accompanying scripts, a private location in the subscription will be used and this value will be automatically generated."
-      },
-      "defaultValue": "[deployment().properties.templateLink.uri]"
+      }
     },
     "_artifactsLocationSasToken": {
       "type": "securestring",
+      "defaultValue": "",
       "metadata": {
         "description": "The sasToken required to access _artifactsLocation.  When the template is deployed using the accompanying scripts, a sasToken will be automatically generated."
-      },
-      "defaultValue": ""
+      }
     }
   },
   "variables": {
-    "storageAccountName": "[concat(uniquestring(resourceGroup().id), 'standardsa')]",
-    "appServicePlanName": "[concat(parameters('appName'), 'serviceplan')]"
+    "storageAccountName": "[format('{0}standardsa', uniqueString(resourceGroup().id))]",
+    "appServicePlanName": "[format('{0}serviceplan', parameters('appName'))]"
   },
   "resources": [
     {
       "type": "Microsoft.Sql/servers",
-      "apiVersion": "2020-02-02-preview",
+      "apiVersion": "2023-08-01",
       "name": "[parameters('dbServerName')]",
       "location": "[parameters('location')]",
       "properties": {
         "administratorLogin": "[parameters('dbAdministratorLogin')]",
         "administratorLoginPassword": "[parameters('dbAdministratorLoginPassword')]",
         "version": "12.0"
+      }
+    },
+    {
+      "type": "Microsoft.Sql/servers/databases",
+      "apiVersion": "2023-08-01",
+      "name": "[format('{0}/{1}', parameters('dbServerName'), format('{0}', parameters('dbName')))]",
+      "location": "[parameters('location')]",
+      "sku": {
+        "name": "S0",
+        "tier": "Standard"
       },
-      "resources": [
-        {
-          "type": "databases",
-          "apiVersion": "2020-02-02-preview",
-          "name": "[parameters('dbName')]",
-          "location": "[parameters('location')]",
-          "sku": {
-            "name": "S0",
-            "tier": "Standard"
-          },
-          "kind": "v12.0,user",
-          "dependsOn": [
-            "[resourceId('Microsoft.SQL/Servers', parameters('dbServerName'))]"
-          ],
-          "properties": {
-            "collation": "SQL_Latin1_General_CP1_CI_AS"
-          }
-        },
-        {
-          "apiVersion": "2020-02-02-preview",
-          "name": "AllowAllWindowsAzureIps",
-          "type": "firewallrules",
-          "location": "[parameters('location')]",
-          "dependsOn": [
-            "[resourceId('Microsoft.SQL/Servers', parameters('dbServerName'))]"
-          ],
-          "properties": {
-            "endIpAddress": "0.0.0.0",
-            "startIpAddress": "0.0.0.0"
-          }
-        }
+      "kind": "v12.0,user",
+      "properties": {
+        "collation": "SQL_Latin1_General_CP1_CI_AS"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Sql/servers', parameters('dbServerName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Sql/servers/firewallRules",
+      "apiVersion": "2023-08-01",
+      "name": "[format('{0}/{1}', parameters('dbServerName'), 'AllowAllWindowsAzureIps')]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "endIpAddress": "0.0.0.0",
+        "startIpAddress": "0.0.0.0"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Sql/servers', parameters('dbServerName'))]"
       ]
     },
     {
       "type": "Microsoft.Storage/storageAccounts",
-      "apiVersion": "2019-06-01",
+      "apiVersion": "2023-05-01",
       "name": "[variables('storageAccountName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -171,104 +176,101 @@
       "kind": "StorageV2"
     },
     {
-      "type": "Microsoft.Web/serverFarms",
+      "type": "Microsoft.Web/serverfarms",
       "apiVersion": "2020-06-01",
       "name": "[variables('appServicePlanName')]",
       "location": "[parameters('location')]",
       "sku": {
-        "Tier": "[parameters('servicePlanTier')]",
-        "Name": "[parameters('servicePlanSku')]"
+        "tier": "[parameters('servicePlanTier')]",
+        "name": "[parameters('servicePlanSku')]"
       },
       "kind": "linux",
       "properties": {}
     },
     {
-      "type": "Microsoft.Web/Sites",
+      "type": "Microsoft.Web/sites",
       "apiVersion": "2020-06-01",
       "name": "[parameters('appName')]",
       "location": "[parameters('location')]",
       "tags": {
-        "[concat('hidden-related:', resourceId('Microsoft.Web/serverfarms', variables('appServicePlanName')))]": "empty"
+        "[format('hidden-related:{0}', resourceId('Microsoft.Web/serverfarms', variables('appServicePlanName')))]": "empty"
       },
-      "dependsOn": [
-        "[resourceId('Microsoft.Web/serverFarms', variables('appServicePlanName'))]"
-      ],
       "properties": {
         "name": "[parameters('appName')]",
         "serverFarmId": "[resourceId('Microsoft.Web/serverfarms', variables('appServicePlanName'))]"
       },
-      "resources": [
-        {
-          "type": "Extensions",
-          "apiVersion": "2020-06-01",
-          "name": "MSDeploy",
-          "dependsOn": [
-            "[resourceId('Microsoft.Web/sites', parameters('appName'))]",
-            "[resourceId('Microsoft.Web/Sites/config', parameters('appName'), 'web')]",
-            "[resourceId('Microsoft.SQL/Servers/databases', parameters('dbServerName'), parameters('dbName'))]",
-            "[variables('storageAccountName')]"
-          ],
-          "properties": {
-            "packageUri": "[uri(parameters('_artifactsLocation'), concat('UmbracoCms.WebPI.7.4.3.zip', parameters('_artifactsLocationSasToken')))]",
-            "dbType": "SQL",
-            "connectionString": "[concat('Data Source=tcp:', reference(resourceId('Microsoft.SQL/servers', parameters('dbServerName'))).fullyQualifiedDomainName, ',1433;Initial Catalog=', parameters('dbName'), ';User Id=', parameters('dbAdministratorLogin'), '@', parameters('dbServerName'), ';Password=', parameters('dbAdministratorLoginPassword'), ';')]",
-            "setParameters": {
-              "Application Path": "[parameters('appName')]",
-              "Database Server": "[reference(resourceId('Microsoft.SQL/servers', parameters('dbServerName'))).fullyQualifiedDomainName]",
-              "Database Name": "[parameters('dbName')]",
-              "Database Username": "[parameters('nonAdminDatabaseUserName')]",
-              "Database Password": "[parameters('nonAdminDatabasePassword')]",
-              "Database Administrator": "[parameters('dbAdministratorLogin')]",
-              "Database Administrator Password": "[parameters('dbAdministratorLoginPassword')]"
-            }
-          }
-        },
-        {
-          "type": "config",
-          "apiVersion": "2020-06-01",
-          "name": "connectionstrings",
-          "dependsOn": [
-            "[resourceId('Microsoft.Web/Sites', parameters('appName'))]",
-            "[resourceId('Microsoft.SQL/Servers/databases', parameters('dbServerName'), parameters('dbName'))]",
-            "[resourceId('Microsoft.Web/Sites/extensions', parameters('appName'), 'MSDeploy')]"
-          ],
-          "properties": {
-            "defaultConnection": {
-              "value": "[concat('Data Source=tcp:', reference(resourceId('Microsoft.SQL/servers', parameters('dbServerName'))).fullyQualifiedDomainName, ',1433;Initial Catalog=', parameters('dbName'), ';User Id=', parameters('dbAdministratorLogin'), '@', parameters('dbServerName'), ';Password=', parameters('dbAdministratorLoginPassword'), ';')]",
-              "type": "SQLAzure"
-            }
-          }
-        },
-        {
-          "apiVersion": "2020-06-01",
-          "name": "web",
-          "type": "config",
-          "dependsOn": [
-            "[resourceId('Microsoft.Web/sites', parameters('appName'))]"
-          ],
-          "properties": {
-            "phpVersion": "off",
-            "netFrameworkVersion": "v4.5",
-            "use32BitWorkerProcess": "true",
-            "webSocketsEnabled": true,
-            "alwaysOn": "true",
-            "httpLoggingEnabled": true,
-            "logsDirectorySizeLimit": 40
-          }
-        }
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/serverfarms', variables('appServicePlanName'))]"
       ]
     },
     {
-      "type": "microsoft.insights/autoscalesettings",
-      "apiVersion": "2015-04-01",
-      "name": "[concat(variables('appServicePlanName'), '-scaleset')]",
-      "location": "[parameters('location')]",
-      "tags": {
-        "[concat('hidden-link:', resourceId('Microsoft.Web/serverfarms', variables('appServicePlanName')))]": "Resource"
+      "type": "Microsoft.Web/sites/extensions",
+      "apiVersion": "2020-06-01",
+      "name": "[format('{0}/{1}', parameters('appName'), 'MSDeploy')]",
+      "properties": {
+        "packageUri": "[uri(parameters('_artifactsLocation'), format('UmbracoCms.WebPI.7.4.3.zip{0}', parameters('_artifactsLocationSasToken')))]",
+        "dbType": "SQL",
+        "connectionString": "[format('Data Source=tcp:{0},1433;Initial Catalog={1};User Id={2}@{3};Password={4};', reference(resourceId('Microsoft.Sql/servers', parameters('dbServerName')), '2023-08-01').fullyQualifiedDomainName, parameters('dbName'), parameters('dbAdministratorLogin'), parameters('dbServerName'), parameters('dbAdministratorLoginPassword'))]",
+        "setParameters": {
+          "Application Path": "[parameters('appName')]",
+          "Database Server": "[reference(resourceId('Microsoft.Sql/servers', parameters('dbServerName')), '2023-08-01').fullyQualifiedDomainName]",
+          "Database Name": "[parameters('dbName')]",
+          "Database Username": "[parameters('nonAdminDatabaseUserName')]",
+          "Database Password": "[parameters('nonAdminDatabasePassword')]",
+          "Database Administrator": "[parameters('dbAdministratorLogin')]",
+          "Database Administrator Password": "[parameters('dbAdministratorLoginPassword')]"
+        }
       },
       "dependsOn": [
-        "[variables('appServicePlanName')]"
-      ],
+        "[resourceId('Microsoft.Web/sites', parameters('appName'))]",
+        "[resourceId('Microsoft.Web/sites/config', parameters('appName'), 'web')]",
+        "[resourceId('Microsoft.Sql/servers', parameters('dbServerName'))]",
+        "[resourceId('Microsoft.Sql/servers/databases', parameters('dbServerName'), format('{0}', parameters('dbName')))]",
+        "[resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Web/sites/config",
+      "apiVersion": "2020-06-01",
+      "name": "[format('{0}/{1}', parameters('appName'), 'connectionstrings')]",
+      "properties": {
+        "defaultConnection": {
+          "value": "[format('Data Source=tcp:{0},1433;Initial Catalog={1};User Id={2}@{3};Password={4};', reference(resourceId('Microsoft.Sql/servers', parameters('dbServerName')), '2023-08-01').fullyQualifiedDomainName, parameters('dbName'), parameters('dbAdministratorLogin'), parameters('dbServerName'), parameters('dbAdministratorLoginPassword'))]",
+          "type": "SQLAzure"
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/sites', parameters('appName'))]",
+        "[resourceId('Microsoft.Web/sites/extensions', parameters('appName'), 'MSDeploy')]",
+        "[resourceId('Microsoft.Sql/servers', parameters('dbServerName'))]",
+        "[resourceId('Microsoft.Sql/servers/databases', parameters('dbServerName'), format('{0}', parameters('dbName')))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Web/sites/config",
+      "apiVersion": "2020-06-01",
+      "name": "[format('{0}/{1}', parameters('appName'), 'web')]",
+      "properties": {
+        "phpVersion": "off",
+        "netFrameworkVersion": "v4.5",
+        "use32BitWorkerProcess": "true",
+        "webSocketsEnabled": true,
+        "alwaysOn": "true",
+        "httpLoggingEnabled": true,
+        "logsDirectorySizeLimit": 40
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/sites', parameters('appName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Insights/autoscalesettings",
+      "apiVersion": "2015-04-01",
+      "name": "[format('{0}-scaleset', variables('appServicePlanName'))]",
+      "location": "[parameters('location')]",
+      "tags": {
+        "[format('hidden-link:{0}', resourceId('Microsoft.Web/serverfarms', variables('appServicePlanName')))]": "Resource"
+      },
       "properties": {
         "profiles": [
           {
@@ -319,25 +321,28 @@
           }
         ],
         "enabled": false,
-        "name": "[concat(variables('appServicePlanName'), '-scaleset')]",
+        "name": "[format('{0}-scaleset', variables('appServicePlanName'))]",
         "targetResourceUri": "[resourceId('Microsoft.Web/serverfarms', variables('appServicePlanName'))]"
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/serverfarms', variables('appServicePlanName'))]"
+      ]
     },
     {
-      "type": "microsoft.insights/components",
+      "type": "Microsoft.Insights/components",
       "apiVersion": "2020-02-02-preview",
-      "name": "[concat(parameters('appName'),'-appin')]",
+      "name": "[format('{0}-appin', parameters('appName'))]",
       "location": "[parameters('location')]",
       "tags": {
-        "[concat('hidden-link:', resourceId('Microsoft.Web/sites', parameters('appName')))]": "Resource"
+        "[format('hidden-link:{0}', resourceId('Microsoft.Web/sites', parameters('appName')))]": "Resource"
+      },
+      "properties": {
+        "ApplicationId": "[parameters('appName')]",
+        "Application_Type": "web"
       },
       "dependsOn": [
         "[resourceId('Microsoft.Web/sites', parameters('appName'))]"
-      ],
-      "properties": {
-        "applicationId": "[parameters('appName')]",
-        "Application_Type": "web"
-      }
+      ]
     }
   ]
 }

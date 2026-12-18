@@ -1,6 +1,13 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "11221220511030865680"
+    }
+  },
   "parameters": {
     "vmName": {
       "type": "string",
@@ -11,16 +18,16 @@
     },
     "vmSize": {
       "type": "string",
-      "defaultValue": "Standard_D2s_v3",
+      "defaultValue": "Standard_D2s_v5",
       "metadata": {
         "description": "Virtual machine size. Make sure VM size supports disk type."
       }
     },
     "vmUbuntuOSVersion": {
       "type": "string",
-      "defaultValue": "18.04-LTS",
+      "defaultValue": "22_04-lts-gen2",
       "allowedValues": [
-        "18.04-LTS"
+        "22_04-lts-gen2"
       ],
       "metadata": {
         "description": "Ubuntu OS image version."
@@ -65,17 +72,17 @@
     },
     "_artifactsLocation": {
       "type": "string",
+      "defaultValue": "[deployment().properties.templateLink.uri]",
       "metadata": {
         "description": "The base URI where artifacts required by this template are located. When the template is deployed using the accompanying scripts, a private location in the subscription will be used and this value will be automatically generated."
-      },
-      "defaultValue": "[deployment().properties.templatelink.uri]"
+      }
     },
     "_artifactsLocationSasToken": {
       "type": "securestring",
+      "defaultValue": "",
       "metadata": {
         "description": "The sasToken required to access _artifactsLocation.  When the template is deployed using the accompanying scripts, a sasToken will be automatically generated."
-      },
-      "defaultValue": ""
+      }
     },
     "location": {
       "type": "string",
@@ -86,12 +93,12 @@
     }
   },
   "variables": {
-    "sshKeyPath": "[concat('/home/',parameters('vmAdminUsername'),'/.ssh/authorized_keys')]",
+    "sshKeyPath": "[format('/home/{0}/.ssh/authorized_keys', parameters('vmAdminUsername'))]",
     "scriptsFolder": "scripts/",
-    "virtualNetworkName": "[concat(parameters('vmName'), '-vnet')]",
-    "networkSecurityGroupName": "[concat(parameters('vmName'), '-nsg')]",
-    "networkInterfaceName": "[concat(parameters('vmName'), '-nic')]",
-    "publicIPAddressName": "[concat(parameters('vmName'), '-ip')]",
+    "virtualNetworkName": "[format('{0}-vnet', parameters('vmName'))]",
+    "networkSecurityGroupName": "[format('{0}-nsg', parameters('vmName'))]",
+    "networkInterfaceName": "[format('{0}-nic', parameters('vmName'))]",
+    "publicIPAddressName": "[format('{0}-ip', parameters('vmName'))]",
     "virtualNetworkPrefix": "10.0.0.0/16",
     "virtualNetworkSubnetName": "default",
     "virtualNetworkSubnetPrefix": "10.0.0.0/24",
@@ -99,13 +106,10 @@
   },
   "resources": [
     {
-      "name": "[variables('virtualNetworkName')]",
       "type": "Microsoft.Network/virtualNetworks",
+      "apiVersion": "2024-01-01",
+      "name": "[variables('virtualNetworkName')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2020-11-01",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/networkSecurityGroups/', variables('networkSecurityGroupName'))]"
-      ],
       "tags": {
         "displayName": "[variables('virtualNetworkName')]"
       },
@@ -126,12 +130,15 @@
             }
           }
         ]
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkSecurityGroups', variables('networkSecurityGroupName'))]"
+      ]
     },
     {
       "type": "Microsoft.Network/networkSecurityGroups",
+      "apiVersion": "2024-01-01",
       "name": "[variables('networkSecurityGroupName')]",
-      "apiVersion": "2020-11-01",
       "location": "[parameters('location')]",
       "properties": {
         "securityRules": [
@@ -195,14 +202,10 @@
       }
     },
     {
-      "name": "[variables('networkInterfaceName')]",
       "type": "Microsoft.Network/networkInterfaces",
+      "apiVersion": "2024-01-01",
+      "name": "[variables('networkInterfaceName')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2020-11-01",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/virtualNetworks', variables('virtualNetworkName'))]",
-        "[resourceId('Microsoft.Network/publicIPAddresses', variables('publicIPAddressName'))]"
-      ],
       "tags": {
         "displayName": "[variables('networkInterfaceName')]"
       },
@@ -221,13 +224,17 @@
             }
           }
         ]
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/publicIPAddresses', variables('publicIPAddressName'))]",
+        "[resourceId('Microsoft.Network/virtualNetworks', variables('virtualNetworkName'))]"
+      ]
     },
     {
-      "name": "[variables('publicIPAddressName')]",
       "type": "Microsoft.Network/publicIPAddresses",
+      "apiVersion": "2024-01-01",
+      "name": "[variables('publicIPAddressName')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2020-11-01",
       "tags": {
         "displayName": "[variables('publicIPAddressName')]"
       },
@@ -238,14 +245,11 @@
         }
       }
     },
-       {
-      "name": "[parameters('vmName')]",
+    {
       "type": "Microsoft.Compute/virtualMachines",
+      "apiVersion": "2024-03-01",
+      "name": "[parameters('vmName')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2020-12-01",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/networkInterfaces', variables('networkInterfaceName'))]"
-      ],
       "tags": {
         "displayName": "[parameters('vmName')]"
       },
@@ -271,17 +275,17 @@
         "storageProfile": {
           "imageReference": {
             "publisher": "Canonical",
-            "offer": "UbuntuServer",
+            "offer": "0001-com-ubuntu-server-jammy",
             "sku": "[parameters('vmUbuntuOSVersion')]",
             "version": "latest"
           },
           "osDisk": {
-            "name":  "[concat(parameters('vmName'),'_OSDisk')]",
+            "name": "[format('{0}_OSDisk', parameters('vmName'))]",
             "caching": "ReadWrite",
             "createOption": "FromImage",
             "managedDisk": {
-            "StorageAccountType": "Premium_LRS"
-          }
+              "storageAccountType": "Premium_LRS"
+            }
           }
         },
         "networkProfile": {
@@ -292,41 +296,41 @@
           ]
         }
       },
-      "resources": [
-        {
-          "name": "installneo4j",
-          "type": "extensions",
-          "location": "[parameters('location')]",
-          "apiVersion": "2020-12-01",
-          "dependsOn": [
-            "[resourceId('Microsoft.Compute/virtualMachines', parameters('vmName'))]"
-          ],
-          "tags": {
-            "displayName": "installneo4j"
-          },
-          "properties": {
-            "publisher": "Microsoft.OSTCExtensions",
-            "type": "CustomScriptForLinux",
-            "typeHandlerVersion": "1.4",
-            "autoUpgradeMinorVersion": true,
-            "settings": {
-              "fileUris": [
-                "[uri(parameters('_artifactsLocation'), concat(variables('scriptsFolder'), 'install-neo4j.sh', parameters('_artifactsLocationSasToken')))]"
-              ]
-            },
-            "protectedSettings": {
-              "commandToExecute": "[concat('sh install-neo4j.sh ', parameters('neo4jEdition'))]"
-            }
-          }
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkInterfaces', variables('networkInterfaceName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Compute/virtualMachines/extensions",
+      "apiVersion": "2024-03-01",
+      "name": "[format('{0}/{1}', parameters('vmName'), 'installneo4j')]",
+      "location": "[parameters('location')]",
+      "tags": {
+        "displayName": "installneo4j"
+      },
+      "properties": {
+        "publisher": "Microsoft.OSTCExtensions",
+        "type": "CustomScriptForLinux",
+        "typeHandlerVersion": "1.4",
+        "autoUpgradeMinorVersion": true,
+        "settings": {
+          "fileUris": [
+            "[uri(parameters('_artifactsLocation'), format('{0}install-neo4j.sh{1}', variables('scriptsFolder'), parameters('_artifactsLocationSasToken')))]"
+          ]
+        },
+        "protectedSettings": {
+          "commandToExecute": "[format('sh install-neo4j.sh {0}', parameters('neo4jEdition'))]"
         }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Compute/virtualMachines', parameters('vmName'))]"
       ]
     }
   ],
   "outputs": {
     "hostname": {
       "type": "string",
-      "value": "[reference(variables('publicIPAddressName')).dnsSettings.fqdn]"
+      "value": "[reference(resourceId('Microsoft.Network/publicIPAddresses', variables('publicIPAddressName')), '2024-01-01').dnsSettings.fqdn]"
     }
   }
 }
-

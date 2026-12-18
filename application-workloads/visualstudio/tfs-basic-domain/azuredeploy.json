@@ -1,17 +1,24 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "453829054988293259"
+    }
+  },
   "parameters": {
     "vmName": {
       "type": "string",
+      "defaultValue": "tfsvm",
       "metadata": {
         "description": "The name of the VM to create."
-      },
-      "defaultValue": "tfsvm"
+      }
     },
     "vmSize": {
       "type": "string",
-      "defaultValue": "Standard_D2s_v3",
+      "defaultValue": "Standard_D2s_v5",
       "metadata": {
         "description": "The size of the VM to create"
       }
@@ -43,31 +50,31 @@
     },
     "_artifactsLocation": {
       "type": "string",
+      "defaultValue": "[deployment().properties.templateLink.uri]",
       "metadata": {
         "description": "The base URI where artifacts required by this template are located. When the template is deployed using the accompanying scripts, a private location in the subscription will be used and this value will be automatically generated."
-      },
-      "defaultValue": "[deployment().properties.templateLink.uri]"
+      }
     },
     "_artifactsLocationSasToken": {
       "type": "securestring",
+      "defaultValue": "",
       "metadata": {
         "description": "The sasToken required to access _artifactsLocation.  When the template is deployed using the accompanying scripts, a sasToken will be automatically generated."
-      },
-      "defaultValue": ""
+      }
     }
   },
   "variables": {
-    "publicIpName": "[concat(parameters('vmName'), 'pip')]",
-    "vNetName": "[concat(parameters('vmName'), 'vnet')]",
-    "subnetName": "[concat(parameters('vmName'), 'subnet')]",
-    "networkInterfaceName": "[concat(parameters('vmName'), 'nic')]",
-    "subnetRef": "[resourceId('Microsoft.Network/virtualNetworks/subnets', variables('vNetName'),  variables('subnetName'))]",
+    "publicIpName": "[format('{0}pip', parameters('vmName'))]",
+    "vNetName": "[format('{0}vnet', parameters('vmName'))]",
+    "subnetName": "[format('{0}subnet', parameters('vmName'))]",
+    "networkInterfaceName": "[format('{0}nic', parameters('vmName'))]",
+    "subnetRef": "[resourceId('Microsoft.Network/virtualNetworks/subnets', variables('vNetName'), variables('subnetName'))]",
     "networkSecurityGroupName": "defaultNSG"
   },
   "resources": [
     {
-      "apiVersion": "2020-07-01",
       "type": "Microsoft.Network/publicIPAddresses",
+      "apiVersion": "2024-01-01",
       "name": "[variables('publicIpName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -75,9 +82,8 @@
       }
     },
     {
-      "comments": "Default Network Security Group for template",
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2020-07-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('networkSecurityGroupName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -112,13 +118,10 @@
       }
     },
     {
-      "apiVersion": "2020-07-01",
       "type": "Microsoft.Network/virtualNetworks",
+      "apiVersion": "2024-01-01",
       "name": "[variables('vNetName')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/networkSecurityGroups', variables('networkSecurityGroupName'))]"
-      ],
       "properties": {
         "addressSpace": {
           "addressPrefixes": [
@@ -136,17 +139,16 @@
             }
           }
         ]
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkSecurityGroups', variables('networkSecurityGroupName'))]"
+      ]
     },
     {
-      "apiVersion": "2020-07-01",
       "type": "Microsoft.Network/networkInterfaces",
+      "apiVersion": "2024-01-01",
       "name": "[variables('networkInterfaceName')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/publicIPAddresses/', variables('publicIpName'))]",
-        "[resourceId('Microsoft.Network/virtualNetworks/', variables('vNetName'))]"
-      ],
       "properties": {
         "ipConfigurations": [
           {
@@ -154,7 +156,7 @@
             "properties": {
               "privateIPAllocationMethod": "Dynamic",
               "publicIPAddress": {
-                "id": "[resourceId('Microsoft.Network/publicIPAddresses',variables('publicIpName'))]"
+                "id": "[resourceId('Microsoft.Network/publicIPAddresses', variables('publicIpName'))]"
               },
               "subnet": {
                 "id": "[variables('subnetRef')]"
@@ -162,16 +164,17 @@
             }
           }
         ]
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/publicIPAddresses', variables('publicIpName'))]",
+        "[resourceId('Microsoft.Network/virtualNetworks', variables('vNetName'))]"
+      ]
     },
     {
-      "apiVersion": "2020-12-01",
       "type": "Microsoft.Compute/virtualMachines",
+      "apiVersion": "2024-03-01",
       "name": "[parameters('vmName')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/networkInterfaces/', variables('networkInterfaceName'))]"
-      ],
       "properties": {
         "hardwareProfile": {
           "vmSize": "[parameters('vmSize')]"
@@ -185,7 +188,7 @@
           "imageReference": {
             "publisher": "MicrosoftWindowsServer",
             "offer": "WindowsServer",
-            "sku": "2016-Datacenter",
+            "sku": "2022-Datacenter",
             "version": "latest"
           },
           "osDisk": {
@@ -197,27 +200,27 @@
         "networkProfile": {
           "networkInterfaces": [
             {
-              "id": "[resourceId('Microsoft.Network/networkInterfaces',variables('networkInterfaceName'))]"
+              "id": "[resourceId('Microsoft.Network/networkInterfaces', variables('networkInterfaceName'))]"
             }
           ]
         }
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkInterfaces', variables('networkInterfaceName'))]"
+      ]
     },
     {
       "type": "Microsoft.Compute/virtualMachines/extensions",
-      "name": "[concat(parameters('vmName'),'/CreateDC')]",
-      "apiVersion": "2020-12-01",
+      "apiVersion": "2024-03-01",
+      "name": "[format('{0}/{1}', parameters('vmName'), 'CreateDC')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Compute/virtualMachines', parameters('vmName'))]"
-      ],
       "properties": {
         "publisher": "Microsoft.Powershell",
         "type": "DSC",
         "typeHandlerVersion": "2.19",
         "autoUpgradeMinorVersion": true,
         "settings": {
-          "ModulesUrl": "[uri(parameters('_artifactsLocation'), concat('DSC/CreateDC.ps1.zip', parameters('_artifactsLocationSasToken')))]",
+          "ModulesUrl": "[uri(parameters('_artifactsLocation'), format('DSC/CreateDC.ps1.zip{0}', parameters('_artifactsLocationSasToken')))]",
           "ConfigurationFunction": "CreateDC.ps1\\CreateDC",
           "Properties": {
             "DomainName": "[parameters('domainName')]",
@@ -232,28 +235,31 @@
             "AdminPassword": "[parameters('adminPassword')]"
           }
         }
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Compute/virtualMachines', parameters('vmName'))]"
+      ]
     },
     {
-      "apiVersion": "2020-12-01",
       "type": "Microsoft.Compute/virtualMachines/extensions",
-      "name": "[concat(parameters('vmName'),'/ConfigureTfs')]",
+      "apiVersion": "2024-03-01",
+      "name": "[format('{0}/{1}', parameters('vmName'), 'ConfigureTfs')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Compute/virtualMachines/extensions', parameters('vmName'), 'CreateDC')]"
-      ],
       "properties": {
         "publisher": "Microsoft.Compute",
         "type": "CustomScriptExtension",
         "typeHandlerVersion": "1.7",
         "settings": {
           "fileUris": [
-            "[uri(parameters('_artifactsLocation'), concat('scripts/ConfigureTfsBasic.ps1', parameters('_artifactsLocationSasToken')))]"
+            "[uri(parameters('_artifactsLocation'), format('scripts/ConfigureTfsBasic.ps1{0}', parameters('_artifactsLocationSasToken')))]"
           ],
-            "commandToExecute": "powershell -ExecutionPolicy Unrestricted -File scripts/ConfigureTfsBasic.ps1"
+          "commandToExecute": "powershell -ExecutionPolicy Unrestricted -File scripts/ConfigureTfsBasic.ps1"
         }
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Compute/virtualMachines', parameters('vmName'))]",
+        "[resourceId('Microsoft.Compute/virtualMachines/extensions', parameters('vmName'), 'CreateDC')]"
+      ]
     }
   ]
 }
-

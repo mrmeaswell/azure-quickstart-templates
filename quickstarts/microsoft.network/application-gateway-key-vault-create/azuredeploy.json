@@ -1,6 +1,13 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "15176568413985859777"
+    }
+  },
   "parameters": {
     "addressPrefix": {
       "type": "string",
@@ -50,21 +57,21 @@
     },
     "keyVaultName": {
       "type": "string",
-      "defaultValue": "[concat('kv-', uniqueString(resourceGroup().id))]",
+      "defaultValue": "[format('kv-{0}', uniqueString(resourceGroup().id))]",
       "metadata": {
         "description": "Name of the KeyVault to provision"
       }
     },
     "identityName": {
       "type": "string",
-      "defaultValue": "[concat('id-', uniqueString(resourceGroup().id))]",
+      "defaultValue": "[format('id-{0}', uniqueString(resourceGroup().id))]",
       "metadata": {
         "description": "Name of the user assigned identity"
       }
     },
     "applicationGatewayName": {
       "type": "string",
-      "defaultValue": "[concat('app-gw-', uniqueString(resourceGroup().id))]",
+      "defaultValue": "[format('app-gw-{0}', uniqueString(resourceGroup().id))]",
       "metadata": {
         "description": "Name of the application gateway"
       }
@@ -75,24 +82,21 @@
     "subnetName": "default",
     "publicIpAddressName": "gw-ip",
     "subnetRef": "[resourceId('Microsoft.Network/virtualNetworks/subnets', variables('virtualNetworkName'), variables('subnetName'))]",
-    "publicIPRef": "[resourceId('Microsoft.Network/publicIPAddresses', variables('publicIPAddressName'))]",
+    "publicIPRef": "[resourceId('Microsoft.Network/publicIPAddresses', variables('publicIpAddressName'))]",
     "identityID": "[resourceId('Microsoft.ManagedIdentity/userAssignedIdentities', parameters('identityName'))]"
   },
   "resources": [
     {
       "type": "Microsoft.ManagedIdentity/userAssignedIdentities",
+      "apiVersion": "2023-01-31",
       "name": "[parameters('identityName')]",
-      "apiVersion": "2018-11-30",
       "location": "[parameters('location')]"
     },
     {
       "type": "Microsoft.KeyVault/vaults",
-      "apiVersion": "2019-09-01",
+      "apiVersion": "2023-07-01",
       "name": "[parameters('keyVaultName')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.ManagedIdentity/userAssignedIdentities', parameters('identityName'))]"
-      ],
       "properties": {
         "sku": {
           "name": "standard",
@@ -111,28 +115,31 @@
           }
         ],
         "enableSoftDelete": true
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.ManagedIdentity/userAssignedIdentities', parameters('identityName'))]"
+      ]
     },
     {
-      "type": "Microsoft.KeyVault/vaults/secrets",
-      "apiVersion": "2019-09-01",
-      "name": "[concat(parameters('keyVaultName'), '/', parameters('Secrets')[copyIndex()].name)]",
-      "dependsOn": [
-        "[resourceId('Microsoft.KeyVault/vaults', parameters('keyVaultName'))]"
-      ],
       "copy": {
-        "name": "secretcopy",
+        "name": "keyVaultName_Secrets_name",
         "count": "[length(parameters('Secrets'))]"
       },
+      "type": "Microsoft.KeyVault/vaults/secrets",
+      "apiVersion": "2023-07-01",
+      "name": "[format('{0}/{1}', parameters('keyVaultName'), parameters('Secrets')[copyIndex()].name)]",
       "properties": {
         "value": "[parameters('Secrets')[copyIndex()].value]",
         "recoveryLevel": "Purgeable"
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.KeyVault/vaults', parameters('keyVaultName'))]"
+      ]
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2020-05-01",
-      "name": "[variables('publicIPAddressName')]",
+      "apiVersion": "2024-01-01",
+      "name": "[variables('publicIpAddressName')]",
       "location": "[parameters('location')]",
       "sku": {
         "name": "Standard"
@@ -143,7 +150,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2020-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('virtualNetworkName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -163,20 +170,14 @@
       }
     },
     {
-      "apiVersion": "2020-05-01",
       "type": "Microsoft.Network/applicationGateways",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('applicationGatewayName')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/virtualNetworks', variables('virtualNetworkName'))]",
-        "[resourceId('Microsoft.Network/publicIPAddresses', variables('publicIPAddressName'))]",
-        "[resourceId('Microsoft.KeyVault/vaults', parameters('keyVaultName'))]"
-      ],
       "identity": {
         "type": "UserAssigned",
         "userAssignedIdentities": {
-          "[variables('identityID')]": {
-          }
+          "[format('{0}', variables('identityID'))]": {}
         }
       },
       "properties": {
@@ -189,7 +190,7 @@
           {
             "name": "appGatewaySslCert",
             "properties": {
-              "keyVaultSecretId": "[concat(reference(parameters('keyVaultName')).vaultUri,'secrets/sslcert')]"
+              "keyVaultSecretId": "[format('{0}secrets/sslcert', reference(resourceId('Microsoft.KeyVault/vaults', parameters('keyVaultName')), '2023-07-01').vaultUri)]"
             }
           }
         ],
@@ -207,7 +208,7 @@
           {
             "name": "appGatewayFrontendIP",
             "properties": {
-              "PublicIPAddress": {
+              "publicIPAddress": {
                 "id": "[variables('publicIPRef')]"
               }
             }
@@ -217,7 +218,7 @@
           {
             "name": "appGatewayFrontendPort",
             "properties": {
-              "Port": 443
+              "port": 443
             }
           }
         ],
@@ -225,12 +226,12 @@
           {
             "name": "appGatewayBackendPool",
             "properties": {
-              "BackendAddresses": [
+              "backendAddresses": [
                 {
-                  "IpAddress": "[parameters('backendIpAddress1')]"
+                  "ipAddress": "[parameters('backendIpAddress1')]"
                 },
                 {
-                  "IpAddress": "[parameters('backendIpAddress2')]"
+                  "ipAddress": "[parameters('backendIpAddress2')]"
                 }
               ]
             }
@@ -240,9 +241,9 @@
           {
             "name": "appGatewayBackendHttpSettings",
             "properties": {
-              "Port": 80,
-              "Protocol": "Http",
-              "CookieBasedAffinity": "Disabled"
+              "port": 80,
+              "protocol": "Http",
+              "cookieBasedAffinity": "Disabled"
             }
           }
         ],
@@ -250,37 +251,43 @@
           {
             "name": "appGatewayHttpListener",
             "properties": {
-              "FrontendIPConfiguration": {
-                "Id": "[resourceId('Microsoft.Network/applicationGateways/frontendIPConfigurations', parameters('applicationGatewayName'), 'appGatewayFrontendIP')]"
+              "frontendIPConfiguration": {
+                "id": "[resourceId('Microsoft.Network/applicationGateways/frontendIPConfigurations', parameters('applicationGatewayName'), 'appGatewayFrontendIP')]"
               },
-              "FrontendPort": {
-                "Id": "[resourceId('Microsoft.Network/applicationGateways/frontendPorts', parameters('applicationGatewayName'), 'appGatewayFrontendPort')]"
+              "frontendPort": {
+                "id": "[resourceId('Microsoft.Network/applicationGateways/frontendPorts', parameters('applicationGatewayName'), 'appGatewayFrontendPort')]"
               },
-              "Protocol": "Https",
-              "SslCertificate": {
-                "Id": "[resourceId('Microsoft.Network/applicationGateways/sslCertificates', parameters('applicationGatewayName'), 'appGatewaySslCert')]"
+              "protocol": "Https",
+              "sslCertificate": {
+                "id": "[resourceId('Microsoft.Network/applicationGateways/sslCertificates', parameters('applicationGatewayName'), 'appGatewaySslCert')]"
               }
             }
           }
         ],
         "requestRoutingRules": [
           {
-            "Name": "rule1",
+            "name": "rule1",
             "properties": {
-              "RuleType": "Basic",
+              "ruleType": "Basic",
               "httpListener": {
                 "id": "[resourceId('Microsoft.Network/applicationGateways/httpListeners', parameters('applicationGatewayName'), 'appGatewayHttpListener')]"
               },
               "backendAddressPool": {
-                "id": "[resourceId('Microsoft.Network/applicationGateways/backendAddressPools',parameters('applicationGatewayName'), 'appGatewayBackendPool')]"
+                "id": "[resourceId('Microsoft.Network/applicationGateways/backendAddressPools', parameters('applicationGatewayName'), 'appGatewayBackendPool')]"
               },
               "backendHttpSettings": {
-                "id": "[resourceId('Microsoft.Network/applicationGateways/backendHttpSettingsCollection',parameters('applicationGatewayName'), 'appGatewayBackendHttpSettings')]"
+                "id": "[resourceId('Microsoft.Network/applicationGateways/backendHttpSettingsCollection', parameters('applicationGatewayName'), 'appGatewayBackendHttpSettings')]"
               }
             }
           }
         ]
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.ManagedIdentity/userAssignedIdentities', parameters('identityName'))]",
+        "[resourceId('Microsoft.KeyVault/vaults', parameters('keyVaultName'))]",
+        "[resourceId('Microsoft.Network/publicIPAddresses', variables('publicIpAddressName'))]",
+        "[resourceId('Microsoft.Network/virtualNetworks', variables('virtualNetworkName'))]"
+      ]
     }
   ]
 }

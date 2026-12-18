@@ -1,6 +1,13 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "11705871460266604857"
+    }
+  },
   "parameters": {
     "accountName": {
       "type": "string",
@@ -45,31 +52,28 @@
       }
     }
   },
-  "variables": {},
   "resources": [
     {
-      "name": "[parameters('accountName')]",
       "type": "microsoft.visualstudio/account",
-      "location": "[parameters('location')]",
       "apiVersion": "2014-04-01-preview",
+      "name": "[parameters('accountName')]",
+      "location": "[parameters('location')]",
       "properties": {
         "operationType": "Create",
         "accountName": "[parameters('accountName')]"
+      }
+    },
+    {
+      "type": "microsoft.visualstudio/account/project",
+      "apiVersion": "2014-04-01-preview",
+      "name": "[format('{0}/{1}', parameters('accountName'), format('{0}', parameters('projectName')))]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "ProcessTemplateId": "[parameters('processTemplateId')]",
+        "VersionControlOption": "[parameters('versionControlOption')]"
       },
-      "resources": [
-        {
-          "name": "[parameters('projectName')]",
-          "type": "project",
-          "location": "[parameters('location')]",
-          "apiVersion": "2014-04-01-preview",
-          "dependsOn": [
-            "[concat('microsoft.visualstudio/account/', parameters('accountName'))]"
-          ],
-          "properties": {
-            "ProcessTemplateId": "[parameters('processTemplateId')]",
-            "VersionControlOption": "[parameters('versionControlOption')]"
-          }
-        }
+      "dependsOn": [
+        "[resourceId('microsoft.visualstudio/account', parameters('accountName'))]"
       ]
     }
   ]

@@ -1,27 +1,34 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "5482781330344051678"
+    }
+  },
   "parameters": {
     "vmSku": {
       "type": "string",
-      "defaultValue": "Standard_D2s_v3",
+      "defaultValue": "Standard_D2s_v5",
       "metadata": {
         "description": "Size of VMs in the VM Scale Set."
       }
     },
     "vmssName": {
       "type": "string",
+      "maxLength": 61,
       "metadata": {
         "description": "Unique name for the scale set. Must be 3-61 characters in length and unique across the VNet."
-      },
-      "maxLength": 61
+      }
     },
     "instanceCount": {
       "type": "int",
+      "defaultValue": 2,
       "metadata": {
         "description": "Number of VM instances (100 or less)."
-      },
-      "defaultValue": 2
+      }
     },
     "adminUsername": {
       "type": "string",
@@ -55,14 +62,12 @@
       }
     }
   },
-  "variables": {
-  },
   "resources": [
     {
       "type": "Microsoft.Compute/virtualMachineScaleSets",
+      "apiVersion": "2024-03-01",
       "name": "[parameters('vmssName')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2020-12-01",
       "sku": {
         "name": "[parameters('vmSku')]",
         "capacity": "[parameters('instanceCount')]"
@@ -81,7 +86,7 @@
             "imageReference": {
               "publisher": "MicrosoftWindowsServer",
               "offer": "WindowsServer",
-              "sku": "2016-Datacenter",
+              "sku": "2022-Datacenter",
               "version": "latest"
             }
           },
@@ -101,7 +106,7 @@
                       "name": "ipconfig",
                       "properties": {
                         "subnet": {
-                          "id": "[resourceId('Microsoft.Network/virtualNetworks/subnets', parameters('existingVnetName'), parameters('existingSubNetName'))]"
+                          "id": "[resourceId('Microsoft.Network/virtualNetworks/subnets', parameters('existingVnetName'), parameters('existingSubnetName'))]"
                         }
                       }
                     }
@@ -115,4 +120,3 @@
     }
   ]
 }
-

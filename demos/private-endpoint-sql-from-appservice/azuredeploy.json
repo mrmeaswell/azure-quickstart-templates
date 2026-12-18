@@ -1,6 +1,13 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "13151485096532846600"
+    }
+  },
   "parameters": {
     "sqlAdministratorLogin": {
       "type": "string",
@@ -23,17 +30,17 @@
     },
     "_artifactsLocation": {
       "type": "string",
+      "defaultValue": "[deployment().properties.templateLink.uri]",
       "metadata": {
         "description": "The base URI where artifacts required by this template are located."
-      },
-      "defaultValue": "[deployment().properties.templatelink.uri]"
+      }
     },
     "_artifactsLocationSasToken": {
       "type": "securestring",
+      "defaultValue": "",
       "metadata": {
         "description": "The sasToken required to access _artifactsLocation.  When the template is deployed using the accompanying scripts, a sasToken will be automatically generated. Use the defaultValue if the staging location is not secured."
-      },
-      "defaultValue": ""
+      }
     },
     "privateDnsZoneName": {
       "type": "string",
@@ -41,7 +48,6 @@
         "description": "Private Dns Zone Name "
       }
     }
-
   },
   "variables": {
     "vnetName": "myVirtualNetwork",
@@ -50,17 +56,17 @@
     "subnet1Name": "mySubnet",
     "subnetAppServicePrefix": "10.0.1.0/24",
     "subnetAppServiceName": "subnetAppService",
-    "sqlServerName": "[concat('sqlserver', uniqueString(resourceGroup().id))]",
-    "databaseName": "[concat(variables('sqlServerName'),'/sample-db')]",
+    "sqlServerName": "[format('sqlserver{0}', uniqueString(resourceGroup().id))]",
+    "databaseName": "[format('{0}/sample-db', variables('sqlServerName'))]",
     "privateEndpointName": "myPrivateEndpoint",
-    "pvtendpointdnsgroupname": "[concat(variables('privateEndpointName'),'/mydnsgroupname')]",
-    "websitename": "[take(concat('webapppvl', uniqueString(resourceGroup().id)),15)]",
-    "appServicePlanName": "[take(concat('appSrvPln', uniqueString(resourceGroup().id)),15)]"
+    "pvtendpointdnsgroupname_var": "[format('{0}/mydnsgroupname', variables('privateEndpointName'))]",
+    "websitename_var": "[take(format('webapppvl{0}', uniqueString(resourceGroup().id)), 15)]",
+    "appServicePlanName": "[take(format('appSrvPln{0}', uniqueString(resourceGroup().id)), 15)]"
   },
   "resources": [
     {
       "type": "Microsoft.Sql/servers",
-      "apiVersion": "2020-11-01-preview",
+      "apiVersion": "2023-08-01",
       "name": "[variables('sqlServerName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -76,15 +82,12 @@
     },
     {
       "type": "Microsoft.Sql/servers/databases",
-      "apiVersion": "2020-11-01-preview",
+      "apiVersion": "2023-08-01",
       "name": "[variables('databaseName')]",
       "location": "[parameters('location')]",
       "tags": {
         "displayName": "[variables('databaseName')]"
       },
-      "dependsOn": [
-        "[resourceId('Microsoft.Sql/servers', variables('sqlServerName'))]"
-      ],
       "sku": {
         "name": "Basic",
         "tier": "Basic",
@@ -96,11 +99,14 @@
         "maxSizeBytes": 104857600,
         "requestedServiceObjectiveName": "Basic",
         "sampleName": "AdventureWorksLT"
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Sql/servers', variables('sqlServerName'))]"
+      ]
     },
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2020-07-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('vnetName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -136,13 +142,9 @@
     },
     {
       "type": "Microsoft.Network/privateEndpoints",
-      "apiVersion": "2020-07-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('privateEndpointName')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[variables('vnetName')]",
-        "[variables('sqlServerName')]"
-      ],
       "properties": {
         "subnet": {
           "id": "[resourceId('Microsoft.Network/virtualNetworks/subnets', variables('vnetName'), variables('subnet1Name'))]"
@@ -151,49 +153,49 @@
           {
             "name": "[variables('privateEndpointName')]",
             "properties": {
-              "privateLinkServiceId": "[resourceId('Microsoft.Sql/servers',variables('sqlServerName'))]",
+              "privateLinkServiceId": "[resourceId('Microsoft.Sql/servers', variables('sqlServerName'))]",
               "groupIds": [
                 "sqlServer"
               ]
             }
           }
         ]
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Sql/servers', variables('sqlServerName'))]",
+        "[resourceId('Microsoft.Network/virtualNetworks', variables('vnetName'))]"
+      ]
     },
     {
       "type": "Microsoft.Network/privateDnsZones",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-06-01",
       "name": "[parameters('privateDnsZoneName')]",
       "location": "global",
       "dependsOn": [
-        "[variables('vnetName')]"
+        "[resourceId('Microsoft.Network/virtualNetworks', variables('vnetName'))]"
       ]
     },
     {
       "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-      "apiVersion": "2020-06-01",
-      "name": "[concat(parameters('privateDnsZoneName'), '/', parameters('privateDnsZoneName'), '-link')]",
+      "apiVersion": "2024-06-01",
+      "name": "[format('{0}/{1}', parameters('privateDnsZoneName'), format('{0}-link', parameters('privateDnsZoneName')))]",
       "location": "global",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/privateDnsZones', parameters('privateDnsZoneName'))]",
-        "[resourceId('Microsoft.Network/virtualNetworks', variables('vnetName'))]"
-      ],
       "properties": {
         "registrationEnabled": false,
         "virtualNetwork": {
           "id": "[resourceId('Microsoft.Network/virtualNetworks', variables('vnetName'))]"
         }
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/privateDnsZones', parameters('privateDnsZoneName'))]",
+        "[resourceId('Microsoft.Network/virtualNetworks', variables('vnetName'))]"
+      ]
     },
     {
       "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
-      "apiVersion": "2020-07-01",
-      "name": "[variables('pvtendpointdnsgroupname')]",
+      "apiVersion": "2024-01-01",
+      "name": "[variables('pvtendpointdnsgroupname_var')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/privateDnsZones', parameters('privateDnsZoneName'))]",
-        "[variables('privateEndpointName')]"
-      ],
       "properties": {
         "privateDnsZoneConfigs": [
           {
@@ -203,7 +205,11 @@
             }
           }
         ]
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/privateDnsZones', parameters('privateDnsZoneName'))]",
+        "[resourceId('Microsoft.Network/privateEndpoints', variables('privateEndpointName'))]"
+      ]
     },
     {
       "type": "Microsoft.Web/serverfarms",
@@ -222,81 +228,79 @@
       }
     },
     {
-      "name": "[variables('websitename')]",
       "type": "Microsoft.Web/sites",
       "apiVersion": "2020-12-01",
+      "name": "[variables('websitename_var')]",
       "location": "[parameters('location')]",
       "tags": {
-        "displayName": "[variables('websitename')]"
+        "displayName": "[variables('websitename_var')]"
       },
-      "dependsOn": [
-        "[resourceId('Microsoft.Web/serverfarms', variables('appServicePlanName'))]"
-      ],
       "properties": {
-        "name": "[variables('websitename')]",
+        "name": "[variables('websitename_var')]",
         "serverFarmId": "[resourceId('Microsoft.Web/serverfarms', variables('appServicePlanName'))]",
         "siteConfig": {
           "connectionStrings": [
             {
               "name": "sampledbContext",
-              "connectionString": "[concat('Server=tcp:', reference(variables('sqlServerName')).fullyQualifiedDomainName, ',1433;Initial Catalog=sample-db;Persist Security Info=False;User ID=', parameters('sqlAdministratorLogin'), ';Password=', parameters('sqlAdministratorLoginPassword'), ';MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;')]",
+              "connectionString": "[format('Server=tcp:{0},1433;Initial Catalog=sample-db;Persist Security Info=False;User ID={1};Password={2};MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;', reference(resourceId('Microsoft.Sql/servers', variables('sqlServerName')), '2023-08-01').fullyQualifiedDomainName, parameters('sqlAdministratorLogin'), parameters('sqlAdministratorLoginPassword'))]",
               "type": "SQLAzure"
             }
           ]
         }
       },
-      "resources": [
-        {
-          "apiVersion": "2019-08-01",
-          "type": "config",
-          "name": "appsettings",
-          "dependsOn": [
-            "[resourceId('Microsoft.Web/Sites/', variables('websitename'))]",
-            "MSDeploy"
-          ],
-          "tags": {
-            "displayName": "WebAppSettings"
-          },
-          "properties": {
-            "WEBSITE_VNET_ROUTE_ALL": "1",
-            "WEBSITE_DNS_SERVER": "168.63.129.16"
-          }
-        },
-        {
-          "name": "MSDeploy",
-          "type": "extensions",
-          "apiVersion": "2019-08-01",
-          "location": "[parameters('location')]",
-          "dependsOn": [
-            "[resourceId('Microsoft.Web/sites', variables('websitename'))]"
-          ],
-          "tags": {
-            "displayName": "Web Deploy for webapppvtlink"
-          },
-          "properties": {
-            "packageUri": "[uri(parameters('_artifactsLocation'), concat('artifacts/AdventureWorks.Web.zip', parameters('_artifactsLocationSasToken')))]",
-            "dbType": "None",
-            "setParameters": {
-              "IIS Web Application Name": "[variables('websitename')]"
-            }
-          }
-        },
-        {
-          "apiVersion": "2019-08-01",
-          "type": "networkConfig",
-          "name": "virtualNetwork",
-          "location": "[parameters('location')]",
-          "dependsOn": [
-            "[resourceId('Microsoft.Web/sites', variables('websitename'))]",
-            "MSDeploy"
-          ],
-          "properties": {
-            "subnetResourceId": "[resourceId('Microsoft.Network/virtualNetworks/subnets', variables('vnetName'), variables('subnetAppServiceName'))]",
-            "swiftSupported": true
-          }
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/serverfarms', variables('appServicePlanName'))]",
+        "[resourceId('Microsoft.Sql/servers', variables('sqlServerName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Web/sites/config",
+      "apiVersion": "2019-08-01",
+      "name": "[format('{0}/{1}', variables('websitename_var'), 'appsettings')]",
+      "tags": {
+        "displayName": "WebAppSettings"
+      },
+      "properties": {
+        "WEBSITE_VNET_ROUTE_ALL": "1",
+        "WEBSITE_DNS_SERVER": "168.63.129.16"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/sites', variables('websitename_var'))]",
+        "[resourceId('Microsoft.Web/sites/extensions', variables('websitename_var'), 'MSDeploy')]"
+      ]
+    },
+    {
+      "type": "Microsoft.Web/sites/extensions",
+      "apiVersion": "2019-08-01",
+      "name": "[format('{0}/{1}', variables('websitename_var'), 'MSDeploy')]",
+      "location": "[parameters('location')]",
+      "tags": {
+        "displayName": "Web Deploy for webapppvtlink"
+      },
+      "properties": {
+        "packageUri": "[uri(parameters('_artifactsLocation'), format('artifacts/AdventureWorks.Web.zip{0}', parameters('_artifactsLocationSasToken')))]",
+        "dbType": "None",
+        "setParameters": {
+          "IIS Web Application Name": "[variables('websitename_var')]"
         }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/sites', variables('websitename_var'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Web/sites/networkConfig",
+      "apiVersion": "2019-08-01",
+      "name": "[format('{0}/{1}', variables('websitename_var'), 'virtualNetwork')]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "subnetResourceId": "[resourceId('Microsoft.Network/virtualNetworks/subnets', variables('vnetName'), variables('subnetAppServiceName'))]",
+        "swiftSupported": true
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/sites', variables('websitename_var'))]",
+        "[resourceId('Microsoft.Web/sites/extensions', variables('websitename_var'), 'MSDeploy')]"
       ]
     }
-
   ]
 }

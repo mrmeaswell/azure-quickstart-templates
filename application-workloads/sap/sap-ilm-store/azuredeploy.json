@@ -1,6 +1,13 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "8022416332624385042"
+    }
+  },
   "parameters": {
     "azureADAppPrincipalID": {
       "type": "string",
@@ -11,13 +18,13 @@
     "newOrExistingRole": {
       "type": "string",
       "defaultValue": "existing",
-      "metadata": {
-        "description": "Use an existing Role or create a new custom Role Definition"
-      },
       "allowedValues": [
         "new",
         "existing"
-      ]
+      ],
+      "metadata": {
+        "description": "Use an existing Role or create a new custom Role Definition"
+      }
     },
     "existingRoleID": {
       "type": "string",
@@ -49,9 +56,6 @@
     "storageSKUName": {
       "type": "string",
       "defaultValue": "Standard_RAGRS",
-      "metadata": {
-        "description": "Azure Storage Redundancy and Replication"
-      },
       "allowedValues": [
         "Standard_LRS",
         "Standard_GRS",
@@ -61,52 +65,55 @@
         "Premium_ZRS",
         "Standard_GZRS",
         "Standard_RAGZRS"
-      ]
+      ],
+      "metadata": {
+        "description": "Azure Storage Redundancy and Replication"
+      }
     },
     "storageSKUTier": {
       "type": "string",
       "defaultValue": "Standard",
-      "metadata": {
-        "description": "Performance tiers for block blob storage"
-      },
       "allowedValues": [
         "Standard",
         "Premium"
-      ]
+      ],
+      "metadata": {
+        "description": "Performance tiers for block blob storage"
+      }
     },
     "storageKind": {
       "type": "string",
       "defaultValue": "StorageV2",
-      "metadata": {
-        "description": "Type of storage account"
-      },
       "allowedValues": [
         "Storage",
         "StorageV2",
         "BlobStorage",
         "FileStorage",
         "BlockBlobStorage"
-      ]
+      ],
+      "metadata": {
+        "description": "Type of storage account"
+      }
     },
     "accessTier": {
       "type": "string",
       "defaultValue": "Hot",
-      "metadata": {
-        "description": "Access tiers for Azure Blob Storage"
-      },
       "allowedValues": [
         "Hot",
         "Cool"
-      ]
+      ],
+      "metadata": {
+        "description": "Access tiers for Azure Blob Storage"
+      }
     }
   },
   "variables": {
-    "roleDefinitionId": "[guid(subscription().id, string(parameters('customRoleName')))]"
+    "roleDefinitionId_var": "[guid(subscription().id, string(parameters('customRoleName')))]"
   },
   "resources": [
     {
       "type": "Microsoft.Storage/storageAccounts",
-      "apiVersion": "2021-02-01",
+      "apiVersion": "2023-05-01",
       "name": "[parameters('storageAccountName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -123,10 +130,10 @@
       }
     },
     {
-      "condition": "[equals(parameters('newOrExistingRole'),'new')]",
+      "condition": "[equals(parameters('newOrExistingRole'), 'new')]",
       "type": "Microsoft.Authorization/roleDefinitions",
       "apiVersion": "2018-07-01",
-      "name": "[variables('roleDefinitionId')]",
+      "name": "[variables('roleDefinitionId_var')]",
       "properties": {
         "roleName": "[parameters('customRoleName')]",
         "description": "Role definition for ILM specific AD Application to access a Storage Account",
@@ -152,16 +159,16 @@
     },
     {
       "type": "Microsoft.Authorization/roleAssignments",
-      "apiVersion": "2018-07-01",
-      "name": "[guid(parameters('azureADAppPrincipalID'), if(equals(parameters('newOrExistingRole'), 'new'), resourceId('Microsoft.Authorization/roleDefinitions/', variables('roleDefinitionId')), resourceId('Microsoft.Authorization/roleDefinitions/', parameters('existingRoleID'))), resourceGroup().id)]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Authorization/roleDefinitions/', variables('roleDefinitionId'))]"
-      ],
+      "apiVersion": "2022-04-01",
+      "name": "[guid(parameters('azureADAppPrincipalID'), if(equals(parameters('newOrExistingRole'), 'new'), resourceId('Microsoft.Authorization/roleDefinitions', variables('roleDefinitionId_var')), resourceId('Microsoft.Authorization/roleDefinitions/', parameters('existingRoleID'))), resourceGroup().id)]",
       "properties": {
-        "roleDefinitionId": "[if(equals(parameters('newOrExistingRole'), 'new'), resourceId('Microsoft.Authorization/roleDefinitions/', variables('roleDefinitionId')), resourceId('Microsoft.Authorization/roleDefinitions/', parameters('existingRoleID')))]",
+        "roleDefinitionId": "[if(equals(parameters('newOrExistingRole'), 'new'), resourceId('Microsoft.Authorization/roleDefinitions', variables('roleDefinitionId_var')), resourceId('Microsoft.Authorization/roleDefinitions/', parameters('existingRoleID')))]",
         "principalId": "[parameters('azureADAppPrincipalID')]",
         "principalType": "ServicePrincipal"
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Authorization/roleDefinitions', variables('roleDefinitionId_var'))]"
+      ]
     }
   ],
   "outputs": {
@@ -171,7 +178,7 @@
     },
     "storageBlobServiceEndpoint": {
       "type": "string",
-      "value": "[reference(parameters('storageAccountName')).primaryEndpoints.blob]"
+      "value": "[reference(resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccountName')), '2023-05-01').primaryEndpoints.blob]"
     },
     "RoleDefinition": {
       "type": "string",

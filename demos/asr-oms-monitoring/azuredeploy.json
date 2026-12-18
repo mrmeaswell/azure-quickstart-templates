@@ -1,6 +1,13 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "5974227842726992359"
+    }
+  },
   "parameters": {
     "omsLogAnalyticsWorkspaceName": {
       "type": "string",
@@ -28,68 +35,68 @@
       }
     },
     "_artifactsLocation": {
-        "type": "string",
-        "metadata": {
-            "description": "The base URI where artifacts required by this template are located including a trailing '/'"
-        },
-        "defaultValue": "[deployment().properties.templateLink.uri]"
+      "type": "string",
+      "defaultValue": "[deployment().properties.templateLink.uri]",
+      "metadata": {
+        "description": "The base URI where artifacts required by this template are located including a trailing '/'"
+      }
     },
     "_artifactsLocationSasToken": {
-        "type": "securestring",
-        "metadata": {
-            "description": "The sasToken required to access _artifactsLocation.  When the template is deployed using the accompanying scripts, a sasToken will be automatically generated. Use the defaultValue if the staging location is not secured."
-        },
-        "defaultValue": ""
+      "type": "securestring",
+      "defaultValue": "",
+      "metadata": {
+        "description": "The sasToken required to access _artifactsLocation.  When the template is deployed using the accompanying scripts, a sasToken will be automatically generated. Use the defaultValue if the staging location is not secured."
+      }
     },
     "psModulesUri": {
-        "type": "string",
-        "defaultValue": "https://devopsgallerystorage.blob.core.windows.net/packages/",
-        "metadata": {
-            "description": "Default modules URI"
-        }
-    }    
+      "type": "string",
+      "defaultValue": "https://devopsgallerystorage.blob.core.windows.net/packages/",
+      "metadata": {
+        "description": "Default modules URI"
+      }
+    }
   },
   "variables": {
     "psModules": {
       "azureRmProfile": {
         "name": "AzureRm.Profile",
-        "url": "[uri(parameters('psModulesUri'),'azurerm.profile.1.0.11.nupkg')]"
+        "url": "[uri(parameters('psModulesUri'), 'azurerm.profile.1.0.11.nupkg')]"
       },
       "azureRmResources": {
         "name": "AzureRm.Resources",
-        "url": "[uri(parameters('psModulesUri'),'azurerm.resources.2.0.2.nupkg')]"
+        "url": "[uri(parameters('psModulesUri'), 'azurerm.resources.2.0.2.nupkg')]"
       },
       "azureStorage": {
         "name": "Azure.Storage",
-        "url": "[uri(parameters('psModulesUri'),'azure.storage.1.1.5.nupkg')]"
+        "url": "[uri(parameters('psModulesUri'), 'azure.storage.1.1.5.nupkg')]"
       },
       "azureRmStorage": {
         "name": "AzureRm.Storage",
-        "url": "[uri(parameters('psModulesUri'),'azurerm.storage.1.1.3.nupkg')]"
+        "url": "[uri(parameters('psModulesUri'), 'azurerm.storage.1.1.3.nupkg')]"
       },
       "azureRmOperationalInsights": {
         "name": "AzureRm.OperationalInsights",
-        "url": "[uri(parameters('psModulesUri'),'azurerm.operationalinsights.1.0.9.nupkg')]"
+        "url": "[uri(parameters('psModulesUri'), 'azurerm.operationalinsights.1.0.9.nupkg')]"
       },
       "azureRmSiteRecovery": {
         "name": "AzureRm.SiteRecovery",
-        "url": "[uri(parameters('psModulesUri'),'azurerm.siterecovery.1.1.10.nupkg')]"
+        "url": "[uri(parameters('psModulesUri'), 'azurerm.siterecovery.1.1.10.nupkg')]"
       },
       "azureRmRecoveryServices": {
         "name": "AzureRm.RecoveryServices",
-        "url": "[uri(parameters('psModulesUri'),'azurerm.recoveryservices.1.1.3.nupkg')]"
+        "url": "[uri(parameters('psModulesUri'), 'azurerm.recoveryservices.1.1.3.nupkg')]"
       },
       "azureRmBackup": {
         "name": "AzureRm.Backup",
-        "url": "[uri(parameters('psModulesUri'),'azurerm.backup.1.0.9.nupkg')]"
+        "url": "[uri(parameters('psModulesUri'), 'azurerm.backup.1.0.9.nupkg')]"
       },
       "azureRmCompute": {
         "name": "AzureRm.Compute",
-        "url": "[uri(parameters('psModulesUri'),'azurerm.compute.1.3.3.nupkg')]"
+        "url": "[uri(parameters('psModulesUri'), 'azurerm.compute.1.3.3.nupkg')]"
       },
       "azureRmAutomation": {
         "name": "AzureRm.Automation",
-        "url": "[uri(parameters('psModulesUri'),'azurerm.automation.1.0.11.nupkg')]"
+        "url": "[uri(parameters('psModulesUri'), 'azurerm.automation.1.0.11.nupkg')]"
       },
       "omsASRMonitoring": {
         "name": "OMSIngestionAPI",
@@ -105,7 +112,7 @@
       }
     },
     "ingestScheduleName": "IngestAPISchedule",
-    "ingestionScriptUri": "[uri(parameters('_artifactsLocation'), concat('scripts/OMSASRMonitoring.ps1', parameters('_artifactsLocationSasToken')))]",
+    "ingestionScriptUri": "[uri(parameters('_artifactsLocation'), format('scripts/OMSASRMonitoring.ps1{0}', parameters('_artifactsLocationSasToken')))]",
     "ingestInterval": "1",
     "ingestFrequency": "hour",
     "azureSubscriptionId": "AzureSubscriptionId",
@@ -114,430 +121,428 @@
   },
   "resources": [
     {
-      "apiVersion": "2020-08-01",
-      "name": "[parameters('omslogAnalyticsWorkspaceName')]",
       "type": "Microsoft.OperationalInsights/workspaces",
-      "location": "[parameters('location')]",
-      "resources": [
-        {
-          "apiVersion": "2020-08-01",
-          "type": "datasources",
-          "name": "Microsoft-Windows-Hyper-V-VMMS-Admin",
-          "dependsOn": [
-            "[resourceId('Microsoft.OperationalInsights/workspaces/', parameters('omsLogAnalyticsWorkspaceName'))]"
-          ],
-          "kind": "WindowsEvent",
-          "properties": {
-            "eventLogName": "Microsoft-Windows-Hyper-V-VMMS-Admin",
-            "eventTypes": [
-              {
-                "eventType": "Error"
-              },
-              {
-                "eventType": "Warning"
-              },
-              {
-                "eventType": "Information"
-              }
-            ]
+      "apiVersion": "2023-09-01",
+      "name": "[parameters('omsLogAnalyticsWorkspaceName')]",
+      "location": "[parameters('location')]"
+    },
+    {
+      "type": "Microsoft.OperationalInsights/workspaces/dataSources",
+      "apiVersion": "2023-09-01",
+      "name": "[format('{0}/{1}', parameters('omsLogAnalyticsWorkspaceName'), 'Microsoft-Windows-Hyper-V-VMMS-Admin')]",
+      "kind": "WindowsEvent",
+      "properties": {
+        "eventLogName": "Microsoft-Windows-Hyper-V-VMMS-Admin",
+        "eventTypes": [
+          {
+            "eventType": "Error"
+          },
+          {
+            "eventType": "Warning"
+          },
+          {
+            "eventType": "Information"
           }
-        },
-        {
-          "apiVersion": "2020-08-01",
-          "type": "datasources",
-          "name": "Hyper-VAzureReplicationAgent1",
-          "dependsOn": [
-            "[resourceId('Microsoft.OperationalInsights/workspaces/', parameters('omsLogAnalyticsWorkspaceName'))]"
-          ],
-          "kind": "WindowsPerformanceCounter",
-          "properties": {
-            "objectName": "Hyper-V Azure Replication Agent",
-            "instanceName": "*",
-            "intervalSeconds": 10,
-            "counterName": "Average Replication Size"
-          }
-        },
-        {
-          "apiVersion": "2020-08-01",
-          "type": "datasources",
-          "name": "Hyper-VAzureReplicationAgent2",
-          "dependsOn": [
-            "[resourceId('Microsoft.OperationalInsights/workspaces/', parameters('omsLogAnalyticsWorkspaceName'))]"
-          ],
-          "kind": "WindowsPerformanceCounter",
-          "properties": {
-            "objectName": "Hyper-V Azure Replication Agent",
-            "instanceName": "*",
-            "intervalSeconds": 10,
-            "counterName": "Replication Throughput"
-          }
-        },
-        {
-          "apiVersion": "2020-08-01",
-          "type": "datasources",
-          "name": "Hyper-VAzureReplicationAgent3",
-          "dependsOn": [
-            "[resourceId('Microsoft.OperationalInsights/workspaces/', parameters('omsLogAnalyticsWorkspaceName'))]"
-          ],
-          "kind": "WindowsPerformanceCounter",
-          "properties": {
-            "objectName": "Hyper-V Azure Replication Agent",
-            "instanceName": "*",
-            "intervalSeconds": 10,
-            "counterName": "Network Send Throughput"
-          }
-        },
-        {
-          "apiVersion": "2020-08-01",
-          "type": "datasources",
-          "name": "Hyper-VAzureReplicationAgent4",
-          "dependsOn": [
-            "[resourceId('Microsoft.OperationalInsights/workspaces/', parameters('omsLogAnalyticsWorkspaceName'))]"
-          ],
-          "kind": "WindowsPerformanceCounter",
-          "properties": {
-            "objectName": "Hyper-V Azure Replication Agent",
-            "instanceName": "*",
-            "intervalSeconds": 10,
-            "counterName": "Replication Count"
-          }
-        },
-        {
-          "apiVersion": "2020-08-01",
-          "type": "datasources",
-          "name": "Hyper-VAzureReplicationAgent5",
-          "dependsOn": [
-            "[resourceId('Microsoft.OperationalInsights/workspaces/', parameters('omsLogAnalyticsWorkspaceName'))]"
-          ],
-          "kind": "WindowsPerformanceCounter",
-          "properties": {
-            "objectName": "Hyper-V Azure Replication Agent",
-            "instanceName": "*",
-            "intervalSeconds": 10,
-            "counterName": "Network Bytes Sent"
-          }
-        },
-        {
-          "apiVersion": "2020-08-01",
-          "type": "datasources",
-          "name": "Hyper-VAzureReplicationAgent6",
-          "dependsOn": [
-            "[resourceId('Microsoft.OperationalInsights/workspaces/', parameters('omsLogAnalyticsWorkspaceName'))]"
-          ],
-          "kind": "WindowsPerformanceCounter",
-          "properties": {
-            "objectName": "Hyper-V Azure Replication Agent",
-            "instanceName": "*",
-            "intervalSeconds": 10,
-            "counterName": "Last Replication Size"
-          }
-        },
-        {
-          "apiVersion": "2020-08-01",
-          "type": "datasources",
-          "name": "Hyper-VAzureReplicationAgent7",
-          "dependsOn": [
-            "[resourceId('Microsoft.OperationalInsights/workspaces/', parameters('omsLogAnalyticsWorkspaceName'))]"
-          ],
-          "kind": "WindowsPerformanceCounter",
-          "properties": {
-            "objectName": "Hyper-V Azure Replication Agent",
-            "instanceName": "*",
-            "intervalSeconds": 10,
-            "counterName": "Resynchronized Bytes"
-          }
-        }
+        ]
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.OperationalInsights/workspaces', parameters('omsLogAnalyticsWorkspaceName'))]"
       ]
     },
     {
-      "apiVersion": "2021-04-01",
-      "location": "[parameters('location')]",
-      "name": "[parameters('omsAutomationAccountName')]",
+      "type": "Microsoft.OperationalInsights/workspaces/dataSources",
+      "apiVersion": "2023-09-01",
+      "name": "[format('{0}/{1}', parameters('omsLogAnalyticsWorkspaceName'), 'Hyper-VAzureReplicationAgent1')]",
+      "kind": "WindowsPerformanceCounter",
+      "properties": {
+        "objectName": "Hyper-V Azure Replication Agent",
+        "instanceName": "*",
+        "intervalSeconds": 10,
+        "counterName": "Average Replication Size"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.OperationalInsights/workspaces', parameters('omsLogAnalyticsWorkspaceName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.OperationalInsights/workspaces/dataSources",
+      "apiVersion": "2023-09-01",
+      "name": "[format('{0}/{1}', parameters('omsLogAnalyticsWorkspaceName'), 'Hyper-VAzureReplicationAgent2')]",
+      "kind": "WindowsPerformanceCounter",
+      "properties": {
+        "objectName": "Hyper-V Azure Replication Agent",
+        "instanceName": "*",
+        "intervalSeconds": 10,
+        "counterName": "Replication Throughput"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.OperationalInsights/workspaces', parameters('omsLogAnalyticsWorkspaceName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.OperationalInsights/workspaces/dataSources",
+      "apiVersion": "2023-09-01",
+      "name": "[format('{0}/{1}', parameters('omsLogAnalyticsWorkspaceName'), 'Hyper-VAzureReplicationAgent3')]",
+      "kind": "WindowsPerformanceCounter",
+      "properties": {
+        "objectName": "Hyper-V Azure Replication Agent",
+        "instanceName": "*",
+        "intervalSeconds": 10,
+        "counterName": "Network Send Throughput"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.OperationalInsights/workspaces', parameters('omsLogAnalyticsWorkspaceName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.OperationalInsights/workspaces/dataSources",
+      "apiVersion": "2023-09-01",
+      "name": "[format('{0}/{1}', parameters('omsLogAnalyticsWorkspaceName'), 'Hyper-VAzureReplicationAgent4')]",
+      "kind": "WindowsPerformanceCounter",
+      "properties": {
+        "objectName": "Hyper-V Azure Replication Agent",
+        "instanceName": "*",
+        "intervalSeconds": 10,
+        "counterName": "Replication Count"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.OperationalInsights/workspaces', parameters('omsLogAnalyticsWorkspaceName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.OperationalInsights/workspaces/dataSources",
+      "apiVersion": "2023-09-01",
+      "name": "[format('{0}/{1}', parameters('omsLogAnalyticsWorkspaceName'), 'Hyper-VAzureReplicationAgent5')]",
+      "kind": "WindowsPerformanceCounter",
+      "properties": {
+        "objectName": "Hyper-V Azure Replication Agent",
+        "instanceName": "*",
+        "intervalSeconds": 10,
+        "counterName": "Network Bytes Sent"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.OperationalInsights/workspaces', parameters('omsLogAnalyticsWorkspaceName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.OperationalInsights/workspaces/dataSources",
+      "apiVersion": "2023-09-01",
+      "name": "[format('{0}/{1}', parameters('omsLogAnalyticsWorkspaceName'), 'Hyper-VAzureReplicationAgent6')]",
+      "kind": "WindowsPerformanceCounter",
+      "properties": {
+        "objectName": "Hyper-V Azure Replication Agent",
+        "instanceName": "*",
+        "intervalSeconds": 10,
+        "counterName": "Last Replication Size"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.OperationalInsights/workspaces', parameters('omsLogAnalyticsWorkspaceName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.OperationalInsights/workspaces/dataSources",
+      "apiVersion": "2023-09-01",
+      "name": "[format('{0}/{1}', parameters('omsLogAnalyticsWorkspaceName'), 'Hyper-VAzureReplicationAgent7')]",
+      "kind": "WindowsPerformanceCounter",
+      "properties": {
+        "objectName": "Hyper-V Azure Replication Agent",
+        "instanceName": "*",
+        "intervalSeconds": 10,
+        "counterName": "Resynchronized Bytes"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.OperationalInsights/workspaces', parameters('omsLogAnalyticsWorkspaceName'))]"
+      ]
+    },
+    {
       "type": "Microsoft.Automation/automationAccounts",
+      "apiVersion": "2021-04-01",
+      "name": "[parameters('omsAutomationAccountName')]",
+      "location": "[parameters('location')]",
       "properties": {
         "sku": {
           "name": "Basic"
         }
+      }
+    },
+    {
+      "type": "Microsoft.Automation/automationAccounts/variables",
+      "apiVersion": "2021-04-01",
+      "name": "[format('{0}/{1}', parameters('omsAutomationAccountName'), format('{0}', variables('omsWorkspaceId')))]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "description": "OMS Workspace Id",
+        "value": "[format('\"{0}\"', reference(resourceId('Microsoft.OperationalInsights/workspaces', parameters('omsLogAnalyticsWorkspaceName')), '2020-08-01').customerId)]"
       },
-      "resources": [
-        {
-          "name": "[variables('omsWorkspaceId')]",
-          "type": "variables",
-          "apiVersion": "2021-04-01",
-          "location": "[parameters('location')]",
-          "dependsOn": [
-            "[resourceId('Microsoft.Automation/automationAccounts/', parameters('omsAutomationAccountName'))]"
-          ],
-          "properties": {
-            "description": "OMS Workspace Id",
-            "value": "[concat('\"',reference(resourceId('Microsoft.OperationalInsights/workspaces/', parameters('omsLogAnalyticsWorkspaceName')),'2020-08-01').customerId,'\"')]"
-          }
-        },
-        {
-          "name": "[variables('omsWorkspaceKey')]",
-          "type": "variables",
-          "apiVersion": "2021-04-01",
-          "location": "[parameters('location')]",
-          "dependsOn": [
-            "[resourceId('Microsoft.Automation/automationAccounts/', parameters('omsAutomationAccountName'))]"
-          ],
-          "properties": {
-            "description": "OMS Workspace key",
-            "value": "[concat('\"',listKeys(resourceId('Microsoft.OperationalInsights/workspaces/', parameters('omsLogAnalyticsWorkspaceName')), '2020-08-01').primarySharedKey,'\"')]"
-          }
-        },
-        {
-          "name": "[variables('azureSubscriptionId')]",
-          "type": "variables",
-          "apiVersion": "2021-04-01",
-          "location": "[parameters('location')]",
-          "dependsOn": [
-            "[resourceId('Microsoft.Automation/automationAccounts/', parameters('omsAutomationAccountName'))]"
-          ],
-          "properties": {
-            "description": "Azure Subscription Id",
-            "isEncrypted": false,
-            "type": "string",
-            "value": "[concat('\"',subscription().subscriptionId,'\"')]"
-          }
-        },
-        {
-          "name": "[variables('psModules').azureRmOperationalInsights.name]",
-          "type": "Modules",
-          "apiVersion": "2021-04-01",
-          "dependsOn": [
-            "[resourceId('Microsoft.Automation/automationAccounts/', parameters('omsAutomationAccountName'))]",
-            "[resourceId('Microsoft.Automation/automationAccounts/Modules/', parameters('omsAutomationAccountName'), variables('psModules').azureRmProfile.name)]"
-          ],
-          "properties": {
-            "contentLink": {
-              "uri": "[variables('psModules').azureRMOperationalInsights.url]"
-            }
-          }
-        },
-        {
-          "name": "[variables('psModules').azureRmResources.name]",
-          "type": "Modules",
-          "apiVersion": "2021-04-01",
-          "dependsOn": [
-            "[resourceId('Microsoft.Automation/automationAccounts/', parameters('omsAutomationAccountName'))]",
-            "[resourceId('Microsoft.Automation/automationAccounts/Modules/', parameters('omsAutomationAccountName'), variables('psModules').azureRmProfile.name)]"
-          ],
-          "properties": {
-            "contentLink": {
-              "uri": "[variables('psModules').AzureRMResources.url]"
-            }
-          }
-        },
-        {
-          "name": "[variables('psModules').azureRmAutomation.name]",
-          "type": "Modules",
-          "apiVersion": "2021-04-01",
-          "dependsOn": [
-            "[resourceId('Microsoft.Automation/automationAccounts/', parameters('omsAutomationAccountName'))]",
-            "[resourceId('Microsoft.Automation/automationAccounts/Modules', parameters('omsAutomationAccountName'),  variables('psModules').azureRmProfile.name)]",
-            "[resourceId('Microsoft.Automation/automationAccounts/Modules', parameters('omsAutomationAccountName'), variables('psModules').azureRmResources.name)]"
-          ],
-          "properties": {
-            "contentLink": {
-              "uri": "[variables('psModules').azureRMAutomation.url]"
-            }
-          }
-        },
-        {
-          "name": "[variables('psModules').azureRmStorage.name]",
-          "type": "Modules",
-          "apiVersion": "2021-04-01",
-          "dependsOn": [
-            "[resourceId('Microsoft.Automation/automationAccounts/', parameters('omsAutomationAccountName'))]",
-            "[resourceId('Microsoft.Automation/automationAccounts/Modules/', parameters('omsAutomationAccountName'), variables('psModules').azureRmProfile.name)]",
-            "[resourceId('Microsoft.Automation/automationAccounts/Modules/', parameters('omsAutomationAccountName'), variables('psModules').azureStorage.name)]"
-          ],
-          "properties": {
-            "contentLink": {
-              "uri": "[variables('psModules').azureRmStorage.url]"
-            }
-          }
-        },
-        {
-          "name": "[variables('psModules').azureStorage.name]",
-          "type": "Modules",
-          "apiVersion": "2021-04-01",
-          "dependsOn": [
-            "[resourceId('Microsoft.Automation/automationAccounts/', parameters('omsAutomationAccountName'))]",
-            "[resourceId('Microsoft.Automation/automationAccounts/Modules/', parameters('omsAutomationAccountName'), variables('psModules').azureRmProfile.name)]"
-          ],
-          "properties": {
-            "contentLink": {
-              "uri": "[variables('psModules').azureStorage.url]"
-            }
-          }
-        },
-        {
-          "name": "[variables('psModules').azureRmCompute.name]",
-          "type": "Modules",
-          "apiVersion": "2021-04-01",
-          "dependsOn": [
-            "[resourceId('Microsoft.Automation/automationAccounts/', parameters('omsAutomationAccountName'))]",
-            "[resourceId('Microsoft.Automation/automationAccounts/Modules/', parameters('omsAutomationAccountName'), variables('psModules').azureRmProfile.name)]"
-          ],
-          "properties": {
-            "contentLink": {
-              "uri": "[variables('psModules').azureRmCompute.url]"
-            }
-          }
-        },
-        {
-          "name": "[variables('psModules').azureRmSiteRecovery.name]",
-          "type": "Modules",
-          "apiVersion": "2021-04-01",
-          "dependsOn": [
-            "[resourceId('Microsoft.Automation/automationAccounts/', parameters('omsAutomationAccountName'))]",
-            "[resourceId('Microsoft.Automation/automationAccounts/Modules/', parameters('omsAutomationAccountName'), variables('psModules').azureRmProfile.name)]",
-            "[resourceId('Microsoft.Automation/automationAccounts/Modules/', parameters('omsAutomationAccountName'), variables('psModules').azureStorage.name)]"
-          ],
-          "properties": {
-            "contentLink": {
-              "uri": "[variables('psModules').AzureRmSiteRecovery.url]"
-            }
-          }
-        },
-        {
-          "name": "[variables('psModules').azureRmbackup.name]",
-          "type": "Modules",
-          "apiVersion": "2021-04-01",
-          "dependsOn": [
-            "[resourceId('Microsoft.Automation/automationAccounts/', parameters('omsAutomationAccountName'))]",
-            "[resourceId('Microsoft.Automation/automationAccounts/Modules/', parameters('omsAutomationAccountName'), variables('psModules').azureRmProfile.name)]",
-            "[resourceId('Microsoft.Automation/automationAccounts/Modules/', parameters('omsAutomationAccountName'), variables('psModules').azureStorage.name)]"
-          ],
-          "properties": {
-            "contentLink": {
-              "uri": "[variables('psModules').azureRmBackup.url]"
-            }
-          }
-        },
-        {
-          "name": "[variables('psModules').azureRmRecoveryServices.name]",
-          "type": "Modules",
-          "apiVersion": "2021-04-01",
-          "dependsOn": [
-            "[resourceId('Microsoft.Automation/automationAccounts/', parameters('omsAutomationAccountName'))]",
-            "[resourceId('Microsoft.Automation/automationAccounts/Modules/', parameters('omsAutomationAccountName'), variables('psModules').azureRmProfile.name)]",
-            "[resourceId('Microsoft.Automation/automationAccounts/Modules/', parameters('omsautomationAccountName'), variables('psModules').azureStorage.name)]"
-          ],
-          "properties": {
-            "contentLink": {
-              "uri": "[variables('psModules').azureRmRecoveryServices.url]"
-            }
-          }
-        },
-        {
-          "name": "[variables('psModules').azureRmProfile.name]",
-          "type": "Modules",
-          "apiVersion": "2021-04-01",
-          "dependsOn": [
-            "[resourceId('Microsoft.Automation/automationAccounts/', parameters('omsAutomationAccountName'))]"
-          ],
-          "properties": {
-            "contentLink": {
-              "uri": "[variables('psModules').azureRmProfile.url]"
-            }
-          }
-        },
-        {
-          "name": "[variables('psModules').omsASRMonitoring.name]",
-          "type": "Modules",
-          "apiVersion": "2021-04-01",
-          "dependsOn": [
-            "[resourceId('Microsoft.Automation/automationAccounts/', parameters('omsAutomationAccountName'))]",
-            "[resourceId('Microsoft.Automation/automationAccounts/Modules/', parameters('omsAutomationAccountName'), variables('psModules').azureStorage.name)]"
-          ],
-          "properties": {
-            "contentLink": {
-              "uri": "[variables('psModules').omsASRMonitoring.url]"
-            }
-          }
-        },
-        {
-          "name": "[variables('runbooks').omsASRMonitoring.name]",
-          "type": "runbooks",
-          "apiVersion": "2020-01-13-preview",
-          "location": "[parameters('location')]",
-          "dependsOn": [
-            "[resourceId('Microsoft.Automation/automationAccounts/', parameters('omsAutomationAccountName'))]",
-            "[resourceId('Microsoft.Automation/automationAccounts/variables/', parameters('omsAutomationAccountName'), variables('azureSubscriptionId'))]",
-            "[resourceId('Microsoft.Automation/automationAccounts/variables/', parameters('omsAutomationAccountName'), variables('omsWorkspaceId'))]",
-            "[resourceId('Microsoft.Automation/automationAccounts/variables/', parameters('omsAutomationAccountName'), variables('omsWorkspaceKey'))]",
-            "[resourceId('Microsoft.Automation/automationAccounts/Modules/', parameters('omsAutomationAccountName'), variables('psModules').azureRmProfile.name)]",
-            "[resourceId('Microsoft.Automation/automationAccounts/Modules/', parameters('omsAutomationAccountName'), variables('psModules').azureRmResources.name)]",
-            "[resourceId('Microsoft.Automation/automationAccounts/Modules/', parameters('omsAutomationAccountName'), variables('psModules').azureRmCompute.name)]",
-            "[resourceId('Microsoft.Automation/automationAccounts/Modules/', parameters('omsAutomationAccountName'), variables('psModules').azureStorage.name)]",
-            "[resourceId('Microsoft.Automation/automationAccounts/Modules/', parameters('omsAutomationAccountName'), variables('psModules').azureRmStorage.name)]",
-            "[resourceId('Microsoft.Automation/automationAccounts/Modules/', parameters('omsAutomationAccountName'), variables('psModules').azureRmRecoveryServices.name)]",
-            "[resourceId('Microsoft.Automation/automationAccounts/Modules/', parameters('omsAutomationAccountName'), variables('psModules').azureRmSiteRecovery.name)]",
-            "[resourceId('Microsoft.Automation/automationAccounts/Modules/', parameters('omsAutomationAccountName'), variables('psModules').azureRmBackup.name)]",
-            "[resourceId('Microsoft.Automation/automationAccounts/Modules/', parameters('omsAutomationAccountName'), variables('psModules').azureRmOperationalInsights.name)]",
-            "[resourceId('Microsoft.Automation/automationAccounts/Modules/', parameters('omsAutomationAccountName'), variables('psModules').azureRmAutomation.name)]",
-            "[resourceId('Microsoft.Automation/automationAccounts/Modules/', parameters('omsAutomationAccountName'), variables('psModules').omsASRMonitoring.name)]"
-          ],
-          "properties": {
-            "runbookType": "[variables('runbooks').omsASRMonitoring.type]",
-            "logProgress": false,
-            "logVerbose": false,
-            "description": "[variables('runbooks').omsASRMonitoring.description]",
-            "publishContentLink": {
-              "uri": "[variables('ingestionScriptUri')]",
-              "version": "[variables('runbooks').omsASRMonitoring.version]"
-            }
-          }
-        },
-        {
-          "name": "[concat(parameters('omsAutomationAccountName'), '/', variables('ingestscheduleName'))]",
-          "type": "microsoft.automation/automationAccounts/schedules",
-          "apiVersion": "2021-04-01",
-          "location": "[parameters('location')]",
-          "dependsOn": [
-            "[resourceId('Microsoft.Automation/automationAccounts/', parameters('omsAutomationAccountName'))]",
-            "[resourceId('Microsoft.Automation/automationAccounts/runbooks/', parameters('omsAutomationAccountName'), variables('runbooks').omsASRMonitoring.name)]"
-          ],
-          "properties": {
-            "description": "OMS Ingestion API Scheduler",
-            "isEnabled": "true",
-            "interval": "[variables('ingestInterval')]",
-            "frequency": "[variables('ingestFrequency')]"
-          }
-        },
-        {
-          "name": "[concat(parameters('omsAutomationAccountName'), '/', parameters('IngestScheduleGuid'))]",
-          "type": "microsoft.automation/automationAccounts/jobSchedules",
-          "apiVersion": "2021-04-01",
-          "location": "[parameters('location')]",
-          "dependsOn": [
-            "[resourceId('Microsoft.Automation/automationAccounts/schedules/', parameters('omsAutomationAccountName'), variables('ingestscheduleName'))]",
-            "[resourceId('Microsoft.Automation/automationAccounts/runbooks/', parameters('omsAutomationAccountName'), variables('runbooks').omsASRMonitoring.name)]",
-            "[resourceId('Microsoft.Automation/automationAccounts/', parameters('omsAutomationAccountName'))]"
-          ],
-          "properties": {
-            "schedule": {
-              "name": "[variables('ingestScheduleName')]"
-            },
-            "runbook": {
-              "name": "[variables('Runbooks').omsASRMonitoring.name]"
-            }
-          }
+      "dependsOn": [
+        "[resourceId('Microsoft.Automation/automationAccounts', parameters('omsAutomationAccountName'))]",
+        "[resourceId('Microsoft.OperationalInsights/workspaces', parameters('omsLogAnalyticsWorkspaceName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Automation/automationAccounts/variables",
+      "apiVersion": "2021-04-01",
+      "name": "[format('{0}/{1}', parameters('omsAutomationAccountName'), format('{0}', variables('omsWorkspaceKey')))]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "description": "OMS Workspace key",
+        "value": "[format('\"{0}\"', listKeys(resourceId('Microsoft.OperationalInsights/workspaces', parameters('omsLogAnalyticsWorkspaceName')), '2020-08-01').primarySharedKey)]"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Automation/automationAccounts', parameters('omsAutomationAccountName'))]",
+        "[resourceId('Microsoft.OperationalInsights/workspaces', parameters('omsLogAnalyticsWorkspaceName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Automation/automationAccounts/variables",
+      "apiVersion": "2021-04-01",
+      "name": "[format('{0}/{1}', parameters('omsAutomationAccountName'), format('{0}', variables('azureSubscriptionId')))]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "description": "Azure Subscription Id",
+        "isEncrypted": false,
+        "type": "string",
+        "value": "[format('\"{0}\"', subscription().subscriptionId)]"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Automation/automationAccounts', parameters('omsAutomationAccountName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Automation/automationAccounts/Modules",
+      "apiVersion": "2021-04-01",
+      "name": "[format('{0}/{1}', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureRmOperationalInsights.name))]",
+      "properties": {
+        "contentLink": {
+          "uri": "[variables('psModules').azureRmOperationalInsights.url]"
         }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Automation/automationAccounts', parameters('omsAutomationAccountName'))]",
+        "[resourceId('Microsoft.Automation/automationAccounts/Modules', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureRmProfile.name))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Automation/automationAccounts/Modules",
+      "apiVersion": "2021-04-01",
+      "name": "[format('{0}/{1}', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureRmResources.name))]",
+      "properties": {
+        "contentLink": {
+          "uri": "[variables('psModules').azureRmResources.url]"
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Automation/automationAccounts', parameters('omsAutomationAccountName'))]",
+        "[resourceId('Microsoft.Automation/automationAccounts/Modules', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureRmProfile.name))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Automation/automationAccounts/Modules",
+      "apiVersion": "2021-04-01",
+      "name": "[format('{0}/{1}', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureRmAutomation.name))]",
+      "properties": {
+        "contentLink": {
+          "uri": "[variables('psModules').azureRmAutomation.url]"
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Automation/automationAccounts', parameters('omsAutomationAccountName'))]",
+        "[resourceId('Microsoft.Automation/automationAccounts/Modules', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureRmProfile.name))]",
+        "[resourceId('Microsoft.Automation/automationAccounts/Modules', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureRmResources.name))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Automation/automationAccounts/Modules",
+      "apiVersion": "2021-04-01",
+      "name": "[format('{0}/{1}', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureRmStorage.name))]",
+      "properties": {
+        "contentLink": {
+          "uri": "[variables('psModules').azureRmStorage.url]"
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Automation/automationAccounts', parameters('omsAutomationAccountName'))]",
+        "[resourceId('Microsoft.Automation/automationAccounts/Modules', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureRmProfile.name))]",
+        "[resourceId('Microsoft.Automation/automationAccounts/Modules', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureStorage.name))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Automation/automationAccounts/Modules",
+      "apiVersion": "2021-04-01",
+      "name": "[format('{0}/{1}', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureStorage.name))]",
+      "properties": {
+        "contentLink": {
+          "uri": "[variables('psModules').azureStorage.url]"
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Automation/automationAccounts', parameters('omsAutomationAccountName'))]",
+        "[resourceId('Microsoft.Automation/automationAccounts/Modules', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureRmProfile.name))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Automation/automationAccounts/Modules",
+      "apiVersion": "2021-04-01",
+      "name": "[format('{0}/{1}', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureRmCompute.name))]",
+      "properties": {
+        "contentLink": {
+          "uri": "[variables('psModules').azureRmCompute.url]"
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Automation/automationAccounts', parameters('omsAutomationAccountName'))]",
+        "[resourceId('Microsoft.Automation/automationAccounts/Modules', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureRmProfile.name))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Automation/automationAccounts/Modules",
+      "apiVersion": "2021-04-01",
+      "name": "[format('{0}/{1}', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureRmSiteRecovery.name))]",
+      "properties": {
+        "contentLink": {
+          "uri": "[variables('psModules').azureRmSiteRecovery.url]"
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Automation/automationAccounts', parameters('omsAutomationAccountName'))]",
+        "[resourceId('Microsoft.Automation/automationAccounts/Modules', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureRmProfile.name))]",
+        "[resourceId('Microsoft.Automation/automationAccounts/Modules', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureStorage.name))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Automation/automationAccounts/Modules",
+      "apiVersion": "2021-04-01",
+      "name": "[format('{0}/{1}', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureRmBackup.name))]",
+      "properties": {
+        "contentLink": {
+          "uri": "[variables('psModules').azureRmBackup.url]"
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Automation/automationAccounts', parameters('omsAutomationAccountName'))]",
+        "[resourceId('Microsoft.Automation/automationAccounts/Modules', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureRmProfile.name))]",
+        "[resourceId('Microsoft.Automation/automationAccounts/Modules', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureStorage.name))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Automation/automationAccounts/Modules",
+      "apiVersion": "2021-04-01",
+      "name": "[format('{0}/{1}', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureRmRecoveryServices.name))]",
+      "properties": {
+        "contentLink": {
+          "uri": "[variables('psModules').azureRmRecoveryServices.url]"
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Automation/automationAccounts', parameters('omsAutomationAccountName'))]",
+        "[resourceId('Microsoft.Automation/automationAccounts/Modules', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureRmProfile.name))]",
+        "[resourceId('Microsoft.Automation/automationAccounts/Modules', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureStorage.name))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Automation/automationAccounts/Modules",
+      "apiVersion": "2021-04-01",
+      "name": "[format('{0}/{1}', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureRmProfile.name))]",
+      "properties": {
+        "contentLink": {
+          "uri": "[variables('psModules').azureRmProfile.url]"
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Automation/automationAccounts', parameters('omsAutomationAccountName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Automation/automationAccounts/Modules",
+      "apiVersion": "2021-04-01",
+      "name": "[format('{0}/{1}', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').omsASRMonitoring.name))]",
+      "properties": {
+        "contentLink": {
+          "uri": "[variables('psModules').omsASRMonitoring.url]"
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Automation/automationAccounts', parameters('omsAutomationAccountName'))]",
+        "[resourceId('Microsoft.Automation/automationAccounts/Modules', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureStorage.name))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Automation/automationAccounts/runbooks",
+      "apiVersion": "2020-01-13-preview",
+      "name": "[format('{0}/{1}', parameters('omsAutomationAccountName'), format('{0}', variables('runbooks').omsASRMonitoring.name))]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "runbookType": "[variables('runbooks').omsASRMonitoring.type]",
+        "logProgress": false,
+        "logVerbose": false,
+        "description": "[variables('runbooks').omsASRMonitoring.description]",
+        "publishContentLink": {
+          "uri": "[variables('ingestionScriptUri')]",
+          "version": "[variables('runbooks').omsASRMonitoring.version]"
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Automation/automationAccounts', parameters('omsAutomationAccountName'))]",
+        "[resourceId('Microsoft.Automation/automationAccounts/variables', parameters('omsAutomationAccountName'), format('{0}', variables('azureSubscriptionId')))]",
+        "[resourceId('Microsoft.Automation/automationAccounts/variables', parameters('omsAutomationAccountName'), format('{0}', variables('omsWorkspaceId')))]",
+        "[resourceId('Microsoft.Automation/automationAccounts/variables', parameters('omsAutomationAccountName'), format('{0}', variables('omsWorkspaceKey')))]",
+        "[resourceId('Microsoft.Automation/automationAccounts/Modules', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureRmAutomation.name))]",
+        "[resourceId('Microsoft.Automation/automationAccounts/Modules', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureRmBackup.name))]",
+        "[resourceId('Microsoft.Automation/automationAccounts/Modules', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureRmCompute.name))]",
+        "[resourceId('Microsoft.Automation/automationAccounts/Modules', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureRmOperationalInsights.name))]",
+        "[resourceId('Microsoft.Automation/automationAccounts/Modules', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureRmProfile.name))]",
+        "[resourceId('Microsoft.Automation/automationAccounts/Modules', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureRmRecoveryServices.name))]",
+        "[resourceId('Microsoft.Automation/automationAccounts/Modules', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureRmResources.name))]",
+        "[resourceId('Microsoft.Automation/automationAccounts/Modules', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureRmSiteRecovery.name))]",
+        "[resourceId('Microsoft.Automation/automationAccounts/Modules', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureRmStorage.name))]",
+        "[resourceId('Microsoft.Automation/automationAccounts/Modules', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').azureStorage.name))]",
+        "[resourceId('Microsoft.Automation/automationAccounts/Modules', parameters('omsAutomationAccountName'), format('{0}', variables('psModules').omsASRMonitoring.name))]"
+      ]
+    },
+    {
+      "type": "microsoft.automation/automationAccounts/schedules",
+      "apiVersion": "2021-04-01",
+      "name": "[format('{0}/{1}', parameters('omsAutomationAccountName'), format('{0}', variables('ingestScheduleName')))]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "description": "OMS Ingestion API Scheduler",
+        "isEnabled": "true",
+        "interval": "[variables('ingestInterval')]",
+        "frequency": "[variables('ingestFrequency')]"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Automation/automationAccounts', parameters('omsAutomationAccountName'))]",
+        "[resourceId('Microsoft.Automation/automationAccounts/runbooks', parameters('omsAutomationAccountName'), format('{0}', variables('runbooks').omsASRMonitoring.name))]"
+      ]
+    },
+    {
+      "type": "microsoft.automation/automationAccounts/jobSchedules",
+      "apiVersion": "2021-04-01",
+      "name": "[format('{0}/{1}', parameters('omsAutomationAccountName'), format('{0}', parameters('ingestScheduleGuid')))]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "schedule": {
+          "name": "[variables('ingestScheduleName')]"
+        },
+        "runbook": {
+          "name": "[variables('runbooks').omsASRMonitoring.name]"
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Automation/automationAccounts', parameters('omsAutomationAccountName'))]",
+        "[resourceId('microsoft.automation/automationAccounts/schedules', parameters('omsAutomationAccountName'), format('{0}', variables('ingestScheduleName')))]",
+        "[resourceId('Microsoft.Automation/automationAccounts/runbooks', parameters('omsAutomationAccountName'), format('{0}', variables('runbooks').omsASRMonitoring.name))]"
       ]
     }
   ],
   "outputs": {
     "AutomationAccontName": {
-      "value": "[concat('Microsoft.Automation/automationAccounts/', parameters('omsAutomationAccountName'))]",
-      "type": "string"
+      "type": "string",
+      "value": "[format('Microsoft.Automation/automationAccounts/{0}', parameters('omsAutomationAccountName'))]"
     },
     "LogAnalyticsworkspacename": {
-      "value": "[concat('Microsoft.OperationalInsights/workspaces/', parameters('omsLogAnalyticsWorkspaceName'))]",
-      "type": "string"
+      "type": "string",
+      "value": "[format('Microsoft.OperationalInsights/workspaces/{0}', parameters('omsLogAnalyticsWorkspaceName'))]"
     }
   }
 }

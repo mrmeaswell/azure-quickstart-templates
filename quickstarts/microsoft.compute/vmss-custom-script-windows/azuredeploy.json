@@ -1,31 +1,37 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "11444437763912019361"
+    }
+  },
   "parameters": {
     "vmSku": {
       "type": "string",
-      "defaultValue": "Standard_D2s_v3",
+      "defaultValue": "Standard_D2s_v5",
       "metadata": {
         "description": "Size of VMs in the VM Scale Set"
       }
     },
     "vmssName": {
       "type": "string",
+      "maxLength": 61,
       "metadata": {
         "description": "String used as a base for naming resources. Must be 3-61 characters in length and globally unique across Azure. A hash is prepended to this string for some resources, and resource-specific information is appended."
-      },
-      "maxLength": 61
+      }
     },
     "instanceCount": {
       "type": "int",
-      "metadata": {
-        "description": "Number of VM instances (100 or less)."
-      },
       "defaultValue": 2,
       "minValue": 2,
-      "maxValue": 100
+      "maxValue": 100,
+      "metadata": {
+        "description": "Number of VM instances (100 or less)."
+      }
     },
-    
     "adminUsername": {
       "type": "string",
       "metadata": {
@@ -40,21 +46,21 @@
     },
     "location": {
       "type": "string",
+      "defaultValue": "[resourceGroup().location]",
       "metadata": {
         "description": "Default location"
-      },
-      "defaultValue": "[resourceGroup().location]"
+      }
     },
     "_artifactsLocationSasToken": {
-      "defaultValue": "",
       "type": "securestring",
+      "defaultValue": "",
       "metadata": {
         "description": "The sasToken required to access _artifactsLocation. When the template is deployed using the accompanying scripts, a sasToken will be automatically generated."
       }
     },
     "_artifactsLocation": {
-      "defaultValue": "[deployment().properties.templateLink.uri]",
       "type": "string",
+      "defaultValue": "[deployment().properties.templateLink.uri]",
       "metadata": {
         "description": "The base URI where artifacts required by this template are located. When the template is deployed using the accompanying scripts, a private location in the subscription will be used and this value will be automatically generated."
       }
@@ -70,18 +76,14 @@
     "loadBalancerBackEndName": "loadBalancerBackEnd",
     "loadBalancerProbeName": "loadBalancerHttpProbe",
     "loadBalancerNatPoolName": "loadBalancerNatPool",
-    "scriptLocation": "[uri(parameters('_artifactsLocation'), concat('scripts/helloWorld.ps1', parameters('_artifactsLocationSasToken')))]"
+    "scriptLocation": "[uri(parameters('_artifactsLocation'), format('scripts/helloWorld.ps1{0}', parameters('_artifactsLocationSasToken')))]"
   },
   "resources": [
     {
       "type": "Microsoft.Compute/virtualMachineScaleSets",
+      "apiVersion": "2024-03-01",
       "name": "[parameters('vmssName')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2020-12-01",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/virtualNetworks', variables('vnetName'))]",
-        "[resourceId('Microsoft.Network/loadBalancers', variables('loadBalancerName'))]"
-      ],
       "sku": {
         "name": "[parameters('vmSku')]",
         "capacity": "[parameters('instanceCount')]"
@@ -100,7 +102,7 @@
             "imageReference": {
               "publisher": "MicrosoftWindowsServer",
               "offer": "WindowsServer",
-              "sku": "2016-Datacenter",
+              "sku": "2022-Datacenter",
               "version": "latest"
             }
           },
@@ -161,13 +163,17 @@
             ]
           }
         }
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/loadBalancers', variables('loadBalancerName'))]",
+        "[resourceId('Microsoft.Network/virtualNetworks', variables('vnetName'))]"
+      ]
     },
     {
       "type": "Microsoft.Network/virtualNetworks",
+      "apiVersion": "2024-01-01",
       "name": "[variables('vnetName')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2020-07-01",
       "properties": {
         "addressSpace": {
           "addressPrefixes": [
@@ -186,9 +192,9 @@
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
+      "apiVersion": "2024-01-01",
       "name": "[variables('publicIPAddressName')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2020-07-01",
       "properties": {
         "publicIPAllocationMethod": "Dynamic",
         "dnsSettings": {
@@ -198,12 +204,9 @@
     },
     {
       "type": "Microsoft.Network/loadBalancers",
+      "apiVersion": "2024-01-01",
       "name": "[variables('loadBalancerName')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2020-07-01",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/publicIPAddresses', variables('publicIPAddressName'))]"
-      ],
       "properties": {
         "frontendIPConfigurations": [
           {
@@ -217,7 +220,7 @@
         ],
         "backendAddressPools": [
           {
-            "name": "[variables('loadBalancerBackendName')]"
+            "name": "[variables('loadBalancerBackEndName')]"
           }
         ],
         "loadBalancingRules": [
@@ -228,7 +231,7 @@
                 "id": "[resourceId('Microsoft.Network/loadBalancers/frontendIPConfigurations', variables('loadBalancerName'), variables('loadBalancerFrontEndName'))]"
               },
               "backendAddressPool": {
-                "id": "[resourceId('Microsoft.Network/loadBalancers/backendAddressPools', variables('loadBalancerName'), variables('loadBalancerBackendName'))]"
+                "id": "[resourceId('Microsoft.Network/loadBalancers/backendAddressPools', variables('loadBalancerName'), variables('loadBalancerBackEndName'))]"
               },
               "protocol": "Tcp",
               "frontendPort": 80,
@@ -266,8 +269,10 @@
             }
           }
         ]
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/publicIPAddresses', variables('publicIPAddressName'))]"
+      ]
     }
   ]
 }
-

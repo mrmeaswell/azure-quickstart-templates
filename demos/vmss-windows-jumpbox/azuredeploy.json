@@ -1,6 +1,13 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "3695760970806519129"
+    }
+  },
   "parameters": {
     "vmSku": {
       "type": "string",
@@ -11,13 +18,13 @@
     },
     "windowsOSVersion": {
       "type": "string",
-      "defaultValue": "2019-Datacenter",
+      "defaultValue": "2022-Datacenter",
       "allowedValues": [
         "2008-R2-SP1",
         "2012-Datacenter",
-        "2012-R2-Datacenter",
-        "2016-Datacenter",
-        "2019-Datacenter"
+        "2022-Datacenter",
+        "2022-Datacenter",
+        "2022-Datacenter"
       ],
       "metadata": {
         "description": "The Windows version for the VM. This will pick a fully patched image of this given Windows version. Allowed values: 2008-R2-SP1, 2012-Datacenter, 2012-R2-Datacenter."
@@ -25,18 +32,18 @@
     },
     "vmssName": {
       "type": "string",
+      "maxLength": 61,
       "metadata": {
         "description": "String used as a base for naming resources. Must be 3-61 characters in length and globally unique across Azure. A hash is prepended to this string for some resources, and resource-specific information is appended."
-      },
-      "maxLength": 61
+      }
     },
     "instanceCount": {
       "type": "int",
+      "minValue": 2,
+      "maxValue": 100,
       "metadata": {
         "description": "Number of VM instances (100 or less)."
-      },
-      "minValue": 2,
-      "maxValue": 100
+      }
     },
     "adminUsername": {
       "type": "string",
@@ -59,22 +66,22 @@
     }
   },
   "variables": {
-    "namingInfix": "[toLower(substring(concat(parameters('vmssName'), uniqueString(resourceGroup().id)), 0, 9))]",
+    "namingInfix_var": "[toLower(substring(concat(parameters('vmssName'), uniqueString(resourceGroup().id)), 0, 9))]",
     "longNamingInfix": "[toLower(parameters('vmssName'))]",
-    "jumpBoxName": "[concat(variables('namingInfix'), 'jbox')]",
-    "jumpBoxSAName": "[concat(uniqueString(concat(resourceGroup().id, variables('newStorageAccountSuffix'), 'jumpboxsa')), 'jb')]",
-    "jumpBoxOSDiskName": "[concat(variables('jumpBoxName'), '_OSDisk')]",
-    "jumpBoxIPConfigName": "[concat(variables('jumpBoxName'), 'ipconfig')]",
-    "jumpBoxNicName": "[concat(variables('jumpBoxName'), 'nic')]",
-    "newStorageAccountSuffix": "[concat(variables('namingInfix'), 'sa')]",
+    "jumpBoxName": "[format('{0}jbox', variables('namingInfix_var'))]",
+    "jumpBoxSAName": "[format('{0}jb', uniqueString(format('{0}{1}jumpboxsa', resourceGroup().id, variables('newStorageAccountSuffix'))))]",
+    "jumpBoxOSDiskName": "[format('{0}_OSDisk', variables('jumpBoxName'))]",
+    "jumpBoxIPConfigName": "[format('{0}ipconfig', variables('jumpBoxName'))]",
+    "jumpBoxNicName": "[format('{0}nic', variables('jumpBoxName'))]",
+    "newStorageAccountSuffix": "[format('{0}sa', variables('namingInfix_var'))]",
     "addressPrefix": "10.0.0.0/16",
     "subnetPrefix": "10.0.0.0/24",
-    "virtualNetworkName": "[concat(variables('namingInfix'), 'vnet')]",
-    "subnetName": "[concat(variables('namingInfix'), 'subnet')]",
+    "virtualNetworkName": "[format('{0}vnet', variables('namingInfix_var'))]",
+    "subnetName": "[format('{0}subnet', variables('namingInfix_var'))]",
     "subnetRef": "[resourceId('Microsoft.Network/virtualNetworks/subnets', variables('virtualNetworkName'), variables('subnetName'))]",
-    "publicIPAddressName": "[concat(variables('namingInfix'), 'pip')]",
-    "nicName": "[concat(variables('namingInfix'), 'nic')]",
-    "ipConfigName": "[concat(variables('namingInfix'), 'ipconfig')]",
+    "publicIPAddressName": "[format('{0}pip', variables('namingInfix_var'))]",
+    "nicName": "[format('{0}nic', variables('namingInfix_var'))]",
+    "ipConfigName": "[format('{0}ipconfig', variables('namingInfix_var'))]",
     "osType": {
       "publisher": "MicrosoftWindowsServer",
       "offer": "WindowsServer",
@@ -86,9 +93,8 @@
   },
   "resources": [
     {
-      "comments": "Default Network Security Group for template",
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2020-07-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('networkSecurityGroupName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -111,12 +117,9 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks",
+      "apiVersion": "2024-01-01",
       "name": "[variables('virtualNetworkName')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2020-07-01",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/networkSecurityGroups', variables('networkSecurityGroupName'))]"
-      ],
       "properties": {
         "addressSpace": {
           "addressPrefixes": [
@@ -134,22 +137,25 @@
             }
           }
         ]
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkSecurityGroups', variables('networkSecurityGroupName'))]"
+      ]
     },
     {
       "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-05-01",
       "name": "[variables('jumpBoxSAName')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2021-02-01",
       "sku": {
         "name": "Standard_LRS"
       }
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
+      "apiVersion": "2024-01-01",
       "name": "[variables('publicIPAddressName')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2020-07-01",
       "properties": {
         "publicIPAllocationMethod": "Dynamic",
         "dnsSettings": {
@@ -159,13 +165,9 @@
     },
     {
       "type": "Microsoft.Network/networkInterfaces",
+      "apiVersion": "2024-01-01",
       "name": "[variables('jumpBoxNicName')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2020-07-01",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/publicIPAddresses', variables('publicIPAddressName'))]",
-        "[resourceId('Microsoft.Network/virtualNetworks', variables('virtualNetworkName'))]"
-      ],
       "properties": {
         "ipConfigurations": [
           {
@@ -173,7 +175,7 @@
             "properties": {
               "privateIPAllocationMethod": "Dynamic",
               "publicIPAddress": {
-                "id": "[resourceId('Microsoft.Network/publicIPAddresses',variables('publicIPAddressName'))]"
+                "id": "[resourceId('Microsoft.Network/publicIPAddresses', variables('publicIPAddressName'))]"
               },
               "subnet": {
                 "id": "[variables('subnetRef')]"
@@ -181,17 +183,17 @@
             }
           }
         ]
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/publicIPAddresses', variables('publicIPAddressName'))]",
+        "[resourceId('Microsoft.Network/virtualNetworks', variables('virtualNetworkName'))]"
+      ]
     },
     {
       "type": "Microsoft.Compute/virtualMachines",
+      "apiVersion": "2024-03-01",
       "name": "[variables('jumpBoxName')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2020-12-01",
-      "dependsOn": [
-        "[resourceId('Microsoft.Storage/storageAccounts', variables('jumpBoxSAName'))]",
-        "[resourceId('Microsoft.Network/networkInterfaces', variables('jumpBoxNicName'))]"
-      ],
       "properties": {
         "hardwareProfile": {
           "vmSize": "[parameters('vmSku')]"
@@ -212,26 +214,27 @@
         "networkProfile": {
           "networkInterfaces": [
             {
-              "id": "[resourceId('Microsoft.Network/networkInterfaces',variables('jumpBoxNicName'))]"
+              "id": "[resourceId('Microsoft.Network/networkInterfaces', variables('jumpBoxNicName'))]"
             }
           ]
         },
         "diagnosticsProfile": {
           "bootDiagnostics": {
             "enabled": true,
-            "storageUri": "[reference(resourceId('Microsoft.Storage/storageAccounts', variables('jumpBoxSAName')), '2019-06-01').primaryEndpoints['blob']]"
+            "storageUri": "[reference(resourceId('Microsoft.Storage/storageAccounts', variables('jumpBoxSAName')), '2019-06-01').primaryEndpoints.blob]"
           }
         }
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkInterfaces', variables('jumpBoxNicName'))]",
+        "[resourceId('Microsoft.Storage/storageAccounts', variables('jumpBoxSAName'))]"
+      ]
     },
     {
       "type": "Microsoft.Compute/virtualMachineScaleSets",
-      "name": "[variables('namingInfix')]",
+      "apiVersion": "2024-03-01",
+      "name": "[variables('namingInfix_var')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2020-12-01",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/virtualNetworks', variables('virtualNetworkName'))]"
-      ],
       "sku": {
         "name": "[parameters('vmSku')]",
         "tier": "Standard",
@@ -251,7 +254,7 @@
             "imageReference": "[variables('imageReference')]"
           },
           "osProfile": {
-            "computerNamePrefix": "[variables('namingInfix')]",
+            "computerNamePrefix": "[variables('namingInfix_var')]",
             "adminUsername": "[parameters('adminUsername')]",
             "adminPassword": "[parameters('adminPassword')]"
           },
@@ -276,7 +279,10 @@
             ]
           }
         }
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/virtualNetworks', variables('virtualNetworkName'))]"
+      ]
     }
   ]
 }

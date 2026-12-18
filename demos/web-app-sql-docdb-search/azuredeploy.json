@@ -1,6 +1,13 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "13174224961588664537"
+    }
+  },
   "parameters": {
     "databaseAccountName": {
       "type": "string",
@@ -24,18 +31,18 @@
     },
     "maxStalenessPrefix": {
       "type": "int",
+      "defaultValue": 10,
       "minValue": 10,
       "maxValue": 1000,
-      "defaultValue": 10,
       "metadata": {
         "description": "When consistencyLevel is set to BoundedStaleness, then this value is required, otherwise it can be ignored."
       }
     },
     "maxIntervalInSeconds": {
       "type": "int",
+      "defaultValue": 5,
       "minValue": 5,
       "maxValue": 600,
-      "defaultValue": 5,
       "metadata": {
         "description": "When consistencyLevel is set to BoundedStaleness, then this value is required, otherwise it can be ignored."
       }
@@ -62,8 +69,8 @@
     },
     "sqlDatabaseCollation": {
       "type": "string",
-      "minLength": 1,
       "defaultValue": "SQL_Latin1_General_CP1_CI_AS",
+      "minLength": 1,
       "metadata": {
         "description": "The SQL database collation"
       }
@@ -215,13 +222,13 @@
     }
   },
   "variables": {
-    "sqlServerName": "[concat(uniquestring(resourceGroup().id), 'sqlserver')]",
-    "storageAccountName": "[concat(uniquestring(resourceGroup().id), 'storage')]"
+    "sqlServerName": "[format('{0}sqlserver', uniqueString(resourceGroup().id))]",
+    "storageAccountName": "[format('{0}storage', uniqueString(resourceGroup().id))]"
   },
   "resources": [
     {
-      "apiVersion": "2020-09-01",
       "type": "Microsoft.DocumentDB/databaseAccounts",
+      "apiVersion": "2024-05-15",
       "name": "[parameters('databaseAccountName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -244,10 +251,10 @@
       }
     },
     {
-      "name": "[variables('sqlServerName')]",
       "type": "Microsoft.Sql/servers",
+      "apiVersion": "2023-08-01",
+      "name": "[variables('sqlServerName')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2020-11-01-preview",
       "tags": {
         "displayName": "SQL Server"
       },
@@ -255,46 +262,44 @@
         "administratorLogin": "[parameters('sqlServerAdminLogin')]",
         "administratorLoginPassword": "[parameters('sqlServerAdminLoginPassword')]",
         "version": "12.0"
+      }
+    },
+    {
+      "type": "Microsoft.Sql/servers/firewallRules",
+      "apiVersion": "2023-08-01",
+      "name": "[format('{0}/{1}', variables('sqlServerName'), 'AllowAllWindowsAzureIps')]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "startIpAddress": "0.0.0.0",
+        "endIpAddress": "0.0.0.0"
       },
-      "resources": [
-        {
-          "name": "AllowAllWindowsAzureIps",
-          "type": "firewallrules",
-          "location": "[parameters('location')]",
-          "apiVersion": "2020-11-01-preview",
-          "dependsOn": [
-            "[resourceId('Microsoft.Sql/servers', variables('sqlServerName'))]"
-          ],
-          "properties": {
-            "startIpAddress": "0.0.0.0",
-            "endIpAddress": "0.0.0.0"
-          }
-        },
-        {
-          "name": "[parameters('sqlDatabaseName')]",
-          "type": "databases",
-          "location": "[parameters('location')]",
-          "apiVersion": "2020-11-01-preview",
-          "dependsOn": [
-            "[variables('sqlServerName')]"
-          ],
-          "tags": {
-            "displayName": "SQL Database"
-          },
-          "properties": {
-            "collation": "[parameters('sqlDatabaseCollation')]",
-            "edition": "[parameters('sqlDatabaseEdition')]",
-            "maxSizeBytes": "1073741824",
-            "requestedServiceObjectiveName": "[parameters('sqldatabaseRequestedServiceObjectiveName')]"
-          }
-        }
+      "dependsOn": [
+        "[resourceId('Microsoft.Sql/servers', variables('sqlServerName'))]"
       ]
     },
     {
-      "name": "[parameters('webAppName')]",
-      "type": "Microsoft.Web/serverfarms",
+      "type": "Microsoft.Sql/servers/databases",
+      "apiVersion": "2023-08-01",
+      "name": "[format('{0}/{1}', variables('sqlServerName'), format('{0}', parameters('sqlDatabaseName')))]",
       "location": "[parameters('location')]",
+      "tags": {
+        "displayName": "SQL Database"
+      },
+      "properties": {
+        "collation": "[parameters('sqlDatabaseCollation')]",
+        "edition": "[parameters('sqlDatabaseEdition')]",
+        "maxSizeBytes": "1073741824",
+        "requestedServiceObjectiveName": "[parameters('sqldatabaseRequestedServiceObjectiveName')]"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Sql/servers', variables('sqlServerName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Web/serverfarms",
       "apiVersion": "2020-12-01",
+      "name": "[parameters('webAppName')]",
+      "location": "[parameters('location')]",
       "tags": {
         "displayName": "App Service Plan"
       },
@@ -308,65 +313,64 @@
       }
     },
     {
-      "name": "[parameters('webAppName')]",
       "type": "Microsoft.Web/sites",
-      "location": "[parameters('location')]",
       "apiVersion": "2020-12-01",
-      "dependsOn": [
-        "[resourceId('Microsoft.Web/serverfarms', parameters('webAppName'))]"
-      ],
+      "name": "[parameters('webAppName')]",
+      "location": "[parameters('location')]",
       "tags": {
-        "[concat('hidden-related:', resourceGroup().id, '/providers/Microsoft.Web/serverfarms/', parameters('webAppName'))]": "Resource",
+        "[format('hidden-related:{0}/providers/Microsoft.Web/serverfarms/{1}', resourceGroup().id, parameters('webAppName'))]": "Resource",
         "displayName": "Web App"
       },
       "properties": {
         "name": "[parameters('webAppName')]",
-        "serverFarmId": "[resourceId('Microsoft.Web/serverfarms/', parameters('webAppName'))]"
+        "serverFarmId": "[resourceId('Microsoft.Web/serverfarms', parameters('webAppName'))]"
       },
-      "resources": []
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/serverfarms', parameters('webAppName'))]"
+      ]
     },
     {
-      "name": "[variables('storageAccountName')]",
       "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-05-01",
+      "name": "[variables('storageAccountName')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2021-02-01",
       "tags": {
         "displayName": "Storage Account"
       },
-      "sku":{
+      "sku": {
         "name": "[parameters('storageAccountType')]"
       }
     },
     {
+      "type": "Microsoft.Search/searchServices",
       "apiVersion": "2020-08-01",
       "name": "[parameters('azureSearchname')]",
-      "type": "Microsoft.Search/searchServices",
       "location": "[parameters('location')]",
       "tags": {
         "displayName": "Azure Search"
       },
       "sku": {
-        "name": "[parameters('azureSearchsku')]"
+        "name": "[parameters('azureSearchSku')]"
       },
       "properties": {
-        "replicaCount": "[parameters('azureSearchreplicaCount')]",
-        "partitionCount": "[parameters('azureSearchpartitionCount')]"
+        "replicaCount": "[parameters('azureSearchReplicaCount')]",
+        "partitionCount": "[parameters('azureSearchPartitionCount')]"
       }
     },
     {
-      "name": "appinsights",
       "type": "Microsoft.Insights/components",
-      "location": "[parameters('insightsLocation')]",
       "apiVersion": "2020-02-02-preview",
-      "dependsOn": [
-        "[resourceId('Microsoft.Web/sites', parameters('webAppName'))]"
-      ],
+      "name": "appinsights",
+      "location": "[parameters('insightsLocation')]",
       "tags": {
         "displayName": "Application Insights"
       },
       "properties": {
-        "applicationId": "[parameters('webAppName')]"
-      }
+        "ApplicationId": "[parameters('webAppName')]"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/sites', parameters('webAppName'))]"
+      ]
     }
   ]
 }

@@ -1,6 +1,13 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "2503293712269356651"
+    }
+  },
   "parameters": {
     "sqlServerName": {
       "type": "string",
@@ -54,13 +61,13 @@
     }
   },
   "variables": {
-    "sqlServerKeyName": "[concat(parameters('keyVaultName'), '_', parameters('keyName'), '_', parameters('keyVersion'))]"
+    "sqlServerKeyName": "[format('{0}_{1}_{2}', parameters('keyVaultName'), parameters('keyName'), parameters('keyVersion'))]"
   },
   "resources": [
     {
-      "name": "[parameters('sqlServerName')]",
       "type": "Microsoft.Sql/servers",
-      "apiVersion": "2020-02-02-preview",
+      "apiVersion": "2023-08-01",
+      "name": "[parameters('sqlServerName')]",
       "location": "[parameters('location')]",
       "identity": {
         "type": "SystemAssigned"
@@ -72,28 +79,81 @@
       }
     },
     {
+      "type": "Microsoft.Sql/servers/keys",
+      "apiVersion": "2023-08-01",
+      "name": "[format('{0}/{1}', parameters('sqlServerName'), format('{0}', variables('sqlServerKeyName')))]",
+      "properties": {
+        "serverKeyType": "AzureKeyVault",
+        "uri": "[format('{0}keys/{1}/{2}', reference(resourceId(parameters('keyVaultResourceGroupName'), 'Microsoft.KeyVault/vaults/', parameters('keyVaultName')), '2018-02-14-preview', 'Full').properties.vaultUri, parameters('keyName'), parameters('keyVersion'))]"
+      },
+      "dependsOn": [
+        "[extensionResourceId(format('/subscriptions/{0}/resourceGroups/{1}', subscription().subscriptionId, parameters('keyVaultResourceGroupName')), 'Microsoft.Resources/deployments', 'addAccessPolicy')]",
+        "[resourceId('Microsoft.Sql/servers', parameters('sqlServerName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Sql/servers/encryptionProtector",
+      "apiVersion": "2023-08-01",
+      "name": "[format('{0}/{1}', parameters('sqlServerName'), 'current')]",
+      "kind": "azurekeyvault",
+      "properties": {
+        "serverKeyName": "[variables('sqlServerKeyName')]",
+        "serverKeyType": "AzureKeyVault"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Sql/servers', parameters('sqlServerName'))]",
+        "[resourceId('Microsoft.Sql/servers/keys', parameters('sqlServerName'), format('{0}', variables('sqlServerKeyName')))]"
+      ]
+    },
+    {
       "type": "Microsoft.Resources/deployments",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2025-04-01",
       "name": "addAccessPolicy",
       "resourceGroup": "[parameters('keyVaultResourceGroupName')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Sql/servers', parameters('sqlServerName'))]"
-      ],
       "properties": {
+        "expressionEvaluationOptions": {
+          "scope": "inner"
+        },
         "mode": "Incremental",
+        "parameters": {
+          "resourceId_Microsoft_Sql_servers_parameters_sqlServerName": {
+            "value": "[reference(resourceId('Microsoft.Sql/servers', parameters('sqlServerName')), '2019-06-01-preview', 'Full')]"
+          },
+          "keyVaultName": {
+            "value": "[parameters('keyVaultName')]"
+          }
+        },
         "template": {
           "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
           "contentVersion": "1.0.0.0",
+          "metadata": {
+            "_generator": {
+              "name": "bicep",
+              "version": "0.49.2.45890",
+              "templateHash": "8007732160256977241"
+            }
+          },
+          "parameters": {
+            "resourceId_Microsoft_Sql_servers_parameters_sqlServerName": {
+              "type": "object"
+            },
+            "keyVaultName": {
+              "type": "string",
+              "metadata": {
+                "description": "Key vault name where the key to use is stored"
+              }
+            }
+          },
           "resources": [
             {
               "type": "Microsoft.KeyVault/vaults/accessPolicies",
-              "name": "[concat(parameters('keyVaultName'), '/add')]",
               "apiVersion": "2019-09-01",
+              "name": "[format('{0}/add', parameters('keyVaultName'))]",
               "properties": {
                 "accessPolicies": [
                   {
                     "tenantId": "[subscription().tenantId]",
-                    "objectId": "[reference(resourceId('Microsoft.Sql/servers/', parameters('sqlServerName')), '2019-06-01-preview', 'Full').identity.principalId]",
+                    "objectId": "[parameters('resourceId_Microsoft_Sql_servers_parameters_sqlServerName').identity.principalId]",
                     "permissions": {
                       "keys": [
                         "get",
@@ -107,33 +167,10 @@
             }
           ]
         }
-      }
-    },
-    {
-      "name": "[concat(parameters('sqlServerName'), '/', variables('sqlServerKeyName'))]",
-      "type": "Microsoft.Sql/servers/keys",
-      "apiVersion": "2020-02-02-preview",
+      },
       "dependsOn": [
-        "addAccessPolicy",
         "[resourceId('Microsoft.Sql/servers', parameters('sqlServerName'))]"
-      ],
-      "properties": {
-        "serverKeyType": "AzureKeyVault",
-        "uri": "[concat(reference(resourceId(parameters('keyVaultResourceGroupName'), 'Microsoft.KeyVault/vaults/', parameters('keyVaultName')), '2018-02-14-preview', 'Full').properties.vaultUri, 'keys/', parameters('keyName'), '/', parameters('keyVersion'))]"
-      }
-    },
-    {
-      "name": "[concat(parameters('sqlServerName'), '/current')]",
-      "type": "Microsoft.Sql/servers/encryptionProtector",
-      "apiVersion": "2020-02-02-preview",
-      "kind": "azurekeyvault",
-      "dependsOn": [
-        "[resourceId('Microsoft.SQL/servers/keys', parameters('sqlServerName'), variables('sqlServerKeyName'))]"
-      ],
-      "properties": {
-        "serverKeyName": "[variables('sqlServerKeyName')]",
-        "serverKeyType": "AzureKeyVault"
-      }
+      ]
     }
   ]
 }

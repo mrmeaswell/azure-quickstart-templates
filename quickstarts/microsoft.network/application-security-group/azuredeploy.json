@@ -1,20 +1,27 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "17503105109416293589"
+    }
+  },
   "parameters": {
     "_artifactsLocation": {
       "type": "string",
+      "defaultValue": "[deployment().properties.templateLink.uri]",
       "metadata": {
         "description": "The base URI where artifacts required by this template are located."
-      },
-      "defaultValue": "[deployment().properties.templateLink.uri]"
+      }
     },
     "_artifactsLocationSasToken": {
       "type": "securestring",
+      "defaultValue": "",
       "metadata": {
         "description": "The sasToken required to access _artifactsLocation when they're located in a storage account with private access."
-      },
-      "defaultValue": ""
+      }
     },
     "vmName": {
       "type": "string",
@@ -25,7 +32,7 @@
     },
     "vmSize": {
       "type": "string",
-      "defaultValue": "Standard_D2_v3",
+      "defaultValue": "Standard_D2s_v5",
       "metadata": {
         "description": "VM Size"
       }
@@ -66,13 +73,13 @@
     "vNetAddressSpace": "10.0.0.0/16",
     "subnetName": "subnet01",
     "subnetAdressPrefix": "10.0.0.0/24",
-    "subnetId": "[resourceId('Microsoft.Network/virtualNetworks/subnets',variables('vnetName'),variables('subnetName'))]",
+    "subnetId": "[resourceId('Microsoft.Network/virtualNetworks/subnets', variables('vnetName'), variables('subnetName'))]",
     "asgName": "webServersAsg",
-    "asgId": "[resourceId('Microsoft.Network/applicationSecurityGroups',variables('asgName'))]",
+    "asgId": "[resourceId('Microsoft.Network/applicationSecurityGroups', variables('asgName'))]",
     "nsgName": "webNsg",
-    "nsgId": "[resourceId('Microsoft.Network/networkSecurityGroups',variables('nsgName'))]",
+    "nsgId": "[resourceId('Microsoft.Network/networkSecurityGroups', variables('nsgName'))]",
     "pipName": "webServerPip",
-    "pipId": "[resourceId('Microsoft.Network/publicIPAddresses',variables('pipName'))]",
+    "pipId": "[resourceId('Microsoft.Network/publicIPAddresses', variables('pipName'))]",
     "imageInfo": {
       "publisher": "OpenLogic",
       "offer": "CentOS",
@@ -80,13 +87,13 @@
       "version": "latest"
     },
     "vmStorageType": "StandardSSD_LRS",
-    "scriptUrl": "[uri(parameters('_artifactsLocation'), concat('install_nginx.sh', parameters('_artifactsLocationSasToken')))]",
+    "scriptUrl": "[uri(parameters('_artifactsLocation'), format('install_nginx.sh{0}', parameters('_artifactsLocationSasToken')))]",
     "linuxConfiguration": {
       "disablePasswordAuthentication": true,
       "ssh": {
         "publicKeys": [
           {
-            "path": "[concat('/home/', parameters('adminUsername'), '/.ssh/authorized_keys')]",
+            "path": "[format('/home/{0}/.ssh/authorized_keys', parameters('adminUsername'))]",
             "keyData": "[parameters('adminPasswordOrKey')]"
           }
         ]
@@ -95,22 +102,17 @@
   },
   "resources": [
     {
-      "comments": "Application Security Group",
-      "name": "[variables('asgName')]",
       "type": "Microsoft.Network/applicationSecurityGroups",
-      "apiVersion": "2020-05-01",
+      "apiVersion": "2024-01-01",
+      "name": "[variables('asgName')]",
       "location": "[parameters('location')]",
       "properties": {}
     },
     {
-      "comments": "Network Security Group",
-      "name": "[variables('nsgName')]",
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2020-05-01",
+      "apiVersion": "2024-01-01",
+      "name": "[variables('nsgName')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[variables('asgName')]"
-      ],
       "properties": {
         "securityRules": [
           {
@@ -150,17 +152,16 @@
             }
           }
         ]
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/applicationSecurityGroups', variables('asgName'))]"
+      ]
     },
     {
-      "comments": "Virtual Network",
-      "name": "[variables('vNetName')]",
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2020-05-01",
+      "apiVersion": "2024-01-01",
+      "name": "[variables('vnetName')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[variables('nsgName')]"
-      ],
       "properties": {
         "addressSpace": {
           "addressPrefixes": [
@@ -178,28 +179,25 @@
             }
           }
         ]
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkSecurityGroups', variables('nsgName'))]"
+      ]
     },
     {
-      "comments": "Public Ip Address",
-      "name": "[variables('pipName')]",
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2020-05-01",
+      "apiVersion": "2024-01-01",
+      "name": "[variables('pipName')]",
       "location": "[parameters('location')]",
       "properties": {
         "publicIPAllocationMethod": "Dynamic"
       }
     },
     {
-      "comments": "Web Server Network Interface",
-      "name": "[concat(parameters('vmName'),'-NIC')]",
       "type": "Microsoft.Network/networkInterfaces",
+      "apiVersion": "2024-01-01",
+      "name": "[format('{0}-NIC', parameters('vmName'))]",
       "location": "[parameters('location')]",
-      "apiVersion": "2020-05-01",
-      "dependsOn": [
-        "[variables('vNetName')]",
-        "[variables('pipName')]"
-      ],
       "properties": {
         "ipConfigurations": [
           {
@@ -220,17 +218,18 @@
             }
           }
         ]
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/applicationSecurityGroups', variables('asgName'))]",
+        "[resourceId('Microsoft.Network/publicIPAddresses', variables('pipName'))]",
+        "[resourceId('Microsoft.Network/virtualNetworks', variables('vnetName'))]"
+      ]
     },
     {
-      "comments": "Linux Web Server",
-      "name": "[parameters('vmName')]",
       "type": "Microsoft.Compute/virtualMachines",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-03-01",
+      "name": "[parameters('vmName')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/networkInterfaces', concat(parameters('vmName'),'-NIC'))]"
-      ],
       "properties": {
         "hardwareProfile": {
           "vmSize": "[parameters('vmSize')]"
@@ -244,7 +243,7 @@
         "storageProfile": {
           "imageReference": "[variables('imageInfo')]",
           "osDisk": {
-            "name": "[concat(parameters('vmName'),'-osdisk')]",
+            "name": "[format('{0}-osdisk', parameters('vmName'))]",
             "caching": "ReadWrite",
             "createOption": "FromImage",
             "managedDisk": {
@@ -255,21 +254,20 @@
         "networkProfile": {
           "networkInterfaces": [
             {
-              "id": "[resourceId('Microsoft.Network/networkInterfaces',concat(parameters('vmName'),'-NIC'))]"
+              "id": "[resourceId('Microsoft.Network/networkInterfaces', format('{0}-NIC', parameters('vmName')))]"
             }
           ]
         }
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkInterfaces', format('{0}-NIC', parameters('vmName')))]"
+      ]
     },
     {
-      "comments": "Installs NGNIX",
       "type": "Microsoft.Compute/virtualMachines/extensions",
-      "name": "[concat(parameters('vmName'),'/linuxconfig')]",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-03-01",
+      "name": "[format('{0}/{1}', parameters('vmName'), 'linuxconfig')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[parameters('vmName')]"
-      ],
       "properties": {
         "publisher": "Microsoft.Azure.Extensions",
         "type": "CustomScript",
@@ -281,7 +279,10 @@
           ],
           "commandToExecute": "sh install_nginx.sh"
         }
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Compute/virtualMachines', parameters('vmName'))]"
+      ]
     }
   ]
 }

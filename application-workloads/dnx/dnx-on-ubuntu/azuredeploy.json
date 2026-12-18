@@ -1,6 +1,13 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "5291031729810388440"
+    }
+  },
   "parameters": {
     "vmAdminUsername": {
       "type": "string",
@@ -9,8 +16,8 @@
       }
     },
     "vmName": {
-      "defaultValue": "dnx-on-ubuntu",
       "type": "string",
+      "defaultValue": "dnx-on-ubuntu",
       "metadata": {
         "description": "The name of the Ubuntu machine"
       }
@@ -22,12 +29,12 @@
         "description": "Location for all resources."
       }
     },
-    "vmSize":{
+    "vmSize": {
       "type": "string",
-      "defaultValue": "Standard_D2s_v3",
+      "defaultValue": "Standard_D2s_v5",
       "metadata": {
         "description": "Location for all resources."
-      }        
+      }
     },
     "authenticationType": {
       "type": "string",
@@ -47,34 +54,34 @@
       }
     },
     "_artifactsLocation": {
-        "type": "string",
-        "metadata": {
-            "description": "The base URI where artifacts required by this template are located including a trailing '/'"
-        },
-        "defaultValue": "[deployment().properties.templateLink.uri]"
+      "type": "string",
+      "defaultValue": "[deployment().properties.templateLink.uri]",
+      "metadata": {
+        "description": "The base URI where artifacts required by this template are located including a trailing '/'"
+      }
     },
     "_artifactsLocationSasToken": {
-        "type": "securestring",
-        "metadata": {
-            "description": "The sasToken required to access _artifactsLocation.  When the template is deployed using the accompanying scripts, a sasToken will be automatically generated. Use the defaultValue if the staging location is not secured."
-        },
-        "defaultValue": ""
+      "type": "securestring",
+      "defaultValue": "",
+      "metadata": {
+        "description": "The sasToken required to access _artifactsLocation.  When the template is deployed using the accompanying scripts, a sasToken will be automatically generated. Use the defaultValue if the staging location is not secured."
+      }
     }
   },
   "variables": {
     "prefix": "dnx-on-ubuntu",
-    "nicName": "[concat(variables('prefix'),'-nic')]",
-    "nsgName": "[concat(variables('prefix'),'-nsg')]",
-    "pipName": "[concat(variables('prefix'),'-pip')]",
-    "vnetName": "[concat(variables('prefix'),'-vnet')]",
-    "storageAccountDiagnostics": "[concat(uniquestring(resourceGroup().id), 'diagsa')]",
-    "storageAccountVms": "[concat(uniquestring(resourceGroup().id), 'vmsa')]",
+    "nicName": "[format('{0}-nic', variables('prefix'))]",
+    "nsgName": "[format('{0}-nsg', variables('prefix'))]",
+    "pipName": "[format('{0}-pip', variables('prefix'))]",
+    "vnetName": "[format('{0}-vnet', variables('prefix'))]",
+    "storageAccountDiagnostics_var": "[format('{0}diagsa', uniqueString(resourceGroup().id))]",
+    "storageAccountVms_var": "[format('{0}vmsa', uniqueString(resourceGroup().id))]",
     "linuxConfiguration": {
       "disablePasswordAuthentication": true,
       "ssh": {
         "publicKeys": [
           {
-            "path": "[concat('/home/', parameters('vmAdminUsername'), '/.ssh/authorized_keys')]",
+            "path": "[format('/home/{0}/.ssh/authorized_keys', parameters('vmAdminUsername'))]",
             "keyData": "[parameters('adminPasswordOrKey')]"
           }
         ]
@@ -84,8 +91,8 @@
   "resources": [
     {
       "type": "Microsoft.Compute/virtualMachines",
+      "apiVersion": "2024-03-01",
       "name": "[parameters('vmName')]",
-      "apiVersion": "2020-12-01",
       "location": "[parameters('location')]",
       "properties": {
         "hardwareProfile": {
@@ -94,12 +101,12 @@
         "storageProfile": {
           "imageReference": {
             "publisher": "Canonical",
-            "offer": "UbuntuServer",
-            "sku": "14.04.4-LTS",
+            "offer": "0001-com-ubuntu-server-jammy",
+            "sku": "22_04-lts-gen2",
             "version": "latest"
           },
           "osDisk": {
-            "name": "[concat(parameters('vmName'),'_OSDisk')]",
+            "name": "[format('{0}_OSDisk', parameters('vmName'))]",
             "createOption": "FromImage",
             "caching": "ReadWrite"
           }
@@ -119,37 +126,35 @@
         }
       },
       "dependsOn": [
-        "[resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountVms'))]",
-        "[resourceId('Microsoft.Network/networkInterfaces', variables('nicName'))]"
-      ],
-      "resources": [
-        {
-          "type": "Microsoft.Compute/virtualMachines/extensions",
-          "name": "[concat(parameters('vmName'),'/installcustomscript')]",
-          "apiVersion": "2020-12-01",
-          "location": "[parameters('location')]",
-          "dependsOn": [
-            "[resourceId('Microsoft.Compute/virtualMachines/', parameters('vmName') )]"
+        "[resourceId('Microsoft.Network/networkInterfaces', variables('nicName'))]",
+        "[resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountVms_var'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Compute/virtualMachines/extensions",
+      "apiVersion": "2024-03-01",
+      "name": "[format('{0}/{1}', parameters('vmName'), 'installcustomscript')]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "publisher": "Microsoft.Azure.Extensions",
+        "type": "CustomScript",
+        "typeHandlerVersion": "2.0",
+        "autoUpgradeMinorVersion": true,
+        "settings": {
+          "fileUris": [
+            "[uri(parameters('_artifactsLocation'), format('scripts/post_deployment.sh{0}', parameters('_artifactsLocationSasToken')))]"
           ],
-          "properties": {
-            "publisher": "Microsoft.Azure.Extensions",
-            "type": "CustomScript",
-            "typeHandlerVersion": "2.0",
-            "autoUpgradeMinorVersion": true,
-            "settings": {
-              "fileUris": [
-                "[uri(parameters('_artifactsLocation'), concat('scripts/post_deployment.sh', parameters('_artifactsLocationSasToken')))]"
-              ],
-              "commandToExecute": "[concat('/bin/bash post_deployment.sh ', parameters('vmAdminUsername'))]"
-            }
-          }
+          "commandToExecute": "[format('/bin/bash post_deployment.sh {0}', parameters('vmAdminUsername'))]"
         }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Compute/virtualMachines', parameters('vmName'))]"
       ]
     },
     {
       "type": "Microsoft.Network/networkInterfaces",
+      "apiVersion": "2024-01-01",
       "name": "[variables('nicName')]",
-      "apiVersion": "2020-07-01",
       "location": "[parameters('location')]",
       "properties": {
         "ipConfigurations": [
@@ -173,15 +178,15 @@
         }
       },
       "dependsOn": [
+        "[resourceId('Microsoft.Network/networkSecurityGroups', variables('nsgName'))]",
         "[resourceId('Microsoft.Network/publicIPAddresses', variables('pipName'))]",
-        "[resourceId('Microsoft.Network/virtualNetworks', variables('vnetName'))]",
-        "[resourceId('Microsoft.Network/networkSecurityGroups', variables('nsgName'))]"
+        "[resourceId('Microsoft.Network/virtualNetworks', variables('vnetName'))]"
       ]
     },
     {
       "type": "Microsoft.Network/networkSecurityGroups",
+      "apiVersion": "2024-01-01",
       "name": "[variables('nsgName')]",
-      "apiVersion": "2020-07-01",
       "location": "[parameters('location')]",
       "properties": {
         "securityRules": [
@@ -203,8 +208,8 @@
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
+      "apiVersion": "2024-01-01",
       "name": "[variables('pipName')]",
-      "apiVersion": "2020-07-01",
       "location": "[parameters('location')]",
       "properties": {
         "publicIPAllocationMethod": "Dynamic",
@@ -213,8 +218,8 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks",
+      "apiVersion": "2024-01-01",
       "name": "[variables('vnetName')]",
-      "apiVersion": "2020-07-01",
       "location": "[parameters('location')]",
       "properties": {
         "addressSpace": {
@@ -234,22 +239,21 @@
     },
     {
       "type": "Microsoft.Storage/storageAccounts",
-      "name": "[variables('storageAccountDiagnostics')]",
-      "apiVersion": "2021-02-01",
+      "apiVersion": "2023-05-01",
+      "name": "[variables('storageAccountDiagnostics_var')]",
       "location": "[parameters('location')]",
       "sku": {
-        "name":"Standard_LRS"
+        "name": "Standard_LRS"
       }
     },
     {
       "type": "Microsoft.Storage/storageAccounts",
-      "name": "[variables('storageAccountVms')]",
-      "apiVersion": "2021-02-01",
+      "apiVersion": "2023-05-01",
+      "name": "[variables('storageAccountVms_var')]",
       "location": "[parameters('location')]",
       "sku": {
-        "name":"Premium_LRS"
-      }      
+        "name": "Premium_LRS"
+      }
     }
   ]
 }
-

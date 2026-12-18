@@ -1,6 +1,13 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "4271172560846104865"
+    }
+  },
   "parameters": {
     "localGatewayName": {
       "type": "string",
@@ -42,12 +49,12 @@
     "gatewaySubnet": {
       "type": "string",
       "defaultValue": "GatewaySubnet",
-      "metadata": {
-        "description": "Name for gateway subnet in new VNet"
-      },
       "allowedValues": [
         "GatewaySubnet"
-      ]
+      ],
+      "metadata": {
+        "description": "Name for gateway subnet in new VNet"
+      }
     },
     "subnet1Prefix": {
       "type": "string",
@@ -74,20 +81,20 @@
       }
     },
     "location": {
-            "type": "string",
-            "defaultValue": "[resourceGroup().location]",
-            "metadata": {
-                "description": "Location where resources reside."
-            }
-        }
+      "type": "string",
+      "defaultValue": "[resourceGroup().location]",
+      "metadata": {
+        "description": "Location where resources reside."
+      }
+    }
   },
   "variables": {
-    "gatewaySubnetRef": "[resourceId('Microsoft.Network/virtualNetworks/subnets/', parameters('virtualNetworkName'),parameters('gatewaySubnet'))]"
+    "gatewaySubnetRef": "[resourceId('Microsoft.Network/virtualNetworks/subnets/', parameters('virtualNetworkName'), parameters('gatewaySubnet'))]"
   },
   "resources": [
     {
-      "apiVersion": "2021-02-01",
       "type": "Microsoft.Network/localNetworkGateways",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('localGatewayName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -100,8 +107,8 @@
       }
     },
     {
-      "apiVersion": "2015-05-01-preview",
       "type": "Microsoft.Network/virtualNetworks",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('virtualNetworkName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -127,8 +134,8 @@
       }
     },
     {
-      "apiVersion": "2015-05-01-preview",
       "type": "Microsoft.Network/publicIPAddresses",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('gatewayPublicIPName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -136,14 +143,10 @@
       }
     },
     {
-      "apiVersion": "2015-05-01-preview",
       "type": "Microsoft.Network/virtualNetworkGateways",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('gatewayName')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/publicIPAddresses/', parameters('gatewayPublicIPName'))]",
-        "[resourceId('Microsoft.Network/virtualNetworks/', parameters('virtualNetworkName'))]"
-      ],
       "properties": {
         "ipConfigurations": [
           {
@@ -153,7 +156,7 @@
                 "id": "[variables('gatewaySubnetRef')]"
               },
               "publicIPAddress": {
-                "id": "[resourceId('Microsoft.Network/publicIPAddresses',parameters('gatewayPublicIPName'))]"
+                "id": "[resourceId('Microsoft.Network/publicIPAddresses', parameters('gatewayPublicIPName'))]"
               }
             },
             "name": "vnetGatewayConfig"
@@ -162,7 +165,11 @@
         "gatewayType": "Vpn",
         "vpnType": "RouteBased",
         "enableBgp": false
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/publicIPAddresses', parameters('gatewayPublicIPName'))]",
+        "[resourceId('Microsoft.Network/virtualNetworks', parameters('virtualNetworkName'))]"
+      ]
     }
   ]
 }

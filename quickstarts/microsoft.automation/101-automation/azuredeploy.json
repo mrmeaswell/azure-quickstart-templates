@@ -1,6 +1,13 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "17697912792444332961"
+    }
+  },
   "parameters": {
     "workspaceName": {
       "type": "string",
@@ -46,27 +53,27 @@
       }
     },
     "sampleGraphicalRunbookName": {
-      "type": "String",
+      "type": "string",
       "defaultValue": "AzureAutomationTutorial"
     },
     "sampleGraphicalRunbookDescription": {
-      "type": "String",
+      "type": "string",
       "defaultValue": "An example runbook that gets all the Resource Manager resources by using the Run As account (service principal)."
     },
     "samplePowerShellRunbookName": {
-      "type": "String",
+      "type": "string",
       "defaultValue": "AzureAutomationTutorialScript"
     },
     "samplePowerShellRunbookDescription": {
-      "type": "String",
+      "type": "string",
       "defaultValue": "An example runbook that gets all the Resource Manager resources by using the Run As account (service principal)."
     },
     "samplePython2RunbookName": {
-      "type": "String",
+      "type": "string",
       "defaultValue": "AzureAutomationTutorialPython2"
     },
     "samplePython2RunbookDescription": {
-      "type": "String",
+      "type": "string",
       "defaultValue": "An example runbook that gets all the Resource Manager resources by using the Run As account (service principal)."
     },
     "_artifactsLocation": {
@@ -87,7 +94,7 @@
   "resources": [
     {
       "type": "Microsoft.OperationalInsights/workspaces",
-      "apiVersion": "2020-08-01",
+      "apiVersion": "2023-09-01",
       "name": "[parameters('workspaceName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -106,9 +113,6 @@
       "apiVersion": "2020-01-13-preview",
       "name": "[parameters('automationAccountName')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[parameters('workspaceName')]"
-      ],
       "identity": {
         "type": "SystemAssigned"
       },
@@ -117,78 +121,79 @@
           "name": "Basic"
         }
       },
-      "resources": [
-        {
-          "type": "runbooks",
-          "apiVersion": "2020-01-13-preview",
-          "name": "[parameters('sampleGraphicalRunbookName')]",
-          "location": "[parameters('location')]",
-          "dependsOn": [
-            "[parameters('automationAccountName')]"
-          ],
-          "properties": {
-            "runbookType": "GraphPowerShell",
-            "logProgress": "false",
-            "logVerbose": "false",
-            "description": "[parameters('sampleGraphicalRunbookDescription')]",
-            "publishContentLink": {
-              "uri": "[uri(parameters('_artifactsLocation'), concat('scripts/AzureAutomationTutorial.graphrunbook', parameters('_artifactsLocationSasToken')))]",
-              "version": "1.0.0.0"
-            }
-          }
-        },
-        {
-          "type": "runbooks",
-          "apiVersion": "2020-01-13-preview",
-          "name": "[parameters('samplePowerShellRunbookName')]",
-          "location": "[parameters('location')]",
-          "dependsOn": [
-            "[parameters('automationAccountName')]"
-          ],
-          "properties": {
-            "runbookType": "PowerShell",
-            "logProgress": "false",
-            "logVerbose": "false",
-            "description": "[parameters('samplePowerShellRunbookDescription')]",
-            "publishContentLink": {
-              "uri": "[uri(parameters('_artifactsLocation'), concat('scripts/AzureAutomationTutorial.ps1', parameters('_artifactsLocationSasToken')))]",
-              "version": "1.0.0.0"
-            }
-          }
-        },
-        {
-          "type": "runbooks",
-          "apiVersion": "2020-01-13-preview",
-          "name": "[parameters('samplePython2RunbookName')]",
-          "location": "[parameters('location')]",
-          "dependsOn": [
-            "[parameters('automationAccountName')]"
-          ],
-          "properties": {
-            "runbookType": "Python2",
-            "logProgress": "false",
-            "logVerbose": "false",
-            "description": "[parameters('samplePython2RunbookDescription')]",
-            "publishContentLink": {
-              "uri": "[uri(parameters('_artifactsLocation'), concat('scripts/AzureAutomationTutorialPython2.py', parameters('_artifactsLocationSasToken')))]",
-              "version": "1.0.0.0"
-            }
-          }
+      "dependsOn": [
+        "[resourceId('Microsoft.OperationalInsights/workspaces', parameters('workspaceName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Automation/automationAccounts/runbooks",
+      "apiVersion": "2020-01-13-preview",
+      "name": "[format('{0}/{1}', parameters('automationAccountName'), format('{0}', parameters('sampleGraphicalRunbookName')))]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "runbookType": "GraphPowerShell",
+        "logProgress": "false",
+        "logVerbose": "false",
+        "description": "[parameters('sampleGraphicalRunbookDescription')]",
+        "publishContentLink": {
+          "uri": "[uri(parameters('_artifactsLocation'), format('scripts/AzureAutomationTutorial.graphrunbook{0}', parameters('_artifactsLocationSasToken')))]",
+          "version": "1.0.0.0"
         }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Automation/automationAccounts', parameters('automationAccountName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Automation/automationAccounts/runbooks",
+      "apiVersion": "2020-01-13-preview",
+      "name": "[format('{0}/{1}', parameters('automationAccountName'), format('{0}', parameters('samplePowerShellRunbookName')))]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "runbookType": "PowerShell",
+        "logProgress": "false",
+        "logVerbose": "false",
+        "description": "[parameters('samplePowerShellRunbookDescription')]",
+        "publishContentLink": {
+          "uri": "[uri(parameters('_artifactsLocation'), format('scripts/AzureAutomationTutorial.ps1{0}', parameters('_artifactsLocationSasToken')))]",
+          "version": "1.0.0.0"
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Automation/automationAccounts', parameters('automationAccountName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Automation/automationAccounts/runbooks",
+      "apiVersion": "2020-01-13-preview",
+      "name": "[format('{0}/{1}', parameters('automationAccountName'), format('{0}', parameters('samplePython2RunbookName')))]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "runbookType": "Python2",
+        "logProgress": "false",
+        "logVerbose": "false",
+        "description": "[parameters('samplePython2RunbookDescription')]",
+        "publishContentLink": {
+          "uri": "[uri(parameters('_artifactsLocation'), format('scripts/AzureAutomationTutorialPython2.py{0}', parameters('_artifactsLocationSasToken')))]",
+          "version": "1.0.0.0"
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Automation/automationAccounts', parameters('automationAccountName'))]"
       ]
     },
     {
       "type": "Microsoft.OperationalInsights/workspaces/linkedServices",
-      "apiVersion": "2020-08-01",
-      "name": "[concat(parameters('workspaceName'), '/' , 'Automation')]",
+      "apiVersion": "2023-09-01",
+      "name": "[format('{0}/{1}', parameters('workspaceName'), 'Automation')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[parameters('workspaceName')]",
-        "[parameters('automationAccountName')]"
-      ],
       "properties": {
         "resourceId": "[resourceId('Microsoft.Automation/automationAccounts', parameters('automationAccountName'))]"
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Automation/automationAccounts', parameters('automationAccountName'))]",
+        "[resourceId('Microsoft.OperationalInsights/workspaces', parameters('workspaceName'))]"
+      ]
     }
   ]
 }

@@ -1,20 +1,25 @@
 {
-    "$schema": "https://schema.management.azure.com/schemas/2019-08-01/tenantDeploymentTemplate.json#",
-    "contentVersion": "1.0.0.0",
-    "parameters": {
-      "mgName": {
-        "type": "string",
-        "defaultValue": "[concat('mg-', uniqueString(newGuid()))]"
-      }
-    },
-    "resources": [
-      {
-        "type": "Microsoft.Management/managementGroups",
-        "apiVersion": "2020-02-01",
-        "name": "[parameters('mgName')]",
-        "properties": {
-        }
-      }
-    ]
-  }
-  
+  "$schema": "https://schema.management.azure.com/schemas/2019-08-01/tenantDeploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "11783860616296947509"
+    }
+  },
+  "parameters": {
+    "mgName": {
+      "type": "string",
+      "defaultValue": "[format('mg-{0}', uniqueString(newGuid()))]"
+    }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Management/managementGroups",
+      "apiVersion": "2020-02-01",
+      "name": "[parameters('mgName')]",
+      "properties": {}
+    }
+  ]
+}

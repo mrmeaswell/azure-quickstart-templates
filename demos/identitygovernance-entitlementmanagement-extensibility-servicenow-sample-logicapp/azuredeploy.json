@@ -1,41 +1,47 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "4178346735596539940"
+    }
+  },
   "parameters": {
     "connections_service_now_display_name": {
+      "type": "string",
       "defaultValue": "ServiceNow-PDI",
-      "type": "String",
       "metadata": {
         "Description": "Name of the ServiceNow connection"
       }
     },
     "connections_service_now_instance": {
+      "type": "string",
       "defaultValue": "dev12345",
-      "type": "String",
       "metadata": {
         "Description": "ServiceNow "
       }
     },
     "connections_service_now_username": {
-      "defaultValue": "admin",
-      "type": "String"
+      "type": "string",
+      "defaultValue": "admin"
     },
     "connections_service_now_password": {
-      "defaultValue": "admin",
-      "type": "securestring"
+      "type": "securestring",
+      "defaultValue": "admin"
     },
     "logic_app_name": {
-      "defaultValue": "CreateTicketInServiceNow",
-      "type": "String"
+      "type": "string",
+      "defaultValue": "CreateTicketInServiceNow"
     },
     "catalogId": {
-      "type": "String",
+      "type": "string",
       "metadata": {
         "Description": "Catalog Id from Entitlement Management"
       }
     }
   },
-  "variables": {},
   "resources": [
     {
       "type": "Microsoft.Web/connections",
@@ -64,12 +70,12 @@
           "description": "ServiceNow improves service levels, energizes employees, and enables your enterprise to work at lightspeed. Create, read and update records stored within ServiceNow including Incidents, Questions, Users and more.",
           "iconUri": "https://connectoricons-prod.azureedge.net/releases/v1.0.1544/1.0.1544.2640/service-now/icon.png",
           "brandColor": "#D1232B",
-          "id": "[concat('/subscriptions/', subscription().subscriptionId, '/providers/Microsoft.Web/locations/', resourceGroup().location ,'/managedApis/service-now')]",
+          "id": "[format('/subscriptions/{0}/providers/Microsoft.Web/locations/{1}/managedApis/service-now', subscription().subscriptionId, resourceGroup().location)]",
           "type": "Microsoft.Web/locations/managedApis"
         },
         "testLinks": [
           {
-            "requestUri": "[concat('/subscriptions/', subscription().subscriptionId, '/providers/Microsoft.Web/locations/', resourceGroup().location ,'/', parameters('connections_service_now_display_name'), '/extensions/proxy/api/now/doc/table/schema?api-version=2016-06-01')]",
+            "requestUri": "[format('/subscriptions/{0}/providers/Microsoft.Web/locations/{1}/{2}/extensions/proxy/api/now/doc/table/schema?api-version=2016-06-01', subscription().subscriptionId, resourceGroup().location, parameters('connections_service_now_display_name'))]",
             "method": "get"
           }
         ]
@@ -80,9 +86,6 @@
       "apiVersion": "2017-07-01",
       "name": "[parameters('logic_app_name')]",
       "location": "[resourceGroup().location]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Web/connections', 'service-now')]"
-      ],
       "tags": {
         "Purpose": "Azure AD Entitlement Management"
       },
@@ -366,7 +369,7 @@
               "service-now": {
                 "connectionId": "[resourceId('Microsoft.Web/connections', 'service-now')]",
                 "connectionName": "[parameters('connections_service_now_display_name')]",
-                "id": "[concat('/subscriptions/', subscription().subscriptionId, '/providers/Microsoft.Web/locations/', resourceGroup().location ,'/managedApis/service-now')]"
+                "id": "[format('/subscriptions/{0}/providers/Microsoft.Web/locations/{1}/managedApis/service-now', subscription().subscriptionId, resourceGroup().location)]"
               }
             }
           }
@@ -383,7 +386,7 @@
                   "claims": [
                     {
                       "name": "iss",
-                      "value": "[concat('https://sts.windows.net/', subscription().tenantId, '/')]"
+                      "value": "[format('https://sts.windows.net/{0}/', subscription().tenantId)]"
                     },
                     {
                       "name": "aud",
@@ -403,7 +406,7 @@
                     },
                     {
                       "name": "p",
-                      "value": "[concat(resourceGroup().id,'/providers/Microsoft.Logic/workflows/', parameters('logic_app_name'))]"
+                      "value": "[format('{0}/providers/Microsoft.Logic/workflows/{1}', resourceGroup().id, parameters('logic_app_name'))]"
                     }
                   ]
                 }
@@ -411,7 +414,10 @@
             }
           }
         }
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/connections', 'service-now')]"
+      ]
     }
   ]
 }

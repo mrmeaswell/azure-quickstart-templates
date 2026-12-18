@@ -1,6 +1,13 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "8546141533307612573"
+    }
+  },
   "parameters": {
     "clusterName": {
       "type": "string",
@@ -13,7 +20,7 @@
       "defaultValue": "admin",
       "minLength": 2,
       "maxLength": 20,
-	    "metadata": {
+      "metadata": {
         "description": "These credentials can be used to submit jobs to the cluster and to log into cluster dashboards. The cluster login username must be 2-20 characters and consist of digits, lowercase letters, and/or the following special characters: (!#$%&'()-^_`{}~).  The name cannot contain a reserved keyword."
       }
     },
@@ -27,9 +34,9 @@
     "sshUserName": {
       "type": "string",
       "defaultValue": "sshuser",
-      "minLength":2,
+      "minLength": 2,
       "metadata": {
-      "description": "These credentials can be used to remotely access the cluster. The SSH username can only consist of digits, upper or lowercase letters, and/or the following special characters (%&'^_`{}~). Also, it cannot be the same as the cluster login username or a reserved word."
+        "description": "These credentials can be used to remotely access the cluster. The SSH username can only consist of digits, upper or lowercase letters, and/or the following special characters (%&'^_`{}~). Also, it cannot be the same as the cluster login username or a reserved word."
       }
     },
     "sshPassword": {
@@ -40,42 +47,42 @@
         "description": "SSH password must be 6-72 characters long and must contain at least one digit, one upper case letter, and one lower case letter.  It must not contain any 3 consecutive characters from the SSH username."
       }
     },
-      "HeadNodeVirtualMachineSize": {
-         "type": "string",
-         "defaultValue": "Standard_E4_v3",
-         "allowedValues": [
-            "Standard_A4_v2",
-            "Standard_A8_v2",
-            "Standard_E2_v3",
-            "Standard_E4_v3",
-            "Standard_E8_v3",
-            "Standard_E16_v3",
-            "Standard_E20_v3",
-            "Standard_E32_v3",
-            "Standard_E48_v3"
-         ],
-         "metadata": {
-            "description": "This is the headnode Azure Virtual Machine size, and will affect the cost. If you don't know, just leave the default value."
-         }
-      },
-      "WorkerNodeVirtualMachineSize": {
-         "type": "string",
-         "defaultValue": "Standard_E8_v3",
-         "allowedValues": [
-           "Standard_A4_v2",
-           "Standard_A8_v2",
-           "Standard_E2_v3",
-           "Standard_E4_v3",
-           "Standard_E8_v3",
-           "Standard_E16_v3",
-           "Standard_E20_v3",
-           "Standard_E32_v3",
-           "Standard_E48_v3"
-         ],
-         "metadata": {
-            "description": "This is the worerdnode Azure Virtual Machine size, and will affect the cost. If you don't know, just leave the default value."
-         }
-      },    
+    "HeadNodeVirtualMachineSize": {
+      "type": "string",
+      "defaultValue": "Standard_E4_v3",
+      "allowedValues": [
+        "Standard_D4s_v5",
+        "Standard_A8_v2",
+        "Standard_E2_v3",
+        "Standard_E4_v3",
+        "Standard_E8_v3",
+        "Standard_E16_v3",
+        "Standard_E20_v3",
+        "Standard_E32_v3",
+        "Standard_E48_v3"
+      ],
+      "metadata": {
+        "description": "This is the headnode Azure Virtual Machine size, and will affect the cost. If you don't know, just leave the default value."
+      }
+    },
+    "WorkerNodeVirtualMachineSize": {
+      "type": "string",
+      "defaultValue": "Standard_E8_v3",
+      "allowedValues": [
+        "Standard_D4s_v5",
+        "Standard_A8_v2",
+        "Standard_E2_v3",
+        "Standard_E4_v3",
+        "Standard_E8_v3",
+        "Standard_E16_v3",
+        "Standard_E20_v3",
+        "Standard_E32_v3",
+        "Standard_E48_v3"
+      ],
+      "metadata": {
+        "description": "This is the worerdnode Azure Virtual Machine size, and will affect the cost. If you don't know, just leave the default value."
+      }
+    },
     "sqlAdminLogin": {
       "type": "string",
       "defaultValue": "sqluser",
@@ -91,17 +98,17 @@
     },
     "_artifactsLocation": {
       "type": "string",
+      "defaultValue": "[deployment().properties.templateLink.uri]",
       "metadata": {
         "description": "The base URI where artifacts required by this template are located. When the template is deployed using the accompanying scripts, a private location in the subscription will be used and this value will be automatically generated."
-      },
-      "defaultValue": "[deployment().properties.templateLink.uri]"
+      }
     },
     "_artifactsLocationSasToken": {
       "type": "securestring",
+      "defaultValue": "",
       "metadata": {
         "description": "The sasToken required to access _artifactsLocation.  When the template is deployed using the accompanying scripts, a sasToken will be automatically generated."
-      },
-      "defaultValue": ""
+      }
     },
     "bacpacFileName": {
       "type": "string",
@@ -124,16 +131,16 @@
       "type": "Standard_LRS"
     },
     "sqlDatabase": {
-      "serverName": "[concat(parameters('clusterName'),'dbserver')]",
-      "databaseName": "[concat(parameters('clusterName'),'db')]"
+      "serverName": "[format('{0}dbserver', parameters('clusterName'))]",
+      "databaseName": "[format('{0}db', parameters('clusterName'))]"
     }
   },
   "resources": [
     {
       "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-05-01",
       "name": "[variables('defaultStorageAccount').name]",
       "location": "[parameters('location')]",
-      "apiVersion": "2021-04-01",
       "sku": {
         "name": "[variables('defaultStorageAccount').type]"
       },
@@ -141,13 +148,10 @@
       "properties": {}
     },
     {
-      "name": "[parameters('clusterName')]",
       "type": "Microsoft.HDInsight/clusters",
-      "location": "[parameters('location')]",
       "apiVersion": "2018-06-01-preview",
-      "dependsOn": [
-        "[resourceId('Microsoft.Storage/storageAccounts/', variables('defaultStorageAccount').name)]"
-      ],
+      "name": "[parameters('clusterName')]",
+      "location": "[parameters('location')]",
       "properties": {
         "clusterVersion": "4.0",
         "osType": "Linux",
@@ -164,7 +168,7 @@
         "storageProfile": {
           "storageaccounts": [
             {
-              "name": "[replace(replace(reference(resourceId('Microsoft.Storage/storageAccounts', variables('defaultStorageAccount').name), '2021-04-01').primaryEndpoints.blob,'https://',''),'/','')]",
+              "name": "[replace(replace(reference(resourceId('Microsoft.Storage/storageAccounts', variables('defaultStorageAccount').name), '2021-04-01').primaryEndpoints.blob, 'https://', ''), '/', '')]",
               "isDefault": true,
               "container": "[parameters('clusterName')]",
               "key": "[listKeys(resourceId('Microsoft.Storage/storageAccounts', variables('defaultStorageAccount').name), '2021-04-01').keys[0].value]"
@@ -201,86 +205,85 @@
             }
           ]
         }
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', variables('defaultStorageAccount').name)]"
+      ]
     },
     {
       "type": "Microsoft.Sql/servers",
+      "apiVersion": "2023-08-01",
       "name": "[variables('sqlDatabase').serverName]",
       "location": "[parameters('location')]",
       "tags": {
         "displayName": "SqlServer"
       },
-      "apiVersion": "2020-11-01-preview",
       "properties": {
         "administratorLogin": "[parameters('sqlAdminLogin')]",
         "administratorLoginPassword": "[parameters('sqlAdminPassword')]",
         "version": "12.0"
+      }
+    },
+    {
+      "type": "Microsoft.Sql/servers/databases",
+      "apiVersion": "2023-08-01",
+      "name": "[format('{0}/{1}', variables('sqlDatabase').serverName, variables('sqlDatabase').databaseName)]",
+      "location": "[parameters('location')]",
+      "tags": {
+        "displayName": "Database"
       },
-      "resources": [
-        {
-          "type": "databases",
-          "name": "[variables('sqlDatabase').databaseName]",
-          "location": "[parameters('location')]",
-          "tags": {
-            "displayName": "Database"
-          },
-          "apiVersion": "2020-11-01-preview",
-          "dependsOn": [
-            "[variables('sqlDatabase').serverName]"
-          ],
-          "properties": {
-            "edition": "Basic",
-            "collation": "SQL_Latin1_General_CP1_CI_AS",
-            "maxSizeBytes": 1073741824,
-            "requestedServiceObjectiveName": "Basic"
-          },
-          "resources": [
-            {
-              "name": "Import",
-              "type": "extensions",
-              "apiVersion": "2014-04-01",
-              "dependsOn": [
-                "[resourceId('Microsoft.Sql/servers/databases', variables('sqlDatabase').serverName, variables('sqlDatabase').databaseName)]"
-              ],
-              "properties": {
-                "operationMode": "Import",
-                "storageKey": "[parameters('_artifactsLocationSasToken')]",
-                "storageKeyType": "SharedAccessKey",
-                "administratorLogin": "[parameters('sqlAdminLogin')]",
-                "administratorLoginPassword": "[parameters('sqlAdminPassword')]",
-                "storageUri": "[uri(parameters('_artifactsLocation'), concat('Bacpac/', parameters('bacpacFileName')))]"
-              }
-            }
-          ]
-        },
-        {
-          "type": "firewallrules",
-          "name": "AllowAllAzureIps",
-          "location": "[parameters('location')]",
-          "apiVersion": "2020-02-02-preview",
-          "dependsOn": [
-            "[resourceId('Microsoft.Sql/servers/', variables('sqlDatabase').serverName)]"
-          ],
-          "properties": {
-            "startIpAddress": "0.0.0.0",
-            "endIpAddress": "0.0.0.0"
-          }
-        }
+      "properties": {
+        "edition": "Basic",
+        "collation": "SQL_Latin1_General_CP1_CI_AS",
+        "maxSizeBytes": 1073741824,
+        "requestedServiceObjectiveName": "Basic"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Sql/servers', variables('sqlDatabase').serverName)]"
+      ]
+    },
+    {
+      "type": "Microsoft.Sql/servers/databases/extensions",
+      "apiVersion": "2023-08-01",
+      "name": "[format('{0}/{1}/Import', variables('sqlDatabase').serverName, variables('sqlDatabase').databaseName)]",
+      "properties": {
+        "operationMode": "Import",
+        "storageKey": "[parameters('_artifactsLocationSasToken')]",
+        "storageKeyType": "SharedAccessKey",
+        "administratorLogin": "[parameters('sqlAdminLogin')]",
+        "administratorLoginPassword": "[parameters('sqlAdminPassword')]",
+        "storageUri": "[uri(parameters('_artifactsLocation'), format('Bacpac/{0}', parameters('bacpacFileName')))]"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Sql/servers/databases', split(format('{0}/{1}', variables('sqlDatabase').serverName, variables('sqlDatabase').databaseName), '/')[0], split(format('{0}/{1}', variables('sqlDatabase').serverName, variables('sqlDatabase').databaseName), '/')[1])]"
+      ]
+    },
+    {
+      "type": "Microsoft.Sql/servers/firewallRules",
+      "apiVersion": "2023-08-01",
+      "name": "[format('{0}/AllowAllAzureIps', variables('sqlDatabase').serverName)]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "startIpAddress": "0.0.0.0",
+        "endIpAddress": "0.0.0.0"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Sql/servers', variables('sqlDatabase').serverName)]"
       ]
     }
   ],
   "outputs": {
     "storage": {
       "type": "object",
-      "value": "[reference(resourceId('Microsoft.Storage/storageAccounts', variables('defaultStorageAccount').name))]"
+      "value": "[reference(resourceId('Microsoft.Storage/storageAccounts', variables('defaultStorageAccount').name), '2023-05-01')]"
     },
     "cluster": {
       "type": "object",
-      "value": "[reference(resourceId('Microsoft.HDInsight/clusters',parameters('clusterName')))]"
+      "value": "[reference(resourceId('Microsoft.HDInsight/clusters', parameters('clusterName')), '2018-06-01-preview')]"
     },
     "sqlSvrFqdn": {
       "type": "string",
-      "value": "[reference(resourceId('Microsoft.Sql/servers/', variables('sqlDatabase').serverName)).fullyQualifiedDomainName]"
+      "value": "[reference(resourceId('Microsoft.Sql/servers', variables('sqlDatabase').serverName), '2023-08-01').fullyQualifiedDomainName]"
     }
   }
 }

@@ -1,6 +1,13 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "431484581924656743"
+    }
+  },
   "parameters": {
     "clusterName": {
       "type": "string",
@@ -48,43 +55,43 @@
     },
     "_artifactsLocation": {
       "type": "string",
+      "defaultValue": "[deployment().properties.templateLink.uri]",
       "metadata": {
         "description": "The base URI where artifacts required by this template are located including a trailing '/'"
-      },
-      "defaultValue": "[deployment().properties.templateLink.uri]"
+      }
     },
     "_artifactsLocationSasToken": {
       "type": "securestring",
+      "defaultValue": "",
       "metadata": {
         "description": "The sasToken required to access _artifactsLocation.  When the template is deployed using the accompanying scripts, a sasToken will be automatically generated. Use the defaultValue if the staging location is not secured."
-      },
-      "defaultValue": ""
+      }
     }
   },
   "variables": {
     "defaultApiVersion": "2015-06-15",
     "clusterType": "hadoop",
-    "clusterVnetSubnetName": "[concat(parameters('clusterName'),'-subnet')]",
+    "clusterVnetSubnetName": "[format('{0}-subnet', parameters('clusterName'))]",
     "clusterVnetAddressSpace": "172.16.228.0/23",
     "clusterVNetSubnetAddressRange": "172.16.229.0/24",
-    "clusterStorageAccountName": "[concat(parameters('clusterName'),'storeacc')]",
-    "clusterVNetName": "[concat(parameters('clusterName'),'-vnet')]"
+    "clusterStorageAccountName": "[format('{0}storeacc', parameters('clusterName'))]",
+    "clusterVNetName": "[format('{0}-vnet', parameters('clusterName'))]"
   },
   "resources": [
     {
-      "name": "[variables('clusterVNetName')]",
       "type": "Microsoft.Network/virtualNetworks",
+      "apiVersion": "2024-01-01",
+      "name": "[variables('clusterVNetName')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2020-07-01",
       "properties": {
         "addressSpace": {
           "addressPrefixes": [
-            "[variables('clusterVNetAddressSpace')]"
+            "[variables('clusterVnetAddressSpace')]"
           ]
         },
         "subnets": [
           {
-            "name": "[variables('clusterVNetSubnetName')]",
+            "name": "[variables('clusterVnetSubnetName')]",
             "properties": {
               "addressPrefix": "[variables('clusterVNetSubnetAddressRange')]"
             }
@@ -93,23 +100,19 @@
       }
     },
     {
-      "name": "[variables('clusterStorageAccountName')]",
       "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-05-01",
+      "name": "[variables('clusterStorageAccountName')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2021-02-01",
       "sku": {
         "name": "Standard_LRS"
       }
     },
     {
-      "name": "[parameters('clusterName')]",
       "type": "Microsoft.HDInsight/clusters",
-      "location": "[parameters('location')]",
       "apiVersion": "2018-06-01-preview",
-      "dependsOn": [
-        "[resourceId('Microsoft.Storage/storageAccounts/',variables('clusterStorageAccountName'))]",
-        "[resourceId('Microsoft.Network/virtualNetworks/',variables('clusterVNetName'))]"
-      ],
+      "name": "[parameters('clusterName')]",
+      "location": "[parameters('location')]",
       "properties": {
         "clusterVersion": "3.6",
         "osType": "Linux",
@@ -131,7 +134,7 @@
         "storageProfile": {
           "storageaccounts": [
             {
-              "name": "[replace(replace(concat(reference(resourceId('Microsoft.Storage/storageAccounts/', variables('clusterStorageAccountName')), '2020-08-01-preview').primaryEndpoints.blob),'https:',''),'/','')]",
+              "name": "[replace(replace(concat(reference(resourceId('Microsoft.Storage/storageAccounts', variables('clusterStorageAccountName')), '2020-08-01-preview').primaryEndpoints.blob), 'https:', ''), '/', '')]",
               "isDefault": true,
               "container": "[parameters('clusterName')]",
               "key": "[listKeys(resourceId('Microsoft.Storage/storageAccounts', variables('clusterStorageAccountName')), variables('defaultApiVersion')).key1]"
@@ -154,12 +157,12 @@
               },
               "virtualNetworkProfile": {
                 "id": "[resourceId('Microsoft.Network/virtualNetworks', variables('clusterVNetName'))]",
-                "subnet": "[concat(resourceId('Microsoft.Network/virtualNetworks', variables('clusterVNetName')), '/subnets/', variables('clusterVNetSubnetName'))]"
+                "subnet": "[format('{0}/subnets/{1}', resourceId('Microsoft.Network/virtualNetworks', variables('clusterVNetName')), variables('clusterVnetSubnetName'))]"
               },
               "scriptActions": [
                 {
                   "name": "Genome Analysis Platform -- ADAM",
-                  "uri": "[uri(parameters('_artifactsLocation'), concat('adam-installer-v03.sh', parameters('_artifactsLocationSasToken')))]",
+                  "uri": "[uri(parameters('_artifactsLocation'), format('adam-installer-v03.sh{0}', parameters('_artifactsLocationSasToken')))]",
                   "parameters": ""
                 }
               ]
@@ -178,7 +181,7 @@
               },
               "virtualNetworkProfile": {
                 "id": "[resourceId('Microsoft.Network/virtualNetworks', variables('clusterVNetName'))]",
-                "subnet": "[concat(resourceId('Microsoft.Network/virtualNetworks', variables('clusterVNetName')), '/subnets/', variables('clusterVNetSubnetName'))]"
+                "subnet": "[format('{0}/subnets/{1}', resourceId('Microsoft.Network/virtualNetworks', variables('clusterVNetName')), variables('clusterVnetSubnetName'))]"
               }
             },
             {
@@ -195,23 +198,26 @@
               },
               "virtualNetworkProfile": {
                 "id": "[resourceId('Microsoft.Network/virtualNetworks', variables('clusterVNetName'))]",
-                "subnet": "[concat(resourceId('Microsoft.Network/virtualNetworks', variables('clusterVNetName')), '/subnets/', variables('clusterVNetSubnetName'))]"
+                "subnet": "[format('{0}/subnets/{1}', resourceId('Microsoft.Network/virtualNetworks', variables('clusterVNetName')), variables('clusterVnetSubnetName'))]"
               }
             }
           ]
         }
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', variables('clusterStorageAccountName'))]",
+        "[resourceId('Microsoft.Network/virtualNetworks', variables('clusterVNetName'))]"
+      ]
     }
   ],
   "outputs": {
     "vnet": {
       "type": "object",
-      "value": "[reference(resourceId('Microsoft.Network/virtualNetworks',variables('clusterVNetName')))]"
+      "value": "[reference(resourceId('Microsoft.Network/virtualNetworks', variables('clusterVNetName')), '2024-01-01')]"
     },
     "cluster": {
       "type": "object",
-      "value": "[reference(resourceId('Microsoft.HDInsight/clusters',parameters('clusterName')))]"
+      "value": "[reference(resourceId('Microsoft.HDInsight/clusters', parameters('clusterName')), '2018-06-01-preview')]"
     }
   }
 }
-

@@ -1,6 +1,13 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "11627509281505062901"
+    }
+  },
   "parameters": {
     "vnetName": {
       "type": "string",
@@ -59,10 +66,10 @@
     }
   },
   "variables": {
-    "storageAccountName": "[uniquestring(resourceGroup().id)]",
+    "storageAccountName": "[uniqueString(resourceGroup().id)]",
     "storageAccountType": "Standard_LRS",
     "publicIPAddressName": "publicIp1",
-    "publicIPRef": "[resourceId('Microsoft.Network/publicIPAddresses',variables('publicIPAddressName'))]",
+    "publicIPRef": "[resourceId('Microsoft.Network/publicIPAddresses', variables('publicIPAddressName'))]",
     "networkProfileName": "aci-networkProfile",
     "interfaceConfigName": "eth0",
     "interfaceIpConfig": "ipconfigprofile1",
@@ -78,14 +85,14 @@
     "capacity": "2",
     "applicationGatewayName": "applicationGateway1",
     "subnet2Ref": "[resourceId('Microsoft.Network/virtualNetworks/subnets', parameters('vnetName'), parameters('subnet2Name'))]",
-    "wordpressContainerGroupRef": "[resourceId('Microsoft.ContainerInstance/containerGroups/', variables('wordpresscontainerGroupName'))]",
-    "mysqlContainerGroupRef": "[resourceId('Microsoft.ContainerInstance/containerGroups/', variables('mysqlContainerGroupName'))]"
+    "wordpressContainerGroupRef": "[resourceId('Microsoft.ContainerInstance/containerGroups', variables('wordpressContainerGroupName'))]",
+    "mysqlContainerGroupRef": "[resourceId('Microsoft.ContainerInstance/containerGroups', variables('mysqlContainerGroupName'))]"
   },
   "resources": [
     {
       "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-05-01",
       "name": "[variables('storageAccountName')]",
-      "apiVersion": "2021-06-01",
       "location": "[parameters('location')]",
       "sku": {
         "name": "[variables('storageAccountType')]"
@@ -94,21 +101,21 @@
       "properties": {}
     },
     {
-      "apiVersion": "2020-05-01",
       "type": "Microsoft.Network/publicIPAddresses",
+      "apiVersion": "2024-01-01",
       "name": "[variables('publicIPAddressName')]",
       "location": "[parameters('location')]",
       "properties": {
         "publicIPAllocationMethod": "Dynamic",
         "dnsSettings": {
-          "domainNameLabel": "[concat('acisite', uniqueString(resourceGroup().id))]"
+          "domainNameLabel": "[format('acisite{0}', uniqueString(resourceGroup().id))]"
         }
       }
     },
     {
       "type": "Microsoft.Network/virtualNetworks",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('vnetName')]",
-      "apiVersion": "2020-05-01",
       "location": "[parameters('location')]",
       "properties": {
         "addressSpace": {
@@ -149,13 +156,10 @@
       }
     },
     {
-      "name": "[variables('networkProfileName')]",
       "type": "Microsoft.Network/networkProfiles",
       "apiVersion": "2020-05-01",
+      "name": "[variables('networkProfileName')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/virtualNetworks', parameters('vnetName'))]"
-      ],
       "properties": {
         "containerNetworkInterfaceConfigurations": [
           {
@@ -174,16 +178,16 @@
             }
           }
         ]
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/virtualNetworks', parameters('vnetName'))]"
+      ]
     },
     {
-      "name": "[variables('shareContainerGroupName')]",
       "type": "Microsoft.ContainerInstance/containerGroups",
       "apiVersion": "2019-12-01",
+      "name": "[variables('shareContainerGroupName')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Storage/storageAccounts/', variables('storageAccountName'))]"
-      ],
       "properties": {
         "containers": [
           {
@@ -201,7 +205,7 @@
               "environmentVariables": [
                 {
                   "name": "AZURE_STORAGE_KEY",
-                  "value": "[listKeys(variables('storageAccountName'),'2021-06-01').keys[0].value]"
+                  "value": "[listKeys(variables('storageAccountName'), '2021-06-01').keys[0].value]"
                 },
                 {
                   "name": "AZURE_STORAGE_ACCOUNT",
@@ -211,7 +215,7 @@
               "resources": {
                 "requests": {
                   "cpu": "[variables('cpuCores')]",
-                  "memoryInGb": "[variables('memoryInGb')]"
+                  "memoryInGB": "[variables('memoryInGb')]"
                 }
               }
             }
@@ -231,7 +235,7 @@
               "environmentVariables": [
                 {
                   "name": "AZURE_STORAGE_KEY",
-                  "value": "[listKeys(variables('storageAccountName'),'2021-06-01').keys[0].value]"
+                  "value": "[listKeys(variables('storageAccountName'), '2021-06-01').keys[0].value]"
                 },
                 {
                   "name": "AZURE_STORAGE_ACCOUNT",
@@ -241,7 +245,7 @@
               "resources": {
                 "requests": {
                   "cpu": "[variables('cpuCores')]",
-                  "memoryInGb": "[variables('memoryInGb')]"
+                  "memoryInGB": "[variables('memoryInGb')]"
                 }
               }
             }
@@ -249,17 +253,16 @@
         ],
         "restartPolicy": "OnFailure",
         "osType": "Linux"
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName'))]"
+      ]
     },
     {
-      "name": "[variables('mysqlContainerGroupName')]",
       "type": "Microsoft.ContainerInstance/containerGroups",
       "apiVersion": "2019-12-01",
+      "name": "[variables('mysqlContainerGroupName')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.ContainerInstance/containerGroups/', variables('shareContainerGroupName'))]",
-        "[resourceId('Microsoft.Network/networkProfiles/', variables('networkProfileName'))]"
-      ],
       "properties": {
         "containers": [
           {
@@ -287,7 +290,7 @@
               "resources": {
                 "requests": {
                   "cpu": "[variables('cpuCores')]",
-                  "memoryInGb": "[variables('memoryInGb')]"
+                  "memoryInGB": "[variables('memoryInGb')]"
                 }
               }
             }
@@ -297,27 +300,27 @@
           {
             "azureFile": {
               "shareName": "[variables('mysqlShareName')]",
-              "storageAccountKey": "[listKeys(variables('storageAccountName'),'2021-06-01').keys[0].value]",
+              "storageAccountKey": "[listKeys(variables('storageAccountName'), '2021-06-01').keys[0].value]",
               "storageAccountName": "[variables('storageAccountName')]"
             },
             "name": "mysqlfile"
           }
         ],
         "networkProfile": {
-          "Id": "[resourceId('Microsoft.Network/networkProfiles', variables('networkProfileName'))]"
+          "id": "[resourceId('Microsoft.Network/networkProfiles', variables('networkProfileName'))]"
         },
         "osType": "Linux"
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkProfiles', variables('networkProfileName'))]",
+        "[resourceId('Microsoft.ContainerInstance/containerGroups', variables('shareContainerGroupName'))]"
+      ]
     },
     {
-      "name": "[variables('wordpressContainerGroupName')]",
       "type": "Microsoft.ContainerInstance/containerGroups",
       "apiVersion": "2019-12-01",
+      "name": "[variables('wordpressContainerGroupName')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.ContainerInstance/containerGroups/', variables('shareContainerGroupName'))]",
-        "[resourceId('Microsoft.ContainerInstance/containerGroups/', variables('mysqlContainerGroupName'))]"
-      ],
       "properties": {
         "containers": [
           {
@@ -333,7 +336,7 @@
               "environmentVariables": [
                 {
                   "name": "WORDPRESS_DB_HOST",
-                  "value": "[concat(reference(variables('mysqlContainerGroupRef')).ipAddress.ip, ':3306')]"
+                  "value": "[format('{0}:3306', reference(variables('mysqlContainerGroupRef')).ipAddress.ip)]"
                 },
                 {
                   "name": "WORDPRESS_DB_PASSWORD",
@@ -349,7 +352,7 @@
               "resources": {
                 "requests": {
                   "cpu": "[variables('cpuCores')]",
-                  "memoryInGb": "[variables('memoryInGb')]"
+                  "memoryInGB": "[variables('memoryInGb')]"
                 }
               }
             }
@@ -359,28 +362,28 @@
           {
             "azureFile": {
               "shareName": "[variables('wordpressShareName')]",
-              "storageAccountKey": "[listKeys(variables('storageAccountName'),'2021-06-01').keys[0].value]",
+              "storageAccountKey": "[listKeys(variables('storageAccountName'), '2021-06-01').keys[0].value]",
               "storageAccountName": "[variables('storageAccountName')]"
             },
             "name": "wordpressfile"
           }
         ],
         "networkProfile": {
-          "Id": "[resourceId('Microsoft.Network/networkProfiles', variables('networkProfileName'))]"
+          "id": "[resourceId('Microsoft.Network/networkProfiles', variables('networkProfileName'))]"
         },
         "osType": "Linux"
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.ContainerInstance/containerGroups', variables('mysqlContainerGroupName'))]",
+        "[resourceId('Microsoft.Network/networkProfiles', variables('networkProfileName'))]",
+        "[resourceId('Microsoft.ContainerInstance/containerGroups', variables('shareContainerGroupName'))]"
+      ]
     },
     {
-      "apiVersion": "2020-05-01",
-      "name": "[variables('applicationGatewayName')]",
       "type": "Microsoft.Network/applicationGateways",
+      "apiVersion": "2024-01-01",
+      "name": "[variables('applicationGatewayName')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/virtualNetworks/', parameters('vnetName'))]",
-        "[resourceId('Microsoft.Network/publicIPAddresses/', variables('publicIPAddressName'))]",
-        "[resourceId('Microsoft.ContainerInstance/containerGroups/', variables('wordpressContainerGroupName'))]"
-      ],
       "properties": {
         "sku": {
           "name": "[variables('skuName')]",
@@ -401,7 +404,7 @@
           {
             "name": "appGatewayFrontendIP",
             "properties": {
-              "PublicIPAddress": {
+              "publicIPAddress": {
                 "id": "[variables('publicIPRef')]"
               }
             }
@@ -411,7 +414,7 @@
           {
             "name": "appGatewayFrontendPort",
             "properties": {
-              "Port": 80
+              "port": 80
             }
           }
         ],
@@ -419,9 +422,9 @@
           {
             "name": "appGatewayBackendPool",
             "properties": {
-              "BackendAddresses": [
+              "backendAddresses": [
                 {
-                  "IpAddress": "[reference(variables('wordpressContainerGroupRef')).ipAddress.ip]"
+                  "ipAddress": "[reference(variables('wordpressContainerGroupRef')).ipAddress.ip]"
                 }
               ]
             }
@@ -431,9 +434,9 @@
           {
             "name": "appGatewayBackendHttpSettings",
             "properties": {
-              "Port": 80,
-              "Protocol": "Http",
-              "CookieBasedAffinity": "Disabled"
+              "port": 80,
+              "protocol": "Http",
+              "cookieBasedAffinity": "Disabled"
             }
           }
         ],
@@ -441,21 +444,21 @@
           {
             "name": "appGatewayHttpListener",
             "properties": {
-              "FrontendIPConfiguration": {
-                "Id": "[resourceId('Microsoft.Network/applicationGateways/frontendIPConfigurations', variables('applicationGatewayName'), 'appGatewayFrontendIP')]"
+              "frontendIPConfiguration": {
+                "id": "[resourceId('Microsoft.Network/applicationGateways/frontendIPConfigurations', variables('applicationGatewayName'), 'appGatewayFrontendIP')]"
               },
-              "FrontendPort": {
-                "Id": "[resourceId('Microsoft.Network/applicationGateways/frontendPorts', variables('applicationGatewayName'), 'appGatewayFrontendPort')]"
+              "frontendPort": {
+                "id": "[resourceId('Microsoft.Network/applicationGateways/frontendPorts', variables('applicationGatewayName'), 'appGatewayFrontendPort')]"
               },
-              "Protocol": "Http"
+              "protocol": "Http"
             }
           }
         ],
         "requestRoutingRules": [
           {
-            "Name": "rule1",
+            "name": "rule1",
             "properties": {
-              "RuleType": "Basic",
+              "ruleType": "Basic",
               "httpListener": {
                 "id": "[resourceId('Microsoft.Network/applicationGateways/httpListeners', variables('applicationGatewayName'), 'appGatewayHttpListener')]"
               },
@@ -468,7 +471,12 @@
             }
           }
         ]
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/publicIPAddresses', variables('publicIPAddressName'))]",
+        "[resourceId('Microsoft.Network/virtualNetworks', parameters('vnetName'))]",
+        "[resourceId('Microsoft.ContainerInstance/containerGroups', variables('wordpressContainerGroupName'))]"
+      ]
     }
   ],
   "outputs": {

@@ -1,30 +1,37 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "16651626760546610218"
+    }
+  },
   "parameters": {
     "vmSku": {
       "type": "string",
-      "defaultValue": "Standard_D2s_v3",
+      "defaultValue": "Standard_D2s_v5",
       "metadata": {
         "description": "Size of VMs in the VM Scale Set."
       }
     },
     "vmssName": {
       "type": "string",
+      "minLength": 3,
+      "maxLength": 61,
       "metadata": {
         "description": "String used as a base for naming resources. Must be 3-61 characters in length and globally unique across Azure. A hash is prepended to this string for some resources, and resource-specific information is appended."
-      },
-      "minLength": 3,
-      "maxLength": 61
+      }
     },
     "capacity": {
       "type": "int",
-      "metadata": {
-        "description": "Number of VM instances (20 or less)."
-      },
       "defaultValue": 2,
       "minValue": 1,
-      "maxValue": 20
+      "maxValue": 20,
+      "metadata": {
+        "description": "Number of VM instances (20 or less)."
+      }
     },
     "adminUsername": {
       "type": "string",
@@ -34,10 +41,10 @@
     },
     "adminPassword": {
       "type": "securestring",
+      "minLength": 12,
       "metadata": {
         "description": "Admin password on all VMs. It must be at least 12 characters in length."
-      },
-      "minLength": 12
+      }
     },
     "sourceImageVhdUri": {
       "type": "string",
@@ -47,17 +54,17 @@
     },
     "_artifactsLocation": {
       "type": "string",
+      "defaultValue": "[deployment().properties.templateLink.uri]",
       "metadata": {
         "description": "The base URI where artifacts required by this template are located. When the template is deployed using the accompanying scripts, a private location in the subscription will be used and this value will be automatically generated."
-      },
-      "defaultValue": "[deployment().properties.templateLink.uri]"
+      }
     },
     "_artifactsLocationSasToken": {
       "type": "securestring",
+      "defaultValue": "",
       "metadata": {
         "description": "The sasToken required to access _artifactsLocation.  When the template is deployed using the accompanying scripts, a sasToken will be automatically generated."
-      },
-      "defaultValue": ""
+      }
     },
     "location": {
       "type": "string",
@@ -68,48 +75,48 @@
     }
   },
   "variables": {
-    "vmssuniqueName": "[toLower(take(concat(take(parameters('vmssName'),6), uniqueString(resourceGroup().id)), 9))]",
+    "vmssuniqueName": "[toLower(take(concat(take(parameters('vmssName'), 6), uniqueString(resourceGroup().id)), 9))]",
     "addressPrefix": "10.0.0.0/16",
     "subnetPrefix": "10.0.0.0/24",
-    "virtualNetworkName": "[concat(variables('vmssuniqueName'), 'vnet')]",
-    "subnetName": "[concat(variables('vmssuniqueName'), 'subnet')]",
-    "lbName": "[concat(variables('vmssuniqueName'), 'lb')]",
-    "bepoolName": "[concat(variables('lbName'), 'bepool')]",
-    "fepoolName": "[concat(variables('lbName'), 'fepool')]",
+    "virtualNetworkName": "[format('{0}vnet', variables('vmssuniqueName'))]",
+    "subnetName": "[format('{0}subnet', variables('vmssuniqueName'))]",
+    "lbName": "[format('{0}lb', variables('vmssuniqueName'))]",
+    "bepoolName": "[format('{0}bepool', variables('lbName'))]",
+    "fepoolName": "[format('{0}fepool', variables('lbName'))]",
     "bepoolID": "[resourceId('Microsoft.Network/loadBalancers/backendAddressPools', variables('lbName'), variables('bepoolName'))]",
-    "feIpConfigName": "[concat(variables('fepoolName'), 'IpConfig')]",
+    "feIpConfigName": "[format('{0}IpConfig', variables('fepoolName'))]",
     "feIpConfigId": "[resourceId('Microsoft.Network/loadBalancers/frontendIPConfigurations', variables('lbName'), variables('feIpConfigName'))]",
-    "pipName": "[concat(variables('vmssuniqueName'), 'pip')]",
-    "nicName": "[concat(variables('vmssuniqueName'), 'nic')]",
-    "natPoolName": "[concat(variables('lbName'), 'natpool')]",
-    "ipConfigName": "[concat(variables('vmssuniqueName'), 'ipconfig')]",
+    "pipName": "[format('{0}pip', variables('vmssuniqueName'))]",
+    "nicName": "[format('{0}nic', variables('vmssuniqueName'))]",
+    "natPoolName": "[format('{0}natpool', variables('lbName'))]",
+    "ipConfigName": "[format('{0}ipconfig', variables('vmssuniqueName'))]",
     "httpProbeName": "httpProbe",
     "httpsProbeName": "httpsProbe",
     "imageName": "myCustomImage"
   },
   "resources": [
-    {  
-      "type":"Microsoft.Compute/images",
-      "apiVersion":"2020-06-01",
-      "name":"[variables('imageName')]",
-      "location":"[parameters('location')]",
-      "properties":{  
-         "hyperVGeneration": "V1",
-         "storageProfile":{  
-            "osDisk":{  
-               "osType":"Linux",
-               "osState":"Generalized",
-               "blobUri":"[parameters('sourceImageVhdUri')]",
-               "storageAccountType":"Standard_LRS"
-            }
-         }
+    {
+      "type": "Microsoft.Compute/images",
+      "apiVersion": "2020-06-01",
+      "name": "[variables('imageName')]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "hyperVGeneration": "V1",
+        "storageProfile": {
+          "osDisk": {
+            "osType": "Linux",
+            "osState": "Generalized",
+            "blobUri": "[parameters('sourceImageVhdUri')]",
+            "storageAccountType": "Standard_LRS"
+          }
+        }
       }
-   },
+    },
     {
       "type": "Microsoft.Network/virtualNetworks",
+      "apiVersion": "2024-01-01",
       "name": "[variables('virtualNetworkName')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2020-06-01",
       "properties": {
         "addressSpace": {
           "addressPrefixes": [
@@ -128,9 +135,9 @@
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
+      "apiVersion": "2024-01-01",
       "name": "[variables('pipName')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2020-06-01",
       "properties": {
         "publicIPAllocationMethod": "Dynamic",
         "dnsSettings": {
@@ -140,12 +147,9 @@
     },
     {
       "type": "Microsoft.Network/loadBalancers",
+      "apiVersion": "2024-01-01",
       "name": "[variables('lbName')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2020-06-01",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/publicIPAddresses/', variables('pipName'))]"
-      ],
       "tags": {
         "displayName": "Load Balancer"
       },
@@ -208,7 +212,7 @@
                 "id": "[variables('feIpConfigId')]"
               },
               "backendAddressPool": {
-                "id": "[variables('bepoolId')]"
+                "id": "[variables('bepoolID')]"
               },
               "protocol": "Tcp",
               "frontendPort": 443,
@@ -241,17 +245,16 @@
             }
           }
         ]
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/publicIPAddresses', variables('pipName'))]"
+      ]
     },
     {
       "type": "Microsoft.Compute/virtualMachineScaleSets",
+      "apiVersion": "2024-03-01",
       "name": "[variables('vmssuniqueName')]",
       "location": "[parameters('location')]",
-      "apiVersion": "2020-06-01",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/virtualNetworks', variables('virtualNetworkName'))]",
-        "[resourceId('Microsoft.Compute/images',variables('imageName'))]"
-      ],
       "sku": {
         "name": "[parameters('vmSku')]",
         "tier": "Standard",
@@ -287,7 +290,7 @@
                         },
                         "loadBalancerBackendAddressPools": [
                           {
-                            "id": "[resourceId('Microsoft.Network/loadBalancers/backendAddressPools', variables('lbName'), variables('bePoolName'))]"
+                            "id": "[resourceId('Microsoft.Network/loadBalancers/backendAddressPools', variables('lbName'), variables('bepoolName'))]"
                           }
                         ],
                         "loadBalancerInboundNatPools": [
@@ -313,26 +316,27 @@
                   "autoUpgradeMinorVersion": true,
                   "settings": {
                     "fileUris": [
-                      "[uri(parameters('_artifactsLocation'), concat('scripts/updateapp.sh', parameters('_artifactsLocationSasToken')))]",
-                      "[uri(parameters('_artifactsLocation'), concat('app/package.tar.gz', parameters('_artifactsLocationSasToken')))]"
+                      "[uri(parameters('_artifactsLocation'), format('scripts/updateapp.sh{0}', parameters('_artifactsLocationSasToken')))]",
+                      "[uri(parameters('_artifactsLocation'), format('app/package.tar.gz{0}', parameters('_artifactsLocationSasToken')))]"
                     ],
-                    "commandToExecute": "[format('sudo bash {0} \"{1}\" {2} {3}', 'updateapp.sh', 'package.tar.gz', '/nodeserver', 'mainsite.service')]"
+                    "commandToExecute": "sudo bash updateapp.sh \"package.tar.gz\" /nodeserver mainsite.service"
                   }
                 }
               }
             ]
           }
         }
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Compute/images', variables('imageName'))]",
+        "[resourceId('Microsoft.Network/virtualNetworks', variables('virtualNetworkName'))]"
+      ]
     },
     {
-      "type": "Microsoft.Insights/autoscaleSettings",
+      "type": "Microsoft.Insights/autoscalesettings",
       "apiVersion": "2015-04-01",
       "name": "autoscalesettings",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Compute/virtualMachineScaleSets', variables('vmssuniqueName'))]"
-      ],
       "properties": {
         "name": "autoscalesettings",
         "targetResourceUri": "[resourceId('Microsoft.Compute/virtualMachineScaleSets', variables('vmssuniqueName'))]",
@@ -355,7 +359,7 @@
                   "timeWindow": "PT5M",
                   "timeAggregation": "Average",
                   "operator": "GreaterThan",
-                  "threshold": 40.0
+                  "threshold": "[json('40')]"
                 },
                 "scaleAction": {
                   "direction": "Increase",
@@ -373,7 +377,7 @@
                   "timeWindow": "PT5M",
                   "timeAggregation": "Average",
                   "operator": "LessThan",
-                  "threshold": 30.0
+                  "threshold": "[json('30')]"
                 },
                 "scaleAction": {
                   "direction": "Decrease",
@@ -385,13 +389,16 @@
             ]
           }
         ]
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Compute/virtualMachineScaleSets', variables('vmssuniqueName'))]"
+      ]
     }
   ],
   "outputs": {
     "fqdn": {
-      "value": "[reference(resourceId('Microsoft.Network/publicIPAddresses',variables('pipName')),'2020-06-01').dnsSettings.fqdn]",
-      "type": "string"
+      "type": "string",
+      "value": "[reference(resourceId('Microsoft.Network/publicIPAddresses', variables('pipName')), '2020-06-01').dnsSettings.fqdn]"
     }
   }
 }

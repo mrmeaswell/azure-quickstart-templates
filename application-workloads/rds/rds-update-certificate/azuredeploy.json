@@ -1,6 +1,13 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "12130506162364534274"
+    }
+  },
   "parameters": {
     "vaultName": {
       "type": "string",
@@ -34,10 +41,10 @@
     },
     "brokerVmName": {
       "type": "string",
+      "defaultValue": "cb-vm",
       "metadata": {
         "description": "Name of the RD Connection Broker VM resource in the deployment (the configure certificates script is executed on this VM)."
-      },
-      "defaultValue": "cb-vm"
+      }
     },
     "existingDomainName": {
       "type": "string",
@@ -59,17 +66,17 @@
     },
     "_artifactsLocation": {
       "type": "string",
+      "defaultValue": "https://raw.githubusercontent.com/Azure/Azure-QuickStart-Templates/master/rds-update-certificate",
       "metadata": {
         "description": "The base URI where artifacts required by this template are located. When the template is deployed using the accompanying scripts, a private location in the subscription will be used and this value will be automatically generated."
-      },
-      "defaultValue": "https://raw.githubusercontent.com/Azure/Azure-QuickStart-Templates/master/rds-update-certificate"
+      }
     },
     "_artifactsLocationSasToken": {
       "type": "securestring",
+      "defaultValue": "",
       "metadata": {
         "description": "The sasToken required to access _artifactsLocation.  When the template is deployed using the accompanying scripts, a sasToken will be automatically generated."
-      },
-      "defaultValue": ""
+      }
     },
     "location": {
       "type": "string",
@@ -81,14 +88,14 @@
   },
   "variables": {
     "p": {
-      "appid": "[concat(' -appId ', parameters('applicationId'))]",
-      "apppassword": "[concat(' -appPassword ', parameters('applicationPassword'))]",
-      "tenantid": "[concat(' -tenantId ', parameters('tenantId'))]",
-      "vault": "[concat(' -vaultName ', parameters('vaultName'))]",
-      "secret": "[concat(' -secretName ', parameters('certificateName'))]",
-      "adminUsername": "[concat(' -adminUsername ', parameters('existingAdminUsername'))]",
-      "adminPassword": "[concat(' -adminPassword ', parameters('existingAdminPassword'))]",
-      "adDomainName": "[concat(' -adDomainName ', parameters('existingDomainName'))]"
+      "appid": "[format(' -appId {0}', parameters('applicationId'))]",
+      "apppassword": "[format(' -appPassword {0}', parameters('applicationPassword'))]",
+      "tenantid": "[format(' -tenantId {0}', parameters('tenantId'))]",
+      "vault": "[format(' -vaultName {0}', parameters('vaultName'))]",
+      "secret": "[format(' -secretName {0}', parameters('certificateName'))]",
+      "adminUsername": "[format(' -adminUsername {0}', parameters('existingAdminUsername'))]",
+      "adminPassword": "[format(' -adminPassword {0}', parameters('existingAdminPassword'))]",
+      "adDomainName": "[format(' -adDomainName {0}', parameters('existingDomainName'))]"
     },
     "scriptParameters": "[concat(variables('p').appid, variables('p').apppassword, variables('p').tenantid, variables('p').vault, variables('p').secret, variables('p').adminUsername, variables('p').adminPassword, variables('p').adDomainName)]",
     "scriptFolder": "Scripts",
@@ -98,9 +105,9 @@
   },
   "resources": [
     {
-      "apiVersion": "2015-06-15",
       "type": "Microsoft.Compute/virtualMachines/extensions",
-      "name": "[concat(parameters('brokerVmName'),'/customscript')]",
+      "apiVersion": "2024-03-01",
+      "name": "[format('{0}/customscript', parameters('brokerVmName'))]",
       "location": "[parameters('location')]",
       "tags": {
         "displayName": "script"
@@ -114,14 +121,13 @@
           "fileUris": [
             "[variables('impersonateScript')]",
             "[variables('setPublishedNameScript')]",
-            "[concat(parameters('_artifactsLocation'), '/', variables('scriptFolder'), '/', variables('scriptFileName'), parameters('_artifactsLocationSasToken'))]"
+            "[format('{0}/{1}/{2}{3}', parameters('_artifactsLocation'), variables('scriptFolder'), variables('scriptFileName'), parameters('_artifactsLocationSasToken'))]"
           ]
         },
         "protectedSettings": {
-          "commandToExecute": "[concat( 'powershell -noninteractive -executionpolicy bypass -file ', variables('scriptFileName'), variables('scriptParameters'), ' >> script.log 2>&1' )]"
+          "commandToExecute": "[format('powershell -noninteractive -executionpolicy bypass -file {0}{1} >> script.log 2>&1', variables('scriptFileName'), variables('scriptParameters'))]"
         }
       }
     }
-  ],
-  "outputs": {}
+  ]
 }

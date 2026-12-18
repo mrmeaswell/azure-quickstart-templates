@@ -1,32 +1,39 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "12744465005754746855"
+    }
+  },
   "parameters": {
     "sku": {
       "type": "string",
-      "metadata": {
-        "description": "SKU (App Service Pricing Tier)"
-      },
+      "defaultValue": "F1",
       "allowedValues": [
         "F1",
         "B1",
         "S1"
       ],
-      "defaultValue": "F1"
+      "metadata": {
+        "description": "SKU (App Service Pricing Tier)"
+      }
     },
     "repoUrl": {
       "type": "string",
+      "defaultValue": "https://github.com/azureappserviceoss/wordpress-azure",
       "metadata": {
         "description": "GitHub repo to deploy to App Service"
-      },
-      "defaultValue": "https://github.com/azureappserviceoss/wordpress-azure"
+      }
     },
     "branch": {
       "type": "string",
+      "defaultValue": "master",
       "metadata": {
         "description": "GitHub repo branch to deploy to App Service"
-      },
-      "defaultValue": "master"
+      }
     },
     "location": {
       "type": "string",
@@ -37,29 +44,29 @@
     }
   },
   "variables": {
-    "hostingPlanName": "[concat(uniquestring(resourceGroup().id),'hostingplan')]",
-    "siteName": "[concat(uniquestring(resourceGroup().id),'website')]"
+    "hostingPlanName": "[format('{0}hostingplan', uniqueString(resourceGroup().id))]",
+    "siteName": "[format('{0}website', uniqueString(resourceGroup().id))]"
   },
   "resources": [
     {
       "type": "Microsoft.Web/serverfarms",
+      "apiVersion": "2020-06-01",
+      "name": "[variables('hostingPlanName')]",
       "sku": {
         "name": "[parameters('sku')]",
         "capacity": 1
       },
-      "name": "[variables('hostingPlanName')]",
-      "apiVersion": "2020-06-01",
       "location": "[parameters('location')]",
       "properties": {}
     },
     {
       "type": "Microsoft.Web/sites",
-      "name": "[variables('siteName')]",
       "apiVersion": "2020-06-01",
+      "name": "[variables('siteName')]",
       "location": "[parameters('location')]",
       "properties": {
         "name": "[variables('siteName')]",
-        "serverFarmId": "[resourceId('Microsoft.Web/serverFarms/', variables('hostingPlanName'))]",
+        "serverFarmId": "[resourceId('Microsoft.Web/serverfarms', variables('hostingPlanName'))]",
         "siteConfig": {
           "localMySqlEnabled": true,
           "appSettings": [
@@ -82,34 +89,32 @@
           ]
         }
       },
-      "resources": [
-        {
-          "type": "sourcecontrols",
-          "name": "web",
-          "apiVersion": "2020-06-01",
-          "properties": {
-            "RepoUrl": "[parameters('repoUrl')]",
-            "branch": "[parameters('branch')]",
-            "IsManualIntegration": true
-          },
-          "dependsOn": [
-            "[resourceId('Microsoft.Web/Sites', variables('siteName'))]"
-          ]
-        },
-        {
-          "type": "config",
-          "name": "web",
-          "apiVersion": "2020-06-01",
-          "properties": {
-            "phpVersion": "7.0"
-          },
-          "dependsOn": [
-            "[resourceId('Microsoft.Web/sites/', variables('siteName'))]"
-          ]
-        }
-      ],
       "dependsOn": [
-        "[resourceId('Microsoft.Web/serverFarms/', variables('hostingPlanName'))]"
+        "[resourceId('Microsoft.Web/serverfarms', variables('hostingPlanName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Web/sites/sourcecontrols",
+      "apiVersion": "2020-06-01",
+      "name": "[format('{0}/{1}', variables('siteName'), 'web')]",
+      "properties": {
+        "repoUrl": "[parameters('repoUrl')]",
+        "branch": "[parameters('branch')]",
+        "isManualIntegration": true
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/sites', variables('siteName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Web/sites/config",
+      "apiVersion": "2020-06-01",
+      "name": "[format('{0}/{1}', variables('siteName'), 'web')]",
+      "properties": {
+        "phpVersion": "7.0"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/sites', variables('siteName'))]"
       ]
     }
   ]

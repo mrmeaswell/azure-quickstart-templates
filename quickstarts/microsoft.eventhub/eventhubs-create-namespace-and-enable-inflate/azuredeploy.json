@@ -1,6 +1,13 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "4704346827557285839"
+    }
+  },
   "parameters": {
     "namespaceName": {
       "type": "string",
@@ -11,7 +18,10 @@
     "isAutoInflateEnabled": {
       "type": "string",
       "defaultValue": "True",
-      "allowedValues": ["True", "False"],
+      "allowedValues": [
+        "True",
+        "False"
+      ],
       "metadata": {
         "description": "Enable or disable AutoInflate"
       }
@@ -57,12 +67,11 @@
       }
     }
   },
-  "variables": {},
   "resources": [
     {
-      "apiVersion": "2018-01-01-preview",
-      "name": "[parameters('namespaceName')]",
       "type": "Microsoft.EventHub/namespaces",
+      "apiVersion": "2024-01-01",
+      "name": "[parameters('namespaceName')]",
       "location": "[parameters('location')]",
       "sku": {
         "name": "Standard",
@@ -71,22 +80,19 @@
       "properties": {
         "isAutoInflateEnabled": "[parameters('isAutoInflateEnabled')]",
         "maximumThroughputUnits": "[parameters('maximumThroughputUnits')]"
+      }
+    },
+    {
+      "type": "Microsoft.EventHub/namespaces/eventhubs",
+      "apiVersion": "2024-01-01",
+      "name": "[format('{0}/{1}', parameters('namespaceName'), format('{0}', parameters('eventHubName')))]",
+      "properties": {
+        "messageRetentionInDays": "[parameters('messageRetentionInDays')]",
+        "partitionCount": "[parameters('partitionCount')]"
       },
-      "resources": [
-        {
-          "apiVersion": "2017-04-01",
-          "name": "[parameters('eventHubName')]",
-          "type": "eventhubs",
-          "dependsOn": [
-            "[resourceId('Microsoft.EventHub/namespaces/', parameters('namespaceName'))]"
-          ],
-          "properties": {
-            "messageRetentionInDays": "[parameters('messageRetentionInDays')]",
-            "partitionCount": "[parameters('partitionCount')]"
-          }
-        }
+      "dependsOn": [
+        "[resourceId('Microsoft.EventHub/namespaces', parameters('namespaceName'))]"
       ]
     }
-  ],
-  "outputs": {}
+  ]
 }

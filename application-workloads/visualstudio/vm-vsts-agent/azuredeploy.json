@@ -1,12 +1,16 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "3961959968763570262"
+    }
+  },
   "parameters": {
     "modules": {
       "type": "array",
-      "metadata": {
-        "description": "Enter the Module(s) to install including the Version"
-      },
       "defaultValue": [
         {
           "name": "AzureRM",
@@ -28,7 +32,10 @@
           "name": "posh-git",
           "version": "0.7.1"
         }
-      ]
+      ],
+      "metadata": {
+        "description": "Enter the Module(s) to install including the Version"
+      }
     },
     "publicIPDnsName": {
       "type": "string",
@@ -44,17 +51,17 @@
     },
     "vmAdminPassword": {
       "type": "securestring",
+      "minLength": 12,
       "metadata": {
         "description": "The password for the Admin Account. Must be at least 12 characters long"
-      },
-      "minLength": 12
+      }
     },
     "vmSize": {
       "type": "string",
+      "defaultValue": "Standard_D2s_v5",
       "metadata": {
         "description": "Specifiy the size of VM required for the VM(s)"
-      },
-      "defaultValue": "Standard_D2_v3"
+      }
     },
     "vstsAccount": {
       "type": "string",
@@ -64,16 +71,16 @@
     },
     "vstsAgentCount": {
       "type": "int",
-      "metadata": {
-        "description": "The number of Visual Studio Team Services agents to be configured on the Virtual Machine. Default is 3"
-      },
+      "defaultValue": 3,
       "allowedValues": [
         1,
         2,
         3,
         4
       ],
-      "defaultValue": 3
+      "metadata": {
+        "description": "The number of Visual Studio Team Services agents to be configured on the Virtual Machine. Default is 3"
+      }
     },
     "vstsPersonalAccessToken": {
       "type": "securestring",
@@ -90,17 +97,17 @@
     },
     "_artifactsLocation": {
       "type": "string",
+      "defaultValue": "[deployment().properties.templateLink.uri]",
       "metadata": {
         "description": "The base URI where artifacts required by this template are located. When the template is deployed using the accompanying scripts, a private location in the subscription will be used and this value will be automatically generated."
-      },
-      "defaultValue": "[deployment().properties.templatelink.uri]"
+      }
     },
     "_artifactsLocationSasToken": {
       "type": "securestring",
+      "defaultValue": "",
       "metadata": {
         "description": "The sasToken required to access _artifactsLocation.  When the template is deployed using the accompanying scripts, a sasToken will be automatically generated."
-      },
-      "defaultValue": ""
+      }
     },
     "location": {
       "type": "string",
@@ -111,63 +118,63 @@
     },
     "imagePublisher": {
       "type": "string",
+      "defaultValue": "MicrosoftVisualStudio",
       "metadata": {
         "description": "Specifiy the publisher of the vm image"
-      },
-      "defaultValue": "MicrosoftVisualStudio"
+      }
     },
     "imageOffer": {
       "type": "string",
-      "metadata": {
-        "description": "Specifiy the Offer of the vm image"
-      },
+      "defaultValue": "VisualStudio",
       "allowedValues": [
         "VisualStudio",
         "visualstudio2019"
       ],
-      "defaultValue": "VisualStudio"
+      "metadata": {
+        "description": "Specifiy the Offer of the vm image"
+      }
     },
     "imageSKU": {
       "type": "string",
-      "metadata": {
-        "description": "Specifiy the Offer of the vm image"
-      },
+      "defaultValue": "VS-2017-Ent-WS2016",
       "allowedValues": [
         "VS-2017-Ent-WS2016",
         "vs-2019-ent-ws2019"
       ],
-      "defaultValue": "VS-2017-Ent-WS2016"
+      "metadata": {
+        "description": "Specifiy the Offer of the vm image"
+      }
     }
   },
   "variables": {
     "names": {
-      "avs": "[concat('avs-vsts-', uniqueString(resourceGroup().id))]",
-      "nic": "[concat('nic-vsts-', uniqueString(resourceGroup().id))]",
-      "pip": "[concat('pip-vsts-', uniqueString(resourceGroup().id))]",
-      "vm": "[concat('vm-vsts-', substring(uniqueString(resourceGroup().id), 0, 6))]",
+      "avs": "[format('avs-vsts-{0}', uniqueString(resourceGroup().id))]",
+      "nic": "[format('nic-vsts-{0}', uniqueString(resourceGroup().id))]",
+      "pip": "[format('pip-vsts-{0}', uniqueString(resourceGroup().id))]",
+      "vm": "[format('vm-vsts-{0}', substring(uniqueString(resourceGroup().id), 0, 6))]",
       "vnet": {
-        "name": "[concat('vn-vsts-', uniqueString(resourceGroup().id))]",
+        "name": "[format('vn-vsts-{0}', uniqueString(resourceGroup().id))]",
         "addressPrefix": "10.0.0.0/16",
         "subnet": "subnet-0",
         "subnetPrefix": "10.0.0.0/24"
       },
-      "vsts": "[concat('agent-', uniqueString(resourceGroup().id))]"
+      "vsts": "[format('agent-{0}', uniqueString(resourceGroup().id))]"
     },
     "powerShell": {
       "script": "InstallVstsAgent.ps1",
       "folder": "scripts",
-      "parameters": "[concat('-vstsAccount ', parameters('vstsAccount'), ' -personalAccessToken ', parameters('vstsPersonalAccessToken'), ' -AgentName ', variables('names').vsts,' -PoolName ', parameters('vstsPoolName'), ' -AgentCount ', parameters('vstsAgentCount'), ' -AdminUser ', parameters('vmAdminUser'), ' -Modules ', variables('modules'))]"
+      "parameters": "[format('-vstsAccount {0} -personalAccessToken {1} -AgentName {2} -PoolName {3} -AgentCount {4} -AdminUser {5} -Modules {6}', parameters('vstsAccount'), parameters('vstsPersonalAccessToken'), variables('names').vsts, parameters('vstsPoolName'), parameters('vstsAgentCount'), parameters('vmAdminUser'), variables('modules_var'))]"
     },
     "singleQuote": "'",
-    "modules": "[replace(replace(replace(replace(replace(string(parameters('modules')), '[{\"', '@(@{'), '\":\"', concat(' = ', variables('singleQuote'))), '\",\"', concat(variables('singleQuote'), '; ')), '\"},{\"', concat(variables('singleQuote'), '}, @{')), '\"}]', concat(variables('singleQuote'), '})'))]",
+    "modules_var": "[replace(replace(replace(replace(replace(string(parameters('modules')), '[{\"', '@(@{'), '\":\"', format(' = {0}', variables('singleQuote'))), '\",\"', format('{0}; ', variables('singleQuote'))), '\"},{\"', format('{0}}}, @{{', variables('singleQuote'))), '\"}]', format('{0}}})', variables('singleQuote')))]",
     "networkSecurityGroupName": "default-NSG"
   },
   "resources": [
     {
-      "name": "[variables('names').avs]",
       "type": "Microsoft.Compute/availabilitySets",
+      "apiVersion": "2024-03-01",
+      "name": "[variables('names').avs]",
       "location": "[parameters('location')]",
-      "apiVersion": "2020-12-01",
       "tags": {
         "displayName": "availabilitySets"
       },
@@ -180,10 +187,10 @@
       }
     },
     {
-      "name": "[variables('names').pip]",
       "type": "Microsoft.Network/publicIPAddresses",
+      "apiVersion": "2024-01-01",
+      "name": "[variables('names').pip]",
       "location": "[parameters('location')]",
-      "apiVersion": "2017-10-01",
       "tags": {
         "displayName": "publicIP"
       },
@@ -197,9 +204,8 @@
       }
     },
     {
-      "comments": "Default Network Security Group for template",
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2019-08-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('networkSecurityGroupName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -221,13 +227,10 @@
       }
     },
     {
-      "name": "[variables('names').vnet.name]",
       "type": "Microsoft.Network/virtualNetworks",
+      "apiVersion": "2024-01-01",
+      "name": "[variables('names').vnet.name]",
       "location": "[parameters('location')]",
-      "apiVersion": "2017-10-01",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/networkSecurityGroups', variables('networkSecurityGroupName'))]"
-      ],
       "tags": {
         "displayName": "virtualNetwork"
       },
@@ -248,17 +251,16 @@
             }
           }
         ]
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkSecurityGroups', variables('networkSecurityGroupName'))]"
+      ]
     },
     {
-      "name": "[variables('names').nic]",
       "type": "Microsoft.Network/networkInterfaces",
+      "apiVersion": "2024-01-01",
+      "name": "[variables('names').nic]",
       "location": "[parameters('location')]",
-      "apiVersion": "2017-10-01",
-      "dependsOn": [
-        "[variables('names').pip]",
-        "[variables('names').vnet.name]"
-      ],
       "tags": {
         "displayName": "networkInterfaces"
       },
@@ -277,19 +279,18 @@
             }
           }
         ],
-        
         "enableIPForwarding": false
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/publicIPAddresses', variables('names').pip)]",
+        "[resourceId('Microsoft.Network/virtualNetworks', variables('names').vnet.name)]"
+      ]
     },
     {
-      "name": "[variables('names').vm]",
       "type": "Microsoft.Compute/virtualMachines",
+      "apiVersion": "2024-03-01",
+      "name": "[variables('names').vm]",
       "location": "[parameters('location')]",
-      "apiVersion": "2017-12-01",
-      "dependsOn": [
-        "[variables('names').avs]",
-        "[variables('names').nic]"
-      ],
       "tags": {
         "displayName": "virtualMachines"
       },
@@ -313,7 +314,7 @@
           "imageReference": {
             "publisher": "[parameters('imagePublisher')]",
             "offer": "[parameters('imageOffer')]",
-            "sku": "[parameters('imageSku')]",
+            "sku": "[parameters('imageSKU')]",
             "version": "latest"
           },
           "osDisk": {
@@ -331,37 +332,38 @@
           ]
         }
       },
-      "resources": [
-        {
-          "name": "vstsAgent",
-          "type": "extensions",
-          "location": "[parameters('location')]",
-          "apiVersion": "2017-12-01",
-          "dependsOn": [
-            "[variables('names').vm]"
-          ],
-          "properties": {
-            "publisher": "Microsoft.Compute",
-            "type": "CustomScriptExtension",
-            "typeHandlerVersion": "1.9",
-            "settings": {
-              "fileUris": [
-                "[uri(parameters('_artifactsLocation'), concat(variables('powerShell').folder, '/', variables('powerShell').script, parameters('_artifactsLocationSasToken')))]"
-              ]
-            },
-            "protectedSettings": {
-              "commandToExecute": "[concat('powershell.exe -ExecutionPolicy Unrestricted -Command \"& {', './', variables('powerShell').script, ' ', variables('powerShell').parameters, '}\"')]"
-            }
-          }
+      "dependsOn": [
+        "[resourceId('Microsoft.Compute/availabilitySets', variables('names').avs)]",
+        "[resourceId('Microsoft.Network/networkInterfaces', variables('names').nic)]"
+      ]
+    },
+    {
+      "type": "Microsoft.Compute/virtualMachines/extensions",
+      "apiVersion": "2024-03-01",
+      "name": "[format('{0}/vstsAgent', variables('names').vm)]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "publisher": "Microsoft.Compute",
+        "type": "CustomScriptExtension",
+        "typeHandlerVersion": "1.9",
+        "settings": {
+          "fileUris": [
+            "[uri(parameters('_artifactsLocation'), format('{0}/{1}{2}', variables('powerShell').folder, variables('powerShell').script, parameters('_artifactsLocationSasToken')))]"
+          ]
+        },
+        "protectedSettings": {
+          "commandToExecute": "[format('powershell.exe -ExecutionPolicy Unrestricted -Command \"& {{./{0} {1}}}\"', variables('powerShell').script, variables('powerShell').parameters)]"
         }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Compute/virtualMachines', variables('names').vm)]"
       ]
     }
   ],
   "outputs": {
     "Modules": {
       "type": "string",
-      "value": "[variables('modules')]"
+      "value": "[variables('modules_var')]"
     }
   }
 }
-

@@ -1,6 +1,13 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "10726337011558923099"
+    }
+  },
   "parameters": {
     "vmName": {
       "type": "string",
@@ -115,16 +122,16 @@
     }
   },
   "variables": {
-    "vmnic": "[concat(parameters('vmName'), 'devnic')]",
-    "vmosdisk": "[concat(parameters('vmName'), 'osdisk')]",
+    "vmnic_var": "[format('{0}devnic', parameters('vmName'))]",
+    "vmosdisk": "[format('{0}osdisk', parameters('vmName'))]",
     "vnetSubNetID": "[resourceId('Microsoft.Network/virtualNetworks/subnets', parameters('vnetName'), parameters('subnetName'))]",
-    "networkSecurityGroupName": "[concat(parameters('subnetName'), '-nsg')]"
+    "networkSecurityGroupName": "[format('{0}-nsg', parameters('subnetName'))]"
   },
   "resources": [
     {
       "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-05-01",
       "name": "[parameters('storageName')]",
-      "apiVersion": "2021-01-01",
       "location": "[parameters('location')]",
       "sku": {
         "name": "[parameters('storageType')]"
@@ -132,7 +139,7 @@
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2020-07-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('publicDnsName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -143,9 +150,8 @@
       }
     },
     {
-      "comments": "Simple Network Security Group for subnet [parameters('subnetName')]",
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2020-07-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('networkSecurityGroupName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -168,12 +174,9 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2020-07-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('vnetName')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/networkSecurityGroups', variables('networkSecurityGroupName'))]"
-      ],
       "properties": {
         "addressSpace": {
           "addressPrefixes": [
@@ -191,17 +194,16 @@
             }
           }
         ]
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkSecurityGroups', variables('networkSecurityGroupName'))]"
+      ]
     },
     {
-      "apiVersion": "2020-07-01",
       "type": "Microsoft.Network/networkInterfaces",
-      "name": "[variables('vmnic')]",
+      "apiVersion": "2024-01-01",
+      "name": "[variables('vmnic_var')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/publicIPAddresses/', parameters('publicDnsName'))]",
-        "[resourceId('Microsoft.Network/virtualNetworks/', parameters('vnetName'))]"
-      ],
       "properties": {
         "ipConfigurations": [
           {
@@ -209,7 +211,7 @@
             "properties": {
               "privateIPAllocationMethod": "Dynamic",
               "publicIPAddress": {
-                "id": "[resourceId('Microsoft.Network/publicIPAddresses',parameters('publicDnsName'))]"
+                "id": "[resourceId('Microsoft.Network/publicIPAddresses', parameters('publicDnsName'))]"
               },
               "subnet": {
                 "id": "[variables('vnetSubNetID')]"
@@ -217,17 +219,17 @@
             }
           }
         ]
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/publicIPAddresses', parameters('publicDnsName'))]",
+        "[resourceId('Microsoft.Network/virtualNetworks', parameters('vnetName'))]"
+      ]
     },
     {
       "type": "Microsoft.Compute/virtualMachines",
-      "apiVersion": "2020-12-01",
+      "apiVersion": "2024-03-01",
       "name": "[parameters('vmName')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Storage/storageAccounts/', parameters('storageName'))]",
-        "[resourceId('Microsoft.Network/networkInterfaces/', variables('vmnic'))]"
-      ],
       "properties": {
         "hardwareProfile": {
           "vmSize": "[parameters('vmSize')]"
@@ -253,11 +255,15 @@
         "networkProfile": {
           "networkInterfaces": [
             {
-              "id": "[resourceId('Microsoft.Network/networkInterfaces', variables('vmnic'))]"
+              "id": "[resourceId('Microsoft.Network/networkInterfaces', variables('vmnic_var'))]"
             }
           ]
         }
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageName'))]",
+        "[resourceId('Microsoft.Network/networkInterfaces', variables('vmnic_var'))]"
+      ]
     }
   ]
 }

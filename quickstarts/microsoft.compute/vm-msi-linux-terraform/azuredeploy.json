@@ -1,6 +1,13 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "8777720440485197730"
+    }
+  },
   "parameters": {
     "adminUsername": {
       "type": "string",
@@ -35,10 +42,10 @@
     },
     "vmSize": {
       "type": "string",
+      "defaultValue": "Standard_D2_V3",
       "metadata": {
         "description": "The size of the VM to create"
-      },
-      "defaultValue": "Standard_D2_V3"
+      }
     },
     "desktopInstall": {
       "type": "bool",
@@ -49,17 +56,17 @@
     },
     "_artifactsLocation": {
       "type": "string",
+      "defaultValue": "https://raw.githubusercontent.com/Azure/azure-quickstart-templates/master/quickstarts/microsoft.compute/vm-msi-linux-terraform/",
       "metadata": {
         "description": "The base URI where artifacts required by this template are located. When the template is deployed using the accompanying scripts, a private location in the subscription will be used and this value will be automatically generated."
-      },
-      "defaultValue": "https://raw.githubusercontent.com/Azure/azure-quickstart-templates/master/quickstarts/microsoft.compute/vm-msi-linux-terraform/"
+      }
     },
     "_artifactsLocationSasToken": {
       "type": "securestring",
+      "defaultValue": "",
       "metadata": {
         "description": "The sasToken required to access _artifactsLocation.  When the template is deployed using the accompanying scripts, a sasToken will be automatically generated."
-      },
-      "defaultValue": ""
+      }
     },
     "location": {
       "type": "string",
@@ -70,16 +77,16 @@
     }
   },
   "variables": {
-    "dnsLabelPrefix": "[concat('msi',uniquestring(resourceGroup().id))]",
-    "infraStorageAccountName": "[take(concat('storeinfra', uniquestring(resourceGroup().id), variables('dnsLabelPrefix')),24)]",
-    "stateStorageAccountName": "[take(concat('storestate', uniquestring(resourceGroup().id), variables('dnsLabelPrefix')),24)]",
-    "nicName": "[concat('nic', variables('vmName'))]",
-    "networkSecurityGroupName": "[concat('nsg', variables('vmName'))]",
+    "dnsLabelPrefix": "[format('msi{0}', uniqueString(resourceGroup().id))]",
+    "infraStorageAccountName": "[take(format('storeinfra{0}{1}', uniqueString(resourceGroup().id), variables('dnsLabelPrefix')), 24)]",
+    "stateStorageAccountName": "[take(format('storestate{0}{1}', uniqueString(resourceGroup().id), variables('dnsLabelPrefix')), 24)]",
+    "nicName": "[format('nic{0}', variables('vmName'))]",
+    "networkSecurityGroupName": "[format('nsg{0}', variables('vmName'))]",
     "addressPrefix": "10.0.0.0/16",
     "subnetName": "Subnet",
     "subnetPrefix": "10.0.0.0/24",
-    "publicIPAddressName": "[concat('pip',uniquestring(resourceGroup().id))]",
-    "vmName": "[concat('vm',uniquestring(resourceGroup().id))]",
+    "publicIPAddressName": "[format('pip{0}', uniqueString(resourceGroup().id))]",
+    "vmName": "[format('vm{0}', uniqueString(resourceGroup().id))]",
     "virtualNetworkName": "vnet",
     "subnetRef": "[resourceId('Microsoft.Network/virtualNetworks/subnets', variables('virtualNetworkName'), variables('subnetName'))]",
     "linuxConfiguration": {
@@ -87,24 +94,24 @@
       "ssh": {
         "publicKeys": [
           {
-            "path": "[concat('/home/', parameters('adminUsername'), '/.ssh/authorized_keys')]",
+            "path": "[format('/home/{0}/.ssh/authorized_keys', parameters('adminUsername'))]",
             "keyData": "[parameters('sshPublicKey')]"
           }
         ]
       }
     },
     "contributor": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '8e3af657-a8ff-443c-a75c-2fe8c4bcb635')]",
-    "installParm1": "[concat(' -u ', parameters('adminUsername'))]",
-    "installParm2": "[concat(' -s ', subscription().subscriptionId)]",
-    "installParm3": "[concat(' -a ', variables('stateStorageAccountName'))]",
-    "installParm4": "[if(equals(parameters('desktopInstall'), bool('true')), concat(' -d ', parameters('desktopInstall')), '')]",
-    "installParm5": "[concat(' -t ', subscription().tenantId)]"
+    "installParm1": "[format(' -u {0}', parameters('adminUsername'))]",
+    "installParm2": "[format(' -s {0}', subscription().subscriptionId)]",
+    "installParm3": "[format(' -a {0}', variables('stateStorageAccountName'))]",
+    "installParm4": "[if(equals(parameters('desktopInstall'), bool('true')), format(' -d {0}', parameters('desktopInstall')), '')]",
+    "installParm5": "[format(' -t {0}', subscription().tenantId)]"
   },
   "resources": [
     {
       "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-05-01",
       "name": "[variables('infraStorageAccountName')]",
-      "apiVersion": "2019-06-01",
       "location": "[parameters('location')]",
       "sku": {
         "name": "Standard_LRS"
@@ -114,8 +121,8 @@
     },
     {
       "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-05-01",
       "name": "[variables('stateStorageAccountName')]",
-      "apiVersion": "2019-06-01",
       "location": "[parameters('location')]",
       "sku": {
         "name": "Standard_LRS"
@@ -124,8 +131,8 @@
       "properties": {}
     },
     {
-      "apiVersion": "2019-11-01",
       "type": "Microsoft.Network/publicIPAddresses",
+      "apiVersion": "2024-01-01",
       "name": "[variables('publicIPAddressName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -136,8 +143,8 @@
       }
     },
     {
-      "apiVersion": "2019-11-01",
       "type": "Microsoft.Network/virtualNetworks",
+      "apiVersion": "2024-01-01",
       "name": "[variables('virtualNetworkName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -157,9 +164,9 @@
       }
     },
     {
-      "name": "[variables('networkSecurityGroupName')]",
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2019-11-01",
+      "apiVersion": "2024-01-01",
+      "name": "[variables('networkSecurityGroupName')]",
       "location": "[parameters('location')]",
       "properties": {
         "securityRules": [
@@ -194,15 +201,10 @@
       }
     },
     {
-      "apiVersion": "2019-11-01",
       "type": "Microsoft.Network/networkInterfaces",
+      "apiVersion": "2024-01-01",
       "name": "[variables('nicName')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/publicIPAddresses/', variables('publicIPAddressName'))]",
-        "[resourceId('Microsoft.Network/virtualNetworks/', variables('virtualNetworkName'))]",
-        "[resourceId('Microsoft.Network/networkSecurityGroups', variables('networkSecurityGroupName'))]"
-      ],
       "properties": {
         "ipConfigurations": [
           {
@@ -210,7 +212,7 @@
             "properties": {
               "privateIPAllocationMethod": "Dynamic",
               "publicIPAddress": {
-                "id": "[resourceId('Microsoft.Network/publicIPAddresses',variables('publicIPAddressName'))]"
+                "id": "[resourceId('Microsoft.Network/publicIPAddresses', variables('publicIPAddressName'))]"
               },
               "subnet": {
                 "id": "[variables('subnetRef')]"
@@ -221,16 +223,18 @@
         "networkSecurityGroup": {
           "id": "[resourceId('Microsoft.Network/networkSecurityGroups', variables('networkSecurityGroupName'))]"
         }
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkSecurityGroups', variables('networkSecurityGroupName'))]",
+        "[resourceId('Microsoft.Network/publicIPAddresses', variables('publicIPAddressName'))]",
+        "[resourceId('Microsoft.Network/virtualNetworks', variables('virtualNetworkName'))]"
+      ]
     },
     {
-      "apiVersion": "2019-12-01",
       "type": "Microsoft.Compute/virtualMachines",
+      "apiVersion": "2024-03-01",
       "name": "[variables('vmName')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-          "[resourceId('Microsoft.Network/networkinterfaces', variables('nicName'))]"
-      ],
       "identity": {
         "type": "SystemAssigned"
       },
@@ -247,48 +251,49 @@
         "storageProfile": {
           "imageReference": {
             "publisher": "Canonical",
-            "offer": "UbuntuServer",
-            "sku": "18.04-LTS",
+            "offer": "0001-com-ubuntu-server-jammy",
+            "sku": "22_04-lts-gen2",
             "version": "latest"
           }
         },
         "networkProfile": {
           "networkInterfaces": [
             {
-              "id": "[resourceId('Microsoft.Network/networkInterfaces',variables('nicName'))]"
+              "id": "[resourceId('Microsoft.Network/networkInterfaces', variables('nicName'))]"
             }
           ]
         },
         "diagnosticsProfile": {
           "bootDiagnostics": {
             "enabled": true,
-            "storageUri": "[reference(variables('infraStorageAccountName')).primaryEndpoints.blob]"
+            "storageUri": "[reference(resourceId('Microsoft.Storage/storageAccounts', variables('infraStorageAccountName')), '2023-05-01').primaryEndpoints.blob]"
           }
         }
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', variables('infraStorageAccountName'))]",
+        "[resourceId('Microsoft.Network/networkInterfaces', variables('nicName'))]"
+      ]
     },
     {
-      "apiVersion": "2019-04-01-preview",
-      "name": "[guid(resourceGroup().id, variables('contributor'))]",
       "type": "Microsoft.Authorization/roleAssignments",
-      "dependsOn": [
-        "[resourceId('Microsoft.Compute/virtualMachines', variables('vmName'))]"
-      ],
+      "apiVersion": "2022-04-01",
+      "name": "[guid(resourceGroup().id, variables('contributor'))]",
       "properties": {
         "roleDefinitionId": "[variables('contributor')]",
         "principalId": "[reference(variables('vmName'), '2019-12-01', 'Full').identity.principalId]",
         "scope": "[subscriptionResourceId('Microsoft.Resources/resourceGroups', resourceGroup().name)]",
         "principalType": "ServicePrincipal"
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Compute/virtualMachines', variables('vmName'))]"
+      ]
     },
     {
-      "name": "[concat(variables('vmName'),'/customscriptextension')]",
       "type": "Microsoft.Compute/virtualMachines/extensions",
-      "apiVersion": "2019-07-01",
+      "apiVersion": "2024-03-01",
+      "name": "[format('{0}/{1}', variables('vmName'), 'customscriptextension')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Authorization/roleAssignments', guid(resourceGroup().id, variables('contributor')))]"
-      ],
       "properties": {
         "publisher": "Microsoft.Azure.Extensions",
         "type": "CustomScript",
@@ -296,29 +301,27 @@
         "autoUpgradeMinorVersion": true,
         "settings": {
           "fileUris": [
-            "[uri(parameters('_artifactsLocation'), concat('scripts/infra.sh', parameters('_artifactsLocationSasToken')))]",
-            "[uri(parameters('_artifactsLocation'), concat('scripts/install.sh', parameters('_artifactsLocationSasToken')))]",
-            "[uri(parameters('_artifactsLocation'), concat('scripts/desktop.sh', parameters('_artifactsLocationSasToken')))]",
-            "[uri(parameters('_artifactsLocation'), concat('scripts/azureProviderAndCreds.tf', parameters('_artifactsLocationSasToken')))]"
+            "[uri(parameters('_artifactsLocation'), format('scripts/infra.sh{0}', parameters('_artifactsLocationSasToken')))]",
+            "[uri(parameters('_artifactsLocation'), format('scripts/install.sh{0}', parameters('_artifactsLocationSasToken')))]",
+            "[uri(parameters('_artifactsLocation'), format('scripts/desktop.sh{0}', parameters('_artifactsLocationSasToken')))]",
+            "[uri(parameters('_artifactsLocation'), format('scripts/azureProviderAndCreds.tf{0}', parameters('_artifactsLocationSasToken')))]"
           ]
         },
         "protectedSettings": {
-          "commandToExecute": "[concat('bash infra.sh && bash install.sh ', 
-                                        variables('installParm1'), 
-                                        variables('installParm2'), 
-                                        variables('installParm3'), 
-                                        variables('installParm4'), 
-                                        variables('installParm5'), 
-                                        ' -k ', listKeys(resourceId('Microsoft.Storage/storageAccounts', variables('stateStorageAccountName')), '2019-06-01').keys[0].value, 
-                                        ' -l ', reference(variables('vmName'), '2019-12-01', 'Full').identity.principalId)]"
+          "commandToExecute": "[format('bash infra.sh && bash install.sh {0}{1}{2}{3}{4} -k {5} -l {6}', variables('installParm1'), variables('installParm2'), variables('installParm3'), variables('installParm4'), variables('installParm5'), listKeys(resourceId('Microsoft.Storage/storageAccounts', variables('stateStorageAccountName')), '2019-06-01').keys[0].value, reference(variables('vmName'), '2019-12-01', 'Full').identity.principalId)]"
         }
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Authorization/roleAssignments', guid(resourceGroup().id, variables('contributor')))]",
+        "[resourceId('Microsoft.Storage/storageAccounts', variables('stateStorageAccountName'))]",
+        "[resourceId('Microsoft.Compute/virtualMachines', variables('vmName'))]"
+      ]
     }
   ],
   "outputs": {
     "fqdn": {
-      "value": "[reference(resourceId('Microsoft.Network/publicIPAddresses',variables('publicIPAddressName')),'2019-09-01').dnsSettings.fqdn]",
-      "type": "string"
+      "type": "string",
+      "value": "[reference(resourceId('Microsoft.Network/publicIPAddresses', variables('publicIPAddressName')), '2019-09-01').dnsSettings.fqdn]"
     }
   }
 }

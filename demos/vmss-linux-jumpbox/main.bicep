@@ -1,0 +1,260 @@
+@description('Size of VMs in the VM Scale Set.')
+param vmSku string = 'Standard_A1_V2'
+
+@description('The Ubuntu version for the VM. This will pick a fully patched image of this given Ubuntu version. Allowed values are: 16.04-LTS, 14.04.4-LTS.')
+@allowed([
+  '22_04-lts-gen2'
+  '22_04-lts-gen2'
+  '22_04-lts-gen2'
+])
+param ubuntuOSVersion string
+
+@description('String used as a base for naming resources. Must be 3-61 characters in length and globally unique across Azure. A hash is prepended to this string for some resources, and resource-specific information is appended.')
+@maxLength(61)
+param vmssName string
+
+@description('Number of VM instances (100 or less).')
+@minValue(1)
+@maxValue(100)
+param instanceCount int
+
+@description('Admin username on all VMs.')
+param adminUsername string
+
+@description('Type of authentication to use on the Virtual Machine. SSH key is recommended.')
+@allowed([
+  'sshPublicKey'
+  'password'
+])
+param authenticationType string = 'sshPublicKey'
+
+@description('SSH Key or password for the Virtual Machine. SSH key is recommended.')
+@secure()
+param adminPasswordOrKey string
+param storageAccountKind string = 'StorageV2'
+
+@description('Storage Account SKU')
+@allowed([
+  'Standard_LRS'
+  'Premium_LRS'
+  'Standard_ZRS'
+  'Standard_GRS'
+])
+param storageAccountSkuName string = 'Standard_LRS'
+
+@description('Location of the resources.')
+param location string = resourceGroup().location
+
+var namingInfix_var = toLower(substring(concat(vmssName, uniqueString(resourceGroup().id)), 0, 9))
+var longNamingInfix = toLower(vmssName)
+var jumpBoxName = '${namingInfix_var}jbox'
+var jumpBoxSAName = '${uniqueString('${resourceGroup().id}${newStorageAccountSuffix}jumpboxsa')}jb'
+var jumpBoxOSDiskName = '${jumpBoxName}osdisk'
+var jumpBoxIPConfigName = '${jumpBoxName}ipconfig'
+var jumpBoxNicName = '${jumpBoxName}nic'
+var newStorageAccountSuffix = '${namingInfix_var}sa'
+var addressPrefix = '10.0.0.0/16'
+var subnetPrefix = '10.0.0.0/24'
+var virtualNetworkName = '${namingInfix_var}vnet'
+var subnetName = '${namingInfix_var}subnet'
+var publicIPAddressName = '${namingInfix_var}pip'
+var nicName = '${namingInfix_var}nic'
+var ipConfigName = '${namingInfix_var}ipconfig'
+var osType = {
+  publisher: 'Canonical'
+  offer: '0001-com-ubuntu-server-jammy'
+  sku: ubuntuOSVersion
+  version: 'latest'
+}
+var imageReference = osType
+var linuxConfiguration = {
+  disablePasswordAuthentication: true
+  ssh: {
+    publicKeys: [
+      {
+        path: '/home/${adminUsername}/.ssh/authorized_keys'
+        keyData: adminPasswordOrKey
+      }
+    ]
+  }
+}
+var networkSecurityGroupName = 'default-NSG'
+
+resource networkSecurityGroup 'Microsoft.Network/networkSecurityGroups@2024-01-01' = {
+  name: networkSecurityGroupName
+  location: location
+  properties: {
+    securityRules: [
+      {
+        name: 'default-allow-22'
+        properties: {
+          priority: 1000
+          access: 'Allow'
+          direction: 'Inbound'
+          destinationPortRange: '22'
+          protocol: 'Tcp'
+          sourceAddressPrefix: '*'
+          sourcePortRange: '*'
+          destinationAddressPrefix: '*'
+        }
+      }
+    ]
+  }
+}
+
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-01-01' = {
+  name: virtualNetworkName
+  location: location
+  properties: {
+    addressSpace: {
+      addressPrefixes: [
+        addressPrefix
+      ]
+    }
+    subnets: [
+      {
+        name: subnetName
+        properties: {
+          addressPrefix: subnetPrefix
+          networkSecurityGroup: {
+            id: networkSecurityGroup.id
+          }
+        }
+      }
+    ]
+  }
+}
+
+resource jumpBoxSA 'Microsoft.Storage/storageAccounts@2023-05-01' = {
+  name: jumpBoxSAName
+  location: location
+  sku: {
+    name: storageAccountSkuName
+  }
+  kind: storageAccountKind
+}
+
+resource publicIPAddress 'Microsoft.Network/publicIPAddresses@2024-01-01' = {
+  name: publicIPAddressName
+  location: location
+  properties: {
+    publicIPAllocationMethod: 'Dynamic'
+    dnsSettings: {
+      domainNameLabel: longNamingInfix
+    }
+  }
+}
+
+resource jumpBoxNic 'Microsoft.Network/networkInterfaces@2024-01-01' = {
+  name: jumpBoxNicName
+  location: location
+  properties: {
+    ipConfigurations: [
+      {
+        name: jumpBoxIPConfigName
+        properties: {
+          privateIPAllocationMethod: 'Dynamic'
+          publicIPAddress: {
+            id: publicIPAddress.id
+          }
+          subnet: {
+            id: resourceId('Microsoft.Network/virtualNetworks/subnets', virtualNetworkName, subnetName)
+          }
+        }
+      }
+    ]
+  }
+  dependsOn: [
+    virtualNetwork
+  ]
+}
+
+resource jumpBox 'Microsoft.Compute/virtualMachines@2024-03-01' = {
+  name: jumpBoxName
+  location: location
+  properties: {
+    hardwareProfile: {
+      vmSize: vmSku
+    }
+    osProfile: {
+      computerName: jumpBoxName
+      adminUsername: adminUsername
+      adminPassword: adminPasswordOrKey
+      linuxConfiguration: ((authenticationType == 'password') ? json('null') : linuxConfiguration)
+    }
+    storageProfile: {
+      imageReference: imageReference
+      osDisk: {
+        name: '${jumpBoxOSDiskName}_OSDisk'
+        caching: 'ReadWrite'
+        createOption: 'FromImage'
+      }
+    }
+    networkProfile: {
+      networkInterfaces: [
+        {
+          id: jumpBoxNic.id
+        }
+      ]
+    }
+    diagnosticsProfile: {
+      bootDiagnostics: {
+        enabled: true
+        storageUri: reference(jumpBoxSA.id, '2021-02-01').primaryEndpoints.blob
+      }
+    }
+  }
+}
+
+resource namingInfix 'Microsoft.Compute/virtualMachineScaleSets@2024-03-01' = {
+  name: namingInfix_var
+  location: location
+  sku: {
+    name: vmSku
+    tier: 'Standard'
+    capacity: instanceCount
+  }
+  properties: {
+    overprovision: true
+    upgradePolicy: {
+      mode: 'Manual'
+    }
+    virtualMachineProfile: {
+      storageProfile: {
+        osDisk: {
+          createOption: 'FromImage'
+        }
+        imageReference: imageReference
+      }
+      osProfile: {
+        computerNamePrefix: namingInfix_var
+        adminUsername: adminUsername
+        adminPassword: adminPasswordOrKey
+        linuxConfiguration: ((authenticationType == 'password') ? json('null') : linuxConfiguration)
+      }
+      networkProfile: {
+        networkInterfaceConfigurations: [
+          {
+            name: nicName
+            properties: {
+              primary: true
+              ipConfigurations: [
+                {
+                  name: ipConfigName
+                  properties: {
+                    subnet: {
+                      id: resourceId('Microsoft.Network/virtualNetworks/subnets', virtualNetworkName, subnetName)
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+  dependsOn: [
+    virtualNetwork
+  ]
+}
