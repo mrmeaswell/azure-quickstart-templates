@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.5.6.12127",
-      "templateHash": "18276756688230754652"
+      "version": "0.49.2.45890",
+      "templateHash": "16015301907712627678"
     }
   },
   "parameters": {
@@ -25,7 +25,7 @@
   "resources": [
     {
       "type": "Microsoft.Storage/storageAccounts",
-      "apiVersion": "2021-01-01",
+      "apiVersion": "2023-05-01",
       "name": "[variables('storageAccountName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -38,7 +38,7 @@
     },
     {
       "type": "Microsoft.Cdn/profiles",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2024-02-01",
       "name": "[variables('profileName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -50,14 +50,14 @@
     },
     {
       "type": "Microsoft.Cdn/profiles/endpoints",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2024-02-01",
       "name": "[format('{0}/{1}', variables('profileName'), variables('endpointName'))]",
       "location": "[parameters('location')]",
       "tags": {
         "displayName": "[variables('endpointName')]"
       },
       "properties": {
-        "originHostHeader": "[replace(replace(reference(resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName'))).primaryEndpoints.blob, 'https://', ''), '/', '')]",
+        "originHostHeader": "[replace(replace(reference(resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName')), '2023-05-01').primaryEndpoints.blob, 'https://', ''), '/', '')]",
         "isHttpAllowed": true,
         "isHttpsAllowed": true,
         "queryStringCachingBehavior": "IgnoreQueryString",
@@ -73,7 +73,7 @@
           {
             "name": "origin1",
             "properties": {
-              "hostName": "[replace(replace(reference(resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName'))).primaryEndpoints.blob, 'https://', ''), '/', '')]"
+              "hostName": "[replace(replace(reference(resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName')), '2023-05-01').primaryEndpoints.blob, 'https://', ''), '/', '')]"
             }
           }
         ]
@@ -87,11 +87,11 @@
   "outputs": {
     "hostName": {
       "type": "string",
-      "value": "[reference(resourceId('Microsoft.Cdn/profiles/endpoints', variables('profileName'), variables('endpointName'))).hostName]"
+      "value": "[reference(resourceId('Microsoft.Cdn/profiles/endpoints', variables('profileName'), variables('endpointName')), '2024-02-01').hostName]"
     },
     "originHostHeader": {
       "type": "string",
-      "value": "[reference(resourceId('Microsoft.Cdn/profiles/endpoints', variables('profileName'), variables('endpointName'))).originHostHeader]"
+      "value": "[reference(resourceId('Microsoft.Cdn/profiles/endpoints', variables('profileName'), variables('endpointName')), '2024-02-01').originHostHeader]"
     }
   }
 }

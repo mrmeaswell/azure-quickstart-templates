@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.5.6.12127",
-      "templateHash": "6731996442031040156"
+      "version": "0.49.2.45890",
+      "templateHash": "4391526475304199119"
     }
   },
   "parameters": {
@@ -43,7 +43,7 @@
   "resources": [
     {
       "type": "Microsoft.Cdn/profiles",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2024-02-01",
       "name": "[variables('profileName')]",
       "location": "global",
       "sku": {
@@ -52,7 +52,7 @@
     },
     {
       "type": "Microsoft.Cdn/profiles/afdEndpoints",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2024-02-01",
       "name": "[format('{0}/{1}', variables('profileName'), parameters('endpointName'))]",
       "location": "global",
       "properties": {
@@ -64,7 +64,7 @@
     },
     {
       "type": "Microsoft.Cdn/profiles/originGroups",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2024-02-01",
       "name": "[format('{0}/{1}', variables('profileName'), variables('originGroupName'))]",
       "properties": {
         "loadBalancingSettings": {
@@ -84,7 +84,7 @@
     },
     {
       "type": "Microsoft.Cdn/profiles/originGroups/origins",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2024-02-01",
       "name": "[format('{0}/{1}/{2}', variables('profileName'), variables('originGroupName'), variables('originName'))]",
       "properties": {
         "hostName": "[parameters('originHostName')]",
@@ -100,7 +100,7 @@
     },
     {
       "type": "Microsoft.Cdn/profiles/afdEndpoints/routes",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2024-02-01",
       "name": "[format('{0}/{1}/{2}', variables('profileName'), parameters('endpointName'), variables('routeName'))]",
       "properties": {
         "originGroup": {
@@ -127,7 +127,7 @@
   "outputs": {
     "frontDoorEndpointHostName": {
       "type": "string",
-      "value": "[reference(resourceId('Microsoft.Cdn/profiles/afdEndpoints', variables('profileName'), parameters('endpointName'))).hostName]"
+      "value": "[reference(resourceId('Microsoft.Cdn/profiles/afdEndpoints', variables('profileName'), parameters('endpointName')), '2024-02-01').hostName]"
     }
   }
 }

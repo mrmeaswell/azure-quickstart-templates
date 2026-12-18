@@ -4,16 +4,16 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.5.6.12127",
-      "templateHash": "12610175857982700190"
+      "version": "0.49.2.45890",
+      "templateHash": "9685513027873289136"
     }
   },
   "parameters": {
     "acrName": {
       "type": "string",
       "defaultValue": "[format('acr{0}', uniqueString(resourceGroup().id))]",
-      "maxLength": 50,
       "minLength": 5,
+      "maxLength": 50,
       "metadata": {
         "description": "Globally unique name of your Azure Container Registry"
       }
@@ -52,7 +52,7 @@
   "resources": [
     {
       "type": "Microsoft.ContainerRegistry/registries",
-      "apiVersion": "2019-12-01-preview",
+      "apiVersion": "2023-07-01",
       "name": "[parameters('acrName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -68,7 +68,7 @@
     },
     {
       "type": "Microsoft.ContainerRegistry/registries/replications",
-      "apiVersion": "2019-12-01-preview",
+      "apiVersion": "2023-07-01",
       "name": "[format('{0}/{1}', parameters('acrName'), parameters('acrReplicaLocation'))]",
       "location": "[parameters('acrReplicaLocation')]",
       "properties": {},
@@ -80,7 +80,7 @@
   "outputs": {
     "acrLoginServer": {
       "type": "string",
-      "value": "[reference(resourceId('Microsoft.ContainerRegistry/registries', parameters('acrName'))).loginServer]"
+      "value": "[reference(resourceId('Microsoft.ContainerRegistry/registries', parameters('acrName')), '2023-07-01').loginServer]"
     }
   }
 }

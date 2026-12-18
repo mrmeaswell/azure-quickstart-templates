@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.31.92.45157",
-      "templateHash": "6570475916720706872"
+      "version": "0.49.2.45890",
+      "templateHash": "12899774206604764475"
     }
   },
   "parameters": {
@@ -64,7 +64,7 @@
   "resources": [
     {
       "type": "Microsoft.Storage/storageAccounts",
-      "apiVersion": "2021-09-01",
+      "apiVersion": "2023-05-01",
       "name": "[parameters('storageAccountName')]",
       "tags": "[parameters('resourceTags')]",
       "location": "[parameters('location')]",
@@ -106,7 +106,7 @@
     },
     {
       "type": "Microsoft.Storage/storageAccounts/blobServices",
-      "apiVersion": "2021-09-01",
+      "apiVersion": "2023-05-01",
       "name": "[format('{0}/{1}', parameters('storageAccountName'), 'default')]",
       "properties": {
         "deleteRetentionPolicy": {
@@ -119,7 +119,7 @@
     },
     {
       "type": "Microsoft.Storage/storageAccounts/fileServices",
-      "apiVersion": "2021-09-01",
+      "apiVersion": "2023-05-01",
       "name": "[format('{0}/{1}', parameters('storageAccountName'), 'default')]",
       "dependsOn": [
         "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccountName'))]"
@@ -127,7 +127,7 @@
     },
     {
       "type": "Microsoft.Storage/storageAccounts/fileServices/shares",
-      "apiVersion": "2021-09-01",
+      "apiVersion": "2023-05-01",
       "name": "[format('{0}/{1}/{2}', parameters('storageAccountName'), 'default', parameters('fileShareName'))]",
       "properties": {
         "shareQuota": 6

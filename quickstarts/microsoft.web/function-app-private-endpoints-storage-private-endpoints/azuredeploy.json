@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.13.1.58284",
-      "templateHash": "12948510274172519606"
+      "version": "0.49.2.45890",
+      "templateHash": "14058787841947086615"
     }
   },
   "parameters": {
@@ -141,7 +141,7 @@
   "resources": [
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2022-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('vnetName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -180,31 +180,31 @@
     },
     {
       "type": "Microsoft.Network/privateDnsZones",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-06-01",
       "name": "[variables('privateStorageFileDnsZoneName')]",
       "location": "global"
     },
     {
       "type": "Microsoft.Network/privateDnsZones",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-06-01",
       "name": "[variables('privateStorageBlobDnsZoneName')]",
       "location": "global"
     },
     {
       "type": "Microsoft.Network/privateDnsZones",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-06-01",
       "name": "[variables('privateStorageQueueDnsZoneName')]",
       "location": "global"
     },
     {
       "type": "Microsoft.Network/privateDnsZones",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-06-01",
       "name": "[variables('privateStorageTableDnsZoneName')]",
       "location": "global"
     },
     {
       "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-06-01",
       "name": "[format('{0}/{1}', variables('privateStorageFileDnsZoneName'), format('{0}-link', variables('privateStorageFileDnsZoneName')))]",
       "location": "global",
       "properties": {
@@ -220,7 +220,7 @@
     },
     {
       "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-06-01",
       "name": "[format('{0}/{1}', variables('privateStorageBlobDnsZoneName'), format('{0}-link', variables('privateStorageBlobDnsZoneName')))]",
       "location": "global",
       "properties": {
@@ -236,7 +236,7 @@
     },
     {
       "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-06-01",
       "name": "[format('{0}/{1}', variables('privateStorageTableDnsZoneName'), format('{0}-link', variables('privateStorageTableDnsZoneName')))]",
       "location": "global",
       "properties": {
@@ -252,7 +252,7 @@
     },
     {
       "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-06-01",
       "name": "[format('{0}/{1}', variables('privateStorageQueueDnsZoneName'), format('{0}-link', variables('privateStorageQueueDnsZoneName')))]",
       "location": "global",
       "properties": {
@@ -268,7 +268,7 @@
     },
     {
       "type": "Microsoft.Network/privateEndpoints",
-      "apiVersion": "2022-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('privateEndpointStorageFileName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -294,7 +294,7 @@
     },
     {
       "type": "Microsoft.Network/privateEndpoints",
-      "apiVersion": "2022-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('privateEndpointStorageBlobName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -320,7 +320,7 @@
     },
     {
       "type": "Microsoft.Network/privateEndpoints",
-      "apiVersion": "2022-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('privateEndpointStorageTableName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -346,7 +346,7 @@
     },
     {
       "type": "Microsoft.Network/privateEndpoints",
-      "apiVersion": "2022-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('privateEndpointStorageQueueName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -372,7 +372,7 @@
     },
     {
       "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
-      "apiVersion": "2022-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}/{1}', variables('privateEndpointStorageFileName'), 'filePrivateDnsZoneGroup')]",
       "properties": {
         "privateDnsZoneConfigs": [
@@ -391,7 +391,7 @@
     },
     {
       "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
-      "apiVersion": "2022-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}/{1}', variables('privateEndpointStorageBlobName'), 'blobPrivateDnsZoneGroup')]",
       "properties": {
         "privateDnsZoneConfigs": [
@@ -410,7 +410,7 @@
     },
     {
       "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
-      "apiVersion": "2022-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}/{1}', variables('privateEndpointStorageTableName'), 'tablePrivateDnsZoneGroup')]",
       "properties": {
         "privateDnsZoneConfigs": [
@@ -429,7 +429,7 @@
     },
     {
       "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
-      "apiVersion": "2022-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}/{1}', variables('privateEndpointStorageQueueName'), 'queuePrivateDnsZoneGroup')]",
       "properties": {
         "privateDnsZoneConfigs": [
@@ -448,7 +448,7 @@
     },
     {
       "type": "Microsoft.Storage/storageAccounts",
-      "apiVersion": "2022-05-01",
+      "apiVersion": "2023-05-01",
       "name": "[parameters('functionStorageAccountName')]",
       "location": "[parameters('location')]",
       "kind": "StorageV2",
@@ -466,7 +466,7 @@
     },
     {
       "type": "Microsoft.Storage/storageAccounts/fileServices/shares",
-      "apiVersion": "2022-05-01",
+      "apiVersion": "2023-05-01",
       "name": "[format('{0}/default/{1}', parameters('functionStorageAccountName'), variables('functionContentShareName'))]",
       "dependsOn": [
         "[resourceId('Microsoft.Storage/storageAccounts', parameters('functionStorageAccountName'))]"
@@ -484,7 +484,7 @@
     },
     {
       "type": "Microsoft.Web/serverfarms",
-      "apiVersion": "2022-03-01",
+      "apiVersion": "2023-12-01",
       "name": "[parameters('functionAppPlanName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -501,7 +501,7 @@
     },
     {
       "type": "Microsoft.Web/sites",
-      "apiVersion": "2022-03-01",
+      "apiVersion": "2023-12-01",
       "name": "[parameters('functionAppName')]",
       "location": "[parameters('location')]",
       "kind": "[if(variables('isReserved'), 'functionapp,linux', 'functionapp')]",
@@ -518,11 +518,11 @@
             },
             {
               "name": "AzureWebJobsStorage",
-              "value": "[format('DefaultEndpointsProtocol=https;AccountName={0};AccountKey={1}', parameters('functionStorageAccountName'), listkeys(resourceId('Microsoft.Storage/storageAccounts', parameters('functionStorageAccountName')), '2022-05-01').keys[0].value)]"
+              "value": "[format('DefaultEndpointsProtocol=https;AccountName={0};AccountKey={1}', parameters('functionStorageAccountName'), listkeys(resourceId('Microsoft.Storage/storageAccounts', parameters('functionStorageAccountName')), '2023-05-01').keys[0].value)]"
             },
             {
               "name": "WEBSITE_CONTENTAZUREFILECONNECTIONSTRING",
-              "value": "[format('DefaultEndpointsProtocol=https;AccountName={0};AccountKey={1}', parameters('functionStorageAccountName'), listkeys(resourceId('Microsoft.Storage/storageAccounts', parameters('functionStorageAccountName')), '2022-05-01').keys[0].value)]"
+              "value": "[format('DefaultEndpointsProtocol=https;AccountName={0};AccountKey={1}', parameters('functionStorageAccountName'), listkeys(resourceId('Microsoft.Storage/storageAccounts', parameters('functionStorageAccountName')), '2023-05-01').keys[0].value)]"
             },
             {
               "name": "WEBSITE_CONTENTSHARE",
@@ -568,7 +568,7 @@
     },
     {
       "type": "Microsoft.Web/sites/networkConfig",
-      "apiVersion": "2022-03-01",
+      "apiVersion": "2023-12-01",
       "name": "[format('{0}/{1}', parameters('functionAppName'), 'virtualNetwork')]",
       "properties": {
         "subnetResourceId": "[resourceId('Microsoft.Network/virtualNetworks/subnets', parameters('vnetName'), parameters('functionSubnetName'))]",
@@ -581,13 +581,13 @@
     },
     {
       "type": "Microsoft.Network/privateDnsZones",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-06-01",
       "name": "[variables('privateFunctionAppDnsZoneName')]",
       "location": "global"
     },
     {
       "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-06-01",
       "name": "[format('{0}/{1}', variables('privateFunctionAppDnsZoneName'), format('{0}-link', variables('privateFunctionAppDnsZoneName')))]",
       "location": "global",
       "properties": {
@@ -603,7 +603,7 @@
     },
     {
       "type": "Microsoft.Network/privateEndpoints",
-      "apiVersion": "2022-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('privateEndpointFunctionAppName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -629,7 +629,7 @@
     },
     {
       "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
-      "apiVersion": "2022-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}/{1}', variables('privateEndpointFunctionAppName'), 'funcPrivateDnsZoneGroup')]",
       "properties": {
         "privateDnsZoneConfigs": [

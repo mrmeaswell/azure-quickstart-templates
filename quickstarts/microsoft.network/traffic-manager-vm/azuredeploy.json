@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.5.6.12127",
-      "templateHash": "2740484521905225007"
+      "version": "0.49.2.45890",
+      "templateHash": "11776020240934787951"
     }
   },
   "parameters": {
@@ -36,10 +36,10 @@
     },
     "ubuntuOSVersion": {
       "type": "string",
-      "defaultValue": "18.04-LTS",
+      "defaultValue": "22_04-lts-gen2",
       "allowedValues": [
-        "18.04-LTS",
-        "16.04-LTS"
+        "22_04-lts-gen2",
+        "22_04-lts-gen2"
       ],
       "metadata": {
         "description": "The Ubuntu version for the VM. This will pick a fully patched image of this given Ubuntu version. Allowed values: 18.04-LTS, 16.04-LTS."
@@ -47,7 +47,7 @@
     },
     "vmSize": {
       "type": "string",
-      "defaultValue": "Standard_D2s_v3",
+      "defaultValue": "Standard_D2s_v5",
       "metadata": {
         "description": "Size of the virtual machine"
       }
@@ -64,7 +64,7 @@
       }
     },
     "adminPasswordOrKey": {
-      "type": "secureString",
+      "type": "securestring",
       "metadata": {
         "description": "SSH Key or password for the Virtual Machine. SSH key is recommended."
       }
@@ -74,7 +74,7 @@
     "numVMs": 3,
     "imageReference": {
       "publisher": "Canonical",
-      "offer": "UbuntuServer",
+      "offer": "0001-com-ubuntu-server-jammy",
       "sku": "[parameters('ubuntuOSVersion')]",
       "version": "latest"
     },
@@ -105,7 +105,7 @@
         "count": "[length(range(0, variables('numVMs')))]"
       },
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2021-03-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}{1}-pip', variables('vmName'), range(0, variables('numVMs'))[copyIndex()])]",
       "location": "[parameters('location')]",
       "sku": {
@@ -121,7 +121,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2021-03-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('virtualNetworkName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -146,7 +146,7 @@
         "count": "[length(range(0, variables('numVMs')))]"
       },
       "type": "Microsoft.Network/networkInterfaces",
-      "apiVersion": "2021-03-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}{1}-nic', variables('vmName'), range(0, variables('numVMs'))[copyIndex()])]",
       "location": "[parameters('location')]",
       "properties": {
@@ -159,7 +159,7 @@
                 "id": "[resourceId('Microsoft.Network/publicIPAddresses', format('{0}{1}-pip', variables('vmName'), range(0, variables('numVMs'))[range(0, variables('numVMs'))[copyIndex()]]))]"
               },
               "subnet": {
-                "id": "[reference(resourceId('Microsoft.Network/virtualNetworks', variables('virtualNetworkName'))).subnets[0].id]"
+                "id": "[reference(resourceId('Microsoft.Network/virtualNetworks', variables('virtualNetworkName')), '2024-01-01').subnets[0].id]"
               }
             }
           }
@@ -176,7 +176,7 @@
     },
     {
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2021-03-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('networkSecurityGroupName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -203,7 +203,7 @@
         "count": "[length(range(0, variables('numVMs')))]"
       },
       "type": "Microsoft.Compute/virtualMachines",
-      "apiVersion": "2021-07-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('{0}{1}', variables('vmName'), range(0, variables('numVMs'))[copyIndex()])]",
       "location": "[parameters('location')]",
       "properties": {
@@ -241,7 +241,7 @@
         "count": "[length(range(0, variables('numVMs')))]"
       },
       "type": "Microsoft.Compute/virtualMachines/extensions",
-      "apiVersion": "2021-07-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('{0}/{1}', format('{0}{1}', variables('vmName'), range(0, variables('numVMs'))[range(0, variables('numVMs'))[copyIndex()]]), 'installcustomscript')]",
       "location": "[parameters('location')]",
       "properties": {

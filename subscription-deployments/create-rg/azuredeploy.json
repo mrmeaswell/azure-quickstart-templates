@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.20.4.51522",
-      "templateHash": "7831916033916286802"
+      "version": "0.49.2.45890",
+      "templateHash": "1800500791002626841"
     }
   },
   "parameters": {
@@ -26,7 +26,7 @@
   "resources": [
     {
       "type": "Microsoft.Resources/resourceGroups",
-      "apiVersion": "2022-09-01",
+      "apiVersion": "2024-03-01",
       "name": "[parameters('rgName')]",
       "location": "[parameters('rgLocation')]"
     }

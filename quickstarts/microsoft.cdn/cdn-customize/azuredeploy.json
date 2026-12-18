@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.5.6.12127",
-      "templateHash": "5185811187285112248"
+      "version": "0.49.2.45890",
+      "templateHash": "7190505566761951977"
     }
   },
   "parameters": {
@@ -91,7 +91,7 @@
   "resources": [
     {
       "type": "Microsoft.Cdn/profiles",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2024-02-01",
       "name": "[parameters('profileName')]",
       "location": "[parameters('location')]",
       "properties": {},
@@ -101,7 +101,7 @@
     },
     {
       "type": "Microsoft.Cdn/profiles/endpoints",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2024-02-01",
       "name": "[format('{0}/{1}', parameters('profileName'), parameters('endpointName'))]",
       "location": "[parameters('location')]",
       "properties": {

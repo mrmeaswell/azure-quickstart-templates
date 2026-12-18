@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.5.6.12127",
-      "templateHash": "6815885842748664804"
+      "version": "0.49.2.45890",
+      "templateHash": "13614381543407276913"
     }
   },
   "parameters": {
@@ -48,7 +48,7 @@
   "resources": [
     {
       "type": "Microsoft.Web/serverfarms",
-      "apiVersion": "2021-02-01",
+      "apiVersion": "2023-12-01",
       "name": "[parameters('serverFarmName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -61,7 +61,7 @@
     },
     {
       "type": "Microsoft.Web/sites",
-      "apiVersion": "2021-02-01",
+      "apiVersion": "2023-12-01",
       "name": "[parameters('webAppName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -85,7 +85,7 @@
     },
     {
       "type": "Microsoft.Cdn/profiles",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2024-02-01",
       "name": "[parameters('profileName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -98,14 +98,14 @@
     },
     {
       "type": "Microsoft.Cdn/profiles/endpoints",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2024-02-01",
       "name": "[format('{0}/{1}', parameters('profileName'), parameters('endpointName'))]",
       "location": "[parameters('location')]",
       "tags": {
         "displayName": "[parameters('endpointName')]"
       },
       "properties": {
-        "originHostHeader": "[reference(resourceId('Microsoft.Web/sites', parameters('webAppName'))).hostNames[0]]",
+        "originHostHeader": "[reference(resourceId('Microsoft.Web/sites', parameters('webAppName')), '2023-12-01').hostNames[0]]",
         "isHttpAllowed": true,
         "isHttpsAllowed": true,
         "queryStringCachingBehavior": "IgnoreQueryString",
@@ -121,7 +121,7 @@
           {
             "name": "origin1",
             "properties": {
-              "hostName": "[reference(resourceId('Microsoft.Web/sites', parameters('webAppName'))).hostNames[0]]"
+              "hostName": "[reference(resourceId('Microsoft.Web/sites', parameters('webAppName')), '2023-12-01').hostNames[0]]"
             }
           }
         ]
@@ -135,11 +135,11 @@
   "outputs": {
     "hostName": {
       "type": "string",
-      "value": "[reference(resourceId('Microsoft.Cdn/profiles/endpoints', parameters('profileName'), parameters('endpointName'))).hostName]"
+      "value": "[reference(resourceId('Microsoft.Cdn/profiles/endpoints', parameters('profileName'), parameters('endpointName')), '2024-02-01').hostName]"
     },
     "originHostHeader": {
       "type": "string",
-      "value": "[reference(resourceId('Microsoft.Cdn/profiles/endpoints', parameters('profileName'), parameters('endpointName'))).originHostHeader]"
+      "value": "[reference(resourceId('Microsoft.Cdn/profiles/endpoints', parameters('profileName'), parameters('endpointName')), '2024-02-01').originHostHeader]"
     }
   }
 }

@@ -4,19 +4,19 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.5.6.12127",
-      "templateHash": "15701099374945095050"
+      "version": "0.49.2.45890",
+      "templateHash": "9891801953577309052"
     }
   },
   "parameters": {
     "acrName": {
       "type": "string",
       "defaultValue": "[format('acr{0}', uniqueString(resourceGroup().id))]",
+      "minLength": 5,
+      "maxLength": 50,
       "metadata": {
         "description": "Azure Container Registry name"
-      },
-      "maxLength": 50,
-      "minLength": 5
+      }
     },
     "location": {
       "type": "string",
@@ -163,7 +163,7 @@
   "resources": [
     {
       "type": "Microsoft.ContainerRegistry/registries",
-      "apiVersion": "2021-06-01-preview",
+      "apiVersion": "2023-07-01",
       "name": "[parameters('acrName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -183,7 +183,7 @@
       "condition": "[parameters('enableDiagnostics')]",
       "type": "Microsoft.Insights/diagnosticSettings",
       "apiVersion": "2021-05-01-preview",
-      "scope": "[format('Microsoft.ContainerRegistry/registries/{0}', parameters('acrName'))]",
+      "scope": "[resourceId('Microsoft.ContainerRegistry/registries', parameters('acrName'))]",
       "name": "[variables('diagnosticsName')]",
       "properties": {
         "workspaceId": "[if(empty(parameters('logAnalyticsWorkspaceId')), null(), parameters('logAnalyticsWorkspaceId'))]",
@@ -213,7 +213,7 @@
       "condition": "[parameters('enableDeleteLock')]",
       "type": "Microsoft.Authorization/locks",
       "apiVersion": "2020-05-01",
-      "scope": "[format('Microsoft.ContainerRegistry/registries/{0}', parameters('acrName'))]",
+      "scope": "[resourceId('Microsoft.ContainerRegistry/registries', parameters('acrName'))]",
       "name": "[variables('lockName')]",
       "properties": {
         "level": "CanNotDelete"
@@ -234,7 +234,7 @@
     },
     "acrLoginServer": {
       "type": "string",
-      "value": "[reference(resourceId('Microsoft.ContainerRegistry/registries', parameters('acrName'))).loginServer]"
+      "value": "[reference(resourceId('Microsoft.ContainerRegistry/registries', parameters('acrName')), '2023-07-01').loginServer]"
     }
   }
 }

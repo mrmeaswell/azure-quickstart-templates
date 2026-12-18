@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.37.4.10188",
-      "templateHash": "3199473589469047361"
+      "version": "0.49.2.45890",
+      "templateHash": "7195760281636726482"
     }
   },
   "parameters": {
@@ -38,7 +38,7 @@
     },
     "vmSize": {
       "type": "string",
-      "defaultValue": "Standard_DS1_v2",
+      "defaultValue": "Standard_D2s_v5",
       "metadata": {
         "description": "Size of the virtual machine."
       }

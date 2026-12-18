@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.32.4.45862",
-      "templateHash": "10615115897432519886"
+      "version": "0.49.2.45890",
+      "templateHash": "18364237768862940985"
     }
   },
   "parameters": {
@@ -29,7 +29,7 @@
     },
     "aksControlPlaneNodeSize": {
       "type": "string",
-      "defaultValue": "Standard_A4_v2"
+      "defaultValue": "Standard_D4s_v5"
     },
     "aksPodCidr": {
       "type": "string",
@@ -48,7 +48,7 @@
     },
     "aksNodePoolNodeSize": {
       "type": "string",
-      "defaultValue": "Standard_A4_v2"
+      "defaultValue": "Standard_D4s_v5"
     },
     "aksNodePoolOSType": {
       "type": "string",
@@ -94,7 +94,7 @@
     {
       "type": "Microsoft.HybridContainerService/provisionedClusterInstances",
       "apiVersion": "2024-01-01",
-      "scope": "[format('Microsoft.Kubernetes/connectedClusters/{0}', parameters('aksClusterName'))]",
+      "scope": "[resourceId('Microsoft.Kubernetes/connectedClusters', parameters('aksClusterName'))]",
       "name": "default",
       "extendedLocation": {
         "type": "CustomLocation",

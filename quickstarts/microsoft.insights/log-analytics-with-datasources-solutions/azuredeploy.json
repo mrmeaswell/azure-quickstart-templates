@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.5.6.12127",
-      "templateHash": "7396184647174121331"
+      "version": "0.49.2.45890",
+      "templateHash": "14297844629710906719"
     }
   },
   "parameters": {
@@ -38,8 +38,8 @@
     },
     "retentionInDays": {
       "type": "int",
-      "maxValue": 730,
       "minValue": 7,
+      "maxValue": 730,
       "metadata": {
         "description": "The workspace data retention in days. Allowed values are per pricing plan. See pricing tiers documentation for details."
       }
@@ -101,7 +101,7 @@
   "resources": [
     {
       "type": "Microsoft.OperationalInsights/workspaces",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2023-09-01",
       "name": "[parameters('name')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -136,7 +136,7 @@
     {
       "condition": "[not(empty(parameters('automationAccountName')))]",
       "type": "Microsoft.OperationalInsights/workspaces/linkedServices",
-      "apiVersion": "2020-08-01",
+      "apiVersion": "2023-09-01",
       "name": "[format('{0}/{1}', parameters('name'), 'Automation')]",
       "properties": {
         "resourceId": "[resourceId('Microsoft.Automation/automationAccounts', parameters('automationAccountName'))]"
@@ -151,7 +151,7 @@
         "count": "[length(parameters('dataSources'))]"
       },
       "type": "Microsoft.OperationalInsights/workspaces/dataSources",
-      "apiVersion": "2020-08-01",
+      "apiVersion": "2023-09-01",
       "name": "[format('{0}/{1}', parameters('name'), parameters('dataSources')[copyIndex()].name)]",
       "kind": "[parameters('dataSources')[copyIndex()].kind]",
       "properties": "[parameters('dataSources')[copyIndex()].properties]",
@@ -163,7 +163,7 @@
       "condition": "[parameters('enableDeleteLock')]",
       "type": "Microsoft.Authorization/locks",
       "apiVersion": "2017-04-01",
-      "scope": "[format('Microsoft.OperationalInsights/workspaces/{0}', parameters('name'))]",
+      "scope": "[resourceId('Microsoft.OperationalInsights/workspaces', parameters('name'))]",
       "name": "[variables('lockName')]",
       "properties": {
         "level": "CanNotDelete"
@@ -176,7 +176,7 @@
       "condition": "[parameters('enableDiagnostics')]",
       "type": "Microsoft.Insights/diagnosticSettings",
       "apiVersion": "2021-05-01-preview",
-      "scope": "[format('Microsoft.OperationalInsights/workspaces/{0}', parameters('name'))]",
+      "scope": "[resourceId('Microsoft.OperationalInsights/workspaces', parameters('name'))]",
       "name": "[variables('diagnosticsName')]",
       "properties": {
         "workspaceId": "[resourceId('Microsoft.OperationalInsights/workspaces', parameters('name'))]",

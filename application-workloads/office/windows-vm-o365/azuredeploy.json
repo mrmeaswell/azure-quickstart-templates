@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.5.6.12127",
-      "templateHash": "15010778264737715208"
+      "version": "0.49.2.45890",
+      "templateHash": "7759700008017406415"
     }
   },
   "parameters": {
@@ -23,14 +23,14 @@
       }
     },
     "vmAdminPassword": {
-      "type": "secureString",
+      "type": "securestring",
       "metadata": {
         "description": "VM admin password. The supplied password must be between 8-123 characters long and must satisfy at least 3 of password complexity requirements from the following: 1) Contains an uppercase character 2) Contains a lowercase character 3) Contains a numeric digit 4) Contains a special character."
       }
     },
     "vmSize": {
       "type": "string",
-      "defaultValue": "Standard_D2s_v3",
+      "defaultValue": "Standard_D2s_v5",
       "metadata": {
         "description": "Desired Size of the VM."
       }
@@ -74,7 +74,7 @@
       }
     },
     "_artifactsLocationSasToken": {
-      "type": "secureString",
+      "type": "securestring",
       "defaultValue": "",
       "metadata": {
         "description": "The sasToken required to access _artifactsLocation.  When the template is deployed using the accompanying scripts, a sasToken will be automatically generated."
@@ -106,7 +106,7 @@
   "resources": [
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2021-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('vnetName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -130,7 +130,7 @@
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2021-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('vmIPName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -145,7 +145,7 @@
     },
     {
       "type": "Microsoft.Network/networkInterfaces",
-      "apiVersion": "2021-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('vmNicName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -174,7 +174,7 @@
     },
     {
       "type": "Microsoft.Compute/virtualMachines",
-      "apiVersion": "2021-07-01",
+      "apiVersion": "2024-03-01",
       "name": "[parameters('vmName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -211,7 +211,7 @@
     },
     {
       "type": "Microsoft.Compute/virtualMachines/extensions",
-      "apiVersion": "2021-07-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('{0}/{1}', parameters('vmName'), 'SetupOffice')]",
       "location": "[parameters('location')]",
       "tags": {

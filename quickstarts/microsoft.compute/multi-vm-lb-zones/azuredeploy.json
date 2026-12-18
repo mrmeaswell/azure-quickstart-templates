@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.25.53.49325",
-      "templateHash": "8852634272734254962"
+      "version": "0.49.2.45890",
+      "templateHash": "8079945737010229644"
     }
   },
   "parameters": {
@@ -67,7 +67,7 @@
     },
     "vmSize": {
       "type": "string",
-      "defaultValue": "Standard_D2s_v3",
+      "defaultValue": "Standard_D2s_v5",
       "metadata": {
         "description": "Size of the virtual machine"
       }
@@ -151,7 +151,7 @@
   "resources": [
     {
       "type": "Microsoft.Storage/storageAccounts",
-      "apiVersion": "2023-01-01",
+      "apiVersion": "2023-05-01",
       "name": "[variables('storageAccountName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -162,7 +162,7 @@
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('publicIPAddressName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -177,7 +177,7 @@
     },
     {
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('networkSecurityGroupName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -201,7 +201,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('virtualNetworkName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -232,7 +232,7 @@
         "count": "[length(range(0, parameters('numberOfVms')))]"
       },
       "type": "Microsoft.Network/networkInterfaces",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}{1}', variables('nicName'), range(0, parameters('numberOfVms'))[copyIndex()])]",
       "location": "[parameters('location')]",
       "properties": {
@@ -266,7 +266,7 @@
     },
     {
       "type": "Microsoft.Network/loadBalancers",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('lbName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -329,7 +329,7 @@
         "count": "[length(range(0, parameters('numberOfVms')))]"
       },
       "type": "Microsoft.Network/loadBalancers/inboundNatRules",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}/{1}', variables('lbName'), format('{0}{1}', variables('inboundNatRuleName'), range(0, parameters('numberOfVms'))[copyIndex()]))]",
       "properties": {
         "frontendIPConfiguration": {
@@ -350,7 +350,7 @@
         "count": "[length(range(0, parameters('numberOfVms')))]"
       },
       "type": "Microsoft.Compute/virtualMachines",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('{0}{1}', parameters('dnsName'), range(0, parameters('numberOfVms'))[copyIndex()])]",
       "zones": "[split(string(add(mod(range(0, parameters('numberOfVms'))[copyIndex()], 3), 1)), ',')]",
       "location": "[parameters('location')]",
@@ -381,7 +381,7 @@
         "diagnosticsProfile": {
           "bootDiagnostics": {
             "enabled": true,
-            "storageUri": "[reference(resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName')), '2023-01-01').primaryEndpoints.blob]"
+            "storageUri": "[reference(resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName')), '2023-05-01').primaryEndpoints.blob]"
           }
         }
       },
@@ -397,7 +397,7 @@
       },
       "condition": "[and(equals(parameters('securityType'), 'TrustedLaunch'), and(equals(variables('securityProfileJson').uefiSettings.secureBootEnabled, true()), equals(variables('securityProfileJson').uefiSettings.vTpmEnabled, true())))]",
       "type": "Microsoft.Compute/virtualMachines/extensions",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('{0}/{1}', format('{0}{1}', parameters('dnsName'), range(0, parameters('numberOfVms'))[range(0, parameters('numberOfVms'))[copyIndex()]]), 'guestAttestation')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -429,7 +429,7 @@
   "outputs": {
     "hostname": {
       "type": "string",
-      "value": "[reference(resourceId('Microsoft.Network/publicIPAddresses', variables('publicIPAddressName')), '2023-09-01').dnsSettings.fqdn]"
+      "value": "[reference(resourceId('Microsoft.Network/publicIPAddresses', variables('publicIPAddressName')), '2024-01-01').dnsSettings.fqdn]"
     }
   }
 }

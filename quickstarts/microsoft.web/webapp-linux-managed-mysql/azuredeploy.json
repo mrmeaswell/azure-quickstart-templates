@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.5.6.12127",
-      "templateHash": "7663654158564431055"
+      "version": "0.49.2.45890",
+      "templateHash": "8349519392740750793"
     }
   },
   "parameters": {
@@ -24,7 +24,7 @@
       }
     },
     "administratorLoginPassword": {
-      "type": "secureString",
+      "type": "securestring",
       "minLength": 8,
       "metadata": {
         "description": "Database administrator password"
@@ -119,7 +119,7 @@
   "resources": [
     {
       "type": "Microsoft.Web/serverfarms",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2023-12-01",
       "name": "[variables('hostingPlanName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -133,7 +133,7 @@
     },
     {
       "type": "Microsoft.Web/sites",
-      "apiVersion": "2021-02-01",
+      "apiVersion": "2023-12-01",
       "name": "[parameters('siteName')]",
       "location": "[parameters('location')]",
       "identity": {
@@ -148,7 +148,7 @@
           "connectionStrings": [
             {
               "name": "defaultConnection",
-              "connectionString": "[format('Database={0};Data Source={1};User Id={2}@{3};Password={4}', variables('databaseName'), reference(resourceId('Microsoft.DBforMySQL/servers', variables('mysqlserverName'))).fullyQualifiedDomainName, parameters('administratorLogin'), variables('mysqlserverName'), parameters('administratorLoginPassword'))]",
+              "connectionString": "[format('Database={0};Data Source={1};User Id={2}@{3};Password={4}', variables('databaseName'), reference(resourceId('Microsoft.DBforMySQL/servers', variables('mysqlserverName')), '2017-12-01').fullyQualifiedDomainName, parameters('administratorLogin'), variables('mysqlserverName'), parameters('administratorLoginPassword'))]",
               "type": "MySql"
             }
           ]

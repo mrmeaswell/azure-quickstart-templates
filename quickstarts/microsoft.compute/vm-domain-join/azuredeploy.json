@@ -4,14 +4,14 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.5.6.12127",
-      "templateHash": "16594126968631223272"
+      "version": "0.49.2.45890",
+      "templateHash": "5564344849971777043"
     }
   },
   "parameters": {
     "vmSize": {
       "type": "string",
-      "defaultValue": "Standard_A2_v2",
+      "defaultValue": "Standard_D2s_v5",
       "metadata": {
         "description": "Size of VM"
       }
@@ -37,8 +37,8 @@
     },
     "dnsLabelPrefix": {
       "type": "string",
-      "maxLength": 62,
       "minLength": 1,
+      "maxLength": 62,
       "metadata": {
         "description": "Unique public DNS prefix for the deployment. The fqdn will look something like '<dnsname>.westus.cloudapp.azure.com'. Up to 62 chars, digits or dashes, lowercase, should start with a letter: must conform to '^[a-z][a-z0-9-]{1,61}[a-z0-9]$'."
       }
@@ -56,7 +56,7 @@
       }
     },
     "domainPassword": {
-      "type": "secureString",
+      "type": "securestring",
       "metadata": {
         "description": "Password of the account on the domain"
       }
@@ -82,7 +82,7 @@
       }
     },
     "adminPassword": {
-      "type": "secureString",
+      "type": "securestring",
       "metadata": {
         "description": "The password for the administrator account of the new VM."
       }
@@ -105,13 +105,13 @@
   "variables": {
     "imagePublisher": "MicrosoftWindowsServer",
     "imageOffer": "WindowsServer",
-    "windowsOSVersion": "2019-Datacenter",
+    "windowsOSVersion": "2022-Datacenter",
     "nicName": "[format('{0}-nic', parameters('dnsLabelPrefix'))]"
   },
   "resources": [
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2021-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('publicIPAddressName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -123,7 +123,7 @@
     },
     {
       "type": "Microsoft.Storage/storageAccounts",
-      "apiVersion": "2021-04-01",
+      "apiVersion": "2023-05-01",
       "name": "[parameters('storageAccountName')]",
       "location": "[parameters('location')]",
       "kind": "StorageV2",
@@ -133,7 +133,7 @@
     },
     {
       "type": "Microsoft.Network/networkInterfaces",
-      "apiVersion": "2021-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('nicName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -158,7 +158,7 @@
     },
     {
       "type": "Microsoft.Compute/virtualMachines",
-      "apiVersion": "2021-03-01",
+      "apiVersion": "2024-03-01",
       "name": "[parameters('dnsLabelPrefix')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -202,7 +202,7 @@
         "diagnosticsProfile": {
           "bootDiagnostics": {
             "enabled": true,
-            "storageUri": "[reference(resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccountName'))).primaryEndpoints.blob]"
+            "storageUri": "[reference(resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccountName')), '2023-05-01').primaryEndpoints.blob]"
           }
         }
       },
@@ -213,7 +213,7 @@
     },
     {
       "type": "Microsoft.Compute/virtualMachines/extensions",
-      "apiVersion": "2021-03-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('{0}/{1}', parameters('dnsLabelPrefix'), 'joindomain')]",
       "location": "[parameters('location')]",
       "properties": {

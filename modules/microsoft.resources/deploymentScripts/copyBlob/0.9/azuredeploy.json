@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.11.1.770",
-      "templateHash": "10789144825714664485"
+      "version": "0.49.2.45890",
+      "templateHash": "5564964449337498192"
     }
   },
   "parameters": {
@@ -29,13 +29,13 @@
       }
     },
     "contentUri": {
-      "type": "secureString",
+      "type": "securestring",
       "metadata": {
         "description": "Uri of the source or staged blob to copy."
       }
     },
     "storageAccountKey": {
-      "type": "secureString",
+      "type": "securestring",
       "defaultValue": "",
       "metadata": {
         "description": "Account key for the permission to copy the blob to the storage account, if not provided will attempt with listKeys()."
@@ -43,13 +43,13 @@
     }
   },
   "variables": {
-    "$fxv#0": "# copy the file to the local disk\r\nInvoke-WebRequest -Uri \"${env:contentUri}\" -OutFile \"${env:csvFileName}\"\r\n\r\n# get storageAccount context using the key\r\n$ctx = New-AzStorageContext -StorageAccountName \"${Env:storageAccountName}\" -StorageAccountKey \"${Env:storageAccountKey}\"\r\n\r\nNew-AzStorageContainer -Context $ctx -Name \"${env:containerName}\" -Verbose\r\n\r\n# copy blob\r\nSet-AzStorageBlobContent -Context $ctx `\r\n                         -Container \"${Env:containerName}\" `\r\n                         -Blob \"${env:csvFileName}\" `\r\n                         -StandardBlobTier 'Hot' `\r\n                         -File \"${env:csvFileName}\"\r\n",
+    "$fxv#0": "# copy the file to the local disk\nInvoke-WebRequest -Uri \"${env:contentUri}\" -OutFile \"${env:csvFileName}\"\n\n# get storageAccount context using the key\n$ctx = New-AzStorageContext -StorageAccountName \"${Env:storageAccountName}\" -StorageAccountKey \"${Env:storageAccountKey}\"\n\nNew-AzStorageContainer -Context $ctx -Name \"${env:containerName}\" -Verbose\n\n# copy blob\nSet-AzStorageBlobContent -Context $ctx `\n                         -Container \"${Env:containerName}\" `\n                         -Blob \"${env:csvFileName}\" `\n                         -StandardBlobTier 'Hot' `\n                         -File \"${env:csvFileName}\"\n",
     "csvFilename": "[first(split(last(split(parameters('contentUri'), '/')), '?'))]"
   },
   "resources": [
     {
       "type": "Microsoft.Resources/deploymentScripts",
-      "apiVersion": "2020-10-01",
+      "apiVersion": "2023-08-01",
       "name": "copyFile",
       "location": "[parameters('location')]",
       "kind": "AzurePowerShell",
@@ -58,7 +58,7 @@
         "environmentVariables": [
           {
             "name": "storageAccountKey",
-            "secureValue": "[if(empty(parameters('storageAccountKey')), listKeys(resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccountName')), '2022-05-01').keys[0].value, parameters('storageAccountKey'))]"
+            "secureValue": "[if(empty(parameters('storageAccountKey')), listKeys(resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccountName')), '2023-05-01').keys[0].value, parameters('storageAccountKey'))]"
           },
           {
             "name": "storageAccountName",

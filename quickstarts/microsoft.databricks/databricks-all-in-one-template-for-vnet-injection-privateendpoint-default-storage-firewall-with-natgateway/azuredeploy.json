@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.28.1.47646",
-      "templateHash": "9079454956970910406"
+      "version": "0.49.2.45890",
+      "templateHash": "18056813671582615196"
     }
   },
   "parameters": {
@@ -120,26 +120,26 @@
         "description": "The name of the subnet to create the private endpoint in."
       }
     },
+    "natGatewayName": {
+      "type": "string",
+      "defaultValue": "nat-gateway",
+      "metadata": {
+        "description": "Name of the NAT gateway to be attached to the workspace subnets."
+      }
+    },
+    "publicIpName": {
+      "type": "string",
+      "defaultValue": "nat-gw-public-ip",
+      "metadata": {
+        "description": "Name of the Public IP associated with the NAT gateway."
+      }
+    },
     "accessConnectorName": {
       "type": "string",
       "defaultValue": "default",
       "metadata": {
         "description": "The name of the access connector to create."
       }
-    },
-    "natGatewayName": {
-        "type": "string",
-        "defaultValue": "nat-gateway",
-        "metadata": {
-            "description": "Name of the NAT gateway to be attached to the workspace subnets."
-        }
-      },
-    "publicIpName": {
-        "type": "string",
-        "defaultValue": "nat-gw-public-ip",
-        "metadata": {
-              "description": "Name of the Public IP associated with the NAT gateway."
-        }
     },
     "workspaceName": {
       "type": "string",
@@ -170,7 +170,7 @@
     },
     {
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2021-03-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('nsgName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -268,36 +268,36 @@
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('publicIpName')]",
       "location": "[parameters('location')]",
       "sku": {
-          "name": "Standard"
-        },
+        "name": "Standard"
+      },
       "properties": {
-          "publicIPAddressVersion": "IPv4",
-          "publicIPAllocationMethod": "Static",
-          "idleTimeoutInMinutes": 4
+        "publicIPAddressVersion": "IPv4",
+        "publicIPAllocationMethod": "Static",
+        "idleTimeoutInMinutes": 4
       }
     },
     {
       "type": "Microsoft.Network/natGateways",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('natGatewayName')]",
       "location": "[parameters('location')]",
       "sku": {
-            "name": "Standard"
+        "name": "Standard"
       },
       "properties": {
-          "idleTimeoutInMinutes": 4,
-          "publicIpAddresses": [
-              {
-                  "id": "[resourceId('Microsoft.Network/publicIPAddresses', parameters('publicIpName'))]"
-              }
-          ]
+        "idleTimeoutInMinutes": 4,
+        "publicIpAddresses": [
+          {
+            "id": "[resourceId('Microsoft.Network/publicIPAddresses', parameters('publicIpName'))]"
+          }
+        ]
       },
       "dependsOn": [
-      "[resourceId('Microsoft.Network/publicIPAddresses', parameters('publicIpName'))]"
+        "[resourceId('Microsoft.Network/publicIPAddresses', parameters('publicIpName'))]"
       ]
     },
     {
@@ -321,7 +321,7 @@
               },
               "defaultOutboundAccess": false,
               "natGateway": {
-                  "id": "[resourceId('Microsoft.Network/natGateways', parameters('natGatewayName'))]"
+                "id": "[resourceId('Microsoft.Network/natGateways', parameters('natGatewayName'))]"
               },
               "delegations": [
                 {
@@ -342,7 +342,7 @@
               },
               "defaultOutboundAccess": false,
               "natGateway": {
-                  "id": "[resourceId('Microsoft.Network/natGateways', parameters('natGatewayName'))]"
+                "id": "[resourceId('Microsoft.Network/natGateways', parameters('natGatewayName'))]"
               },
               "delegations": [
                 {
@@ -365,8 +365,8 @@
         ]
       },
       "dependsOn": [
-          "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('nsgName'))]",
-          "[resourceId('Microsoft.Network/natGateways', parameters('natGatewayName'))]"
+        "[resourceId('Microsoft.Network/natGateways', parameters('natGatewayName'))]",
+        "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('nsgName'))]"
       ]
     },
     {
@@ -408,7 +408,7 @@
     },
     {
       "type": "Microsoft.Network/privateEndpoints",
-      "apiVersion": "2021-08-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('privateEndpointName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -433,7 +433,7 @@
     },
     {
       "type": "Microsoft.Network/privateDnsZones",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-06-01",
       "name": "[variables('privateDnsZoneName')]",
       "location": "global",
       "dependsOn": [
@@ -442,7 +442,7 @@
     },
     {
       "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-06-01",
       "name": "[format('{0}/{1}', variables('privateDnsZoneName'), format('{0}-link', variables('privateDnsZoneName')))]",
       "location": "global",
       "properties": {
@@ -458,7 +458,7 @@
     },
     {
       "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
-      "apiVersion": "2021-12-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('pvtEndpointDnsGroupName')]",
       "properties": {
         "privateDnsZoneConfigs": [

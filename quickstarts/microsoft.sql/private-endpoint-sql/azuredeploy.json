@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.5.6.12127",
-      "templateHash": "14846974543330599630"
+      "version": "0.49.2.45890",
+      "templateHash": "9565762824037517862"
     }
   },
   "parameters": {
@@ -16,7 +16,7 @@
       }
     },
     "sqlAdministratorLoginPassword": {
-      "type": "secureString",
+      "type": "securestring",
       "metadata": {
         "description": "The administrator password of the SQL logical server."
       }
@@ -28,14 +28,14 @@
       }
     },
     "vmAdminPassword": {
-      "type": "secureString",
+      "type": "securestring",
       "metadata": {
         "description": "Password for the Virtual Machine. The password must be at least 12 characters long and have lower case, upper characters, digit and a special character (Regex match)"
       }
     },
     "VmSize": {
       "type": "string",
-      "defaultValue": "Standard_D2_v3",
+      "defaultValue": "Standard_D2s_v5",
       "metadata": {
         "description": "The size of the VM"
       }
@@ -66,7 +66,7 @@
   "resources": [
     {
       "type": "Microsoft.Sql/servers",
-      "apiVersion": "2021-11-01-preview",
+      "apiVersion": "2023-08-01",
       "name": "[variables('sqlServerName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -81,7 +81,7 @@
     },
     {
       "type": "Microsoft.Sql/servers/databases",
-      "apiVersion": "2021-11-01-preview",
+      "apiVersion": "2023-08-01",
       "name": "[variables('databaseName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -103,7 +103,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2021-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('vnetName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -116,7 +116,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks/subnets",
-      "apiVersion": "2021-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}/{1}', variables('vnetName'), variables('subnet1Name'))]",
       "properties": {
         "addressPrefix": "[variables('subnet1Prefix')]",
@@ -128,7 +128,7 @@
     },
     {
       "type": "Microsoft.Network/privateEndpoints",
-      "apiVersion": "2021-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('privateEndpointName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -155,7 +155,7 @@
     },
     {
       "type": "Microsoft.Network/privateDnsZones",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-06-01",
       "name": "[variables('privateDnsZoneName')]",
       "location": "global",
       "properties": {},
@@ -165,7 +165,7 @@
     },
     {
       "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-06-01",
       "name": "[format('{0}/{1}', variables('privateDnsZoneName'), format('{0}-link', variables('privateDnsZoneName')))]",
       "location": "global",
       "properties": {
@@ -181,7 +181,7 @@
     },
     {
       "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
-      "apiVersion": "2021-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('pvtEndpointDnsGroupName')]",
       "properties": {
         "privateDnsZoneConfigs": [
@@ -200,7 +200,7 @@
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2021-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('publicIpAddressName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -212,7 +212,7 @@
     },
     {
       "type": "Microsoft.Network/networkInterfaces",
-      "apiVersion": "2021-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('networkInterfaceName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -242,7 +242,7 @@
     },
     {
       "type": "Microsoft.Compute/virtualMachines",
-      "apiVersion": "2021-11-01",
+      "apiVersion": "2024-03-01",
       "name": "[variables('vmName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -261,7 +261,7 @@
           "imageReference": {
             "publisher": "MicrosoftWindowsServer",
             "offer": "WindowsServer",
-            "sku": "2019-Datacenter",
+            "sku": "2022-Datacenter",
             "version": "latest"
           },
           "osDisk": {

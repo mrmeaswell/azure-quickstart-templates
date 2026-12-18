@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.13.1.58284",
-      "templateHash": "14260896506450322467"
+      "version": "0.49.2.45890",
+      "templateHash": "15173673481148567814"
     }
   },
   "parameters": {
@@ -18,72 +18,9 @@
     },
     "siteName": {
       "type": "string",
-      "defaultValue": "MutasemHamad0001",
+      "defaultValue": "AppService0001",
       "metadata": {
         "description": "Name of the WebApp"
-      }
-    },
-    "addressPrefix": {
-      "type": "string",
-      "defaultValue": "10.0.0.0/16",
-      "metadata": {
-        "description": "Address prefix for the Virtual Network"
-      }
-    },
-    "AppGatewaySubnetPrefix": {
-      "type": "string",
-      "defaultValue": "10.0.0.0/28",
-      "metadata": {
-        "description": "Subnet prefix of the App Gateway"
-      }
-    },
-    "PrivateEndPointSubnetPrefix": {
-      "type": "string",
-      "defaultValue": "10.0.1.0/28",
-      "metadata": {
-        "description": "Subnet prefix of the Private Endpoint of the Web App "
-      }
-    },
-    "privateEndpoint_name": {
-      "type": "string",
-      "defaultValue": "privateendpoint",
-      "metadata": {
-        "description": "Name of your Private Endpoint"
-      }
-    },
-    "subnet1_name": {
-      "type": "string",
-      "defaultValue": "subnetPE",
-      "metadata": {
-        "description": "Name of the Subnet for PrivateEndpoint"
-      }
-    },
-    "subnetName": {
-      "type": "string",
-      "defaultValue": "appGatewaySubnet",
-      "metadata": {
-        "description": "Name of the Subnet for ApplicationGateway"
-      }
-    },
-    "privateLinkConnection_name": {
-      "type": "string",
-      "defaultValue": "privatelinkconnection",
-      "metadata": {
-        "description": "Link name between your Private Endpoint and your Web App"
-      }
-    },
-    "privateDNSZone_name": {
-      "type": "string",
-      "defaultValue": "privatelink.azurewebsites.net",
-      "metadata": {
-        "description": "Name must be privatelink.azurewebsites.net"
-      }
-    },
-    "virtualNetworkNameResource": {
-      "type": "string",
-      "defaultValue": "virtualNetwork1",
-      "metadata": {
-        "description": "Virtual Network Resouce Name"
       }
     },
     "ASPSKU": {
@@ -106,16 +43,25 @@
     }
   },
   "variables": {
+    "addressPrefix": "10.0.0.0/16",
+    "AppGatewaySubnetPrefix": "10.0.0.0/28",
+    "PrivateEndPointSubnetPrefix": "10.0.1.0/28",
+    "privateEndpoint_name": "[format('{0}-privateEndpoint', parameters('siteName'))]",
+    "PESubnetName": "[format('{0}-PeSubnet', parameters('siteName'))]",
+    "privateLinkConnection_name": "[format('{0}-privatelinkconnection', parameters('siteName'))]",
+    "privateDNSZone_name": "privatelink.azurewebsites.net",
+    "virtualNetworkNameResource": "[format('{0}-virtualNetwork', parameters('siteName'))]",
     "applicationGatewayNameResource": "[format('{0}-agw', parameters('siteName'))]",
+    "subnetName": "[format('{0}-appGatewaySubnet', variables('applicationGatewayNameResource'))]",
     "publicIPAddressNameResource": "[format('{0}-pip', parameters('siteName'))]",
-    "hostingPlanNameResource": "[format('{0}serviceplan', parameters('siteName'))]",
-    "subnetRef": "[resourceId('Microsoft.Network/virtualNetworks/subnets', parameters('virtualNetworkNameResource'), parameters('subnetName'))]",
+    "hostingPlanNameResource": "[format('{0}-serviceplan', parameters('siteName'))]",
+    "subnetRef": "[resourceId('Microsoft.Network/virtualNetworks/subnets', variables('virtualNetworkNameResource'), variables('subnetName'))]",
     "publicIPRef": "[resourceId('Microsoft.Network/publicIPAddresses', variables('publicIPAddressNameResource'))]"
   },
   "resources": [
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2022-07-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('publicIPAddressNameResource')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -127,26 +73,26 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2022-07-01",
-      "name": "[parameters('virtualNetworkNameResource')]",
+      "apiVersion": "2024-01-01",
+      "name": "[variables('virtualNetworkNameResource')]",
       "location": "[parameters('location')]",
       "properties": {
         "addressSpace": {
           "addressPrefixes": [
-            "[parameters('addressPrefix')]"
+            "[variables('addressPrefix')]"
           ]
         },
         "subnets": [
           {
-            "name": "[parameters('subnetName')]",
+            "name": "[variables('subnetName')]",
             "properties": {
-              "addressPrefix": "[parameters('AppGatewaySubnetPrefix')]"
+              "addressPrefix": "[variables('AppGatewaySubnetPrefix')]"
             }
           },
           {
-            "name": "[parameters('subnet1_name')]",
+            "name": "[variables('PESubnetName')]",
             "properties": {
-              "addressPrefix": "[parameters('PrivateEndPointSubnetPrefix')]"
+              "addressPrefix": "[variables('PrivateEndPointSubnetPrefix')]"
             }
           }
         ]
@@ -154,7 +100,7 @@
     },
     {
       "type": "Microsoft.Network/applicationGateways",
-      "apiVersion": "2022-07-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('applicationGatewayNameResource')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -197,7 +143,7 @@
             "properties": {
               "backendAddresses": [
                 {
-                  "ipAddress": "[reference(resourceId('Microsoft.Web/sites', parameters('siteName')), '2022-03-01').defaultHostName]"
+                  "ipAddress": "[reference(resourceId('Microsoft.Web/sites', parameters('siteName')), '2023-12-01').defaultHostName]"
                 }
               ]
             }
@@ -208,9 +154,10 @@
             "name": "appGatewayBackendHttpSettings",
             "properties": {
               "port": 80,
+              "hostName": "[format('{0}.azurewebsites.net', parameters('siteName'))]",
               "protocol": "Http",
               "cookieBasedAffinity": "Disabled",
-              "pickHostNameFromBackendAddress": true,
+              "pickHostNameFromBackendAddress": false,
               "probeEnabled": true,
               "probe": {
                 "id": "[resourceId('Microsoft.Network/applicationGateways/probes/', variables('applicationGatewayNameResource'), 'Probe1')]"
@@ -268,12 +215,12 @@
       "dependsOn": [
         "[resourceId('Microsoft.Web/sites', parameters('siteName'))]",
         "[resourceId('Microsoft.Network/publicIPAddresses', variables('publicIPAddressNameResource'))]",
-        "[resourceId('Microsoft.Network/virtualNetworks', parameters('virtualNetworkNameResource'))]"
+        "[resourceId('Microsoft.Network/virtualNetworks', variables('virtualNetworkNameResource'))]"
       ]
     },
     {
       "type": "Microsoft.Web/serverfarms",
-      "apiVersion": "2022-03-01",
+      "apiVersion": "2023-12-01",
       "name": "[variables('hostingPlanNameResource')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -286,7 +233,7 @@
     },
     {
       "type": "Microsoft.Web/sites",
-      "apiVersion": "2022-03-01",
+      "apiVersion": "2023-12-01",
       "name": "[parameters('siteName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -298,16 +245,16 @@
     },
     {
       "type": "Microsoft.Network/privateEndpoints",
-      "apiVersion": "2022-07-01",
-      "name": "[parameters('privateEndpoint_name')]",
+      "apiVersion": "2024-01-01",
+      "name": "[variables('privateEndpoint_name')]",
       "location": "[parameters('location')]",
       "properties": {
         "subnet": {
-          "id": "[reference(resourceId('Microsoft.Network/virtualNetworks', parameters('virtualNetworkNameResource')), '2022-07-01').subnets[1].id]"
+          "id": "[reference(resourceId('Microsoft.Network/virtualNetworks', variables('virtualNetworkNameResource')), '2024-01-01').subnets[1].id]"
         },
         "privateLinkServiceConnections": [
           {
-            "name": "[parameters('privateLinkConnection_name')]",
+            "name": "[variables('privateLinkConnection_name')]",
             "properties": {
               "privateLinkServiceId": "[resourceId('Microsoft.Web/sites', parameters('siteName'))]",
               "groupIds": [
@@ -319,51 +266,51 @@
       },
       "dependsOn": [
         "[resourceId('Microsoft.Web/sites', parameters('siteName'))]",
-        "[resourceId('Microsoft.Network/virtualNetworks', parameters('virtualNetworkNameResource'))]"
+        "[resourceId('Microsoft.Network/virtualNetworks', variables('virtualNetworkNameResource'))]"
       ]
     },
     {
       "type": "Microsoft.Network/privateDnsZones",
-      "apiVersion": "2020-06-01",
-      "name": "[parameters('privateDNSZone_name')]",
+      "apiVersion": "2024-06-01",
+      "name": "[variables('privateDNSZone_name')]",
       "location": "global",
       "dependsOn": [
-        "[resourceId('Microsoft.Network/virtualNetworks', parameters('virtualNetworkNameResource'))]"
+        "[resourceId('Microsoft.Network/virtualNetworks', variables('virtualNetworkNameResource'))]"
       ]
     },
     {
       "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-      "apiVersion": "2020-06-01",
-      "name": "[format('{0}/{1}', parameters('privateDNSZone_name'), format('{0}-link', parameters('privateDNSZone_name')))]",
+      "apiVersion": "2024-06-01",
+      "name": "[format('{0}/{1}', variables('privateDNSZone_name'), format('{0}-link', variables('privateDNSZone_name')))]",
       "location": "global",
       "properties": {
         "registrationEnabled": false,
         "virtualNetwork": {
-          "id": "[resourceId('Microsoft.Network/virtualNetworks', parameters('virtualNetworkNameResource'))]"
+          "id": "[resourceId('Microsoft.Network/virtualNetworks', variables('virtualNetworkNameResource'))]"
         }
       },
       "dependsOn": [
-        "[resourceId('Microsoft.Network/privateDnsZones', parameters('privateDNSZone_name'))]",
-        "[resourceId('Microsoft.Network/virtualNetworks', parameters('virtualNetworkNameResource'))]"
+        "[resourceId('Microsoft.Network/privateDnsZones', variables('privateDNSZone_name'))]",
+        "[resourceId('Microsoft.Network/virtualNetworks', variables('virtualNetworkNameResource'))]"
       ]
     },
     {
       "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
-      "apiVersion": "2022-07-01",
-      "name": "[format('{0}/{1}', parameters('privateEndpoint_name'), 'dnsgroupname')]",
+      "apiVersion": "2024-01-01",
+      "name": "[format('{0}/{1}', variables('privateEndpoint_name'), 'dnsgroupname')]",
       "properties": {
         "privateDnsZoneConfigs": [
           {
             "name": "config1",
             "properties": {
-              "privateDnsZoneId": "[resourceId('Microsoft.Network/privateDnsZones', parameters('privateDNSZone_name'))]"
+              "privateDnsZoneId": "[resourceId('Microsoft.Network/privateDnsZones', variables('privateDNSZone_name'))]"
             }
           }
         ]
       },
       "dependsOn": [
-        "[resourceId('Microsoft.Network/privateDnsZones', parameters('privateDNSZone_name'))]",
-        "[resourceId('Microsoft.Network/privateEndpoints', parameters('privateEndpoint_name'))]"
+        "[resourceId('Microsoft.Network/privateDnsZones', variables('privateDNSZone_name'))]",
+        "[resourceId('Microsoft.Network/privateEndpoints', variables('privateEndpoint_name'))]"
       ]
     }
   ]

@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.28.1.47646",
-      "templateHash": "18089519342061745773"
+      "version": "0.49.2.45890",
+      "templateHash": "12176908252513716324"
     }
   },
   "parameters": {
@@ -107,7 +107,7 @@
     },
     "vmSize": {
       "type": "string",
-      "defaultValue": "Standard_D4s_v3",
+      "defaultValue": "Standard_D4s_v5",
       "metadata": {
         "description": "Specifies the size of the virtual machine."
       }
@@ -572,7 +572,7 @@
   "resources": [
     {
       "type": "Microsoft.Storage/storageAccounts",
-      "apiVersion": "2023-01-01",
+      "apiVersion": "2023-05-01",
       "name": "[parameters('adlsStorageAccountName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -589,7 +589,7 @@
     },
     {
       "type": "Microsoft.Storage/storageAccounts",
-      "apiVersion": "2023-01-01",
+      "apiVersion": "2023-05-01",
       "name": "[parameters('blobStorageAccountName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -606,14 +606,14 @@
     },
     {
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('hubVnetCommonSubnetNsgName')]",
       "location": "[parameters('location')]"
     },
     {
       "type": "Microsoft.Insights/diagnosticSettings",
       "apiVersion": "2021-05-01-preview",
-      "scope": "[format('Microsoft.Network/networkSecurityGroups/{0}', variables('hubVnetCommonSubnetNsgName'))]",
+      "scope": "[resourceId('Microsoft.Network/networkSecurityGroups', variables('hubVnetCommonSubnetNsgName'))]",
       "name": "default",
       "properties": {
         "workspaceId": "[resourceId('Microsoft.OperationalInsights/workspaces', parameters('workspaceName'))]",
@@ -643,14 +643,14 @@
     },
     {
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('devVnetDefaultSubnetNsgName')]",
       "location": "[parameters('location')]"
     },
     {
       "type": "Microsoft.Insights/diagnosticSettings",
       "apiVersion": "2021-05-01-preview",
-      "scope": "[format('Microsoft.Network/networkSecurityGroups/{0}', variables('devVnetDefaultSubnetNsgName'))]",
+      "scope": "[resourceId('Microsoft.Network/networkSecurityGroups', variables('devVnetDefaultSubnetNsgName'))]",
       "name": "default",
       "properties": {
         "workspaceId": "[resourceId('Microsoft.OperationalInsights/workspaces', parameters('workspaceName'))]",
@@ -680,14 +680,14 @@
     },
     {
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('prodVnetDefaultSubnetNsgName')]",
       "location": "[parameters('location')]"
     },
     {
       "type": "Microsoft.Insights/diagnosticSettings",
       "apiVersion": "2021-05-01-preview",
-      "scope": "[format('Microsoft.Network/networkSecurityGroups/{0}', variables('prodVnetDefaultSubnetNsgName'))]",
+      "scope": "[resourceId('Microsoft.Network/networkSecurityGroups', variables('prodVnetDefaultSubnetNsgName'))]",
       "name": "default",
       "properties": {
         "workspaceId": "[resourceId('Microsoft.OperationalInsights/workspaces', parameters('workspaceName'))]",
@@ -717,7 +717,7 @@
     },
     {
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('hubVnetBastionSubnetNsgName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -870,7 +870,7 @@
     {
       "type": "Microsoft.Insights/diagnosticSettings",
       "apiVersion": "2021-05-01-preview",
-      "scope": "[format('Microsoft.Network/networkSecurityGroups/{0}', variables('hubVnetBastionSubnetNsgName'))]",
+      "scope": "[resourceId('Microsoft.Network/networkSecurityGroups', variables('hubVnetBastionSubnetNsgName'))]",
       "name": "default",
       "properties": {
         "workspaceId": "[resourceId('Microsoft.OperationalInsights/workspaces', parameters('workspaceName'))]",
@@ -900,7 +900,7 @@
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('bastionPublicIpAddressName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -912,7 +912,7 @@
     },
     {
       "type": "Microsoft.Network/bastionHosts",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('bastionHostName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -937,7 +937,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('hubVnetName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -992,7 +992,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('devVnetName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -1003,7 +1003,7 @@
         },
         "dhcpOptions": {
           "dnsServers": [
-            "[reference(resourceId('Microsoft.Network/azureFirewalls', parameters('firewallName')), '2023-09-01').ipConfigurations[0].properties.privateIPAddress]"
+            "[reference(resourceId('Microsoft.Network/azureFirewalls', parameters('firewallName')), '2024-01-01').ipConfigurations[0].properties.privateIPAddress]"
           ]
         },
         "subnets": [
@@ -1031,7 +1031,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('prodVnetName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -1042,7 +1042,7 @@
         },
         "dhcpOptions": {
           "dnsServers": [
-            "[reference(resourceId('Microsoft.Network/azureFirewalls', parameters('firewallName')), '2023-09-01').ipConfigurations[0].properties.privateIPAddress]"
+            "[reference(resourceId('Microsoft.Network/azureFirewalls', parameters('firewallName')), '2024-01-01').ipConfigurations[0].properties.privateIPAddress]"
           ]
         },
         "subnets": [
@@ -1070,7 +1070,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks/virtualNetworkPeerings",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}/{1}', parameters('hubVnetName'), format('{0}To{1}Peering', parameters('hubVnetName'), parameters('devVnetName')))]",
       "properties": {
         "allowVirtualNetworkAccess": true,
@@ -1089,7 +1089,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks/virtualNetworkPeerings",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}/{1}', parameters('hubVnetName'), format('{0}To{1}Peering', parameters('hubVnetName'), parameters('prodVnetName')))]",
       "properties": {
         "allowVirtualNetworkAccess": true,
@@ -1108,7 +1108,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks/virtualNetworkPeerings",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}/{1}', parameters('devVnetName'), format('{0}To{1}Peering', parameters('devVnetName'), parameters('hubVnetName')))]",
       "properties": {
         "allowVirtualNetworkAccess": true,
@@ -1127,7 +1127,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks/virtualNetworkPeerings",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}/{1}', parameters('prodVnetName'), format('{0}To{1}Peering', parameters('prodVnetName'), parameters('hubVnetName')))]",
       "properties": {
         "allowVirtualNetworkAccess": true,
@@ -1147,7 +1147,7 @@
     {
       "condition": "[parameters('deployVpnGateway')]",
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('gatewayPublicIpName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -1157,7 +1157,7 @@
     {
       "condition": "[parameters('deployVpnGateway')]",
       "type": "Microsoft.Network/virtualNetworkGateways",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('gatewayName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -1191,7 +1191,7 @@
     {
       "condition": "[parameters('deployCustomDnsForwarder')]",
       "type": "Microsoft.Compute/availabilitySets",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-03-01",
       "name": "[parameters('dnsAvailabilitySetName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -1205,7 +1205,7 @@
     {
       "condition": "[parameters('deployCustomDnsForwarder')]",
       "type": "Microsoft.Network/networkInterfaces",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('dnsVmNicName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -1229,7 +1229,7 @@
     {
       "condition": "[parameters('deployCustomDnsForwarder')]",
       "type": "Microsoft.Compute/virtualMachines",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-03-01",
       "name": "[parameters('dnsVmName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -1306,7 +1306,7 @@
     {
       "condition": "[and(parameters('deployCustomDnsForwarder'), and(equals(parameters('securityType'), 'TrustedLaunch'), and(equals(variables('securityProfileJson').uefiSettings.secureBootEnabled, true()), equals(variables('securityProfileJson').uefiSettings.vTpmEnabled, true()))))]",
       "type": "Microsoft.Compute/virtualMachines/extensions",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('{0}/{1}', parameters('dnsVmName'), 'GuestAttestation')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -1337,7 +1337,7 @@
     {
       "condition": "[parameters('deployCustomDnsForwarder')]",
       "type": "Microsoft.Compute/virtualMachines/extensions",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('{0}/{1}', parameters('dnsVmName'), 'CustomScript')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -1359,7 +1359,7 @@
     {
       "condition": "[parameters('deployCustomDnsForwarder')]",
       "type": "Microsoft.Compute/virtualMachines/extensions",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('{0}/{1}', parameters('dnsVmName'), format('{0}-AzureMonitorLinuxAgent', parameters('dnsVmName')))]",
       "location": "[parameters('location')]",
       "properties": {
@@ -1375,7 +1375,7 @@
     },
     {
       "type": "Microsoft.Network/networkInterfaces",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('devVmNicName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -1401,7 +1401,7 @@
       "name": "[variables('devContributorRoleAssignmentName')]",
       "properties": {
         "roleDefinitionId": "[variables('contributorRoleId')]",
-        "principalId": "[reference(resourceId('Microsoft.Compute/virtualMachines', parameters('devVmName')), '2023-09-01', 'full').identity.principalId]"
+        "principalId": "[reference(resourceId('Microsoft.Compute/virtualMachines', parameters('devVmName')), '2024-03-01', 'full').identity.principalId]"
       },
       "dependsOn": [
         "[resourceId('Microsoft.Compute/virtualMachines', parameters('devVmName'))]"
@@ -1413,7 +1413,7 @@
       "name": "[variables('devStorageBlobDataContributorRoleAssignmentName')]",
       "properties": {
         "roleDefinitionId": "[variables('storageBlobDataContributorRoleId')]",
-        "principalId": "[reference(resourceId('Microsoft.Compute/virtualMachines', parameters('devVmName')), '2023-09-01', 'full').identity.principalId]"
+        "principalId": "[reference(resourceId('Microsoft.Compute/virtualMachines', parameters('devVmName')), '2024-03-01', 'full').identity.principalId]"
       },
       "dependsOn": [
         "[resourceId('Microsoft.Compute/virtualMachines', parameters('devVmName'))]"
@@ -1421,7 +1421,7 @@
     },
     {
       "type": "Microsoft.Compute/virtualMachines",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-03-01",
       "name": "[parameters('devVmName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -1499,7 +1499,7 @@
     {
       "condition": "[and(equals(parameters('securityType'), 'TrustedLaunch'), and(equals(variables('securityProfileJson').uefiSettings.secureBootEnabled, true()), equals(variables('securityProfileJson').uefiSettings.vTpmEnabled, true())))]",
       "type": "Microsoft.Compute/virtualMachines/extensions",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('{0}/{1}', parameters('devVmName'), 'GuestAttestation')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -1529,7 +1529,7 @@
     },
     {
       "type": "Microsoft.Compute/virtualMachines/extensions",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('{0}/{1}', parameters('devVmName'), 'CustomScript')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -1557,7 +1557,7 @@
     },
     {
       "type": "Microsoft.Compute/virtualMachines/extensions",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('{0}/{1}', parameters('devVmName'), format('{0}-AzureMonitorLinuxAgent', parameters('devVmName')))]",
       "location": "[parameters('location')]",
       "properties": {
@@ -1573,7 +1573,7 @@
     },
     {
       "type": "Microsoft.Network/networkInterfaces",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('prodVmNicName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -1599,7 +1599,7 @@
       "name": "[variables('prodContributorRoleAssignmentName')]",
       "properties": {
         "roleDefinitionId": "[variables('contributorRoleId')]",
-        "principalId": "[reference(resourceId('Microsoft.Compute/virtualMachines', parameters('prodVmName')), '2023-09-01', 'full').identity.principalId]"
+        "principalId": "[reference(resourceId('Microsoft.Compute/virtualMachines', parameters('prodVmName')), '2024-03-01', 'full').identity.principalId]"
       },
       "dependsOn": [
         "[resourceId('Microsoft.Compute/virtualMachines', parameters('prodVmName'))]"
@@ -1611,7 +1611,7 @@
       "name": "[variables('prodStorageBlobDataContributorRoleAssignmentName')]",
       "properties": {
         "roleDefinitionId": "[variables('storageBlobDataContributorRoleId')]",
-        "principalId": "[reference(resourceId('Microsoft.Compute/virtualMachines', parameters('prodVmName')), '2023-09-01', 'full').identity.principalId]"
+        "principalId": "[reference(resourceId('Microsoft.Compute/virtualMachines', parameters('prodVmName')), '2024-03-01', 'full').identity.principalId]"
       },
       "dependsOn": [
         "[resourceId('Microsoft.Compute/virtualMachines', parameters('prodVmName'))]"
@@ -1619,7 +1619,7 @@
     },
     {
       "type": "Microsoft.Compute/virtualMachines",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-03-01",
       "name": "[parameters('prodVmName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -1697,7 +1697,7 @@
     {
       "condition": "[and(equals(parameters('securityType'), 'TrustedLaunch'), and(equals(variables('securityProfileJson').uefiSettings.secureBootEnabled, true()), equals(variables('securityProfileJson').uefiSettings.vTpmEnabled, true())))]",
       "type": "Microsoft.Compute/virtualMachines/extensions",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('{0}/{1}', parameters('prodVmName'), 'GuestAttestation')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -1727,7 +1727,7 @@
     },
     {
       "type": "Microsoft.Compute/virtualMachines/extensions",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('{0}/{1}', parameters('prodVmName'), 'CustomScript')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -1755,7 +1755,7 @@
     },
     {
       "type": "Microsoft.Compute/virtualMachines/extensions",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('{0}/{1}', parameters('prodVmName'), format('{0}-AzureMonitorLinuxAgent', parameters('prodVmName')))]",
       "location": "[parameters('location')]",
       "properties": {
@@ -1775,7 +1775,7 @@
         "count": "[length(range(0, parameters('numberOfFirewallPublicIPAddresses')))]"
       },
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[if(equals(parameters('numberOfFirewallPublicIPAddresses'), 1), variables('firewallPublicIPNamePrefix'), format('{0}{1}', variables('firewallPublicIPNamePrefix'), add(range(0, parameters('numberOfFirewallPublicIPAddresses'))[copyIndex()], 1)))]",
       "location": "[parameters('location')]",
       "sku": {
@@ -1788,13 +1788,13 @@
     },
     {
       "type": "Microsoft.Network/firewallPolicies",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('firewallPolicyName')]",
       "location": "[parameters('location')]",
       "properties": {
         "dnsSettings": {
           "enableProxy": true,
-          "servers": "[if(parameters('deployCustomDnsForwarder'), createArray(reference(resourceId('Microsoft.Network/networkInterfaces', variables('dnsVmNicName')), '2023-09-01').ipConfigurations[0].properties.privateIPAddress), createArray())]"
+          "servers": "[if(parameters('deployCustomDnsForwarder'), createArray(reference(resourceId('Microsoft.Network/networkInterfaces', variables('dnsVmNicName')), '2024-01-01').ipConfigurations[0].properties.privateIPAddress), createArray())]"
         },
         "threatIntelMode": "Alert"
       },
@@ -1804,7 +1804,7 @@
     },
     {
       "type": "Microsoft.Network/azureFirewalls",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('firewallName')]",
       "location": "[parameters('location')]",
       "zones": "[if(equals(length(parameters('firewallAvailabilityZones')), 0), null(), parameters('firewallAvailabilityZones'))]",
@@ -1836,7 +1836,7 @@
     },
     {
       "type": "Microsoft.Network/firewallPolicies/ruleCollectionGroups",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('firewallPolicyDefaultNetworkRuleCollectionGroupName')]",
       "properties": {
         "priority": 200,
@@ -1957,7 +1957,7 @@
     {
       "condition": "[parameters('createDnatRuleCollection')]",
       "type": "Microsoft.Network/firewallPolicies/ruleCollectionGroups",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('firewallPolicyDefaultDnatRuleCollectionGroupName')]",
       "properties": {
         "priority": 100,
@@ -1977,7 +1977,7 @@
                   "*"
                 ],
                 "destinationAddresses": [
-                  "[reference(resourceId('Microsoft.Network/publicIPAddresses', if(equals(parameters('numberOfFirewallPublicIPAddresses'), 1), variables('firewallPublicIPNamePrefix'), format('{0}{1}', variables('firewallPublicIPNamePrefix'), add(range(0, parameters('numberOfFirewallPublicIPAddresses'))[0], 1)))), '2023-09-01').ipAddress]"
+                  "[reference(resourceId('Microsoft.Network/publicIPAddresses', if(equals(parameters('numberOfFirewallPublicIPAddresses'), 1), variables('firewallPublicIPNamePrefix'), format('{0}{1}', variables('firewallPublicIPNamePrefix'), add(range(0, parameters('numberOfFirewallPublicIPAddresses'))[0], 1)))), '2024-01-01').ipAddress]"
                 ],
                 "destinationPorts": [
                   "4001"
@@ -1985,7 +1985,7 @@
                 "ipProtocols": [
                   "TCP"
                 ],
-                "translatedAddress": "[reference(resourceId('Microsoft.Network/networkInterfaces', variables('devVmNicName')), '2023-09-01').ipConfigurations[0].properties.privateIPAddress]",
+                "translatedAddress": "[reference(resourceId('Microsoft.Network/networkInterfaces', variables('devVmNicName')), '2024-01-01').ipConfigurations[0].properties.privateIPAddress]",
                 "translatedPort": "22"
               },
               {
@@ -1995,7 +1995,7 @@
                   "*"
                 ],
                 "destinationAddresses": [
-                  "[reference(resourceId('Microsoft.Network/publicIPAddresses', if(equals(parameters('numberOfFirewallPublicIPAddresses'), 1), variables('firewallPublicIPNamePrefix'), format('{0}{1}', variables('firewallPublicIPNamePrefix'), add(range(0, parameters('numberOfFirewallPublicIPAddresses'))[0], 1)))), '2023-09-01').ipAddress]"
+                  "[reference(resourceId('Microsoft.Network/publicIPAddresses', if(equals(parameters('numberOfFirewallPublicIPAddresses'), 1), variables('firewallPublicIPNamePrefix'), format('{0}{1}', variables('firewallPublicIPNamePrefix'), add(range(0, parameters('numberOfFirewallPublicIPAddresses'))[0], 1)))), '2024-01-01').ipAddress]"
                 ],
                 "destinationPorts": [
                   "4002"
@@ -2003,7 +2003,7 @@
                 "ipProtocols": [
                   "TCP"
                 ],
-                "translatedAddress": "[reference(resourceId('Microsoft.Network/networkInterfaces', variables('prodVmNicName')), '2023-09-01').ipConfigurations[0].properties.privateIPAddress]",
+                "translatedAddress": "[reference(resourceId('Microsoft.Network/networkInterfaces', variables('prodVmNicName')), '2024-01-01').ipConfigurations[0].properties.privateIPAddress]",
                 "translatedPort": "22"
               }
             ]
@@ -2022,7 +2022,7 @@
     },
     {
       "type": "Microsoft.Network/routeTables",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('devVnetDefaultSubnetRouteTableName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -2033,7 +2033,7 @@
             "properties": {
               "addressPrefix": "0.0.0.0/0",
               "nextHopType": "VirtualAppliance",
-              "nextHopIpAddress": "[reference(resourceId('Microsoft.Network/azureFirewalls', parameters('firewallName')), '2023-09-01').ipConfigurations[0].properties.privateIPAddress]"
+              "nextHopIpAddress": "[reference(resourceId('Microsoft.Network/azureFirewalls', parameters('firewallName')), '2024-01-01').ipConfigurations[0].properties.privateIPAddress]"
             }
           }
         ]
@@ -2044,7 +2044,7 @@
     },
     {
       "type": "Microsoft.Network/routeTables",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('prodVnetDefaultSubnetRouteTableName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -2055,7 +2055,7 @@
             "properties": {
               "addressPrefix": "0.0.0.0/0",
               "nextHopType": "VirtualAppliance",
-              "nextHopIpAddress": "[reference(resourceId('Microsoft.Network/azureFirewalls', parameters('firewallName')), '2023-09-01').ipConfigurations[0].properties.privateIPAddress]"
+              "nextHopIpAddress": "[reference(resourceId('Microsoft.Network/azureFirewalls', parameters('firewallName')), '2024-01-01').ipConfigurations[0].properties.privateIPAddress]"
             }
           }
         ]
@@ -2066,13 +2066,13 @@
     },
     {
       "type": "Microsoft.Network/privateDnsZones",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-06-01",
       "name": "[parameters('privateDnsZoneName')]",
       "location": "global"
     },
     {
       "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-06-01",
       "name": "[format('{0}/{1}', parameters('privateDnsZoneName'), format('LinkTo{0}', parameters('prodVnetName')))]",
       "location": "global",
       "properties": {
@@ -2088,7 +2088,7 @@
     },
     {
       "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-06-01",
       "name": "[format('{0}/{1}', parameters('privateDnsZoneName'), format('LinkTo{0}', parameters('hubVnetName')))]",
       "location": "global",
       "properties": {
@@ -2104,7 +2104,7 @@
     },
     {
       "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-06-01",
       "name": "[format('{0}/{1}', parameters('privateDnsZoneName'), format('LinkTo{0}', parameters('devVnetName')))]",
       "location": "global",
       "properties": {
@@ -2167,7 +2167,7 @@
     },
     {
       "type": "Microsoft.OperationalInsights/workspaces/dataSources",
-      "apiVersion": "2020-08-01",
+      "apiVersion": "2023-09-01",
       "name": "[format('{0}/{1}', parameters('workspaceName'), 'Kern')]",
       "kind": "LinuxSyslog",
       "properties": {
@@ -2196,7 +2196,7 @@
     },
     {
       "type": "Microsoft.OperationalInsights/workspaces/dataSources",
-      "apiVersion": "2020-08-01",
+      "apiVersion": "2023-09-01",
       "name": "[format('{0}/{1}', parameters('workspaceName'), 'Syslog')]",
       "kind": "LinuxSyslog",
       "properties": {
@@ -2225,7 +2225,7 @@
     },
     {
       "type": "Microsoft.OperationalInsights/workspaces/dataSources",
-      "apiVersion": "2020-08-01",
+      "apiVersion": "2023-09-01",
       "name": "[format('{0}/{1}', parameters('workspaceName'), 'User')]",
       "kind": "LinuxSyslog",
       "properties": {
@@ -2254,7 +2254,7 @@
     },
     {
       "type": "Microsoft.OperationalInsights/workspaces/dataSources",
-      "apiVersion": "2020-08-01",
+      "apiVersion": "2023-09-01",
       "name": "[format('{0}/{1}', parameters('workspaceName'), 'SampleSyslogCollection1')]",
       "kind": "LinuxSyslogCollection",
       "properties": {
@@ -2266,7 +2266,7 @@
     },
     {
       "type": "Microsoft.OperationalInsights/workspaces/dataSources",
-      "apiVersion": "2020-08-01",
+      "apiVersion": "2023-09-01",
       "name": "[format('{0}/{1}', parameters('workspaceName'), 'DiskPerfCounters')]",
       "kind": "LinuxPerformanceObject",
       "properties": {
@@ -2306,7 +2306,7 @@
     },
     {
       "type": "Microsoft.OperationalInsights/workspaces/dataSources",
-      "apiVersion": "2020-08-01",
+      "apiVersion": "2023-09-01",
       "name": "[format('{0}/{1}', parameters('workspaceName'), 'ProcessorPerfCounters')]",
       "kind": "LinuxPerformanceObject",
       "properties": {
@@ -2340,7 +2340,7 @@
     },
     {
       "type": "Microsoft.OperationalInsights/workspaces/dataSources",
-      "apiVersion": "2020-08-01",
+      "apiVersion": "2023-09-01",
       "name": "[format('{0}/{1}', parameters('workspaceName'), 'ProcessPerfCounters')]",
       "kind": "LinuxPerformanceObject",
       "properties": {
@@ -2368,7 +2368,7 @@
     },
     {
       "type": "Microsoft.OperationalInsights/workspaces/dataSources",
-      "apiVersion": "2020-08-01",
+      "apiVersion": "2023-09-01",
       "name": "[format('{0}/{1}', parameters('workspaceName'), 'SystemPerfCounters')]",
       "kind": "LinuxPerformanceObject",
       "properties": {
@@ -2387,7 +2387,7 @@
     },
     {
       "type": "Microsoft.OperationalInsights/workspaces/dataSources",
-      "apiVersion": "2020-08-01",
+      "apiVersion": "2023-09-01",
       "name": "[format('{0}/{1}', parameters('workspaceName'), 'NetworkPerfCounters')]",
       "kind": "LinuxPerformanceObject",
       "properties": {
@@ -2427,7 +2427,7 @@
     },
     {
       "type": "Microsoft.OperationalInsights/workspaces/dataSources",
-      "apiVersion": "2020-08-01",
+      "apiVersion": "2023-09-01",
       "name": "[format('{0}/{1}', parameters('workspaceName'), 'MemorydataSources')]",
       "kind": "LinuxPerformanceObject",
       "properties": {
@@ -2455,7 +2455,7 @@
     },
     {
       "type": "Microsoft.OperationalInsights/workspaces/dataSources",
-      "apiVersion": "2020-08-01",
+      "apiVersion": "2023-09-01",
       "name": "[format('{0}/{1}', parameters('workspaceName'), 'SampleLinuxPerfCollection1')]",
       "kind": "LinuxPerformanceCollection",
       "properties": {
@@ -2467,13 +2467,13 @@
     },
     {
       "type": "Microsoft.Network/privateDnsZones",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-06-01",
       "name": "[variables('adlsPrivateDnsZoneName')]",
       "location": "global"
     },
     {
       "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-06-01",
       "name": "[format('{0}/{1}', variables('adlsPrivateDnsZoneName'), format('link_to_{0}', toLower(parameters('hubVnetName'))))]",
       "location": "global",
       "properties": {
@@ -2489,13 +2489,13 @@
     },
     {
       "type": "Microsoft.Network/privateDnsZones",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-06-01",
       "name": "[variables('blobPrivateDnsZoneName')]",
       "location": "global"
     },
     {
       "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-06-01",
       "name": "[format('{0}/{1}', variables('blobPrivateDnsZoneName'), format('link_to_{0}', toLower(parameters('hubVnetName'))))]",
       "location": "global",
       "properties": {
@@ -2511,7 +2511,7 @@
     },
     {
       "type": "Microsoft.Network/privateEndpoints",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('adlsStorageAccountAdlsPrivateEndpointName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -2537,7 +2537,7 @@
     },
     {
       "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}/{1}', parameters('adlsStorageAccountAdlsPrivateEndpointName'), 'PrivateDnsZoneGroup')]",
       "properties": {
         "privateDnsZoneConfigs": [
@@ -2556,7 +2556,7 @@
     },
     {
       "type": "Microsoft.Network/privateEndpoints",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('adlsStorageAccountBlobPrivateEndpointName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -2582,7 +2582,7 @@
     },
     {
       "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}/{1}', parameters('adlsStorageAccountBlobPrivateEndpointName'), 'PrivateDnsZoneGroup')]",
       "properties": {
         "privateDnsZoneConfigs": [
@@ -2601,7 +2601,7 @@
     },
     {
       "type": "Microsoft.Network/privateEndpoints",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('blobStorageAccountBlobPrivateEndpointName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -2627,7 +2627,7 @@
     },
     {
       "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}/{1}', parameters('blobStorageAccountBlobPrivateEndpointName'), 'PrivateDnsZoneGroup')]",
       "properties": {
         "privateDnsZoneConfigs": [

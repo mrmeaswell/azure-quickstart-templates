@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.15.31.15270",
-      "templateHash": "10290500946504287236"
+      "version": "0.49.2.45890",
+      "templateHash": "13781507112815717259"
     }
   },
   "parameters": {
@@ -18,8 +18,8 @@
     },
     "fileShareName": {
       "type": "string",
-      "maxLength": 63,
       "minLength": 3,
+      "maxLength": 63,
       "metadata": {
         "description": "Specifies the name of the File Share. File share names must be between 3 and 63 characters in length and use numbers, lower-case letters and dash (-) only."
       }
@@ -35,7 +35,7 @@
   "resources": [
     {
       "type": "Microsoft.Storage/storageAccounts",
-      "apiVersion": "2021-04-01",
+      "apiVersion": "2023-05-01",
       "name": "[parameters('storageAccountName')]",
       "location": "[parameters('location')]",
       "kind": "StorageV2",
@@ -48,7 +48,7 @@
     },
     {
       "type": "Microsoft.Storage/storageAccounts/fileServices/shares",
-      "apiVersion": "2021-04-01",
+      "apiVersion": "2023-05-01",
       "name": "[format('{0}/default/{1}', parameters('storageAccountName'), parameters('fileShareName'))]",
       "dependsOn": [
         "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccountName'))]"

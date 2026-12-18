@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.5.6.12127",
-      "templateHash": "17330504823766843545"
+      "version": "0.49.2.45890",
+      "templateHash": "7982953935175696318"
     }
   },
   "parameters": {
@@ -182,7 +182,7 @@
     },
     "nodePoolVmSize": {
       "type": "string",
-      "defaultValue": "Standard_D4s_v3",
+      "defaultValue": "Standard_D4s_v5",
       "metadata": {
         "description": "Specifies the vm size of nodes in the node pool."
       }
@@ -371,7 +371,7 @@
     },
     "vmSize": {
       "type": "string",
-      "defaultValue": "Standard_D4s_v3",
+      "defaultValue": "Standard_D4s_v5",
       "metadata": {
         "description": "Specifies the size of the virtual machine."
       }
@@ -385,14 +385,14 @@
     },
     "imageOffer": {
       "type": "string",
-      "defaultValue": "UbuntuServer",
+      "defaultValue": "0001-com-ubuntu-server-jammy",
       "metadata": {
         "description": "Specifies the offer of the platform image or marketplace image used to create the virtual machine."
       }
     },
     "imageSku": {
       "type": "string",
-      "defaultValue": "18.04-LTS",
+      "defaultValue": "22_04-lts-gen2",
       "metadata": {
         "description": "Specifies the Ubuntu version for the VM. This will pick a fully patched image of this given Ubuntu version."
       }
@@ -415,7 +415,7 @@
       }
     },
     "vmAdminPasswordOrKey": {
-      "type": "secureString",
+      "type": "securestring",
       "metadata": {
         "description": "Specifies the SSH Key or password for the virtual machine. SSH key is recommended."
       }
@@ -436,8 +436,8 @@
     "numDataDisks": {
       "type": "int",
       "defaultValue": 1,
-      "maxValue": 64,
       "minValue": 0,
+      "maxValue": 64,
       "metadata": {
         "description": "Specifies the number of data disks of the virtual machine."
       }
@@ -495,7 +495,7 @@
   "resources": [
     {
       "type": "Microsoft.Resources/deployments",
-      "apiVersion": "2020-10-01",
+      "apiVersion": "2025-04-01",
       "name": "vnet",
       "properties": {
         "expressionEvaluationOptions": {
@@ -534,8 +534,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.5.6.12127",
-              "templateHash": "16709100410790237275"
+              "version": "0.49.2.45890",
+              "templateHash": "11303426782421813891"
             }
           },
           "parameters": {
@@ -603,7 +603,7 @@
           "resources": [
             {
               "type": "Microsoft.Network/networkSecurityGroups",
-              "apiVersion": "2020-08-01",
+              "apiVersion": "2024-01-01",
               "name": "[variables('vmSubnetNsgName')]",
               "location": "[parameters('location')]",
               "properties": {
@@ -626,7 +626,7 @@
             },
             {
               "type": "Microsoft.Network/networkSecurityGroups",
-              "apiVersion": "2020-08-01",
+              "apiVersion": "2024-01-01",
               "name": "[variables('bastionSubnetNsgName')]",
               "location": "[parameters('location')]",
               "properties": {
@@ -736,7 +736,7 @@
             },
             {
               "type": "Microsoft.Network/virtualNetworks",
-              "apiVersion": "2020-08-01",
+              "apiVersion": "2024-01-01",
               "name": "[parameters('virtualNetworkName')]",
               "location": "[parameters('location')]",
               "properties": {
@@ -807,7 +807,7 @@
     },
     {
       "type": "Microsoft.Resources/deployments",
-      "apiVersion": "2020-10-01",
+      "apiVersion": "2025-04-01",
       "name": "bastion",
       "properties": {
         "expressionEvaluationOptions": {
@@ -819,7 +819,7 @@
             "value": "[parameters('bastionName')]"
           },
           "bastionSubnetId": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', 'vnet')).outputs.bastionSubnetId.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', 'vnet'), '2025-04-01').outputs.bastionSubnetId.value]"
           },
           "location": {
             "value": "[parameters('location')]"
@@ -831,8 +831,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.5.6.12127",
-              "templateHash": "12764875124720449759"
+              "version": "0.49.2.45890",
+              "templateHash": "2819149426832276"
             }
           },
           "parameters": {
@@ -862,7 +862,7 @@
           "resources": [
             {
               "type": "Microsoft.Network/publicIPAddresses",
-              "apiVersion": "2020-08-01",
+              "apiVersion": "2024-01-01",
               "name": "[variables('bastionPublicIpAddressName')]",
               "location": "[parameters('location')]",
               "sku": {
@@ -874,7 +874,7 @@
             },
             {
               "type": "Microsoft.Network/bastionHosts",
-              "apiVersion": "2020-08-01",
+              "apiVersion": "2024-01-01",
               "name": "[parameters('bastionHostName')]",
               "location": "[parameters('location')]",
               "properties": {
@@ -905,7 +905,7 @@
     },
     {
       "type": "Microsoft.Resources/deployments",
-      "apiVersion": "2020-10-01",
+      "apiVersion": "2025-04-01",
       "name": "log-analytics.bicep",
       "properties": {
         "expressionEvaluationOptions": {
@@ -932,8 +932,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.5.6.12127",
-              "templateHash": "10978591333652294115"
+              "version": "0.49.2.45890",
+              "templateHash": "6802477692142364417"
             }
           },
           "parameters": {
@@ -953,15 +953,15 @@
             "logAnalyticsSku": {
               "type": "string",
               "defaultValue": "PerGB2018",
-              "metadata": {
-                "description": "Specifies the service tier of the workspace: Free, Standalone, PerNode, Per-GB."
-              },
               "allowedValues": [
                 "Free",
                 "Standalone",
                 "PerNode",
                 "PerGB2018"
-              ]
+              ],
+              "metadata": {
+                "description": "Specifies the service tier of the workspace: Free, Standalone, PerNode, Per-GB."
+              }
             },
             "logAnalyticsRetentionInDays": {
               "type": "int",
@@ -974,7 +974,7 @@
           "resources": [
             {
               "type": "Microsoft.OperationalInsights/workspaces",
-              "apiVersion": "2020-10-01",
+              "apiVersion": "2023-09-01",
               "name": "[parameters('logAnalyticsWorkspaceName')]",
               "location": "[parameters('location')]",
               "properties": {
@@ -996,7 +996,7 @@
     },
     {
       "type": "Microsoft.Resources/deployments",
-      "apiVersion": "2020-10-01",
+      "apiVersion": "2025-04-01",
       "name": "jumpbox",
       "properties": {
         "expressionEvaluationOptions": {
@@ -1053,13 +1053,13 @@
             "value": "[parameters('blobStorageAccountPrivateEndpointName')]"
           },
           "logAnalyticsWorkspaceId": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', 'log-analytics.bicep')).outputs.logAnalyticsWorkspaceId.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', 'log-analytics.bicep'), '2025-04-01').outputs.logAnalyticsWorkspaceId.value]"
           },
           "virtualNetworkId": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', 'vnet')).outputs.virtualNetworkResourceId.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', 'vnet'), '2025-04-01').outputs.virtualNetworkResourceId.value]"
           },
           "vmSubnetId": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', 'vnet')).outputs.vmSubnetId.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', 'vnet'), '2025-04-01').outputs.vmSubnetId.value]"
           }
         },
         "template": {
@@ -1068,8 +1068,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.5.6.12127",
-              "templateHash": "7396609537564318479"
+              "version": "0.49.2.45890",
+              "templateHash": "12739775286231569750"
             }
           },
           "parameters": {
@@ -1115,14 +1115,14 @@
             },
             "imageOffer": {
               "type": "string",
-              "defaultValue": "UbuntuServer",
+              "defaultValue": "0001-com-ubuntu-server-jammy",
               "metadata": {
                 "description": "Specifies the offer of the platform image or marketplace image used to create the virtual machine."
               }
             },
             "imageSku": {
               "type": "string",
-              "defaultValue": "18.04-LTS",
+              "defaultValue": "22_04-lts-gen2",
               "metadata": {
                 "description": "Specifies the Ubuntu version for the VM. This will pick a fully patched image of this given Ubuntu version."
               }
@@ -1130,13 +1130,13 @@
             "authenticationType": {
               "type": "string",
               "defaultValue": "password",
-              "metadata": {
-                "description": "Specifies the type of authentication when accessing the Virtual Machine. SSH key is recommended."
-              },
               "allowedValues": [
                 "sshPublicKey",
                 "password"
-              ]
+              ],
+              "metadata": {
+                "description": "Specifies the type of authentication when accessing the Virtual Machine. SSH key is recommended."
+              }
             },
             "vmAdminUsername": {
               "type": "string",
@@ -1145,7 +1145,7 @@
               }
             },
             "vmAdminPasswordOrKey": {
-              "type": "secureString",
+              "type": "securestring",
               "metadata": {
                 "description": "Specifies the SSH Key or password for the virtual machine. SSH key is recommended."
               }
@@ -1153,24 +1153,24 @@
             "diskStorageAccounType": {
               "type": "string",
               "defaultValue": "Premium_LRS",
-              "metadata": {
-                "description": "Specifies the storage account type for OS and data disk."
-              },
               "allowedValues": [
                 "Premium_LRS",
                 "StandardSSD_LRS",
                 "Standard_LRS",
                 "UltraSSD_LRS"
-              ]
+              ],
+              "metadata": {
+                "description": "Specifies the storage account type for OS and data disk."
+              }
             },
             "numDataDisks": {
               "type": "int",
               "defaultValue": 1,
+              "minValue": 0,
+              "maxValue": 64,
               "metadata": {
                 "description": "Specifies the number of data disks of the virtual machine."
-              },
-              "maxValue": 64,
-              "minValue": 0
+              }
             },
             "osDiskSize": {
               "type": "int",
@@ -1239,7 +1239,7 @@
           "resources": [
             {
               "type": "Microsoft.Storage/storageAccounts",
-              "apiVersion": "2021-01-01",
+              "apiVersion": "2023-05-01",
               "name": "[parameters('blobStorageAccountName')]",
               "location": "[parameters('location')]",
               "sku": {
@@ -1249,7 +1249,7 @@
             },
             {
               "type": "Microsoft.Network/networkInterfaces",
-              "apiVersion": "2020-08-01",
+              "apiVersion": "2024-01-01",
               "name": "[variables('vmNicName')]",
               "location": "[parameters('location')]",
               "properties": {
@@ -1268,7 +1268,7 @@
             },
             {
               "type": "Microsoft.Compute/virtualMachines",
-              "apiVersion": "2020-12-01",
+              "apiVersion": "2024-03-01",
               "name": "[parameters('vmName')]",
               "location": "[parameters('location')]",
               "properties": {
@@ -1324,7 +1324,7 @@
                 "diagnosticsProfile": {
                   "bootDiagnostics": {
                     "enabled": true,
-                    "storageUri": "[reference(resourceId('Microsoft.Storage/storageAccounts', parameters('blobStorageAccountName'))).primaryEndpoints.blob]"
+                    "storageUri": "[reference(resourceId('Microsoft.Storage/storageAccounts', parameters('blobStorageAccountName')), '2023-05-01').primaryEndpoints.blob]"
                   }
                 }
               },
@@ -1335,7 +1335,7 @@
             },
             {
               "type": "Microsoft.Compute/virtualMachines/extensions",
-              "apiVersion": "2020-12-01",
+              "apiVersion": "2024-03-01",
               "name": "[format('{0}/{1}', parameters('vmName'), variables('omsAgentForLinuxName'))]",
               "location": "[parameters('location')]",
               "properties": {
@@ -1343,11 +1343,11 @@
                 "type": "OmsAgentForLinux",
                 "typeHandlerVersion": "1.13",
                 "settings": {
-                  "workspaceId": "[reference(resourceId('Microsoft.OperationalInsights/workspaces', variables('logAnalyticsWorkspaceName')), '2020-10-01').customerId]",
+                  "workspaceId": "[reference(resourceId('Microsoft.OperationalInsights/workspaces', variables('logAnalyticsWorkspaceName')), '2023-09-01').customerId]",
                   "stopOnMultipleConnections": false
                 },
                 "protectedSettings": {
-                  "workspaceKey": "[listKeys(resourceId('Microsoft.OperationalInsights/workspaces', variables('logAnalyticsWorkspaceName')), '2020-10-01').primarySharedKey]"
+                  "workspaceKey": "[listKeys(resourceId('Microsoft.OperationalInsights/workspaces', variables('logAnalyticsWorkspaceName')), '2023-09-01').primarySharedKey]"
                 }
               },
               "dependsOn": [
@@ -1356,7 +1356,7 @@
             },
             {
               "type": "Microsoft.Compute/virtualMachines/extensions",
-              "apiVersion": "2020-12-01",
+              "apiVersion": "2024-03-01",
               "name": "[format('{0}/{1}', parameters('vmName'), variables('omsDependencyAgentForLinuxName'))]",
               "location": "[parameters('location')]",
               "properties": {
@@ -1371,13 +1371,13 @@
             },
             {
               "type": "Microsoft.Network/privateDnsZones",
-              "apiVersion": "2020-06-01",
+              "apiVersion": "2024-06-01",
               "name": "[variables('blobPrivateDnsZoneName')]",
               "location": "global"
             },
             {
               "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-              "apiVersion": "2020-06-01",
+              "apiVersion": "2024-06-01",
               "name": "[format('{0}/{1}', variables('blobPrivateDnsZoneName'), format('link_to_{0}', toLower(variables('virtualNetworkName'))))]",
               "location": "global",
               "properties": {
@@ -1392,7 +1392,7 @@
             },
             {
               "type": "Microsoft.Network/privateEndpoints",
-              "apiVersion": "2020-08-01",
+              "apiVersion": "2024-01-01",
               "name": "[parameters('blobStorageAccountPrivateEndpointName')]",
               "location": "[parameters('location')]",
               "properties": {
@@ -1422,7 +1422,7 @@
             },
             {
               "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
-              "apiVersion": "2020-08-01",
+              "apiVersion": "2024-01-01",
               "name": "[format('{0}/{1}', parameters('blobStorageAccountPrivateEndpointName'), format('{0}PrivateDnsZoneGroup', variables('blobStorageAccountPrivateEndpointGroupName')))]",
               "properties": {
                 "privateDnsZoneConfigs": [
@@ -1449,7 +1449,7 @@
     },
     {
       "type": "Microsoft.Resources/deployments",
-      "apiVersion": "2020-10-01",
+      "apiVersion": "2025-04-01",
       "name": "aks",
       "properties": {
         "expressionEvaluationOptions": {
@@ -1569,10 +1569,10 @@
             "value": "[parameters('nodePoolVmSize')]"
           },
           "virtualNetworkId": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', 'vnet')).outputs.virtualNetworkResourceId.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', 'vnet'), '2025-04-01').outputs.virtualNetworkResourceId.value]"
           },
           "logAnalyticsWorkspaceId": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', 'log-analytics.bicep')).outputs.logAnalyticsWorkspaceId.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', 'log-analytics.bicep'), '2025-04-01').outputs.logAnalyticsWorkspaceId.value]"
           }
         },
         "template": {
@@ -1581,8 +1581,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.5.6.12127",
-              "templateHash": "4794668392529650459"
+              "version": "0.49.2.45890",
+              "templateHash": "17898454444760441944"
             }
           },
           "parameters": {
@@ -1620,24 +1620,24 @@
             "aksClusterNetworkPlugin": {
               "type": "string",
               "defaultValue": "azure",
-              "metadata": {
-                "description": "Specifies the network plugin used for building Kubernetes network. - azure or kubenet."
-              },
               "allowedValues": [
                 "azure",
                 "kubenet"
-              ]
+              ],
+              "metadata": {
+                "description": "Specifies the network plugin used for building Kubernetes network. - azure or kubenet."
+              }
             },
             "aksClusterNetworkPolicy": {
               "type": "string",
               "defaultValue": "azure",
-              "metadata": {
-                "description": "Specifies the network policy used for building Kubernetes network. - calico or azure"
-              },
               "allowedValues": [
                 "azure",
                 "calico"
-              ]
+              ],
+              "metadata": {
+                "description": "Specifies the network policy used for building Kubernetes network. - calico or azure"
+              }
             },
             "aksClusterPodCidr": {
               "type": "string",
@@ -1670,24 +1670,24 @@
             "aksClusterLoadBalancerSku": {
               "type": "string",
               "defaultValue": "standard",
-              "metadata": {
-                "description": "Specifies the sku of the load balancer used by the virtual machine scale sets used by nodepools."
-              },
               "allowedValues": [
                 "basic",
                 "standard"
-              ]
+              ],
+              "metadata": {
+                "description": "Specifies the sku of the load balancer used by the virtual machine scale sets used by nodepools."
+              }
             },
             "aksClusterSkuTier": {
               "type": "string",
               "defaultValue": "Paid",
-              "metadata": {
-                "description": "Specifies the tier of a managed cluster SKU: Paid or Free"
-              },
               "allowedValues": [
                 "Paid",
                 "Free"
-              ]
+              ],
+              "metadata": {
+                "description": "Specifies the tier of a managed cluster SKU: Paid or Free"
+              }
             },
             "aksClusterKubernetesVersion": {
               "type": "string",
@@ -1781,13 +1781,13 @@
             "nodePoolOsType": {
               "type": "string",
               "defaultValue": "Linux",
-              "metadata": {
-                "description": "Specifies the OS type for the vms in the node pool. Choose from Linux and Windows. Default to Linux."
-              },
               "allowedValues": [
                 "Linux",
                 "Windows"
-              ]
+              ],
+              "metadata": {
+                "description": "Specifies the OS type for the vms in the node pool. Choose from Linux and Windows. Default to Linux."
+              }
             },
             "nodePoolMaxPods": {
               "type": "int",
@@ -1820,13 +1820,13 @@
             "nodePoolScaleSetPriority": {
               "type": "string",
               "defaultValue": "Regular",
-              "metadata": {
-                "description": "Specifies the virtual machine scale set priority: Spot or Regular."
-              },
               "allowedValues": [
                 "Spot",
                 "Regular"
-              ]
+              ],
+              "metadata": {
+                "description": "Specifies the virtual machine scale set priority: Spot or Regular."
+              }
             },
             "nodePoolNodeLabels": {
               "type": "object",
@@ -1845,24 +1845,24 @@
             "nodePoolMode": {
               "type": "string",
               "defaultValue": "System",
-              "metadata": {
-                "description": "Specifies the mode of an agent pool: System or User"
-              },
               "allowedValues": [
                 "System",
                 "User"
-              ]
+              ],
+              "metadata": {
+                "description": "Specifies the mode of an agent pool: System or User"
+              }
             },
             "nodePoolType": {
               "type": "string",
               "defaultValue": "VirtualMachineScaleSets",
-              "metadata": {
-                "description": "Specifies the type of a node pool: VirtualMachineScaleSets or AvailabilitySet"
-              },
               "allowedValues": [
                 "VirtualMachineScaleSets",
                 "AvailabilitySet"
-              ]
+              ],
+              "metadata": {
+                "description": "Specifies the type of a node pool: VirtualMachineScaleSets or AvailabilitySet"
+              }
             },
             "nodePoolAvailabilityZones": {
               "type": "array",

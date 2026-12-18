@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.11.1.770",
-      "templateHash": "9441387902044711077"
+      "version": "0.49.2.45890",
+      "templateHash": "10170577348869970689"
     }
   },
   "parameters": {
@@ -42,7 +42,7 @@
   "resources": [
     {
       "type": "Microsoft.Resources/deploymentScripts",
-      "apiVersion": "2020-10-01",
+      "apiVersion": "2023-08-01",
       "name": "createAzureADApplication",
       "location": "[parameters('location')]",
       "kind": "AzureCLI",
@@ -71,15 +71,15 @@
   "outputs": {
     "applicationObjectId": {
       "type": "string",
-      "value": "[reference(resourceId('Microsoft.Resources/deploymentScripts', 'createAzureADApplication')).outputs.applicationObjectId]"
+      "value": "[reference(resourceId('Microsoft.Resources/deploymentScripts', 'createAzureADApplication'), '2023-08-01').outputs.applicationObjectId]"
     },
     "applicationClientId": {
       "type": "string",
-      "value": "[reference(resourceId('Microsoft.Resources/deploymentScripts', 'createAzureADApplication')).outputs.applicationClientId]"
+      "value": "[reference(resourceId('Microsoft.Resources/deploymentScripts', 'createAzureADApplication'), '2023-08-01').outputs.applicationClientId]"
     },
     "servicePrincipalObjectId": {
       "type": "string",
-      "value": "[reference(resourceId('Microsoft.Resources/deploymentScripts', 'createAzureADApplication')).outputs.servicePrincipalObjectId]"
+      "value": "[reference(resourceId('Microsoft.Resources/deploymentScripts', 'createAzureADApplication'), '2023-08-01').outputs.servicePrincipalObjectId]"
     }
   }
 }

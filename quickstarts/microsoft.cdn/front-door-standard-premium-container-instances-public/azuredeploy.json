@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.5.6.12127",
-      "templateHash": "11692591050807309979"
+      "version": "0.49.2.45890",
+      "templateHash": "2567324977451054376"
     }
   },
   "parameters": {
@@ -54,7 +54,7 @@
   "resources": [
     {
       "type": "Microsoft.ContainerInstance/containerGroups",
-      "apiVersion": "2021-03-01",
+      "apiVersion": "2023-05-01",
       "name": "[variables('containerGroupName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -93,7 +93,7 @@
     },
     {
       "type": "Microsoft.Cdn/profiles",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2024-02-01",
       "name": "[variables('frontDoorProfileName')]",
       "location": "global",
       "sku": {
@@ -102,7 +102,7 @@
     },
     {
       "type": "Microsoft.Cdn/profiles/afdEndpoints",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2024-02-01",
       "name": "[format('{0}/{1}', variables('frontDoorProfileName'), parameters('frontDoorEndpointName'))]",
       "location": "global",
       "properties": {
@@ -114,7 +114,7 @@
     },
     {
       "type": "Microsoft.Cdn/profiles/originGroups",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2024-02-01",
       "name": "[format('{0}/{1}', variables('frontDoorProfileName'), variables('frontDoorOriginGroupName'))]",
       "properties": {
         "loadBalancingSettings": {
@@ -134,13 +134,13 @@
     },
     {
       "type": "Microsoft.Cdn/profiles/originGroups/origins",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2024-02-01",
       "name": "[format('{0}/{1}/{2}', variables('frontDoorProfileName'), variables('frontDoorOriginGroupName'), variables('frontDoorOriginName'))]",
       "properties": {
-        "hostName": "[reference(resourceId('Microsoft.ContainerInstance/containerGroups', variables('containerGroupName'))).ipAddress.fqdn]",
+        "hostName": "[reference(resourceId('Microsoft.ContainerInstance/containerGroups', variables('containerGroupName')), '2023-05-01').ipAddress.fqdn]",
         "httpPort": 80,
         "httpsPort": 443,
-        "originHostHeader": "[reference(resourceId('Microsoft.ContainerInstance/containerGroups', variables('containerGroupName'))).ipAddress.fqdn]",
+        "originHostHeader": "[reference(resourceId('Microsoft.ContainerInstance/containerGroups', variables('containerGroupName')), '2023-05-01').ipAddress.fqdn]",
         "priority": 1,
         "weight": 1000
       },
@@ -151,7 +151,7 @@
     },
     {
       "type": "Microsoft.Cdn/profiles/afdEndpoints/routes",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2024-02-01",
       "name": "[format('{0}/{1}/{2}', variables('frontDoorProfileName'), parameters('frontDoorEndpointName'), variables('frontDoorRouteName'))]",
       "properties": {
         "originGroup": {
@@ -178,11 +178,11 @@
   "outputs": {
     "frontDoorEndpointHostName": {
       "type": "string",
-      "value": "[reference(resourceId('Microsoft.Cdn/profiles/afdEndpoints', variables('frontDoorProfileName'), parameters('frontDoorEndpointName'))).hostName]"
+      "value": "[reference(resourceId('Microsoft.Cdn/profiles/afdEndpoints', variables('frontDoorProfileName'), parameters('frontDoorEndpointName')), '2024-02-01').hostName]"
     },
     "containerGroupFqdn": {
       "type": "string",
-      "value": "[reference(resourceId('Microsoft.ContainerInstance/containerGroups', variables('containerGroupName'))).ipAddress.fqdn]"
+      "value": "[reference(resourceId('Microsoft.ContainerInstance/containerGroups', variables('containerGroupName')), '2023-05-01').ipAddress.fqdn]"
     }
   }
 }

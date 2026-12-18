@@ -4,13 +4,13 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.5.6.12127",
-      "templateHash": "17229343684242358688"
+      "version": "0.49.2.45890",
+      "templateHash": "13918860731397568652"
     }
   },
   "parameters": {
     "sharedKey": {
-      "type": "secureString",
+      "type": "securestring",
       "metadata": {
         "description": "The shared key used to establish connection between the two vNet Gateways."
       }
@@ -64,7 +64,7 @@
   "resources": [
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('vnet1cfg').name]",
       "location": "[parameters('location')]",
       "properties": {
@@ -91,7 +91,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('vnet2cfg').name]",
       "location": "[parameters('location')]",
       "properties": {
@@ -118,7 +118,7 @@
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('vnet1cfg').gatewayPublicIPName]",
       "location": "[parameters('location')]",
       "properties": {
@@ -127,7 +127,7 @@
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('vnet2cfg').gatewayPublicIPName]",
       "location": "[parameters('location')]",
       "properties": {
@@ -136,7 +136,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworkGateways",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('vnet1cfg').gatewayName]",
       "location": "[parameters('location')]",
       "properties": {
@@ -172,7 +172,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworkGateways",
-      "apiVersion": "2020-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('vnet2cfg').gatewayName]",
       "location": "[parameters('location')]",
       "properties": {
@@ -208,7 +208,7 @@
     },
     {
       "type": "Microsoft.Network/connections",
-      "apiVersion": "2020-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('vnet1cfg').connectionName]",
       "location": "[parameters('location')]",
       "properties": {
@@ -232,7 +232,7 @@
     },
     {
       "type": "Microsoft.Network/connections",
-      "apiVersion": "2020-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('vnet2cfg').connectionName]",
       "location": "[parameters('location')]",
       "properties": {

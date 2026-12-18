@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.13.1.58284",
-      "templateHash": "14611103144531146075"
+      "version": "0.49.2.45890",
+      "templateHash": "13247458372503669559"
     }
   },
   "parameters": {
@@ -152,7 +152,7 @@
   "resources": [
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('virtualNetworkName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -189,7 +189,7 @@
     },
     {
       "type": "Microsoft.Web/serverfarms",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2023-12-01",
       "name": "[parameters('serverFarmName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -206,7 +206,7 @@
     },
     {
       "type": "Microsoft.Web/sites",
-      "apiVersion": "2022-03-01",
+      "apiVersion": "2023-12-01",
       "name": "[parameters('webAppNameBackend')]",
       "location": "[parameters('location')]",
       "kind": "app",
@@ -227,7 +227,7 @@
     },
     {
       "type": "Microsoft.Web/sites/basicPublishingCredentialsPolicies",
-      "apiVersion": "2022-03-01",
+      "apiVersion": "2023-12-01",
       "name": "[format('{0}/{1}', parameters('webAppNameBackend'), 'ftp')]",
       "location": "[parameters('location')]",
       "kind": "string",
@@ -240,7 +240,7 @@
     },
     {
       "type": "Microsoft.Web/sites/basicPublishingCredentialsPolicies",
-      "apiVersion": "2022-03-01",
+      "apiVersion": "2023-12-01",
       "name": "[format('{0}/{1}', parameters('webAppNameBackend'), 'scm')]",
       "location": "[parameters('location')]",
       "kind": "string",
@@ -253,7 +253,7 @@
     },
     {
       "type": "Microsoft.Web/sites/slots",
-      "apiVersion": "2022-03-01",
+      "apiVersion": "2023-12-01",
       "name": "[format('{0}/stage', parameters('webAppNameBackend'))]",
       "location": "[parameters('location')]",
       "kind": "app",
@@ -275,7 +275,7 @@
     },
     {
       "type": "Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies",
-      "apiVersion": "2022-03-01",
+      "apiVersion": "2023-12-01",
       "name": "[format('{0}/{1}/{2}', split(format('{0}/stage', parameters('webAppNameBackend')), '/')[0], split(format('{0}/stage', parameters('webAppNameBackend')), '/')[1], 'ftp')]",
       "location": "[parameters('location')]",
       "kind": "string",
@@ -288,7 +288,7 @@
     },
     {
       "type": "Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies",
-      "apiVersion": "2022-03-01",
+      "apiVersion": "2023-12-01",
       "name": "[format('{0}/{1}/{2}', split(format('{0}/stage', parameters('webAppNameBackend')), '/')[0], split(format('{0}/stage', parameters('webAppNameBackend')), '/')[1], 'scm')]",
       "location": "[parameters('location')]",
       "kind": "string",
@@ -301,7 +301,7 @@
     },
     {
       "type": "Microsoft.Web/sites",
-      "apiVersion": "2022-03-01",
+      "apiVersion": "2023-12-01",
       "name": "[parameters('webAppNameFrontend')]",
       "location": "[parameters('location')]",
       "kind": "app",
@@ -325,7 +325,7 @@
     },
     {
       "type": "Microsoft.Web/sites/basicPublishingCredentialsPolicies",
-      "apiVersion": "2022-03-01",
+      "apiVersion": "2023-12-01",
       "name": "[format('{0}/{1}', parameters('webAppNameFrontend'), 'ftp')]",
       "location": "[parameters('location')]",
       "kind": "string",
@@ -338,7 +338,7 @@
     },
     {
       "type": "Microsoft.Web/sites/basicPublishingCredentialsPolicies",
-      "apiVersion": "2022-03-01",
+      "apiVersion": "2023-12-01",
       "name": "[format('{0}/{1}', parameters('webAppNameFrontend'), 'scm')]",
       "location": "[parameters('location')]",
       "kind": "string",
@@ -351,7 +351,7 @@
     },
     {
       "type": "Microsoft.Web/sites/slots",
-      "apiVersion": "2022-03-01",
+      "apiVersion": "2023-12-01",
       "name": "[format('{0}/stage', parameters('webAppNameFrontend'))]",
       "location": "[parameters('location')]",
       "kind": "app",
@@ -376,7 +376,7 @@
     },
     {
       "type": "Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies",
-      "apiVersion": "2022-03-01",
+      "apiVersion": "2023-12-01",
       "name": "[format('{0}/{1}/{2}', split(format('{0}/stage', parameters('webAppNameFrontend')), '/')[0], split(format('{0}/stage', parameters('webAppNameFrontend')), '/')[1], 'ftp')]",
       "location": "[parameters('location')]",
       "kind": "string",
@@ -389,7 +389,7 @@
     },
     {
       "type": "Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies",
-      "apiVersion": "2022-03-01",
+      "apiVersion": "2023-12-01",
       "name": "[format('{0}/{1}/{2}', split(format('{0}/stage', parameters('webAppNameFrontend')), '/')[0], split(format('{0}/stage', parameters('webAppNameFrontend')), '/')[1], 'scm')]",
       "location": "[parameters('location')]",
       "kind": "string",
@@ -402,7 +402,7 @@
     },
     {
       "type": "Microsoft.Web/sites/hostNameBindings",
-      "apiVersion": "2019-08-01",
+      "apiVersion": "2023-12-01",
       "name": "[format('{0}/{1}', parameters('webAppNameBackend'), format('{0}{1}', parameters('webAppNameBackend'), variables('webappDnsName')))]",
       "properties": {
         "siteName": "[parameters('webAppNameBackend')]",
@@ -414,7 +414,7 @@
     },
     {
       "type": "Microsoft.Web/sites/hostNameBindings",
-      "apiVersion": "2019-08-01",
+      "apiVersion": "2023-12-01",
       "name": "[format('{0}/{1}', parameters('webAppNameFrontend'), format('{0}{1}', parameters('webAppNameFrontend'), variables('webappDnsName')))]",
       "properties": {
         "siteName": "[parameters('webAppNameFrontend')]",
@@ -426,7 +426,7 @@
     },
     {
       "type": "Microsoft.Network/privateEndpoints",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('privateEndpointName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -452,7 +452,7 @@
     },
     {
       "type": "Microsoft.Network/privateEndpoints",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('privateEndpointSlotName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -479,7 +479,7 @@
     },
     {
       "type": "Microsoft.Network/privateDnsZones",
-      "apiVersion": "2018-09-01",
+      "apiVersion": "2024-06-01",
       "name": "[variables('privateDNSZoneName')]",
       "location": "global",
       "dependsOn": [
@@ -488,7 +488,7 @@
     },
     {
       "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-      "apiVersion": "2018-09-01",
+      "apiVersion": "2024-06-01",
       "name": "[format('{0}/{1}', variables('privateDNSZoneName'), format('{0}-link', variables('privateDNSZoneName')))]",
       "location": "global",
       "properties": {
@@ -504,7 +504,7 @@
     },
     {
       "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
-      "apiVersion": "2020-03-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}/{1}', parameters('privateEndpointName'), 'dnsgroupname')]",
       "properties": {
         "privateDnsZoneConfigs": [
@@ -523,7 +523,7 @@
     },
     {
       "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
-      "apiVersion": "2020-03-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}/{1}', parameters('privateEndpointSlotName'), 'slotdnsgroupname')]",
       "properties": {
         "privateDnsZoneConfigs": [

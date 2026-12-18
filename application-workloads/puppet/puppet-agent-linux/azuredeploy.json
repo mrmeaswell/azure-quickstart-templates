@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.25.53.49325",
-      "templateHash": "11979005161948509339"
+      "version": "0.49.2.45890",
+      "templateHash": "1067548994855057608"
     }
   },
   "parameters": {
@@ -96,8 +96,8 @@
   "variables": {
     "scenarioPrefix": "puppetAgentLinux",
     "imagePublisher": "Canonical",
-    "imageOffer": "UbuntuServer",
-    "ubuntuOSVersion": "18.04-LTS",
+    "imageOffer": "0001-com-ubuntu-server-jammy",
+    "ubuntuOSVersion": "22_04-lts-gen2",
     "nicName": "[format('{0}Nic', variables('scenarioPrefix'))]",
     "vnetAddressPrefix": "10.0.0.0/16",
     "subnetName": "[format('{0}Subnet', variables('scenarioPrefix'))]",
@@ -125,7 +125,7 @@
   "resources": [
     {
       "type": "Microsoft.Storage/storageAccounts",
-      "apiVersion": "2023-01-01",
+      "apiVersion": "2023-05-01",
       "name": "[parameters('newStorageAccountName')]",
       "kind": "StorageV2",
       "location": "[parameters('location')]",
@@ -135,7 +135,7 @@
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('publicIPAddressName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -147,7 +147,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('virtualNetworkName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -168,7 +168,7 @@
     },
     {
       "type": "Microsoft.Network/networkInterfaces",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('nicName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -194,7 +194,7 @@
     },
     {
       "type": "Microsoft.Compute/virtualMachines",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-03-01",
       "name": "[variables('vmName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -235,7 +235,7 @@
     },
     {
       "type": "Microsoft.Compute/virtualMachines/extensions",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('{0}/{1}', variables('vmName'), 'installcustomscript')]",
       "location": "[parameters('location')]",
       "properties": {

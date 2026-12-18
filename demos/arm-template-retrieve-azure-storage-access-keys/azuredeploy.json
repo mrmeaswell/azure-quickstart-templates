@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.26.54.24096",
-      "templateHash": "4032476935131371455"
+      "version": "0.49.2.45890",
+      "templateHash": "9673596576068130934"
     }
   },
   "parameters": {
@@ -102,7 +102,7 @@
         },
         "parameterValues": {
           "accountName": "[parameters('storageAccountName')]",
-          "accessKey": "[listkeys(resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccountName')), '2023-01-01').keys[0].value]"
+          "accessKey": "[listkeys(resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccountName')), '2023-05-01').keys[0].value]"
         },
         "testLinks": [
           {
@@ -117,7 +117,7 @@
     },
     {
       "type": "Microsoft.Storage/storageAccounts",
-      "apiVersion": "2023-01-01",
+      "apiVersion": "2023-05-01",
       "name": "[parameters('storageAccountName')]",
       "location": "[parameters('location')]",
       "sku": {

@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.29.47.4906",
-      "templateHash": "3322526311843241668"
+      "version": "0.49.2.45890",
+      "templateHash": "11128119883442202679"
     }
   },
   "parameters": {
@@ -102,7 +102,7 @@
   "resources": [
     {
       "type": "Microsoft.Compute/virtualMachines",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-03-01",
       "name": "[variables('vmName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -199,7 +199,7 @@
     },
     {
       "type": "Microsoft.Network/networkInterfaces",
-      "apiVersion": "2023-06-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}Nic', variables('vmName'))]",
       "location": "[parameters('location')]",
       "properties": {
@@ -218,7 +218,7 @@
     },
     {
       "type": "Microsoft.Compute/virtualMachines/extensions",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('{0}/{1}', variables('vmName'), format('{0}Installscript', variables('vmName')))]",
       "location": "[parameters('location')]",
       "properties": {

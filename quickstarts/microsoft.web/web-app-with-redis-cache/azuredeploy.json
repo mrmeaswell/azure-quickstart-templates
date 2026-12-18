@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.5.6.12127",
-      "templateHash": "11892965215623184264"
+      "version": "0.49.2.45890",
+      "templateHash": "13822525988985246674"
     }
   },
   "parameters": {
@@ -33,8 +33,8 @@
     "skuCapacity": {
       "type": "int",
       "defaultValue": 1,
-      "maxValue": 7,
       "minValue": 1,
+      "maxValue": 7,
       "metadata": {
         "description": "Describes plan's instance count"
       }
@@ -63,8 +63,8 @@
     "cacheSKUCapacity": {
       "type": "int",
       "defaultValue": 0,
-      "maxValue": 6,
       "minValue": 0,
+      "maxValue": 6,
       "metadata": {
         "description": "The size of the new Azure Redis Cache instance. "
       }
@@ -85,7 +85,7 @@
   "resources": [
     {
       "type": "Microsoft.Web/serverfarms",
-      "apiVersion": "2021-03-01",
+      "apiVersion": "2023-12-01",
       "name": "[variables('hostingPlanName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -99,7 +99,7 @@
     },
     {
       "type": "Microsoft.Web/sites",
-      "apiVersion": "2021-03-01",
+      "apiVersion": "2023-12-01",
       "name": "[variables('webSiteName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -120,10 +120,10 @@
     },
     {
       "type": "Microsoft.Web/sites/config",
-      "apiVersion": "2021-03-01",
+      "apiVersion": "2023-12-01",
       "name": "[format('{0}/{1}', variables('webSiteName'), 'appsettings')]",
       "properties": {
-        "CacheConnection": "[format('{0}.redis.cache.windows.net,abortConnect=false,ssl=true,password={1}', variables('cacheName'), listKeys(resourceId('Microsoft.Cache/redis', variables('cacheName')), '2021-06-01').primaryKey)]",
+        "CacheConnection": "[format('{0}.redis.cache.windows.net,abortConnect=false,ssl=true,password={1}', variables('cacheName'), listKeys(resourceId('Microsoft.Cache/redis', variables('cacheName')), '2024-03-01').primaryKey)]",
         "minTlsVersion": "1.2",
         "ftpsState": "FtpsOnly"
       },
@@ -134,7 +134,7 @@
     },
     {
       "type": "Microsoft.Cache/redis",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2024-03-01",
       "name": "[variables('cacheName')]",
       "location": "[parameters('location')]",
       "tags": {

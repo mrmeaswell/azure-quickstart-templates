@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.25.53.49325",
-      "templateHash": "9380698035208685611"
+      "version": "0.49.2.45890",
+      "templateHash": "11275056590088329928"
     }
   },
   "parameters": {
@@ -39,7 +39,7 @@
     },
     "vmSize": {
       "type": "string",
-      "defaultValue": "Standard_D2s_v3",
+      "defaultValue": "Standard_D2s_v5",
       "metadata": {
         "description": "Zone numbers e.g. 1,2,3."
       }
@@ -117,6 +117,9 @@
             "keyData": "[parameters('adminPasswordOrKey')]"
           }
         ]
+      },
+      "patchSettings": {
+        "patchMode": "AutomaticByPlatform"
       }
     },
     "networkSecurityGroupName": "[format('{0}-nsg', variables('serversSubnetName'))]"
@@ -124,7 +127,7 @@
   "resources": [
     {
       "type": "Microsoft.Network/ipGroups",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('ipgroups_name1')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -137,7 +140,7 @@
     },
     {
       "type": "Microsoft.Network/ipGroups",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('ipgroups_name2')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -149,7 +152,7 @@
     },
     {
       "type": "Microsoft.Storage/storageAccounts",
-      "apiVersion": "2023-01-01",
+      "apiVersion": "2023-05-01",
       "name": "[variables('storageAccountName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -160,7 +163,7 @@
     },
     {
       "type": "Microsoft.Network/routeTables",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('azfwRouteTableName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -179,14 +182,14 @@
     },
     {
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('networkSecurityGroupName')]",
       "location": "[parameters('location')]",
       "properties": {}
     },
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('virtualNetworkName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -236,7 +239,7 @@
         "count": "[length(range(0, parameters('numberOfFirewallPublicIPAddresses')))]"
       },
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}{1}', variables('publicIPNamePrefix'), add(range(0, parameters('numberOfFirewallPublicIPAddresses'))[copyIndex()], 1))]",
       "location": "[parameters('location')]",
       "sku": {
@@ -249,7 +252,7 @@
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('jumpBoxPublicIPAddressName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -258,7 +261,7 @@
     },
     {
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('jumpBoxNsgName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -281,7 +284,7 @@
     },
     {
       "type": "Microsoft.Network/networkInterfaces",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('jumpBoxNicName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -311,7 +314,7 @@
     },
     {
       "type": "Microsoft.Network/networkInterfaces",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('serverNicName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -333,18 +336,21 @@
     },
     {
       "type": "Microsoft.Compute/virtualMachines",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-03-01",
       "name": "JumpBox",
       "location": "[parameters('location')]",
+      "tags": {
+        "AzSecPackAutoConfigReady": true
+      },
       "properties": {
         "hardwareProfile": {
           "vmSize": "[parameters('vmSize')]"
         },
         "storageProfile": {
           "imageReference": {
-            "publisher": "Canonical",
-            "offer": "UbuntuServer",
-            "sku": "18.04-LTS",
+            "publisher": "MicrosoftCBLMariner",
+            "offer": "cbl-mariner",
+            "sku": "cbl-mariner-2-gen2",
             "version": "latest"
           },
           "osDisk": {
@@ -367,7 +373,7 @@
         "diagnosticsProfile": {
           "bootDiagnostics": {
             "enabled": true,
-            "storageUri": "[reference(resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName')), '2023-01-01').primaryEndpoints.blob]"
+            "storageUri": "[reference(resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName')), '2023-05-01').primaryEndpoints.blob]"
           }
         }
       },
@@ -378,18 +384,21 @@
     },
     {
       "type": "Microsoft.Compute/virtualMachines",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-03-01",
       "name": "Server",
       "location": "[parameters('location')]",
+      "tags": {
+        "AzSecPackAutoConfigReady": true
+      },
       "properties": {
         "hardwareProfile": {
           "vmSize": "[parameters('vmSize')]"
         },
         "storageProfile": {
           "imageReference": {
-            "publisher": "Canonical",
-            "offer": "UbuntuServer",
-            "sku": "18.04-LTS",
+            "publisher": "MicrosoftCBLMariner",
+            "offer": "cbl-mariner",
+            "sku": "cbl-mariner-2-gen2",
             "version": "latest"
           },
           "osDisk": {
@@ -412,7 +421,7 @@
         "diagnosticsProfile": {
           "bootDiagnostics": {
             "enabled": true,
-            "storageUri": "[reference(resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName')), '2023-01-01').primaryEndpoints.blob]"
+            "storageUri": "[reference(resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName')), '2023-05-01').primaryEndpoints.blob]"
           }
         }
       },
@@ -423,7 +432,7 @@
     },
     {
       "type": "Microsoft.Network/azureFirewalls",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('firewallName')]",
       "location": "[parameters('location')]",
       "properties": {

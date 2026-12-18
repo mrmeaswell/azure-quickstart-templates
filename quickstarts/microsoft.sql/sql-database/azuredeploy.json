@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.12.40.16777",
-      "templateHash": "16856611863128783179"
+      "version": "0.49.2.45890",
+      "templateHash": "612492487136931607"
     }
   },
   "parameters": {
@@ -37,7 +37,7 @@
       }
     },
     "administratorLoginPassword": {
-      "type": "secureString",
+      "type": "securestring",
       "metadata": {
         "description": "The administrator password of the SQL logical server."
       }
@@ -46,7 +46,7 @@
   "resources": [
     {
       "type": "Microsoft.Sql/servers",
-      "apiVersion": "2022-05-01-preview",
+      "apiVersion": "2023-08-01",
       "name": "[parameters('serverName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -56,7 +56,7 @@
     },
     {
       "type": "Microsoft.Sql/servers/databases",
-      "apiVersion": "2022-05-01-preview",
+      "apiVersion": "2023-08-01",
       "name": "[format('{0}/{1}', parameters('serverName'), parameters('sqlDBName'))]",
       "location": "[parameters('location')]",
       "sku": {

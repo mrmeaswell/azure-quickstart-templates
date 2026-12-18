@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.13.1.58284",
-      "templateHash": "10621375572792662296"
+      "version": "0.49.2.45890",
+      "templateHash": "17899752274709252476"
     }
   },
   "parameters": {
@@ -63,7 +63,7 @@
   "resources": [
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2022-07-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('publicIpAddressName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -75,7 +75,7 @@
     },
     {
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2022-07-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('nsgName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -228,7 +228,7 @@
     {
       "condition": "[equals(parameters('vnetNewOrExisting'), 'new')]",
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2022-07-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('vnetName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -256,7 +256,7 @@
     {
       "condition": "[equals(parameters('vnetNewOrExisting'), 'existing')]",
       "type": "Microsoft.Network/virtualNetworks/subnets",
-      "apiVersion": "2022-07-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}/{1}', parameters('vnetName'), variables('bastionSubnetName'))]",
       "properties": {
         "addressPrefix": "[parameters('bastionSubnetIpPrefix')]",
@@ -270,7 +270,7 @@
     },
     {
       "type": "Microsoft.Network/bastionHosts",
-      "apiVersion": "2022-07-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('bastionHostName')]",
       "location": "[parameters('location')]",
       "properties": {

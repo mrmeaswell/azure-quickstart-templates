@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.19.5.34762",
-      "templateHash": "4735889716220821030"
+      "version": "0.49.2.45890",
+      "templateHash": "6097245179095193013"
     }
   },
   "parameters": {
@@ -319,8 +319,8 @@
       "allowedValues": [
         "Standard_B1ls",
         "Standard_B1s",
-        "Standard_D2s_v3",
-        "Standard_D16s_v3"
+        "Standard_D2s_v5",
+        "Standard_D16s_v5"
       ],
       "metadata": {
         "description": "Size of the Virtual Machine"
@@ -400,7 +400,7 @@
   "resources": [
     {
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('nsg1Name')]",
       "location": "[parameters('location1')]",
       "properties": {
@@ -438,7 +438,7 @@
     },
     {
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('nsg2Name')]",
       "location": "[parameters('location2')]",
       "properties": {
@@ -476,7 +476,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('vNet1Name')]",
       "location": "[parameters('location1')]",
       "properties": {
@@ -515,7 +515,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('vNet2Name')]",
       "location": "[parameters('location2')]",
       "properties": {
@@ -554,7 +554,7 @@
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('gateway1PublicIP1Name')]",
       "location": "[parameters('location1')]",
       "sku": {
@@ -572,7 +572,7 @@
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('gateway1PublicIP2Name')]",
       "location": "[parameters('location1')]",
       "sku": {
@@ -590,7 +590,7 @@
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('gateway2PublicIP1Name')]",
       "location": "[parameters('location2')]",
       "sku": {
@@ -608,7 +608,7 @@
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('gateway2PublicIP2Name')]",
       "location": "[parameters('location2')]",
       "sku": {
@@ -626,7 +626,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworkGateways",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('gateway1Name')]",
       "location": "[parameters('location1')]",
       "properties": {
@@ -677,7 +677,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworkGateways",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('gateway2Name')]",
       "location": "[parameters('location2')]",
       "properties": {
@@ -728,14 +728,14 @@
     },
     {
       "type": "Microsoft.Network/localNetworkGateways",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('localGatewayName11')]",
       "location": "[parameters('location2')]",
       "properties": {
-        "fqdn": "[reference(resourceId('Microsoft.Network/publicIPAddresses', parameters('gateway1PublicIP1Name')), '2023-02-01').dnsSettings.fqdn]",
+        "fqdn": "[reference(resourceId('Microsoft.Network/publicIPAddresses', parameters('gateway1PublicIP1Name')), '2024-01-01').dnsSettings.fqdn]",
         "bgpSettings": {
           "asn": "[parameters('asnGtw1')]",
-          "bgpPeeringAddress": "[first(split(reference(resourceId('Microsoft.Network/virtualNetworkGateways', parameters('gateway1Name')), '2023-02-01').bgpSettings.bgpPeeringAddress, ','))]",
+          "bgpPeeringAddress": "[first(split(reference(resourceId('Microsoft.Network/virtualNetworkGateways', parameters('gateway1Name')), '2024-01-01').bgpSettings.bgpPeeringAddress, ','))]",
           "peerWeight": 0
         }
       },
@@ -746,14 +746,14 @@
     },
     {
       "type": "Microsoft.Network/localNetworkGateways",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('localGatewayName12')]",
       "location": "[parameters('location2')]",
       "properties": {
-        "fqdn": "[reference(resourceId('Microsoft.Network/publicIPAddresses', parameters('gateway1PublicIP2Name')), '2023-02-01').dnsSettings.fqdn]",
+        "fqdn": "[reference(resourceId('Microsoft.Network/publicIPAddresses', parameters('gateway1PublicIP2Name')), '2024-01-01').dnsSettings.fqdn]",
         "bgpSettings": {
           "asn": "[parameters('asnGtw1')]",
-          "bgpPeeringAddress": "[last(split(reference(resourceId('Microsoft.Network/virtualNetworkGateways', parameters('gateway1Name')), '2023-02-01').bgpSettings.bgpPeeringAddress, ','))]",
+          "bgpPeeringAddress": "[last(split(reference(resourceId('Microsoft.Network/virtualNetworkGateways', parameters('gateway1Name')), '2024-01-01').bgpSettings.bgpPeeringAddress, ','))]",
           "peerWeight": 0
         }
       },
@@ -764,14 +764,14 @@
     },
     {
       "type": "Microsoft.Network/localNetworkGateways",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('localGatewayName21')]",
       "location": "[parameters('location1')]",
       "properties": {
-        "fqdn": "[reference(resourceId('Microsoft.Network/publicIPAddresses', parameters('gateway2PublicIP1Name')), '2023-02-01').dnsSettings.fqdn]",
+        "fqdn": "[reference(resourceId('Microsoft.Network/publicIPAddresses', parameters('gateway2PublicIP1Name')), '2024-01-01').dnsSettings.fqdn]",
         "bgpSettings": {
           "asn": "[parameters('asnGtw2')]",
-          "bgpPeeringAddress": "[first(split(reference(resourceId('Microsoft.Network/virtualNetworkGateways', parameters('gateway2Name')), '2023-02-01').bgpSettings.bgpPeeringAddress, ','))]",
+          "bgpPeeringAddress": "[first(split(reference(resourceId('Microsoft.Network/virtualNetworkGateways', parameters('gateway2Name')), '2024-01-01').bgpSettings.bgpPeeringAddress, ','))]",
           "peerWeight": 0
         }
       },
@@ -782,14 +782,14 @@
     },
     {
       "type": "Microsoft.Network/localNetworkGateways",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('localGatewayName22')]",
       "location": "[parameters('location1')]",
       "properties": {
-        "fqdn": "[reference(resourceId('Microsoft.Network/publicIPAddresses', parameters('gateway2PublicIP2Name')), '2023-02-01').dnsSettings.fqdn]",
+        "fqdn": "[reference(resourceId('Microsoft.Network/publicIPAddresses', parameters('gateway2PublicIP2Name')), '2024-01-01').dnsSettings.fqdn]",
         "bgpSettings": {
           "asn": "[parameters('asnGtw2')]",
-          "bgpPeeringAddress": "[last(split(reference(resourceId('Microsoft.Network/virtualNetworkGateways', parameters('gateway2Name')), '2023-02-01').bgpSettings.bgpPeeringAddress, ','))]",
+          "bgpPeeringAddress": "[last(split(reference(resourceId('Microsoft.Network/virtualNetworkGateways', parameters('gateway2Name')), '2024-01-01').bgpSettings.bgpPeeringAddress, ','))]",
           "peerWeight": 0
         }
       },
@@ -800,7 +800,7 @@
     },
     {
       "type": "Microsoft.Network/connections",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('connectionName11_21')]",
       "location": "[parameters('location1')]",
       "properties": {
@@ -824,7 +824,7 @@
     },
     {
       "type": "Microsoft.Network/connections",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('connectionName12_22')]",
       "location": "[parameters('location1')]",
       "properties": {
@@ -848,7 +848,7 @@
     },
     {
       "type": "Microsoft.Network/connections",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('connectionName21_11')]",
       "location": "[parameters('location2')]",
       "properties": {
@@ -872,7 +872,7 @@
     },
     {
       "type": "Microsoft.Network/connections",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('connectionName22_12')]",
       "location": "[parameters('location2')]",
       "properties": {
@@ -896,7 +896,7 @@
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('vm1PublicIPName')]",
       "location": "[parameters('location1')]",
       "properties": {
@@ -905,7 +905,7 @@
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('vm2PublicIPName')]",
       "location": "[parameters('location2')]",
       "properties": {
@@ -914,7 +914,7 @@
     },
     {
       "type": "Microsoft.Network/networkInterfaces",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('nic1Name')]",
       "location": "[parameters('location1')]",
       "properties": {
@@ -940,7 +940,7 @@
     },
     {
       "type": "Microsoft.Network/networkInterfaces",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('nic2Name')]",
       "location": "[parameters('location2')]",
       "properties": {
@@ -966,7 +966,7 @@
     },
     {
       "type": "Microsoft.Compute/virtualMachines",
-      "apiVersion": "2023-03-01",
+      "apiVersion": "2024-03-01",
       "name": "[parameters('vm1Name')]",
       "location": "[parameters('location1')]",
       "properties": {
@@ -1008,7 +1008,7 @@
     },
     {
       "type": "Microsoft.Compute/virtualMachines",
-      "apiVersion": "2023-03-01",
+      "apiVersion": "2024-03-01",
       "name": "[parameters('vm2Name')]",
       "location": "[parameters('location2')]",
       "properties": {

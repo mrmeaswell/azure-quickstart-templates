@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.23.1.45101",
-      "templateHash": "15140622997621831247"
+      "version": "0.49.2.45890",
+      "templateHash": "6462362422331369002"
     }
   },
   "parameters": {
@@ -79,14 +79,14 @@
   "resources": [
     {
       "type": "Microsoft.ManagedIdentity/userAssignedIdentities",
-      "apiVersion": "2022-01-31-preview",
+      "apiVersion": "2023-01-31",
       "name": "[variables('idName')]",
       "location": "[parameters('location')]"
     },
     {
       "condition": "[empty(variables('existingSubnetId'))]",
       "type": "Microsoft.Resources/deployments",
-      "apiVersion": "2022-09-01",
+      "apiVersion": "2025-04-01",
       "name": "vnet",
       "properties": {
         "expressionEvaluationOptions": {
@@ -112,8 +112,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.23.1.45101",
-              "templateHash": "10527041903701611431"
+              "version": "0.49.2.45890",
+              "templateHash": "9894089410161756367"
             }
           },
           "parameters": {
@@ -151,7 +151,7 @@
           "resources": [
             {
               "type": "Microsoft.Network/virtualNetworks",
-              "apiVersion": "2022-11-01",
+              "apiVersion": "2024-01-01",
               "name": "[parameters('vnetName')]",
               "location": "[parameters('location')]",
               "properties": {
@@ -190,7 +190,7 @@
     },
     {
       "type": "Microsoft.Resources/deployments",
-      "apiVersion": "2022-09-01",
+      "apiVersion": "2025-04-01",
       "name": "gallery",
       "properties": {
         "expressionEvaluationOptions": {
@@ -230,8 +230,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.23.1.45101",
-              "templateHash": "17507958580129317164"
+              "version": "0.49.2.45890",
+              "templateHash": "15378805665012566675"
             }
           },
           "parameters": {
@@ -362,7 +362,7 @@
               "properties": {
                 "buildTimeoutInMinutes": 100,
                 "vmProfile": {
-                  "vmSize": "Standard_DS2_v2",
+                  "vmSize": "Standard_D2s_v5",
                   "osDiskSizeGB": 127
                 },
                 "source": {
@@ -440,7 +440,7 @@
             },
             {
               "type": "Microsoft.Resources/deploymentScripts",
-              "apiVersion": "2020-10-01",
+              "apiVersion": "2023-08-01",
               "name": "[variables('imageBuildName')]",
               "location": "[parameters('location')]",
               "kind": "AzurePowerShell",
@@ -480,7 +480,7 @@
     },
     {
       "type": "Microsoft.Resources/deployments",
-      "apiVersion": "2022-09-01",
+      "apiVersion": "2025-04-01",
       "name": "devcenter",
       "properties": {
         "expressionEvaluationOptions": {
@@ -492,7 +492,7 @@
             "value": "[parameters('location')]"
           },
           "devcenterName": "[if(not(empty(variables('devcenterName'))), createObject('value', variables('devcenterName')), createObject('value', format('{0}{1}', variables('abbrs').devcenter, variables('resourceToken'))))]",
-          "subnetId": "[if(not(empty(variables('existingSubnetId'))), createObject('value', variables('existingSubnetId')), createObject('value', reference(resourceId('Microsoft.Resources/deployments', 'vnet'), '2022-09-01').outputs.subnetId.value))]",
+          "subnetId": "[if(not(empty(variables('existingSubnetId'))), createObject('value', variables('existingSubnetId')), createObject('value', reference(resourceId('Microsoft.Resources/deployments', 'vnet'), '2025-04-01').outputs.subnetId.value))]",
           "networkConnectionName": {
             "value": "[variables('ncName')]"
           },
@@ -507,7 +507,7 @@
             "value": "[parameters('userPrincipalType')]"
           },
           "galleryName": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', 'gallery'), '2022-09-01').outputs.name.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', 'gallery'), '2025-04-01').outputs.name.value]"
           },
           "managedIdentityName": {
             "value": "[variables('idName')]"
@@ -519,7 +519,7 @@
             "value": "[variables('imageTemplateName')]"
           },
           "templateIdentityId": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', 'gallery'), '2022-09-01').outputs.templateIdentityId.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', 'gallery'), '2025-04-01').outputs.templateIdentityId.value]"
           },
           "guidId": {
             "value": "[variables('guidId')]"
@@ -531,8 +531,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.23.1.45101",
-              "templateHash": "14196632462298653306"
+              "version": "0.49.2.45890",
+              "templateHash": "15759763688024314679"
             }
           },
           "parameters": {
@@ -669,7 +669,7 @@
             {
               "type": "Microsoft.Authorization/roleAssignments",
               "apiVersion": "2022-04-01",
-              "scope": "[format('Microsoft.Compute/galleries/{0}', parameters('galleryName'))]",
+              "scope": "[resourceId('Microsoft.Compute/galleries', parameters('galleryName'))]",
               "name": "[guid(subscription().id, resourceGroup().id, resourceId('Microsoft.ManagedIdentity/userAssignedIdentities', parameters('managedIdentityName')), variables('CONTRIBUTOR_ROLE'))]",
               "properties": {
                 "principalId": "[reference(resourceId('Microsoft.ManagedIdentity/userAssignedIdentities', parameters('managedIdentityName')), '2023-01-31').principalId]",
@@ -680,7 +680,7 @@
             {
               "type": "Microsoft.Authorization/roleAssignments",
               "apiVersion": "2022-04-01",
-              "scope": "[format('Microsoft.Compute/galleries/{0}', parameters('galleryName'))]",
+              "scope": "[resourceId('Microsoft.Compute/galleries', parameters('galleryName'))]",
               "name": "[guid(subscription().id, resourceGroup().id, variables('WINDOWS365_PRINCIPALID'), variables('READER_ROLE'))]",
               "properties": {
                 "principalId": "[variables('WINDOWS365_PRINCIPALID')]",
@@ -726,7 +726,7 @@
             },
             {
               "type": "Microsoft.Resources/deploymentScripts",
-              "apiVersion": "2020-10-01",
+              "apiVersion": "2023-08-01",
               "name": "[variables('queryTemplateProgress')]",
               "location": "[parameters('location')]",
               "kind": "AzurePowerShell",
@@ -803,7 +803,7 @@
               "condition": "[not(empty(parameters('principalId')))]",
               "type": "Microsoft.Authorization/roleAssignments",
               "apiVersion": "2022-04-01",
-              "scope": "[format('Microsoft.DevCenter/projects/{0}', parameters('projectName'))]",
+              "scope": "[resourceId('Microsoft.DevCenter/projects', parameters('projectName'))]",
               "name": "[guid(subscription().id, resourceGroup().id, parameters('principalId'), variables('DEVCENTER_DEVBOX_USER_ROLE'))]",
               "properties": {
                 "principalId": "[parameters('principalId')]",
@@ -853,31 +853,31 @@
   "outputs": {
     "devcetnerName": {
       "type": "string",
-      "value": "[reference(resourceId('Microsoft.Resources/deployments', 'devcenter'), '2022-09-01').outputs.devcenterName.value]"
+      "value": "[reference(resourceId('Microsoft.Resources/deployments', 'devcenter'), '2025-04-01').outputs.devcenterName.value]"
     },
     "projectName": {
       "type": "string",
-      "value": "[reference(resourceId('Microsoft.Resources/deployments', 'devcenter'), '2022-09-01').outputs.projectName.value]"
+      "value": "[reference(resourceId('Microsoft.Resources/deployments', 'devcenter'), '2025-04-01').outputs.projectName.value]"
     },
     "networkConnectionName": {
       "type": "string",
-      "value": "[reference(resourceId('Microsoft.Resources/deployments', 'devcenter'), '2022-09-01').outputs.networkConnectionName.value]"
+      "value": "[reference(resourceId('Microsoft.Resources/deployments', 'devcenter'), '2025-04-01').outputs.networkConnectionName.value]"
     },
     "vnetName": {
       "type": "string",
-      "value": "[if(empty(variables('existingSubnetId')), reference(resourceId('Microsoft.Resources/deployments', 'vnet'), '2022-09-01').outputs.vnetName.value, '')]"
+      "value": "[if(empty(variables('existingSubnetId')), reference(resourceId('Microsoft.Resources/deployments', 'vnet'), '2025-04-01').outputs.vnetName.value, '')]"
     },
     "subnetName": {
       "type": "string",
-      "value": "[if(empty(variables('existingSubnetId')), reference(resourceId('Microsoft.Resources/deployments', 'vnet'), '2022-09-01').outputs.subnetName.value, '')]"
+      "value": "[if(empty(variables('existingSubnetId')), reference(resourceId('Microsoft.Resources/deployments', 'vnet'), '2025-04-01').outputs.subnetName.value, '')]"
     },
     "customizedImageDevboxDefinitions": {
       "type": "string",
-      "value": "[reference(resourceId('Microsoft.Resources/deployments', 'devcenter'), '2022-09-01').outputs.customizedImageDevboxDefinitions.value]"
+      "value": "[reference(resourceId('Microsoft.Resources/deployments', 'devcenter'), '2025-04-01').outputs.customizedImageDevboxDefinitions.value]"
     },
     "customizedImagePools": {
       "type": "array",
-      "value": "[reference(resourceId('Microsoft.Resources/deployments', 'devcenter'), '2022-09-01').outputs.customizedImagePools.value]"
+      "value": "[reference(resourceId('Microsoft.Resources/deployments', 'devcenter'), '2025-04-01').outputs.customizedImagePools.value]"
     }
   }
 }

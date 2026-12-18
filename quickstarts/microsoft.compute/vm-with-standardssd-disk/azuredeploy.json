@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.5.6.12127",
-      "templateHash": "17229980841212366235"
+      "version": "0.49.2.45890",
+      "templateHash": "11573932260110135714"
     }
   },
   "parameters": {
@@ -22,7 +22,7 @@
       }
     },
     "adminPassword": {
-      "type": "secureString",
+      "type": "securestring",
       "metadata": {
         "description": "The admin password of the VM"
       }
@@ -55,7 +55,7 @@
     },
     "virtualMachineSize": {
       "type": "string",
-      "defaultValue": "Standard_D2s_v3",
+      "defaultValue": "Standard_D2s_v5",
       "metadata": {
         "description": "The virtual machine size. Enter a Premium capable VM size if DiskType is entered as Premium_LRS"
       }
@@ -64,9 +64,9 @@
       "type": "string",
       "defaultValue": "2022-Datacenter",
       "allowedValues": [
-        "2012-R2-Datacenter",
-        "2016-Datacenter",
-        "2019-Datacenter",
+        "2022-Datacenter",
+        "2022-Datacenter",
+        "2022-Datacenter",
         "2022-Datacenter"
       ],
       "metadata": {
@@ -95,7 +95,7 @@
   "resources": [
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2021-03-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('publicIpAddressName')]",
       "sku": {
         "name": "Basic"
@@ -108,7 +108,7 @@
     },
     {
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2021-03-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('networkSecurityGroupName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -131,7 +131,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2021-03-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('virtualNetworkName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -158,7 +158,7 @@
     },
     {
       "type": "Microsoft.Network/networkInterfaces",
-      "apiVersion": "2021-03-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('networkInterfaceName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -184,7 +184,7 @@
     },
     {
       "type": "Microsoft.Compute/virtualMachines",
-      "apiVersion": "2021-07-01",
+      "apiVersion": "2024-03-01",
       "name": "[parameters('virtualMachineName')]",
       "location": "[parameters('location')]",
       "properties": {

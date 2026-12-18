@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.26.54.24096",
-      "templateHash": "15686909125702100557"
+      "version": "0.49.2.45890",
+      "templateHash": "12404348298654587100"
     }
   },
   "parameters": {
@@ -31,7 +31,7 @@
         "USgovvirginia"
       ],
       "metadata": {
-        "description": "Specifies the location for the cross-region load balancer.  Available in limited regions."
+        "description": "Specifies the location for the global load balancer.  Available in limited regions."
       }
     },
     "locationR1": {
@@ -210,7 +210,7 @@
     },
     "vmSize": {
       "type": "string",
-      "defaultValue": "Standard_DS1_v2",
+      "defaultValue": "Standard_D2s_v5",
       "metadata": {
         "description": "Size of the virtual machine"
       }
@@ -264,7 +264,7 @@
         "count": "[length(range(0, 3))]"
       },
       "type": "Microsoft.Network/networkInterfaces",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('vm-r1-{0}-networkInterface', add(range(0, 3)[copyIndex()], 1))]",
       "location": "[parameters('locationR1')]",
       "properties": {
@@ -301,7 +301,7 @@
         "count": "[length(range(0, 3))]"
       },
       "type": "Microsoft.Compute/virtualMachines/extensions",
-      "apiVersion": "2023-03-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('vm-r1-{0}/InstallWebServer', add(range(0, 3)[copyIndex()], 1))]",
       "location": "[parameters('locationR1')]",
       "properties": {
@@ -323,7 +323,7 @@
         "count": "[length(range(0, 3))]"
       },
       "type": "Microsoft.Compute/virtualMachines",
-      "apiVersion": "2023-03-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('vm-r1-{0}', add(range(0, 3)[copyIndex()], 1))]",
       "location": "[parameters('locationR1')]",
       "properties": {
@@ -334,7 +334,7 @@
           "imageReference": {
             "publisher": "MicrosoftWindowsServer",
             "offer": "WindowsServer",
-            "sku": "2019-Datacenter",
+            "sku": "2022-Datacenter",
             "version": "latest"
           },
           "osDisk": {
@@ -367,7 +367,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks/subnets",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}/{1}', variables('vnetR1Name'), variables('bastionSubnetR1Name'))]",
       "properties": {
         "addressPrefix": "[variables('vnetBastionSubnetAddressPrefixR1')]"
@@ -378,7 +378,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks/subnets",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}/{1}', variables('vnetR1Name'), variables('vnetSubnetR1Name'))]",
       "properties": {
         "addressPrefix": "[variables('vnetSubnetAddressPrefixR1')]",
@@ -394,7 +394,7 @@
     },
     {
       "type": "Microsoft.Network/bastionHosts",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('bastionHostR1Name')]",
       "location": "[parameters('locationR1')]",
       "properties": {
@@ -421,7 +421,7 @@
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('bastionPIPR1Name')]",
       "location": "[parameters('locationR1')]",
       "sku": {
@@ -434,7 +434,7 @@
     },
     {
       "type": "Microsoft.Network/natGateways",
-      "apiVersion": "2021-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('natGatewayR1Name')]",
       "location": "[parameters('locationR1')]",
       "sku": {
@@ -454,7 +454,7 @@
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2021-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('natGatewayPIR1Name')]",
       "location": "[parameters('locationR1')]",
       "sku": {
@@ -468,7 +468,7 @@
     },
     {
       "type": "Microsoft.Network/loadBalancers",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('lbR1Name')]",
       "location": "[parameters('locationR1')]",
       "sku": {
@@ -534,7 +534,7 @@
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('lbPIPR1Name')]",
       "location": "[parameters('locationR1')]",
       "sku": {
@@ -547,7 +547,7 @@
     },
     {
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('nsgR1Name')]",
       "location": "[parameters('locationR1')]",
       "properties": {
@@ -570,7 +570,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('vnetR1Name')]",
       "location": "[parameters('locationR1')]",
       "properties": {
@@ -587,7 +587,7 @@
         "count": "[length(range(0, 3))]"
       },
       "type": "Microsoft.Network/networkInterfaces",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('vm-r2-{0}-networkInterface', add(range(0, 3)[copyIndex()], 1))]",
       "location": "[parameters('locationR2')]",
       "properties": {
@@ -624,7 +624,7 @@
         "count": "[length(range(0, 3))]"
       },
       "type": "Microsoft.Compute/virtualMachines/extensions",
-      "apiVersion": "2023-03-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('vm-r2-{0}/InstallWebServer', add(range(0, 3)[copyIndex()], 1))]",
       "location": "[parameters('locationR2')]",
       "properties": {
@@ -646,7 +646,7 @@
         "count": "[length(range(0, 3))]"
       },
       "type": "Microsoft.Compute/virtualMachines",
-      "apiVersion": "2023-03-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('vm-r2-{0}', add(range(0, 3)[copyIndex()], 1))]",
       "location": "[parameters('locationR2')]",
       "properties": {
@@ -657,7 +657,7 @@
           "imageReference": {
             "publisher": "MicrosoftWindowsServer",
             "offer": "WindowsServer",
-            "sku": "2019-Datacenter",
+            "sku": "2022-Datacenter",
             "version": "latest"
           },
           "osDisk": {
@@ -690,7 +690,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks/subnets",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}/{1}', variables('vnetR2Name'), variables('bastionSubnetR2Name'))]",
       "properties": {
         "addressPrefix": "[variables('vnetBastionSubnetAddressPrefixR2')]"
@@ -701,7 +701,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks/subnets",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}/{1}', variables('vnetR2Name'), variables('vnetSubnetR2Name'))]",
       "properties": {
         "addressPrefix": "[variables('vnetSubnetAddressPrefixR2')]",
@@ -717,7 +717,7 @@
     },
     {
       "type": "Microsoft.Network/bastionHosts",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('bastionHostR2Name')]",
       "location": "[parameters('locationR2')]",
       "properties": {
@@ -744,7 +744,7 @@
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('bastionPIPR2Name')]",
       "location": "[parameters('locationR2')]",
       "sku": {
@@ -757,7 +757,7 @@
     },
     {
       "type": "Microsoft.Network/natGateways",
-      "apiVersion": "2021-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('natGatewayR2Name')]",
       "location": "[parameters('locationR2')]",
       "sku": {
@@ -777,7 +777,7 @@
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2021-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('natGatewayPIR2Name')]",
       "location": "[parameters('locationR2')]",
       "sku": {
@@ -791,7 +791,7 @@
     },
     {
       "type": "Microsoft.Network/loadBalancers",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('lbR2Name')]",
       "location": "[parameters('locationR2')]",
       "sku": {
@@ -857,7 +857,7 @@
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('lbPIPR2Name')]",
       "location": "[parameters('locationR2')]",
       "sku": {
@@ -870,7 +870,7 @@
     },
     {
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('nsgR2Name')]",
       "location": "[parameters('locationR2')]",
       "properties": {
@@ -893,7 +893,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('vnetR2Name')]",
       "location": "[parameters('locationR2')]",
       "properties": {
@@ -906,7 +906,7 @@
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('lbPIPCrName')]",
       "location": "[parameters('locationCr')]",
       "sku": {
@@ -919,7 +919,7 @@
     },
     {
       "type": "Microsoft.Network/loadBalancers",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('lbCrName')]",
       "location": "[parameters('locationCr')]",
       "sku": {
@@ -966,7 +966,7 @@
     },
     {
       "type": "Microsoft.Network/loadBalancers/backendAddressPools",
-      "apiVersion": "2023-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}/{1}', variables('lbCrName'), variables('lbBackendPoolCrName'))]",
       "properties": {
         "loadBalancerBackendAddresses": [

@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.5.6.12127",
-      "templateHash": "5342707434901268757"
+      "version": "0.49.2.45890",
+      "templateHash": "4436552407853966886"
     }
   },
   "parameters": {
@@ -20,8 +20,8 @@
     "retentionInDays": {
       "type": "int",
       "defaultValue": 90,
-      "maxValue": 730,
-      "minValue": 30
+      "minValue": 30,
+      "maxValue": 730
     }
   },
   "variables": {
@@ -31,7 +31,7 @@
   "resources": [
     {
       "type": "Microsoft.OperationalInsights/workspaces",
-      "apiVersion": "2020-08-01",
+      "apiVersion": "2023-09-01",
       "name": "[variables('workspaceName')]",
       "location": "[parameters('location')]",
       "properties": {

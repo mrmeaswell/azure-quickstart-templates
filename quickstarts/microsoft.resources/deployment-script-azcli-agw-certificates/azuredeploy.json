@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.13.1.58284",
-      "templateHash": "12940275780992224008"
+      "version": "0.49.2.45890",
+      "templateHash": "11632247909207192813"
     }
   },
   "parameters": {
@@ -57,7 +57,7 @@
         "ttl": 60,
         "aRecords": [
           {
-            "ipv4Address": "[reference(resourceId('Microsoft.Resources/deployments', parameters('AgwName')), '2020-10-01').outputs.agwPip.value]"
+            "ipv4Address": "[reference(resourceId('Microsoft.Resources/deployments', parameters('AgwName')), '2025-04-01').outputs.agwPip.value]"
           }
         ]
       },
@@ -74,7 +74,7 @@
         "ttl": 60,
         "aRecords": [
           {
-            "ipv4Address": "[reference(resourceId('Microsoft.Resources/deployments', 'sampleWebApplication'), '2020-10-01').outputs.IpAddress.value]"
+            "ipv4Address": "[reference(resourceId('Microsoft.Resources/deployments', 'sampleWebApplication'), '2025-04-01').outputs.IpAddress.value]"
           }
         ]
       },
@@ -85,13 +85,13 @@
     },
     {
       "type": "Microsoft.Network/privateDnsZones",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-06-01",
       "name": "[parameters('DnsPrivateZoneName')]",
       "location": "global"
     },
     {
       "type": "Microsoft.KeyVault/vaults",
-      "apiVersion": "2021-11-01-preview",
+      "apiVersion": "2023-07-01",
       "name": "[parameters('AkvName')]",
       "location": "[parameters('Location')]",
       "properties": {
@@ -107,7 +107,7 @@
     },
     {
       "type": "Microsoft.Resources/deployments",
-      "apiVersion": "2020-10-01",
+      "apiVersion": "2025-04-01",
       "name": "CreateFeKvCert",
       "properties": {
         "expressionEvaluationOptions": {
@@ -347,7 +347,7 @@
     },
     {
       "type": "Microsoft.Resources/deployments",
-      "apiVersion": "2020-10-01",
+      "apiVersion": "2025-04-01",
       "name": "[parameters('AgwName')]",
       "properties": {
         "expressionEvaluationOptions": {
@@ -362,10 +362,10 @@
             "value": "[parameters('AkvName')]"
           },
           "frontEndCertificateSecretId": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', 'CreateFeKvCert'), '2020-10-01').outputs.certificateSecretIdUnversioned.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', 'CreateFeKvCert'), '2025-04-01').outputs.certificateSecretIdUnversioned.value]"
           },
           "backendIpAddress": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', 'sampleWebApplication'), '2020-10-01').outputs.IpAddress.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', 'sampleWebApplication'), '2025-04-01').outputs.IpAddress.value]"
           }
         },
         "template": {
@@ -374,8 +374,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.13.1.58284",
-              "templateHash": "13485062416026037300"
+              "version": "0.49.2.45890",
+              "templateHash": "14437776732490810427"
             }
           },
           "parameters": {
@@ -400,7 +400,7 @@
               }
             },
             "frontEndCertificateSecretId": {
-              "type": "secureString",
+              "type": "securestring",
               "metadata": {
                 "description": "The URI of the frontend KeyVault Certificate Secret Id"
               }
@@ -429,7 +429,7 @@
           "resources": [
             {
               "type": "Microsoft.Network/virtualNetworks",
-              "apiVersion": "2021-05-01",
+              "apiVersion": "2024-01-01",
               "name": "[format('vnet-{0}', uniqueString(resourceGroup().id))]",
               "location": "[parameters('location')]",
               "properties": {
@@ -450,13 +450,13 @@
             },
             {
               "type": "Microsoft.ManagedIdentity/userAssignedIdentities",
-              "apiVersion": "2018-11-30",
+              "apiVersion": "2023-01-31",
               "name": "[parameters('agwIdName')]",
               "location": "[parameters('location')]"
             },
             {
               "type": "Microsoft.Network/applicationGateways",
-              "apiVersion": "2021-08-01",
+              "apiVersion": "2024-01-01",
               "name": "[parameters('agwName')]",
               "location": "[parameters('location')]",
               "identity": {
@@ -484,7 +484,7 @@
                     "name": "besubnet",
                     "properties": {
                       "subnet": {
-                        "id": "[reference(resourceId('Microsoft.Network/virtualNetworks', format('vnet-{0}', uniqueString(resourceGroup().id))), '2021-05-01').subnets[0].id]"
+                        "id": "[reference(resourceId('Microsoft.Network/virtualNetworks', format('vnet-{0}', uniqueString(resourceGroup().id))), '2024-01-01').subnets[0].id]"
                       }
                     }
                   }
@@ -576,7 +576,7 @@
             },
             {
               "type": "Microsoft.Network/publicIPAddresses",
-              "apiVersion": "2020-07-01",
+              "apiVersion": "2024-01-01",
               "name": "[format('pip-{0}', parameters('agwName'))]",
               "location": "[parameters('location')]",
               "sku": {
@@ -588,13 +588,13 @@
             },
             {
               "type": "Microsoft.Authorization/roleAssignments",
-              "apiVersion": "2020-08-01-preview",
-              "scope": "[format('Microsoft.KeyVault/vaults/{0}', parameters('akvName'))]",
+              "apiVersion": "2022-04-01",
+              "scope": "[resourceId('Microsoft.KeyVault/vaults', parameters('akvName'))]",
               "name": "[guid(resourceId('Microsoft.ManagedIdentity/userAssignedIdentities', parameters('agwIdName')), resourceId('Microsoft.KeyVault/vaults', parameters('akvName')), variables('keyVaultSecretsUserRole'))]",
               "properties": {
                 "roleDefinitionId": "[variables('keyVaultSecretsUserRole')]",
                 "principalType": "ServicePrincipal",
-                "principalId": "[reference(resourceId('Microsoft.ManagedIdentity/userAssignedIdentities', parameters('agwIdName')), '2018-11-30').principalId]"
+                "principalId": "[reference(resourceId('Microsoft.ManagedIdentity/userAssignedIdentities', parameters('agwIdName')), '2023-01-31').principalId]"
               },
               "dependsOn": [
                 "[resourceId('Microsoft.ManagedIdentity/userAssignedIdentities', parameters('agwIdName'))]"
@@ -602,7 +602,7 @@
             },
             {
               "type": "Microsoft.Resources/deployments",
-              "apiVersion": "2020-10-01",
+              "apiVersion": "2025-04-01",
               "name": "DeploymentDelay",
               "properties": {
                 "expressionEvaluationOptions": {
@@ -675,7 +675,7 @@
           "outputs": {
             "agwPip": {
               "type": "string",
-              "value": "[reference(resourceId('Microsoft.Network/publicIPAddresses', format('pip-{0}', parameters('agwName'))), '2020-07-01').ipAddress]"
+              "value": "[reference(resourceId('Microsoft.Network/publicIPAddresses', format('pip-{0}', parameters('agwName'))), '2024-01-01').ipAddress]"
             },
             "agwId": {
               "type": "string",
@@ -696,7 +696,7 @@
     },
     {
       "type": "Microsoft.Resources/deployments",
-      "apiVersion": "2020-10-01",
+      "apiVersion": "2025-04-01",
       "name": "sampleWebApplication",
       "properties": {
         "expressionEvaluationOptions": {
@@ -717,8 +717,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.13.1.58284",
-              "templateHash": "14567789054878958025"
+              "version": "0.49.2.45890",
+              "templateHash": "9407754274976394080"
             }
           },
           "parameters": {
@@ -741,7 +741,7 @@
           "resources": [
             {
               "type": "Microsoft.ContainerInstance/containerGroups",
-              "apiVersion": "2021-09-01",
+              "apiVersion": "2023-05-01",
               "name": "[parameters('appName')]",
               "location": "[parameters('location')]",
               "properties": {
@@ -783,7 +783,7 @@
           "outputs": {
             "IpAddress": {
               "type": "string",
-              "value": "[reference(resourceId('Microsoft.ContainerInstance/containerGroups', parameters('appName')), '2021-09-01').ipAddress.ip]"
+              "value": "[reference(resourceId('Microsoft.ContainerInstance/containerGroups', parameters('appName')), '2023-05-01').ipAddress.ip]"
             }
           }
         }
@@ -800,7 +800,7 @@
     },
     "ApplicationGatewayPublicIp": {
       "type": "string",
-      "value": "[reference(resourceId('Microsoft.Resources/deployments', parameters('AgwName')), '2020-10-01').outputs.agwPip.value]"
+      "value": "[reference(resourceId('Microsoft.Resources/deployments', parameters('AgwName')), '2025-04-01').outputs.agwPip.value]"
     },
     "KeyVaultName": {
       "type": "string",

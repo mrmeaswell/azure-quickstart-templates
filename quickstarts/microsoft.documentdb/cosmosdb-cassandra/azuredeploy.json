@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.8.9.13224",
-      "templateHash": "16028185346043260848"
+      "version": "0.49.2.45890",
+      "templateHash": "16703951803268463883"
     }
   },
   "parameters": {
@@ -38,45 +38,45 @@
     "defaultConsistencyLevel": {
       "type": "string",
       "defaultValue": "Session",
-      "metadata": {
-        "description": "The default consistency level of the Cosmos DB account."
-      },
       "allowedValues": [
         "Eventual",
         "ConsistentPrefix",
         "Session",
         "BoundedStaleness",
         "Strong"
-      ]
+      ],
+      "metadata": {
+        "description": "The default consistency level of the Cosmos DB account."
+      }
     },
     "maxStalenessPrefix": {
       "type": "int",
       "defaultValue": 100000,
+      "minValue": 10,
+      "maxValue": 2147483647,
       "metadata": {
         "description": "Max stale requests. Required for BoundedStaleness. Valid ranges, Single Region: 10 to 2,147,483,647. Multi Region: 100,000 to 2,147,483,647."
-      },
-      "maxValue": 2147483647,
-      "minValue": 10
+      }
     },
     "maxIntervalInSeconds": {
       "type": "int",
       "defaultValue": 300,
+      "minValue": 5,
+      "maxValue": 86400,
       "metadata": {
         "description": "Max lag time (seconds). Required for BoundedStaleness. Valid ranges, Single Region: 5 to 84600. Multi Region: 300 to 86400."
-      },
-      "maxValue": 86400,
-      "minValue": 5
+      }
     },
     "systemManagedFailover": {
       "type": "bool",
       "defaultValue": true,
-      "metadata": {
-        "description": "Enable system managed failover for regions"
-      },
       "allowedValues": [
         true,
         false
-      ]
+      ],
+      "metadata": {
+        "description": "Enable system managed failover for regions"
+      }
     },
     "keyspaceName": {
       "type": "string",
@@ -93,11 +93,11 @@
     "throughput": {
       "type": "int",
       "defaultValue": 400,
+      "minValue": 400,
+      "maxValue": 1000000,
       "metadata": {
         "description": "The throughput for Cassandra table"
-      },
-      "maxValue": 1000000,
-      "minValue": 400
+      }
     }
   },
   "variables": {
@@ -136,7 +136,7 @@
   "resources": [
     {
       "type": "Microsoft.DocumentDB/databaseAccounts",
-      "apiVersion": "2022-05-15",
+      "apiVersion": "2024-05-15",
       "name": "[toLower(parameters('accountName'))]",
       "location": "[parameters('location')]",
       "kind": "GlobalDocumentDB",
@@ -154,7 +154,7 @@
     },
     {
       "type": "Microsoft.DocumentDB/databaseAccounts/cassandraKeyspaces",
-      "apiVersion": "2022-05-15",
+      "apiVersion": "2024-05-15",
       "name": "[format('{0}/{1}', toLower(parameters('accountName')), parameters('keyspaceName'))]",
       "properties": {
         "resource": {
@@ -167,7 +167,7 @@
     },
     {
       "type": "Microsoft.DocumentDB/databaseAccounts/cassandraKeyspaces/tables",
-      "apiVersion": "2022-05-15",
+      "apiVersion": "2024-05-15",
       "name": "[format('{0}/{1}', format('{0}/{1}', toLower(parameters('accountName')), parameters('keyspaceName')), parameters('tableName'))]",
       "properties": {
         "resource": {

@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.13.1.58284",
-      "templateHash": "421059592396041732"
+      "version": "0.49.2.45890",
+      "templateHash": "8901367170262319092"
     }
   },
   "parameters": {
@@ -415,7 +415,7 @@
     {
       "condition": "[equals(parameters('vnetOption'), 'new')]",
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2022-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('vnetName')]",
       "location": "[parameters('location')]",
       "tags": "[parameters('tagValues')]",
@@ -430,7 +430,7 @@
     {
       "condition": "[equals(parameters('subnetOption'), 'new')]",
       "type": "Microsoft.Network/virtualNetworks/subnets",
-      "apiVersion": "2022-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}/{1}', parameters('vnetName'), parameters('subnetName'))]",
       "properties": {
         "addressPrefix": "[parameters('subnetPrefix')]",
@@ -443,7 +443,7 @@
     {
       "condition": "[equals(parameters('storageAccountOption'), 'new')]",
       "type": "Microsoft.Storage/storageAccounts",
-      "apiVersion": "2022-05-01",
+      "apiVersion": "2023-05-01",
       "name": "[parameters('storageAccountName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -475,7 +475,7 @@
     {
       "condition": "[equals(parameters('keyVaultOption'), 'new')]",
       "type": "Microsoft.KeyVault/vaults",
-      "apiVersion": "2022-07-01",
+      "apiVersion": "2023-07-01",
       "name": "[parameters('keyVaultName')]",
       "location": "[parameters('location')]",
       "tags": "[parameters('tagValues')]",
@@ -495,7 +495,7 @@
     {
       "condition": "[equals(parameters('containerRegistryOption'), 'new')]",
       "type": "Microsoft.ContainerRegistry/registries",
-      "apiVersion": "2022-02-01-preview",
+      "apiVersion": "2023-07-01",
       "name": "[parameters('containerRegistryName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -560,7 +560,7 @@
     },
     {
       "type": "Microsoft.Resources/deployments",
-      "apiVersion": "2020-10-01",
+      "apiVersion": "2025-04-01",
       "name": "DeployPrivateEndpoints",
       "resourceGroup": "[parameters('vnetResourceGroupName')]",
       "properties": {
@@ -606,8 +606,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.13.1.58284",
-              "templateHash": "2645736911679782046"
+              "version": "0.49.2.45890",
+              "templateHash": "3989650335191600889"
             }
           },
           "parameters": {
@@ -660,7 +660,7 @@
             {
               "condition": "[parameters('enablePE')]",
               "type": "Microsoft.Network/privateEndpoints",
-              "apiVersion": "2022-05-01",
+              "apiVersion": "2024-01-01",
               "name": "[format('{0}-PrivateEndpoint', parameters('workspaceName'))]",
               "location": "[parameters('vnetLocation')]",
               "tags": "[parameters('tagValues')]",
@@ -675,7 +675,7 @@
             {
               "condition": "[equals(parameters('privateEndpointType'), 'AutoApproval')]",
               "type": "Microsoft.Network/privateDnsZones",
-              "apiVersion": "2020-06-01",
+              "apiVersion": "2024-06-01",
               "name": "[parameters('privateDnsZoneName')[toLower(environment().name)]]",
               "location": "global",
               "tags": "[parameters('tagValues')]",
@@ -687,7 +687,7 @@
             {
               "condition": "[equals(parameters('privateEndpointType'), 'AutoApproval')]",
               "type": "Microsoft.Network/privateDnsZones",
-              "apiVersion": "2020-06-01",
+              "apiVersion": "2024-06-01",
               "name": "[parameters('privateAznbDnsZoneName')[toLower(environment().name)]]",
               "location": "global",
               "tags": "[parameters('tagValues')]",
@@ -699,7 +699,7 @@
             {
               "condition": "[equals(parameters('privateEndpointType'), 'AutoApproval')]",
               "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-              "apiVersion": "2020-06-01",
+              "apiVersion": "2024-06-01",
               "name": "[format('{0}/{1}', parameters('privateDnsZoneName')[toLower(environment().name)], uniqueString(parameters('vnetId')))]",
               "location": "global",
               "tags": "[parameters('tagValues')]",
@@ -717,7 +717,7 @@
             {
               "condition": "[equals(parameters('privateEndpointType'), 'AutoApproval')]",
               "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
-              "apiVersion": "2020-06-01",
+              "apiVersion": "2024-06-01",
               "name": "[format('{0}/{1}', parameters('privateAznbDnsZoneName')[toLower(environment().name)], uniqueString(parameters('vnetId')))]",
               "location": "global",
               "tags": "[parameters('tagValues')]",
@@ -735,7 +735,7 @@
             {
               "condition": "[equals(parameters('privateEndpointType'), 'AutoApproval')]",
               "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
-              "apiVersion": "2022-05-01",
+              "apiVersion": "2024-01-01",
               "name": "[format('{0}/{1}', format('{0}-PrivateEndpoint', parameters('workspaceName')), 'default')]",
               "properties": {
                 "privateDnsZoneConfigs": [

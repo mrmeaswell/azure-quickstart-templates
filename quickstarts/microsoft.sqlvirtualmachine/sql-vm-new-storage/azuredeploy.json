@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.17.1.54307",
-      "templateHash": "3407567292495018002"
+      "version": "0.49.2.45890",
+      "templateHash": "11244942443905344770"
     }
   },
   "parameters": {
@@ -18,7 +18,7 @@
     },
     "virtualMachineSize": {
       "type": "string",
-      "defaultValue": "Standard_D8s_v3",
+      "defaultValue": "Standard_D8s_v5",
       "metadata": {
         "description": "The virtual machine size."
       }
@@ -99,8 +99,8 @@
     "sqlDataDisksCount": {
       "type": "int",
       "defaultValue": 1,
-      "maxValue": 8,
       "minValue": 1,
+      "maxValue": 8,
       "metadata": {
         "description": "Amount of data disks (1TB each) for SQL Data files"
       }
@@ -115,8 +115,8 @@
     "sqlLogDisksCount": {
       "type": "int",
       "defaultValue": 1,
-      "maxValue": 8,
       "minValue": 1,
+      "maxValue": 8,
       "metadata": {
         "description": "Amount of data disks (1TB each) for SQL Log files"
       }
@@ -135,22 +135,26 @@
         "description": "Location for all resources."
       }
     },
-    "secureBoot": {
-      "type": "bool",
-      "defaultValue": true,
+    "securityType": {
+      "type": "string",
+      "defaultValue": "TrustedLaunch",
+      "allowedValues": [
+        "Standard",
+        "TrustedLaunch"
+      ],
       "metadata": {
-        "description": "Secure Boot setting of the virtual machine."
-      }
-    },
-    "vTPM": {
-      "type": "bool",
-      "defaultValue": true,
-      "metadata": {
-        "description": "vTPM setting of the virtual machine."
+        "description": "Security Type of the Virtual Machine."
       }
     }
   },
   "variables": {
+    "securityProfileJson": {
+      "uefiSettings": {
+        "secureBootEnabled": true,
+        "vTpmEnabled": true
+      },
+      "securityType": "[parameters('securityType')]"
+    },
     "networkInterfaceName": "[format('{0}-nic', parameters('virtualMachineName'))]",
     "networkSecurityGroupName": "[format('{0}-nsg', parameters('virtualMachineName'))]",
     "networkSecurityGroupRules": [
@@ -192,7 +196,7 @@
   "resources": [
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2022-01-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('publicIpAddressName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -204,7 +208,7 @@
     },
     {
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2022-01-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('networkSecurityGroupName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -213,7 +217,7 @@
     },
     {
       "type": "Microsoft.Network/networkInterfaces",
-      "apiVersion": "2022-01-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('networkInterfaceName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -243,7 +247,7 @@
     },
     {
       "type": "Microsoft.Compute/virtualMachines",
-      "apiVersion": "2022-03-01",
+      "apiVersion": "2024-03-01",
       "name": "[parameters('virtualMachineName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -296,22 +300,16 @@
             "provisionVMAgent": true
           }
         },
-        "securityProfile": {
-          "uefiSettings": {
-            "secureBootEnabled": "[parameters('secureBoot')]",
-            "vTpmEnabled": "[parameters('vTPM')]"
-          },
-          "securityType": "TrustedLaunch"
-        }
+        "securityProfile": "[if(equals(parameters('securityType'), 'TrustedLaunch'), variables('securityProfileJson'), null())]"
       },
       "dependsOn": [
         "[resourceId('Microsoft.Network/networkInterfaces', variables('networkInterfaceName'))]"
       ]
     },
     {
-      "condition": "[and(parameters('vTPM'), parameters('secureBoot'))]",
+      "condition": "[and(equals(parameters('securityType'), 'TrustedLaunch'), and(equals(variables('securityProfileJson').uefiSettings.secureBootEnabled, true()), equals(variables('securityProfileJson').uefiSettings.vTpmEnabled, true())))]",
       "type": "Microsoft.Compute/virtualMachines/extensions",
-      "apiVersion": "2022-03-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('{0}/{1}', parameters('virtualMachineName'), variables('extensionName'))]",
       "location": "[parameters('location')]",
       "properties": {

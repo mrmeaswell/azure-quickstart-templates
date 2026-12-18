@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.23.1.45101",
-      "templateHash": "6488377005876465445"
+      "version": "0.49.2.45890",
+      "templateHash": "9707415704929520058"
     }
   },
   "parameters": {
@@ -134,7 +134,7 @@
   "resources": [
     {
       "type": "Microsoft.ContainerInstance/containerGroups",
-      "apiVersion": "2021-09-01",
+      "apiVersion": "2023-05-01",
       "name": "[parameters('contGroupName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -254,7 +254,7 @@
   "outputs": {
     "containerIPAddressFqdn": {
       "type": "string",
-      "value": "[reference(resourceId('Microsoft.ContainerInstance/containerGroups', parameters('contGroupName')), '2021-09-01').ipAddress.fqdn]"
+      "value": "[reference(resourceId('Microsoft.ContainerInstance/containerGroups', parameters('contGroupName')), '2023-05-01').ipAddress.fqdn]"
     }
   }
 }

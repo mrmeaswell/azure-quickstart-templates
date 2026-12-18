@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.22.6.54827",
-      "templateHash": "13351381998360501052"
+      "version": "0.49.2.45890",
+      "templateHash": "8439159531626376612"
     }
   },
   "parameters": {
@@ -41,7 +41,7 @@
     },
     "vmSize": {
       "type": "string",
-      "defaultValue": "Standard_D2s_v3",
+      "defaultValue": "Standard_D2s_v5",
       "metadata": {
         "description": "The size of the VM to create"
       }
@@ -99,7 +99,7 @@
   "resources": [
     {
       "type": "Microsoft.Storage/storageAccounts",
-      "apiVersion": "2023-01-01",
+      "apiVersion": "2023-05-01",
       "name": "[variables('storageAccountName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -110,7 +110,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2023-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('virtualNetworkName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -131,7 +131,7 @@
     },
     {
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2023-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('networkSecurityGroupName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -154,7 +154,7 @@
     },
     {
       "type": "Microsoft.Resources/deployments",
-      "apiVersion": "2022-09-01",
+      "apiVersion": "2025-04-01",
       "name": "creatingVM",
       "properties": {
         "expressionEvaluationOptions": {
@@ -220,8 +220,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.22.6.54827",
-              "templateHash": "7839165754526441292"
+              "version": "0.49.2.45890",
+              "templateHash": "9251088445190247023"
             }
           },
           "parameters": {
@@ -323,7 +323,7 @@
             },
             "vmSize": {
               "type": "string",
-              "defaultValue": "Standard_D2s_v3",
+              "defaultValue": "Standard_D2s_v5",
               "metadata": {
                 "description": "The size of the VM to create"
               }
@@ -393,7 +393,7 @@
           "resources": [
             {
               "type": "Microsoft.Network/publicIPAddresses",
-              "apiVersion": "2023-05-01",
+              "apiVersion": "2024-01-01",
               "name": "[variables('publicIPAddressName')]",
               "location": "[parameters('location')]",
               "properties": {
@@ -402,7 +402,7 @@
             },
             {
               "type": "Microsoft.Network/networkInterfaces",
-              "apiVersion": "2023-05-01",
+              "apiVersion": "2024-01-01",
               "name": "[variables('nicName')]",
               "location": "[parameters('location')]",
               "properties": {
@@ -430,7 +430,7 @@
             },
             {
               "type": "Microsoft.Compute/virtualMachines",
-              "apiVersion": "2023-07-01",
+              "apiVersion": "2024-03-01",
               "name": "[parameters('vmName')]",
               "location": "[parameters('location')]",
               "identity": {
@@ -472,7 +472,7 @@
             {
               "condition": "[and(variables('isWindowsOS'), and(equals(parameters('securityType'), 'TrustedLaunch'), and(equals(variables('securityProfileJson').uefiSettings.secureBootEnabled, true()), equals(variables('securityProfileJson').uefiSettings.vTpmEnabled, true()))))]",
               "type": "Microsoft.Compute/virtualMachines/extensions",
-              "apiVersion": "2023-07-01",
+              "apiVersion": "2024-03-01",
               "name": "[format('{0}/{1}', parameters('vmName'), 'GuestAttestation-windows')]",
               "location": "[parameters('location')]",
               "properties": {
@@ -503,7 +503,7 @@
             {
               "condition": "[and(not(variables('isWindowsOS')), and(equals(parameters('securityType'), 'TrustedLaunch'), and(equals(variables('securityProfileJson').uefiSettings.secureBootEnabled, true()), equals(variables('securityProfileJson').uefiSettings.vTpmEnabled, true()))))]",
               "type": "Microsoft.Compute/virtualMachines/extensions",
-              "apiVersion": "2023-07-01",
+              "apiVersion": "2024-03-01",
               "name": "[format('{0}/{1}', parameters('vmName'), 'GuestAttestation-linux')]",
               "location": "[parameters('location')]",
               "properties": {
@@ -534,7 +534,7 @@
             {
               "condition": "[and(variables('isWindowsOS'), parameters('provisionExtensions'))]",
               "type": "Microsoft.Compute/virtualMachines/extensions",
-              "apiVersion": "2023-07-01",
+              "apiVersion": "2024-03-01",
               "name": "[format('{0}/{1}', parameters('vmName'), 'cse-windows')]",
               "location": "[parameters('location')]",
               "properties": {
@@ -556,7 +556,7 @@
             {
               "condition": "[and(not(variables('isWindowsOS')), parameters('provisionExtensions'))]",
               "type": "Microsoft.Compute/virtualMachines/extensions",
-              "apiVersion": "2023-07-01",
+              "apiVersion": "2024-03-01",
               "name": "[format('{0}/{1}', parameters('vmName'), 'cse-linux')]",
               "location": "[parameters('location')]",
               "properties": {
@@ -582,7 +582,7 @@
           "outputs": {
             "principalId": {
               "type": "string",
-              "value": "[reference(resourceId('Microsoft.Compute/virtualMachines', parameters('vmName')), '2023-07-01', 'full').identity.principalId]"
+              "value": "[reference(resourceId('Microsoft.Compute/virtualMachines', parameters('vmName')), '2024-03-01', 'full').identity.principalId]"
             },
             "linuxTest": {
               "type": "bool",
@@ -603,7 +603,7 @@
     },
     {
       "type": "Microsoft.Resources/deployments",
-      "apiVersion": "2022-09-01",
+      "apiVersion": "2025-04-01",
       "name": "creatingRBAC",
       "properties": {
         "expressionEvaluationOptions": {
@@ -612,7 +612,7 @@
         "mode": "Incremental",
         "parameters": {
           "principalId": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', 'creatingVM'), '2022-09-01').outputs.principalId.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', 'creatingVM'), '2025-04-01').outputs.principalId.value]"
           },
           "storageAccountName": {
             "value": "[variables('storageAccountName')]"
@@ -624,8 +624,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.22.6.54827",
-              "templateHash": "13139576968978622103"
+              "version": "0.49.2.45890",
+              "templateHash": "8042621580838503256"
             }
           },
           "parameters": {
@@ -650,7 +650,7 @@
             {
               "type": "Microsoft.Authorization/roleAssignments",
               "apiVersion": "2022-04-01",
-              "scope": "[format('Microsoft.Storage/storageAccounts/{0}', parameters('storageAccountName'))]",
+              "scope": "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccountName'))]",
               "name": "[variables('RBACResourceName')]",
               "properties": {
                 "roleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'b24988ac-6180-42a0-ab88-20f7382dd24c')]",
@@ -667,7 +667,7 @@
     },
     {
       "type": "Microsoft.Resources/deployments",
-      "apiVersion": "2022-09-01",
+      "apiVersion": "2025-04-01",
       "name": "updatingVM",
       "properties": {
         "expressionEvaluationOptions": {
@@ -730,8 +730,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.22.6.54827",
-              "templateHash": "7839165754526441292"
+              "version": "0.49.2.45890",
+              "templateHash": "9251088445190247023"
             }
           },
           "parameters": {
@@ -833,7 +833,7 @@
             },
             "vmSize": {
               "type": "string",
-              "defaultValue": "Standard_D2s_v3",
+              "defaultValue": "Standard_D2s_v5",
               "metadata": {
                 "description": "The size of the VM to create"
               }
@@ -903,7 +903,7 @@
           "resources": [
             {
               "type": "Microsoft.Network/publicIPAddresses",
-              "apiVersion": "2023-05-01",
+              "apiVersion": "2024-01-01",
               "name": "[variables('publicIPAddressName')]",
               "location": "[parameters('location')]",
               "properties": {
@@ -912,7 +912,7 @@
             },
             {
               "type": "Microsoft.Network/networkInterfaces",
-              "apiVersion": "2023-05-01",
+              "apiVersion": "2024-01-01",
               "name": "[variables('nicName')]",
               "location": "[parameters('location')]",
               "properties": {
@@ -940,7 +940,7 @@
             },
             {
               "type": "Microsoft.Compute/virtualMachines",
-              "apiVersion": "2023-07-01",
+              "apiVersion": "2024-03-01",
               "name": "[parameters('vmName')]",
               "location": "[parameters('location')]",
               "identity": {
@@ -982,7 +982,7 @@
             {
               "condition": "[and(variables('isWindowsOS'), and(equals(parameters('securityType'), 'TrustedLaunch'), and(equals(variables('securityProfileJson').uefiSettings.secureBootEnabled, true()), equals(variables('securityProfileJson').uefiSettings.vTpmEnabled, true()))))]",
               "type": "Microsoft.Compute/virtualMachines/extensions",
-              "apiVersion": "2023-07-01",
+              "apiVersion": "2024-03-01",
               "name": "[format('{0}/{1}', parameters('vmName'), 'GuestAttestation-windows')]",
               "location": "[parameters('location')]",
               "properties": {
@@ -1013,7 +1013,7 @@
             {
               "condition": "[and(not(variables('isWindowsOS')), and(equals(parameters('securityType'), 'TrustedLaunch'), and(equals(variables('securityProfileJson').uefiSettings.secureBootEnabled, true()), equals(variables('securityProfileJson').uefiSettings.vTpmEnabled, true()))))]",
               "type": "Microsoft.Compute/virtualMachines/extensions",
-              "apiVersion": "2023-07-01",
+              "apiVersion": "2024-03-01",
               "name": "[format('{0}/{1}', parameters('vmName'), 'GuestAttestation-linux')]",
               "location": "[parameters('location')]",
               "properties": {
@@ -1044,7 +1044,7 @@
             {
               "condition": "[and(variables('isWindowsOS'), parameters('provisionExtensions'))]",
               "type": "Microsoft.Compute/virtualMachines/extensions",
-              "apiVersion": "2023-07-01",
+              "apiVersion": "2024-03-01",
               "name": "[format('{0}/{1}', parameters('vmName'), 'cse-windows')]",
               "location": "[parameters('location')]",
               "properties": {
@@ -1066,7 +1066,7 @@
             {
               "condition": "[and(not(variables('isWindowsOS')), parameters('provisionExtensions'))]",
               "type": "Microsoft.Compute/virtualMachines/extensions",
-              "apiVersion": "2023-07-01",
+              "apiVersion": "2024-03-01",
               "name": "[format('{0}/{1}', parameters('vmName'), 'cse-linux')]",
               "location": "[parameters('location')]",
               "properties": {
@@ -1092,7 +1092,7 @@
           "outputs": {
             "principalId": {
               "type": "string",
-              "value": "[reference(resourceId('Microsoft.Compute/virtualMachines', parameters('vmName')), '2023-07-01', 'full').identity.principalId]"
+              "value": "[reference(resourceId('Microsoft.Compute/virtualMachines', parameters('vmName')), '2024-03-01', 'full').identity.principalId]"
             },
             "linuxTest": {
               "type": "bool",

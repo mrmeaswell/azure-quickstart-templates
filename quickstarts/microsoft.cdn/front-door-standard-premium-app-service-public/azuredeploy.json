@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.5.6.12127",
-      "templateHash": "1359495056007144414"
+      "version": "0.49.2.45890",
+      "templateHash": "15446905974583864503"
     }
   },
   "parameters": {
@@ -66,7 +66,7 @@
   "resources": [
     {
       "type": "Microsoft.Cdn/profiles",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2024-02-01",
       "name": "[variables('frontDoorProfileName')]",
       "location": "global",
       "sku": {
@@ -75,7 +75,7 @@
     },
     {
       "type": "Microsoft.Web/serverfarms",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2023-12-01",
       "name": "[variables('appServicePlanName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -86,7 +86,7 @@
     },
     {
       "type": "Microsoft.Web/sites",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2023-12-01",
       "name": "[parameters('appName')]",
       "location": "[parameters('location')]",
       "kind": "app",
@@ -110,7 +110,7 @@
               "priority": 100,
               "headers": {
                 "x-azure-fdid": [
-                  "[reference(resourceId('Microsoft.Cdn/profiles', variables('frontDoorProfileName'))).frontDoorId]"
+                  "[reference(resourceId('Microsoft.Cdn/profiles', variables('frontDoorProfileName')), '2024-02-01').frontDoorId]"
                 ]
               },
               "name": "Allow traffic from Front Door"
@@ -125,7 +125,7 @@
     },
     {
       "type": "Microsoft.Cdn/profiles/afdEndpoints",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2024-02-01",
       "name": "[format('{0}/{1}', variables('frontDoorProfileName'), parameters('frontDoorEndpointName'))]",
       "location": "global",
       "properties": {
@@ -137,7 +137,7 @@
     },
     {
       "type": "Microsoft.Cdn/profiles/originGroups",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2024-02-01",
       "name": "[format('{0}/{1}', variables('frontDoorProfileName'), variables('frontDoorOriginGroupName'))]",
       "properties": {
         "loadBalancingSettings": {
@@ -157,13 +157,13 @@
     },
     {
       "type": "Microsoft.Cdn/profiles/originGroups/origins",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2024-02-01",
       "name": "[format('{0}/{1}/{2}', variables('frontDoorProfileName'), variables('frontDoorOriginGroupName'), variables('frontDoorOriginName'))]",
       "properties": {
-        "hostName": "[reference(resourceId('Microsoft.Web/sites', parameters('appName'))).defaultHostName]",
+        "hostName": "[reference(resourceId('Microsoft.Web/sites', parameters('appName')), '2023-12-01').defaultHostName]",
         "httpPort": 80,
         "httpsPort": 443,
-        "originHostHeader": "[reference(resourceId('Microsoft.Web/sites', parameters('appName'))).defaultHostName]",
+        "originHostHeader": "[reference(resourceId('Microsoft.Web/sites', parameters('appName')), '2023-12-01').defaultHostName]",
         "priority": 1,
         "weight": 1000
       },
@@ -174,7 +174,7 @@
     },
     {
       "type": "Microsoft.Cdn/profiles/afdEndpoints/routes",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2024-02-01",
       "name": "[format('{0}/{1}/{2}', variables('frontDoorProfileName'), parameters('frontDoorEndpointName'), variables('frontDoorRouteName'))]",
       "properties": {
         "originGroup": {
@@ -201,11 +201,11 @@
   "outputs": {
     "appServiceHostName": {
       "type": "string",
-      "value": "[reference(resourceId('Microsoft.Web/sites', parameters('appName'))).defaultHostName]"
+      "value": "[reference(resourceId('Microsoft.Web/sites', parameters('appName')), '2023-12-01').defaultHostName]"
     },
     "frontDoorEndpointHostName": {
       "type": "string",
-      "value": "[reference(resourceId('Microsoft.Cdn/profiles/afdEndpoints', variables('frontDoorProfileName'), parameters('frontDoorEndpointName'))).hostName]"
+      "value": "[reference(resourceId('Microsoft.Cdn/profiles/afdEndpoints', variables('frontDoorProfileName'), parameters('frontDoorEndpointName')), '2024-02-01').hostName]"
     }
   }
 }

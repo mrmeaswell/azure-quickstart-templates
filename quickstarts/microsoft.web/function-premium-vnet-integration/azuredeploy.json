@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.14.46.61228",
-      "templateHash": "13044046474441454983"
+      "version": "0.49.2.45890",
+      "templateHash": "10709608516138230827"
     }
   },
   "parameters": {
@@ -51,7 +51,7 @@
   "resources": [
     {
       "type": "Microsoft.Web/sites/config",
-      "apiVersion": "2022-03-01",
+      "apiVersion": "2023-12-01",
       "name": "[format('{0}/{1}', format('func-{0}', variables('resourceBaseName')), 'web')]",
       "properties": {
         "ftpsState": "Disabled",
@@ -63,7 +63,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2022-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('vnet-{0}', variables('resourceBaseName'))]",
       "location": "[parameters('location')]",
       "properties": {
@@ -92,7 +92,7 @@
     },
     {
       "type": "Microsoft.Storage/storageAccounts",
-      "apiVersion": "2022-05-01",
+      "apiVersion": "2023-05-01",
       "name": "[format('st{0}', variables('resourceBaseName'))]",
       "location": "[parameters('location')]",
       "sku": {
@@ -107,7 +107,7 @@
     },
     {
       "type": "Microsoft.OperationalInsights/workspaces",
-      "apiVersion": "2022-10-01",
+      "apiVersion": "2023-09-01",
       "name": "[format('log-{0}', variables('resourceBaseName'))]",
       "location": "[parameters('location')]",
       "properties": {
@@ -132,7 +132,7 @@
     },
     {
       "type": "Microsoft.Web/serverfarms",
-      "apiVersion": "2022-03-01",
+      "apiVersion": "2023-12-01",
       "name": "[format('asp-{0}', variables('resourceBaseName'))]",
       "location": "[parameters('location')]",
       "sku": {
@@ -146,7 +146,7 @@
     },
     {
       "type": "Microsoft.Web/sites",
-      "apiVersion": "2022-03-01",
+      "apiVersion": "2023-12-01",
       "name": "[format('func-{0}', variables('resourceBaseName'))]",
       "location": "[parameters('location')]",
       "kind": "functionapp",
@@ -166,11 +166,11 @@
             },
             {
               "name": "AzureWebJobsStorage",
-              "value": "[format('DefaultEndpointsProtocol=https;AccountName={0};EndpointSuffix= {1};AccountKey={2}', format('st{0}', variables('resourceBaseName')), environment().suffixes.storage, listKeys(resourceId('Microsoft.Storage/storageAccounts', format('st{0}', variables('resourceBaseName'))), '2022-05-01').keys[0].value)]"
+              "value": "[format('DefaultEndpointsProtocol=https;AccountName={0};EndpointSuffix= {1};AccountKey={2}', format('st{0}', variables('resourceBaseName')), environment().suffixes.storage, listKeys(resourceId('Microsoft.Storage/storageAccounts', format('st{0}', variables('resourceBaseName'))), '2023-05-01').keys[0].value)]"
             },
             {
               "name": "WEBSITE_CONTENTAZUREFILECONNECTIONSTRING",
-              "value": "[format('DefaultEndpointsProtocol=https;AccountName={0};EndpointSuffix={1};AccountKey={2};', format('st{0}', variables('resourceBaseName')), environment().suffixes.storage, listKeys(resourceId('Microsoft.Storage/storageAccounts', format('st{0}', variables('resourceBaseName'))), '2022-05-01').keys[0].value)]"
+              "value": "[format('DefaultEndpointsProtocol=https;AccountName={0};EndpointSuffix={1};AccountKey={2};', format('st{0}', variables('resourceBaseName')), environment().suffixes.storage, listKeys(resourceId('Microsoft.Storage/storageAccounts', format('st{0}', variables('resourceBaseName'))), '2023-05-01').keys[0].value)]"
             },
             {
               "name": "FUNCTIONS_EXTENSION_VERSION",

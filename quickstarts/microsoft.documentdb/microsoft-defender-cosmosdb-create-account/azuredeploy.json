@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.7.4.23292",
-      "templateHash": "6738788278496051159"
+      "version": "0.49.2.45890",
+      "templateHash": "12844300729954326241"
     }
   },
   "parameters": {
@@ -34,7 +34,7 @@
   "resources": [
     {
       "type": "Microsoft.DocumentDB/databaseAccounts",
-      "apiVersion": "2020-09-01",
+      "apiVersion": "2024-05-15",
       "name": "[parameters('accountName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -50,7 +50,7 @@
       "condition": "[parameters('microsoftDefenderForAzureCosmosDBEnabled')]",
       "type": "Microsoft.Security/advancedThreatProtectionSettings",
       "apiVersion": "2019-01-01",
-      "scope": "[format('Microsoft.DocumentDB/databaseAccounts/{0}', parameters('accountName'))]",
+      "scope": "[resourceId('Microsoft.DocumentDB/databaseAccounts', parameters('accountName'))]",
       "name": "current",
       "properties": {
         "isEnabled": true

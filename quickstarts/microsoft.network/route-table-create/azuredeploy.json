@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.5.6.12127",
-      "templateHash": "1641426527652560043"
+      "version": "0.49.2.45890",
+      "templateHash": "14537571653927083340"
     }
   },
   "parameters": {
@@ -51,7 +51,7 @@
   "resources": [
     {
       "type": "Microsoft.Network/routeTables",
-      "apiVersion": "2021-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('routeTableName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -77,7 +77,7 @@
       "condition": "[parameters('enableDeleteLock')]",
       "type": "Microsoft.Authorization/locks",
       "apiVersion": "2017-04-01",
-      "scope": "[format('Microsoft.Network/routeTables/{0}', parameters('routeTableName'))]",
+      "scope": "[resourceId('Microsoft.Network/routeTables', parameters('routeTableName'))]",
       "name": "[variables('lockName')]",
       "properties": {
         "level": "CanNotDelete"

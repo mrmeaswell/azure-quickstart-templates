@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.5.6.12127",
-      "templateHash": "3018524685844837206"
+      "version": "0.49.2.45890",
+      "templateHash": "7493657229216920421"
     }
   },
   "parameters": {
@@ -66,7 +66,7 @@
   "resources": [
     {
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2021-02-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('nsgName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -86,7 +86,7 @@
       "condition": "[parameters('enableDiagnostics')]",
       "type": "Microsoft.Insights/diagnosticSettings",
       "apiVersion": "2021-05-01-preview",
-      "scope": "[format('Microsoft.Network/networkSecurityGroups/{0}', parameters('nsgName'))]",
+      "scope": "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('nsgName'))]",
       "name": "[variables('diagnosticsName')]",
       "properties": {
         "workspaceId": "[if(empty(parameters('logAnalyticsWorkspaceId')), null(), parameters('logAnalyticsWorkspaceId'))]",
@@ -110,7 +110,7 @@
       "condition": "[parameters('enableDeleteLock')]",
       "type": "Microsoft.Authorization/locks",
       "apiVersion": "2017-04-01",
-      "scope": "[format('Microsoft.Network/networkSecurityGroups/{0}', parameters('nsgName'))]",
+      "scope": "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('nsgName'))]",
       "name": "[variables('lockName')]",
       "properties": {
         "level": "CanNotDelete"

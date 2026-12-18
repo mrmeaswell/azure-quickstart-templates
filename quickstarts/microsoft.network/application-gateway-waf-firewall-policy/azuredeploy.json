@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.5.6.12127",
-      "templateHash": "12421802928121543865"
+      "version": "0.49.2.45890",
+      "templateHash": "16583578470247582505"
     }
   },
   "parameters": {
@@ -62,8 +62,8 @@
     "capacity": {
       "type": "int",
       "defaultValue": 2,
-      "maxValue": 32,
       "minValue": 1,
+      "maxValue": 32,
       "metadata": {
         "description": "Capacity (instance count) of application gateway"
       }
@@ -71,8 +71,8 @@
     "autoScaleMaxCapacity": {
       "type": "int",
       "defaultValue": 10,
-      "maxValue": 32,
       "minValue": 1,
+      "maxValue": 32,
       "metadata": {
         "description": "Autoscale capacity (instance count) of application gateway"
       }
@@ -383,7 +383,7 @@
   "resources": [
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2021-03-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('publicIpAddressName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -397,7 +397,7 @@
       "condition": "[parameters('enableDiagnostics')]",
       "type": "Microsoft.Insights/diagnosticSettings",
       "apiVersion": "2021-05-01-preview",
-      "scope": "[format('Microsoft.Network/publicIPAddresses/{0}', parameters('publicIpAddressName'))]",
+      "scope": "[resourceId('Microsoft.Network/publicIPAddresses', parameters('publicIpAddressName'))]",
       "name": "[variables('publicIpDiagnosticsName')]",
       "properties": {
         "workspaceId": "[if(empty(parameters('logAnalyticsWorkspaceId')), null(), parameters('logAnalyticsWorkspaceId'))]",
@@ -431,7 +431,7 @@
       "condition": "[parameters('enableDeleteLock')]",
       "type": "Microsoft.Authorization/locks",
       "apiVersion": "2017-04-01",
-      "scope": "[format('Microsoft.Network/publicIPAddresses/{0}', parameters('publicIpAddressName'))]",
+      "scope": "[resourceId('Microsoft.Network/publicIPAddresses', parameters('publicIpAddressName'))]",
       "name": "[variables('publicIpLockName')]",
       "properties": {
         "level": "CanNotDelete"
@@ -442,7 +442,7 @@
     },
     {
       "type": "Microsoft.Network/applicationGateways",
-      "apiVersion": "2021-03-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('applicationGatewayName')]",
       "location": "[parameters('location')]",
       "identity": "[if(not(empty(parameters('managedIdentityResourceId'))), createObject('type', 'UserAssigned', 'userAssignedIdentities', createObject(format('{0}', parameters('managedIdentityResourceId')), createObject())), null())]",
@@ -621,7 +621,7 @@
       "condition": "[parameters('enableDiagnostics')]",
       "type": "Microsoft.Insights/diagnosticSettings",
       "apiVersion": "2021-05-01-preview",
-      "scope": "[format('Microsoft.Network/applicationGateways/{0}', parameters('applicationGatewayName'))]",
+      "scope": "[resourceId('Microsoft.Network/applicationGateways', parameters('applicationGatewayName'))]",
       "name": "[variables('appGatewayDiagnosticsName')]",
       "properties": {
         "workspaceId": "[if(empty(parameters('logAnalyticsWorkspaceId')), null(), parameters('logAnalyticsWorkspaceId'))]",
@@ -655,7 +655,7 @@
       "condition": "[parameters('enableDeleteLock')]",
       "type": "Microsoft.Authorization/locks",
       "apiVersion": "2017-04-01",
-      "scope": "[format('Microsoft.Network/applicationGateways/{0}', parameters('applicationGatewayName'))]",
+      "scope": "[resourceId('Microsoft.Network/applicationGateways', parameters('applicationGatewayName'))]",
       "name": "[variables('appGatewayLockName')]",
       "properties": {
         "level": "CanNotDelete"

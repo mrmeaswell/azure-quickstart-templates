@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.27.1.19265",
-      "templateHash": "10339364272812551477"
+      "version": "0.49.2.45890",
+      "templateHash": "8941451648781094391"
     }
   },
   "parameters": {
@@ -134,7 +134,7 @@
   "resources": [
     {
       "type": "Microsoft.Cache/redis",
-      "apiVersion": "2023-08-01",
+      "apiVersion": "2024-03-01",
       "name": "[parameters('redisCacheName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -152,7 +152,7 @@
     },
     {
       "type": "Microsoft.Cache/redis/accessPolicyAssignments",
-      "apiVersion": "2023-08-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('{0}/{1}', parameters('redisCacheName'), parameters('builtInAccessPolicyAssignmentName'))]",
       "properties": {
         "accessPolicyName": "[parameters('builtInAccessPolicyName')]",
@@ -165,7 +165,7 @@
     },
     {
       "type": "Microsoft.Cache/redis/accessPolicies",
-      "apiVersion": "2023-08-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('{0}/{1}', parameters('redisCacheName'), parameters('customAccessPolicyName'))]",
       "properties": {
         "permissions": "[parameters('customAccessPolicyPermissions')]"
@@ -177,7 +177,7 @@
     },
     {
       "type": "Microsoft.Cache/redis/accessPolicyAssignments",
-      "apiVersion": "2023-08-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('{0}/{1}', parameters('redisCacheName'), parameters('customAccessPolicyAssignmentName'))]",
       "properties": {
         "accessPolicyName": "[parameters('customAccessPolicyName')]",

@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.20.4.51522",
-      "templateHash": "1872651855046424762"
+      "version": "0.49.2.45890",
+      "templateHash": "12731109706466410691"
     }
   },
   "parameters": {
@@ -115,7 +115,7 @@
     {
       "condition": "[equals(parameters('cnabStateStorageAccountResourceGroupName'), resourceGroup().name)]",
       "type": "Microsoft.Storage/storageAccounts",
-      "apiVersion": "2022-09-01",
+      "apiVersion": "2023-05-01",
       "name": "[parameters('cnabStateStorageAccountName')]",
       "location": "[parameters('location')]",
       "sku": {

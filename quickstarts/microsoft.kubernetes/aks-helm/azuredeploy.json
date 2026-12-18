@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.8.9.13224",
-      "templateHash": "5490088144024630038"
+      "version": "0.49.2.45890",
+      "templateHash": "7879570304628831602"
     }
   },
   "parameters": {
@@ -32,8 +32,8 @@
     "osDiskSizeGB": {
       "type": "int",
       "defaultValue": 0,
-      "maxValue": 1023,
       "minValue": 0,
+      "maxValue": 1023,
       "metadata": {
         "description": "Disk size (in GB) to provision for each of the agent pool nodes. This value ranges from 0 to 1023. Specifying 0 will apply the default disk size for that agentVMSize."
       }
@@ -41,15 +41,15 @@
     "agentCount": {
       "type": "int",
       "defaultValue": 3,
-      "maxValue": 50,
       "minValue": 1,
+      "maxValue": 50,
       "metadata": {
         "description": "The number of nodes for the cluster."
       }
     },
     "agentVMSize": {
       "type": "string",
-      "defaultValue": "Standard_D2s_v3",
+      "defaultValue": "Standard_D2s_v5",
       "metadata": {
         "description": "The size of the Virtual Machine."
       }
@@ -74,7 +74,7 @@
       }
     },
     "_artifactsLocationSasToken": {
-      "type": "secureString",
+      "type": "securestring",
       "defaultValue": "",
       "metadata": {
         "description": "The sasToken required to access artifacts"
@@ -112,7 +112,7 @@
   "resources": [
     {
       "type": "Microsoft.ContainerService/managedClusters",
-      "apiVersion": "2020-09-01",
+      "apiVersion": "2024-02-01",
       "name": "[parameters('clusterName')]",
       "location": "[parameters('location')]",
       "identity": {
@@ -144,7 +144,7 @@
     },
     {
       "type": "Microsoft.Resources/deployments",
-      "apiVersion": "2020-10-01",
+      "apiVersion": "2025-04-01",
       "name": "HelmScripts",
       "properties": {
         "expressionEvaluationOptions": {
@@ -183,8 +183,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.8.9.13224",
-              "templateHash": "6445570423976963169"
+              "version": "0.49.2.45890",
+              "templateHash": "5708225407575377176"
             }
           },
           "parameters": {
@@ -203,7 +203,7 @@
               }
             },
             "_artifactsLocationSasToken": {
-              "type": "secureString",
+              "type": "securestring",
               "defaultValue": "",
               "metadata": {
                 "description": "The sasToken required to access artifacts"
@@ -255,17 +255,17 @@
           "resources": [
             {
               "type": "Microsoft.ManagedIdentity/userAssignedIdentities",
-              "apiVersion": "2018-11-30",
+              "apiVersion": "2023-01-31",
               "name": "[variables('identityName')]",
               "location": "[parameters('location')]"
             },
             {
               "type": "Microsoft.Authorization/roleAssignments",
-              "apiVersion": "2020-04-01-preview",
+              "apiVersion": "2022-04-01",
               "name": "[variables('roleAssignmentName')]",
               "properties": {
                 "roleDefinitionId": "[variables('roleDefinitionId')]",
-                "principalId": "[reference(resourceId('Microsoft.ManagedIdentity/userAssignedIdentities', variables('identityName'))).principalId]",
+                "principalId": "[reference(resourceId('Microsoft.ManagedIdentity/userAssignedIdentities', variables('identityName')), '2023-01-31').principalId]",
                 "principalType": "ServicePrincipal"
               },
               "dependsOn": [
@@ -274,7 +274,7 @@
             },
             {
               "type": "Microsoft.Resources/deploymentScripts",
-              "apiVersion": "2020-10-01",
+              "apiVersion": "2023-08-01",
               "name": "customScript",
               "location": "[parameters('location')]",
               "kind": "AzureCLI",
@@ -331,7 +331,7 @@
   "outputs": {
     "controlPlaneFQDN": {
       "type": "string",
-      "value": "[reference(resourceId('Microsoft.ContainerService/managedClusters', parameters('clusterName'))).fqdn]"
+      "value": "[reference(resourceId('Microsoft.ContainerService/managedClusters', parameters('clusterName')), '2024-02-01').fqdn]"
     }
   }
 }

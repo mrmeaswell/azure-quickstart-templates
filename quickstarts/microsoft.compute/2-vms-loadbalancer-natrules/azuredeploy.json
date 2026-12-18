@@ -1,6 +1,13 @@
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "5370783531373514056"
+    }
+  },
   "parameters": {
     "adminUsername": {
       "type": "string",
@@ -14,44 +21,37 @@
         "description": "Admin password"
       }
     },
-    "dnsNameforLBIP": {
-      "type": "string",
-      "defaultValue": "uniqueDnsNameforLBIP",
-      "metadata": {
-        "description": "Unique DNS name"
-      }
-    },
     "vmNamePrefix": {
       "type": "string",
-      "defaultValue": "myVM",
+      "defaultValue": "vm-",
       "metadata": {
         "description": "VM name prefix"
       }
     },
     "lbName": {
       "type": "string",
-      "defaultValue": "myLB",
+      "defaultValue": "load-balancer",
       "metadata": {
         "description": "Load Balancer name"
       }
     },
     "nicNamePrefix": {
       "type": "string",
-      "defaultValue": "nic",
+      "defaultValue": "nic-",
       "metadata": {
         "description": "Network Interface Name Prefix"
       }
     },
     "publicIPAddressName": {
       "type": "string",
-      "defaultValue": "myPublicIP",
+      "defaultValue": "public-ip",
       "metadata": {
         "description": "Public IP Address Name"
       }
     },
     "vnetName": {
       "type": "string",
-      "defaultValue": "myVNET",
+      "defaultValue": "vnet-1",
       "metadata": {
         "description": "VNET name"
       }
@@ -72,21 +72,14 @@
     },
     "imageSKU": {
       "type": "string",
-      "defaultValue": "2012-R2-Datacenter",
+      "defaultValue": "2022-Datacenter",
       "metadata": {
         "description": "Image SKU"
       }
     },
     "vmSize": {
       "type": "string",
-      "defaultValue": "Standard_A1",
-      "allowedValues": [
-        "Standard_A0",
-        "Standard_A1",
-        "Standard_A2",
-        "Standard_A3",
-        "Standard_A4"
-      ],
+      "defaultValue": "Standard_D2s_v5",
       "metadata": {
         "description": "VM Size"
       }
@@ -97,68 +90,101 @@
       "metadata": {
         "description": "Resource location"
       }
+    },
+    "natGatewayName": {
+      "type": "string",
+      "defaultValue": "nat-gateway",
+      "metadata": {
+        "description": "NAT Gateway Name"
+      }
+    },
+    "natGatewayPublicIPName": {
+      "type": "string",
+      "defaultValue": "public-ip-nat-gateway",
+      "metadata": {
+        "description": "NAT Gateway Public IP Name"
+      }
     }
   },
   "variables": {
-    "storageAccountType": "Standard_LRS",
-    "availabilitySetName": "myAvSet",
+    "availabilitySetName": "availability-set",
     "addressPrefix": "10.0.0.0/16",
-    "subnetName": "Subnet-1",
+    "subnetName": "subnet-1",
     "subnetPrefix": "10.0.0.0/24",
-    "publicIPAddressType": "Dynamic",
     "numberOfInstances": 2,
-    "storageAccountName": "[uniqueString(resourceGroup().id)]",
-    "networkSecurityGroupName": "[concat(variables('subnetName'), '-nsg')]"
+    "networkSecurityGroupName": "[format('{0}-nsg', variables('subnetName'))]"
   },
   "resources": [
     {
-      "type": "Microsoft.Storage/storageAccounts",
-      "name": "[variables('storageAccountName')]",
-      "apiVersion": "2021-01-01",
+      "type": "Microsoft.Compute/availabilitySets",
+      "apiVersion": "2024-03-01",
+      "name": "[variables('availabilitySetName')]",
       "location": "[parameters('location')]",
       "sku": {
-        "name": "[variables('storageAccountType')]"
-      }
-    },
-    {
-      "type": "Microsoft.Compute/availabilitySets",
-      "name": "[variables('availabilitySetName')]",
-      "apiVersion": "2016-04-30-preview",
-      "location": "[parameters('location')]",
+        "name": "Aligned"
+      },
       "properties": {
         "platformFaultDomainCount": 2,
-        "platformUpdateDomainCount": 2,
-        "managed": true
+        "platformUpdateDomainCount": 2
       }
     },
     {
-      "apiVersion": "2015-06-15",
       "type": "Microsoft.Network/publicIPAddresses",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('publicIPAddressName')]",
       "location": "[parameters('location')]",
+      "sku": {
+        "name": "Standard"
+      },
       "properties": {
-        "publicIPAllocationMethod": "[variables('publicIPAddressType')]",
-        "dnsSettings": {
-          "domainNameLabel": "[parameters('dnsNameforLBIP')]"
-        }
+        "publicIPAllocationMethod": "Static",
+        "publicIPAddressVersion": "IPv4"
       }
     },
     {
-      "comments": "Simple Network Security Group for subnet [variables('subnetName')]",
+      "type": "Microsoft.Network/publicIPAddresses",
+      "apiVersion": "2024-01-01",
+      "name": "[parameters('natGatewayPublicIPName')]",
+      "location": "[parameters('location')]",
+      "sku": {
+        "name": "Standard"
+      },
+      "properties": {
+        "publicIPAllocationMethod": "Static",
+        "publicIPAddressVersion": "IPv4"
+      }
+    },
+    {
+      "type": "Microsoft.Network/natGateways",
+      "apiVersion": "2024-01-01",
+      "name": "[parameters('natGatewayName')]",
+      "location": "[parameters('location')]",
+      "sku": {
+        "name": "Standard"
+      },
+      "properties": {
+        "publicIpAddresses": [
+          {
+            "id": "[resourceId('Microsoft.Network/publicIPAddresses', parameters('natGatewayPublicIPName'))]"
+          }
+        ]
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/publicIPAddresses', parameters('natGatewayPublicIPName'))]"
+      ]
+    },
+    {
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2019-08-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('networkSecurityGroupName')]",
       "location": "[parameters('location')]",
       "properties": {}
     },
     {
-      "apiVersion": "2015-06-15",
       "type": "Microsoft.Network/virtualNetworks",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('vnetName')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/networkSecurityGroups', variables('networkSecurityGroupName'))]"
-      ],
       "properties": {
         "addressSpace": {
           "addressPrefixes": [
@@ -172,26 +198,28 @@
               "addressPrefix": "[variables('subnetPrefix')]",
               "networkSecurityGroup": {
                 "id": "[resourceId('Microsoft.Network/networkSecurityGroups', variables('networkSecurityGroupName'))]"
+              },
+              "natGateway": {
+                "id": "[resourceId('Microsoft.Network/natGateways', parameters('natGatewayName'))]"
               }
             }
           }
         ]
-      }
-    },
-    {
-      "apiVersion": "2020-11-01",
-      "type": "Microsoft.Network/networkInterfaces",
-      "name": "[concat(parameters('nicNamePrefix'), copyindex())]",
-      "location": "[parameters('location')]",
-      "copy": {
-        "name": "nicLoop",
-        "count": "[variables('numberOfInstances')]"
       },
       "dependsOn": [
-        "[resourceId('Microsoft.Network/virtualNetworks', parameters('vnetName'))]",
-        "[resourceId('Microsoft.Network/loadBalancers', parameters('lbName'))]",
-        "[resourceId('Microsoft.Network/loadBalancers/inboundNatRules',parameters('lbName'), concat('RDP-VM', copyIndex()))]"
-      ],
+        "[resourceId('Microsoft.Network/natGateways', parameters('natGatewayName'))]",
+        "[resourceId('Microsoft.Network/networkSecurityGroups', variables('networkSecurityGroupName'))]"
+      ]
+    },
+    {
+      "copy": {
+        "name": "networkInterfaces",
+        "count": "[length(range(0, variables('numberOfInstances')))]"
+      },
+      "type": "Microsoft.Network/networkInterfaces",
+      "apiVersion": "2024-01-01",
+      "name": "[format('{0}{1}', parameters('nicNamePrefix'), range(0, variables('numberOfInstances'))[copyIndex()])]",
+      "location": "[parameters('location')]",
       "properties": {
         "ipConfigurations": [
           {
@@ -199,40 +227,43 @@
             "properties": {
               "privateIPAllocationMethod": "Dynamic",
               "subnet": {
-                "id": "[resourceId('Microsoft.Network/virtualNetworks/subnets', parameters('vnetName'), variables ('subnetName'))]"
+                "id": "[resourceId('Microsoft.Network/virtualNetworks/subnets', parameters('vnetName'), variables('subnetName'))]"
               },
               "loadBalancerBackendAddressPools": [
                 {
-                  "id": "[resourceId('Microsoft.Network/loadBalancers/backendAddressPools',parameters('lbName'), 'LoadBalancerBackend')]"
+                  "id": "[resourceId('Microsoft.Network/loadBalancers/backendAddressPools', parameters('lbName'), 'LoadBalancerBackend')]"
                 }
               ],
               "loadBalancerInboundNatRules": [
                 {
-                  "id": "[resourceId('Microsoft.Network/loadBalancers/inboundNatRules',parameters('lbName'), concat('RDP-VM', copyIndex()))]"
-
-
+                  "id": "[resourceId('Microsoft.Network/loadBalancers/inboundNatRules', parameters('lbName'), format('RDP-VM{0}', range(0, variables('numberOfInstances'))[copyIndex()]))]"
                 }
               ]
             }
           }
         ]
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/loadBalancers', parameters('lbName'))]",
+        "[resourceId('Microsoft.Network/loadBalancers/inboundNatRules', parameters('lbName'), format('RDP-VM{0}', range(0, variables('numberOfInstances'))[range(0, variables('numberOfInstances'))[copyIndex()]]))]",
+        "[resourceId('Microsoft.Network/virtualNetworks', parameters('vnetName'))]"
+      ]
     },
     {
-      "apiVersion": "2020-11-01",
-      "name": "[parameters('lbName')]",
       "type": "Microsoft.Network/loadBalancers",
+      "apiVersion": "2024-01-01",
+      "name": "[parameters('lbName')]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Network/publicIPAddresses', parameters('publicIPAddressName'))]"
-      ],
+      "sku": {
+        "name": "Standard"
+      },
       "properties": {
         "frontendIPConfigurations": [
           {
             "name": "LoadBalancerFrontend",
             "properties": {
               "publicIPAddress": {
-                "id": "[resourceId('Microsoft.Network/publicIPAddresses',parameters('publicIPAddressName'))]"
+                "id": "[resourceId('Microsoft.Network/publicIPAddresses', parameters('publicIPAddressName'))]"
               }
             }
           }
@@ -242,53 +273,50 @@
             "name": "LoadBalancerBackend"
           }
         ]
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/publicIPAddresses', parameters('publicIPAddressName'))]"
+      ]
     },
     {
-      "apiVersion": "2020-11-01",
-      "type": "Microsoft.Network/loadBalancers/inboundNatRules",
-      "name": "[concat(parameters('lbName'), '/', 'RDP-VM', copyIndex())]",
-      "location": "[parameters('location')]",
       "copy": {
-        "name": "lbNatLoop",
-        "count": "[variables('numberOfInstances')]"
+        "name": "lbName_RDP_VM",
+        "count": "[length(range(0, variables('numberOfInstances')))]"
+      },
+      "type": "Microsoft.Network/loadBalancers/inboundNatRules",
+      "apiVersion": "2024-01-01",
+      "name": "[format('{0}/{1}', parameters('lbName'), format('RDP-VM{0}', range(0, variables('numberOfInstances'))[copyIndex()]))]",
+      "properties": {
+        "frontendIPConfiguration": {
+          "id": "[resourceId('Microsoft.Network/loadBalancers/frontendIPConfigurations', parameters('lbName'), 'loadBalancerFrontend')]"
+        },
+        "protocol": "Tcp",
+        "frontendPort": "[add(range(0, variables('numberOfInstances'))[copyIndex()], 5000)]",
+        "backendPort": 3389,
+        "enableFloatingIP": false
       },
       "dependsOn": [
         "[resourceId('Microsoft.Network/loadBalancers', parameters('lbName'))]"
-      ],
-      "properties": {
-        "frontendIPConfiguration": {
-          "id":  "[resourceId('Microsoft.Network/loadBalancers/frontendIPConfigurations',parameters('lbName'), 'loadBalancerFrontend')]"
-        },
-        "protocol": "Tcp",
-        "frontendPort": "[copyIndex(5000)]",
-        "backendPort": 3389,
-        "enableFloatingIP": false
-      }
+      ]
     },
     {
-      "apiVersion": "2020-12-01",
-      "type": "Microsoft.Compute/virtualMachines",
-      "name": "[concat(parameters('vmNamePrefix'), copyindex())]",
       "copy": {
-        "name": "virtualMachineLoop",
-        "count": "[variables('numberOfInstances')]"
+        "name": "virtualMachines",
+        "count": "[length(range(0, variables('numberOfInstances')))]"
       },
+      "type": "Microsoft.Compute/virtualMachines",
+      "apiVersion": "2024-03-01",
+      "name": "[format('{0}{1}', parameters('vmNamePrefix'), range(0, variables('numberOfInstances'))[copyIndex()])]",
       "location": "[parameters('location')]",
-      "dependsOn": [
-        "[resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName'))]",
-        "[resourceId('Microsoft.Network/networkInterfaces', concat(parameters('nicNamePrefix'), copyindex()))]",
-        "[resourceId('Microsoft.Compute/availabilitySets', variables('availabilitySetName'))]"
-      ],
       "properties": {
         "availabilitySet": {
-          "id": "[resourceId('Microsoft.Compute/availabilitySets',variables('availabilitySetName'))]"
+          "id": "[resourceId('Microsoft.Compute/availabilitySets', variables('availabilitySetName'))]"
         },
         "hardwareProfile": {
           "vmSize": "[parameters('vmSize')]"
         },
         "osProfile": {
-          "computerName": "[concat(parameters('vmNamePrefix'), copyIndex())]",
+          "computerName": "[format('{0}{1}', parameters('vmNamePrefix'), range(0, variables('numberOfInstances'))[copyIndex()])]",
           "adminUsername": "[parameters('adminUsername')]",
           "adminPassword": "[parameters('adminPassword')]"
         },
@@ -306,17 +334,15 @@
         "networkProfile": {
           "networkInterfaces": [
             {
-              "id": "[resourceId('Microsoft.Network/networkInterfaces', concat(parameters('nicNamePrefix'),copyindex()))]"
+              "id": "[resourceId('Microsoft.Network/networkInterfaces', format('{0}{1}', parameters('nicNamePrefix'), range(0, variables('numberOfInstances'))[copyIndex()]))]"
             }
           ]
-        },
-        "diagnosticsProfile": {
-          "bootDiagnostics": {
-            "enabled": true,
-            "storageUri": "[reference(variables('storageAccountName'), '2021-01-01').primaryEndpoints.blob]"
-          }
         }
-      }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Compute/availabilitySets', variables('availabilitySetName'))]",
+        "[resourceId('Microsoft.Network/networkInterfaces', format('{0}{1}', parameters('nicNamePrefix'), range(0, variables('numberOfInstances'))[range(0, variables('numberOfInstances'))[copyIndex()]]))]"
+      ]
     }
   ]
 }

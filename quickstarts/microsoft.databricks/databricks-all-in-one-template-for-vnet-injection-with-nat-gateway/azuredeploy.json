@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.27.1.19265",
-      "templateHash": "202003732302078067"
+      "version": "0.49.2.45890",
+      "templateHash": "6343922767419580148"
     }
   },
   "parameters": {
@@ -115,13 +115,13 @@
   "resources": [
     {
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('nsgName')]",
       "location": "[parameters('location')]"
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('natGatewayPublicIpName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -135,7 +135,7 @@
     },
     {
       "type": "Microsoft.Network/natGateways",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('natGatewayName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -155,7 +155,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2024-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('vnetName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -172,7 +172,6 @@
               "networkSecurityGroup": {
                 "id": "[variables('nsgId')]"
               },
-              "defaultOutboundAccess": false,
               "natGateway": {
                 "id": "[resourceId('Microsoft.Network/natGateways', parameters('natGatewayName'))]"
               },
@@ -183,7 +182,8 @@
                     "serviceName": "Microsoft.Databricks/workspaces"
                   }
                 }
-              ]
+              ],
+              "defaultOutboundAccess": false
             }
           },
           {
@@ -193,7 +193,6 @@
               "networkSecurityGroup": {
                 "id": "[variables('nsgId')]"
               },
-              "defaultOutboundAccess": false,
               "natGateway": {
                 "id": "[resourceId('Microsoft.Network/natGateways', parameters('natGatewayName'))]"
               },
@@ -204,7 +203,8 @@
                     "serviceName": "Microsoft.Databricks/workspaces"
                   }
                 }
-              ]
+              ],
+              "defaultOutboundAccess": false
             }
           }
         ]

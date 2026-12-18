@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.33.93.31351",
-      "templateHash": "13423457590953809797"
+      "version": "0.49.2.45890",
+      "templateHash": "14676071902789555155"
     }
   },
   "parameters": {
@@ -173,7 +173,7 @@
   "resources": [
     {
       "type": "Microsoft.Resources/deployments",
-      "apiVersion": "2022-09-01",
+      "apiVersion": "2025-04-01",
       "name": "[format('{0}-{1}--identity', parameters('name'), parameters('uniqueSuffix'))]",
       "properties": {
         "expressionEvaluationOptions": {
@@ -197,8 +197,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.33.93.31351",
-              "templateHash": "10922453600553674636"
+              "version": "0.49.2.45890",
+              "templateHash": "855119449412537918"
             }
           },
           "parameters": {
@@ -244,7 +244,7 @@
     },
     {
       "type": "Microsoft.Resources/deployments",
-      "apiVersion": "2022-09-01",
+      "apiVersion": "2025-04-01",
       "name": "[format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))]",
       "properties": {
         "expressionEvaluationOptions": {
@@ -298,7 +298,7 @@
             "value": "[parameters('modelLocation')]"
           },
           "userAssignedIdentityName": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--identity', parameters('name'), parameters('uniqueSuffix'))), '2022-09-01').outputs.uaiName.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--identity', parameters('name'), parameters('uniqueSuffix'))), '2025-04-01').outputs.uaiName.value]"
           }
         },
         "template": {
@@ -307,8 +307,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.33.93.31351",
-              "templateHash": "5611311991193801468"
+              "version": "0.49.2.45890",
+              "templateHash": "6765743289996381252"
             }
           },
           "parameters": {
@@ -520,7 +520,7 @@
             {
               "condition": "[not(parameters('keyvaultExists'))]",
               "type": "Microsoft.KeyVault/vaults",
-              "apiVersion": "2022-07-01",
+              "apiVersion": "2023-07-01",
               "name": "[parameters('keyvaultName')]",
               "location": "[parameters('location')]",
               "tags": "[parameters('tags')]",
@@ -661,7 +661,7 @@
             {
               "condition": "[not(parameters('storageExists'))]",
               "type": "Microsoft.Storage/storageAccounts",
-              "apiVersion": "2022-05-01",
+              "apiVersion": "2023-05-01",
               "name": "[variables('storageNameCleaned')]",
               "location": "[parameters('location')]",
               "kind": "StorageV2",
@@ -688,7 +688,7 @@
             {
               "condition": "[not(parameters('storageExists'))]",
               "type": "Microsoft.Resources/deployments",
-              "apiVersion": "2022-09-01",
+              "apiVersion": "2025-04-01",
               "name": "[format('dependencies-{0}-storage-rbac', parameters('suffix'))]",
               "properties": {
                 "expressionEvaluationOptions": {
@@ -712,8 +712,8 @@
                   "metadata": {
                     "_generator": {
                       "name": "bicep",
-                      "version": "0.33.93.31351",
-                      "templateHash": "3754148282210081937"
+                      "version": "0.49.2.45890",
+                      "templateHash": "18278660561686181257"
                     }
                   },
                   "parameters": {
@@ -731,7 +731,7 @@
                     {
                       "type": "Microsoft.Authorization/roleAssignments",
                       "apiVersion": "2022-04-01",
-                      "scope": "[format('Microsoft.Storage/storageAccounts/{0}', parameters('storageName'))]",
+                      "scope": "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageName'))]",
                       "name": "[guid(parameters('suffix'), resourceId('Microsoft.Authorization/roleDefinitions', 'b7e6dc6d-f1e8-4753-8033-0f276bb0955b'), resourceId('Microsoft.Storage/storageAccounts', parameters('storageName')))]",
                       "properties": {
                         "principalId": "[parameters('UAIPrincipalId')]",
@@ -742,7 +742,7 @@
                     {
                       "type": "Microsoft.Authorization/roleAssignments",
                       "apiVersion": "2022-04-01",
-                      "scope": "[format('Microsoft.Storage/storageAccounts/{0}', parameters('storageName'))]",
+                      "scope": "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageName'))]",
                       "name": "[guid(parameters('suffix'), resourceId('Microsoft.Authorization/roleDefinitions', '974c5e8b-45b9-4653-ba55-5f855dd0fb88'), resourceId('Microsoft.Storage/storageAccounts', parameters('storageName')))]",
                       "properties": {
                         "principalId": "[parameters('UAIPrincipalId')]",
@@ -761,7 +761,7 @@
             {
               "condition": "[not(parameters('keyvaultExists'))]",
               "type": "Microsoft.Resources/deployments",
-              "apiVersion": "2022-09-01",
+              "apiVersion": "2025-04-01",
               "name": "[format('dependencies-{0}-keyvault-rbac', parameters('suffix'))]",
               "properties": {
                 "expressionEvaluationOptions": {
@@ -785,8 +785,8 @@
                   "metadata": {
                     "_generator": {
                       "name": "bicep",
-                      "version": "0.33.93.31351",
-                      "templateHash": "2483729043537070589"
+                      "version": "0.49.2.45890",
+                      "templateHash": "8056683863295219548"
                     }
                   },
                   "parameters": {
@@ -804,7 +804,7 @@
                     {
                       "type": "Microsoft.Authorization/roleAssignments",
                       "apiVersion": "2022-04-01",
-                      "scope": "[format('Microsoft.KeyVault/vaults/{0}', parameters('keyvaultName'))]",
+                      "scope": "[resourceId('Microsoft.KeyVault/vaults', parameters('keyvaultName'))]",
                       "name": "[guid(parameters('suffix'), resourceId('Microsoft.Authorization/roleDefinitions', 'f25e0fa2-a7c8-4377-a976-54943a77a395'), resourceId('Microsoft.KeyVault/vaults', parameters('keyvaultName')))]",
                       "properties": {
                         "principalId": "[parameters('UAIPrincipalId')]",
@@ -815,7 +815,7 @@
                     {
                       "type": "Microsoft.Authorization/roleAssignments",
                       "apiVersion": "2022-04-01",
-                      "scope": "[format('Microsoft.KeyVault/vaults/{0}', parameters('keyvaultName'))]",
+                      "scope": "[resourceId('Microsoft.KeyVault/vaults', parameters('keyvaultName'))]",
                       "name": "[guid(parameters('suffix'), extensionResourceId(resourceId('Microsoft.KeyVault/vaults', parameters('keyvaultName')), 'Microsoft.Authorization/roleDefinitions', 'b86a8fe4-44ce-4948-aee5-eccb2c155cd7'), resourceId('Microsoft.KeyVault/vaults', parameters('keyvaultName')))]",
                       "properties": {
                         "principalId": "[parameters('UAIPrincipalId')]",
@@ -834,7 +834,7 @@
             {
               "condition": "[not(parameters('aiServicesExists'))]",
               "type": "Microsoft.Resources/deployments",
-              "apiVersion": "2022-09-01",
+              "apiVersion": "2025-04-01",
               "name": "[format('dependencies-{0}-cogsvc-rbac', parameters('suffix'))]",
               "properties": {
                 "expressionEvaluationOptions": {
@@ -855,8 +855,8 @@
                   "metadata": {
                     "_generator": {
                       "name": "bicep",
-                      "version": "0.33.93.31351",
-                      "templateHash": "16111006260074305638"
+                      "version": "0.49.2.45890",
+                      "templateHash": "3818466924274931797"
                     }
                   },
                   "parameters": {
@@ -889,7 +889,7 @@
             {
               "condition": "[not(parameters('aiSearchExists'))]",
               "type": "Microsoft.Resources/deployments",
-              "apiVersion": "2022-09-01",
+              "apiVersion": "2025-04-01",
               "name": "[format('dependencies-{0}-aisearch-rbac', parameters('suffix'))]",
               "properties": {
                 "expressionEvaluationOptions": {
@@ -913,8 +913,8 @@
                   "metadata": {
                     "_generator": {
                       "name": "bicep",
-                      "version": "0.33.93.31351",
-                      "templateHash": "15024695008322661296"
+                      "version": "0.49.2.45890",
+                      "templateHash": "15569968465079285475"
                     }
                   },
                   "parameters": {
@@ -932,7 +932,7 @@
                     {
                       "type": "Microsoft.Authorization/roleAssignments",
                       "apiVersion": "2022-04-01",
-                      "scope": "[format('Microsoft.Search/searchServices/{0}', parameters('aiSearchName'))]",
+                      "scope": "[resourceId('Microsoft.Search/searchServices', parameters('aiSearchName'))]",
                       "name": "[guid(parameters('aiProjectId'), resourceId('Microsoft.Authorization/roleDefinitions', '8ebe5a00-799e-43f5-93ac-243d3dce84a7'), resourceId('Microsoft.Search/searchServices', parameters('aiSearchName')))]",
                       "properties": {
                         "principalId": "[parameters('aiProjectPrincipalId')]",
@@ -943,7 +943,7 @@
                     {
                       "type": "Microsoft.Authorization/roleAssignments",
                       "apiVersion": "2022-04-01",
-                      "scope": "[format('Microsoft.Search/searchServices/{0}', parameters('aiSearchName'))]",
+                      "scope": "[resourceId('Microsoft.Search/searchServices', parameters('aiSearchName'))]",
                       "name": "[guid(parameters('aiProjectId'), resourceId('Microsoft.Authorization/roleDefinitions', '7ca78c08-252a-4471-8644-bb5ff32d4ba0'), resourceId('Microsoft.Search/searchServices', parameters('aiSearchName')))]",
                       "properties": {
                         "principalId": "[parameters('aiProjectPrincipalId')]",
@@ -1050,7 +1050,7 @@
     },
     {
       "type": "Microsoft.Resources/deployments",
-      "apiVersion": "2022-09-01",
+      "apiVersion": "2025-04-01",
       "name": "[format('{0}-{1}--hub', parameters('name'), parameters('uniqueSuffix'))]",
       "properties": {
         "expressionEvaluationOptions": {
@@ -1077,43 +1077,43 @@
             "value": "[format('{0}-{1}-{2}', parameters('defaultAiHubName'), parameters('uniqueSuffix'), parameters('defaultCapabilityHostName'))]"
           },
           "aiSearchName": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2022-09-01').outputs.aiSearchName.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2025-04-01').outputs.aiSearchName.value]"
           },
           "aiSearchId": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2022-09-01').outputs.aisearchID.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2025-04-01').outputs.aisearchID.value]"
           },
           "aiSearchServiceResourceGroupName": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2022-09-01').outputs.aiSearchServiceResourceGroupName.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2025-04-01').outputs.aiSearchServiceResourceGroupName.value]"
           },
           "aiSearchServiceSubscriptionId": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2022-09-01').outputs.aiSearchServiceSubscriptionId.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2025-04-01').outputs.aiSearchServiceSubscriptionId.value]"
           },
           "aiServicesName": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2022-09-01').outputs.aiServicesName.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2025-04-01').outputs.aiServicesName.value]"
           },
           "aiServicesId": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2022-09-01').outputs.aiservicesID.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2025-04-01').outputs.aiservicesID.value]"
           },
           "aiServicesTarget": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2022-09-01').outputs.aiservicesTarget.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2025-04-01').outputs.aiservicesTarget.value]"
           },
           "aiServiceAccountResourceGroupName": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2022-09-01').outputs.aiServiceAccountResourceGroupName.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2025-04-01').outputs.aiServiceAccountResourceGroupName.value]"
           },
           "aiServiceAccountSubscriptionId": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2022-09-01').outputs.aiServiceAccountSubscriptionId.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2025-04-01').outputs.aiServiceAccountSubscriptionId.value]"
           },
           "keyVaultId": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2022-09-01').outputs.keyvaultId.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2025-04-01').outputs.keyvaultId.value]"
           },
           "storageAccountId": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2022-09-01').outputs.storageId.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2025-04-01').outputs.storageId.value]"
           },
           "subnetId": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2022-09-01').outputs.agentSubnetId.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2025-04-01').outputs.agentSubnetId.value]"
           },
           "uaiName": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--identity', parameters('name'), parameters('uniqueSuffix'))), '2022-09-01').outputs.uaiName.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--identity', parameters('name'), parameters('uniqueSuffix'))), '2025-04-01').outputs.uaiName.value]"
           }
         },
         "template": {
@@ -1122,8 +1122,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.33.93.31351",
-              "templateHash": "2542450610103011040"
+              "version": "0.49.2.45890",
+              "templateHash": "1857054640131919481"
             }
           },
           "parameters": {
@@ -1310,7 +1310,7 @@
               "kind": "AzurePowerShell",
               "properties": {
                 "azPowerShellVersion": "10.0",
-                "scriptContent": "      Write-Output \"Starting wait script...\"\r\n      Start-Sleep -Seconds 120  # Wait for 2 minutes\r\n      Write-Output \"Wait completed. Proceeding with deployment...\"\r\n    ",
+                "scriptContent": "      Write-Output \"Starting wait script...\"\n      Start-Sleep -Seconds 120  # Wait for 2 minutes\n      Write-Output \"Wait completed. Proceeding with deployment...\"\n    ",
                 "retentionInterval": "PT1H",
                 "cleanupPreference": "OnSuccess"
               },
@@ -1355,7 +1355,7 @@
     },
     {
       "type": "Microsoft.Resources/deployments",
-      "apiVersion": "2022-09-01",
+      "apiVersion": "2025-04-01",
       "name": "[format('{0}-{1}--private-endpoint', parameters('name'), parameters('uniqueSuffix'))]",
       "properties": {
         "expressionEvaluationOptions": {
@@ -1364,22 +1364,22 @@
         "mode": "Incremental",
         "parameters": {
           "aiServicesName": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2022-09-01').outputs.aiServicesName.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2025-04-01').outputs.aiServicesName.value]"
           },
           "aiSearchName": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2022-09-01').outputs.aiSearchName.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2025-04-01').outputs.aiSearchName.value]"
           },
           "aiStorageId": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2022-09-01').outputs.storageId.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2025-04-01').outputs.storageId.value]"
           },
           "storageName": {
             "value": "[variables('storageNameClean')]"
           },
           "vnetName": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2022-09-01').outputs.virtualNetworkName.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2025-04-01').outputs.virtualNetworkName.value]"
           },
           "cxSubnetName": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2022-09-01').outputs.cxSubnetName.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2025-04-01').outputs.cxSubnetName.value]"
           },
           "suffix": {
             "value": "[parameters('uniqueSuffix')]"
@@ -1391,8 +1391,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.33.93.31351",
-              "templateHash": "9138892518815799182"
+              "version": "0.49.2.45890",
+              "templateHash": "15730356899053160575"
             }
           },
           "parameters": {
@@ -1487,7 +1487,7 @@
             },
             {
               "type": "Microsoft.Network/privateDnsZones",
-              "apiVersion": "2020-06-01",
+              "apiVersion": "2024-06-01",
               "name": "privatelink.azureml.ms",
               "location": "global"
             },
@@ -1527,7 +1527,7 @@
             },
             {
               "type": "Microsoft.Network/privateDnsZones",
-              "apiVersion": "2020-06-01",
+              "apiVersion": "2024-06-01",
               "name": "privatelink.search.windows.net",
               "location": "global"
             },
@@ -1567,7 +1567,7 @@
             },
             {
               "type": "Microsoft.Network/privateDnsZones",
-              "apiVersion": "2020-06-01",
+              "apiVersion": "2024-06-01",
               "name": "[format('privatelink.blob.{0}', environment().suffixes.storage)]",
               "location": "global"
             },
@@ -1614,7 +1614,7 @@
     },
     {
       "type": "Microsoft.Resources/deployments",
-      "apiVersion": "2022-09-01",
+      "apiVersion": "2025-04-01",
       "name": "[format('{0}-{1}--project', parameters('name'), parameters('uniqueSuffix'))]",
       "properties": {
         "expressionEvaluationOptions": {
@@ -1641,16 +1641,16 @@
             "value": "[parameters('defaultCapabilityHostName')]"
           },
           "aiHubId": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--hub', parameters('name'), parameters('uniqueSuffix'))), '2022-09-01').outputs.aiHubID.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--hub', parameters('name'), parameters('uniqueSuffix'))), '2025-04-01').outputs.aiHubID.value]"
           },
           "acsConnectionName": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--hub', parameters('name'), parameters('uniqueSuffix'))), '2022-09-01').outputs.acsConnectionName.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--hub', parameters('name'), parameters('uniqueSuffix'))), '2025-04-01').outputs.acsConnectionName.value]"
           },
           "aoaiConnectionName": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--hub', parameters('name'), parameters('uniqueSuffix'))), '2022-09-01').outputs.aoaiConnectionName.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--hub', parameters('name'), parameters('uniqueSuffix'))), '2025-04-01').outputs.aoaiConnectionName.value]"
           },
           "uaiName": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--identity', parameters('name'), parameters('uniqueSuffix'))), '2022-09-01').outputs.uaiName.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--identity', parameters('name'), parameters('uniqueSuffix'))), '2025-04-01').outputs.uaiName.value]"
           }
         },
         "template": {
@@ -1659,8 +1659,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.33.93.31351",
-              "templateHash": "14888435155384209079"
+              "version": "0.49.2.45890",
+              "templateHash": "16964012377252299537"
             }
           },
           "parameters": {
@@ -1767,7 +1767,7 @@
               "kind": "AzurePowerShell",
               "properties": {
                 "azPowerShellVersion": "10.0",
-                "scriptContent": "      Write-Output \"Starting wait script...\"\r\n      Start-Sleep -Seconds 120  # Wait for 2 minutes\r\n      Write-Output \"Wait completed. Proceeding with deployment...\"\r\n    ",
+                "scriptContent": "      Write-Output \"Starting wait script...\"\n      Start-Sleep -Seconds 120  # Wait for 2 minutes\n      Write-Output \"Wait completed. Proceeding with deployment...\"\n    ",
                 "retentionInterval": "PT1H",
                 "cleanupPreference": "OnSuccess"
               },
@@ -1818,7 +1818,7 @@
     },
     {
       "type": "Microsoft.Resources/deployments",
-      "apiVersion": "2022-09-01",
+      "apiVersion": "2025-04-01",
       "name": "[format('{0}-{1}--AiServices-RA', parameters('name'), parameters('uniqueSuffix'))]",
       "properties": {
         "expressionEvaluationOptions": {
@@ -1827,13 +1827,13 @@
         "mode": "Incremental",
         "parameters": {
           "aiServicesName": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2022-09-01').outputs.aiServicesName.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2025-04-01').outputs.aiServicesName.value]"
           },
           "aiProjectPrincipalId": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--identity', parameters('name'), parameters('uniqueSuffix'))), '2022-09-01').outputs.uaiPrincipalId.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--identity', parameters('name'), parameters('uniqueSuffix'))), '2025-04-01').outputs.uaiPrincipalId.value]"
           },
           "aiProjectId": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--project', parameters('name'), parameters('uniqueSuffix'))), '2022-09-01').outputs.aiProjectResourceId.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--project', parameters('name'), parameters('uniqueSuffix'))), '2025-04-01').outputs.aiProjectResourceId.value]"
           }
         },
         "template": {
@@ -1842,8 +1842,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.33.93.31351",
-              "templateHash": "16462974087505781196"
+              "version": "0.49.2.45890",
+              "templateHash": "4331133805331244033"
             }
           },
           "parameters": {
@@ -1861,7 +1861,7 @@
             {
               "type": "Microsoft.Authorization/roleAssignments",
               "apiVersion": "2022-04-01",
-              "scope": "[format('Microsoft.CognitiveServices/accounts/{0}', parameters('aiServicesName'))]",
+              "scope": "[resourceId('Microsoft.CognitiveServices/accounts', parameters('aiServicesName'))]",
               "name": "[guid(resourceId('Microsoft.CognitiveServices/accounts', parameters('aiServicesName')), resourceId('Microsoft.Authorization/roleDefinitions', '25fbc0a9-bd7c-42a3-aa1a-3b75d497ee68'), parameters('aiProjectId'))]",
               "properties": {
                 "principalId": "[parameters('aiProjectPrincipalId')]",
@@ -1872,7 +1872,7 @@
             {
               "type": "Microsoft.Authorization/roleAssignments",
               "apiVersion": "2022-04-01",
-              "scope": "[format('Microsoft.CognitiveServices/accounts/{0}', parameters('aiServicesName'))]",
+              "scope": "[resourceId('Microsoft.CognitiveServices/accounts', parameters('aiServicesName'))]",
               "name": "[guid(parameters('aiProjectId'), resourceId('Microsoft.Authorization/roleDefinitions', '5e0bd9bd-7b93-4f28-af87-19fc36ad61bd'), resourceId('Microsoft.CognitiveServices/accounts', parameters('aiServicesName')))]",
               "properties": {
                 "principalId": "[parameters('aiProjectPrincipalId')]",
@@ -1883,7 +1883,7 @@
             {
               "type": "Microsoft.Authorization/roleAssignments",
               "apiVersion": "2022-04-01",
-              "scope": "[format('Microsoft.CognitiveServices/accounts/{0}', parameters('aiServicesName'))]",
+              "scope": "[resourceId('Microsoft.CognitiveServices/accounts', parameters('aiServicesName'))]",
               "name": "[guid(parameters('aiProjectId'), resourceId('Microsoft.Authorization/roleDefinitions', 'a97b65f3-24c7-4388-baec-2e87135dc908'), resourceId('Microsoft.CognitiveServices/accounts', parameters('aiServicesName')))]",
               "properties": {
                 "principalId": "[parameters('aiProjectPrincipalId')]",
@@ -1902,7 +1902,7 @@
     },
     {
       "type": "Microsoft.Resources/deployments",
-      "apiVersion": "2022-09-01",
+      "apiVersion": "2025-04-01",
       "name": "[format('{0}-{1}--AiSearch-RA', parameters('name'), parameters('uniqueSuffix'))]",
       "properties": {
         "expressionEvaluationOptions": {
@@ -1911,13 +1911,13 @@
         "mode": "Incremental",
         "parameters": {
           "aiSearchName": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2022-09-01').outputs.aiSearchName.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--dependencies', parameters('name'), parameters('uniqueSuffix'))), '2025-04-01').outputs.aiSearchName.value]"
           },
           "aiProjectPrincipalId": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--identity', parameters('name'), parameters('uniqueSuffix'))), '2022-09-01').outputs.uaiPrincipalId.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--identity', parameters('name'), parameters('uniqueSuffix'))), '2025-04-01').outputs.uaiPrincipalId.value]"
           },
           "aiProjectId": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--project', parameters('name'), parameters('uniqueSuffix'))), '2022-09-01').outputs.aiProjectResourceId.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--project', parameters('name'), parameters('uniqueSuffix'))), '2025-04-01').outputs.aiProjectResourceId.value]"
           }
         },
         "template": {
@@ -1926,8 +1926,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.33.93.31351",
-              "templateHash": "15024695008322661296"
+              "version": "0.49.2.45890",
+              "templateHash": "15569968465079285475"
             }
           },
           "parameters": {
@@ -1945,7 +1945,7 @@
             {
               "type": "Microsoft.Authorization/roleAssignments",
               "apiVersion": "2022-04-01",
-              "scope": "[format('Microsoft.Search/searchServices/{0}', parameters('aiSearchName'))]",
+              "scope": "[resourceId('Microsoft.Search/searchServices', parameters('aiSearchName'))]",
               "name": "[guid(parameters('aiProjectId'), resourceId('Microsoft.Authorization/roleDefinitions', '8ebe5a00-799e-43f5-93ac-243d3dce84a7'), resourceId('Microsoft.Search/searchServices', parameters('aiSearchName')))]",
               "properties": {
                 "principalId": "[parameters('aiProjectPrincipalId')]",
@@ -1956,7 +1956,7 @@
             {
               "type": "Microsoft.Authorization/roleAssignments",
               "apiVersion": "2022-04-01",
-              "scope": "[format('Microsoft.Search/searchServices/{0}', parameters('aiSearchName'))]",
+              "scope": "[resourceId('Microsoft.Search/searchServices', parameters('aiSearchName'))]",
               "name": "[guid(parameters('aiProjectId'), resourceId('Microsoft.Authorization/roleDefinitions', '7ca78c08-252a-4471-8644-bb5ff32d4ba0'), resourceId('Microsoft.Search/searchServices', parameters('aiSearchName')))]",
               "properties": {
                 "principalId": "[parameters('aiProjectPrincipalId')]",
@@ -1977,7 +1977,7 @@
   "outputs": {
     "PROJECT_CONNECTION_STRING": {
       "type": "string",
-      "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--project', parameters('name'), parameters('uniqueSuffix'))), '2022-09-01').outputs.projectConnectionString.value]"
+      "value": "[reference(resourceId('Microsoft.Resources/deployments', format('{0}-{1}--project', parameters('name'), parameters('uniqueSuffix'))), '2025-04-01').outputs.projectConnectionString.value]"
     }
   }
 }

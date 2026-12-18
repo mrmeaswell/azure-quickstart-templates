@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.17.1.54307",
-      "templateHash": "4642931119059320905"
+      "version": "0.49.2.45890",
+      "templateHash": "2766723036109821151"
     }
   },
   "parameters": {
@@ -126,11 +126,11 @@
       "type": "array",
       "defaultValue": [
         {
-          "ipaddress": "10.0.0.4",
+          "ipAddress": "10.0.0.4",
           "port": 53
         },
         {
-          "ipaddress": "10.0.0.5",
+          "ipAddress": "10.0.0.5",
           "port": 53
         }
       ],
@@ -233,7 +233,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2022-01-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('resolverVNETName')]",
       "location": "[parameters('location')]",
       "properties": {

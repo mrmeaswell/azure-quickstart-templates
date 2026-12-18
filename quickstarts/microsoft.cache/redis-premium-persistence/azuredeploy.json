@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.5.6.12127",
-      "templateHash": "18006388689628365246"
+      "version": "0.49.2.45890",
+      "templateHash": "11531192879626401660"
     }
   },
   "parameters": {
@@ -91,7 +91,7 @@
   "resources": [
     {
       "type": "Microsoft.Cache/redis",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2024-03-01",
       "name": "[parameters('redisCacheName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -106,14 +106,14 @@
           "rdb-backup-enabled": "true",
           "rdb-backup-frequency": "60",
           "rdb-backup-max-snapshot-count": "1",
-          "rdb-storage-connection-string": "[format('DefaultEndpointsProtocol=https;BlobEndpoint=https://{0}.blob.{1};AccountName={2};AccountKey={3}', parameters('storageAccountName'), environment().suffixes.storage, parameters('storageAccountName'), listKeys(resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccountName')), '2021-04-01').keys[0].value)]"
+          "rdb-storage-connection-string": "[format('DefaultEndpointsProtocol=https;BlobEndpoint=https://{0}.blob.{1};AccountName={2};AccountKey={3}', parameters('storageAccountName'), environment().suffixes.storage, parameters('storageAccountName'), listKeys(resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccountName')), '2023-05-01').keys[0].value)]"
         }
       }
     },
     {
       "type": "Microsoft.Insights/diagnosticSettings",
       "apiVersion": "2021-05-01-preview",
-      "scope": "[format('Microsoft.Cache/redis/{0}', parameters('redisCacheName'))]",
+      "scope": "[resourceId('Microsoft.Cache/redis', parameters('redisCacheName'))]",
       "name": "[parameters('redisCacheName')]",
       "properties": {
         "storageAccountId": "[parameters('existingDiagnosticsStorageAccountId')]",

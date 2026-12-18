@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.5.6.12127",
-      "templateHash": "4159692096707799588"
+      "version": "0.49.2.45890",
+      "templateHash": "8440287292353311532"
     }
   },
   "parameters": {
@@ -32,7 +32,7 @@
   "resources": [
     {
       "type": "Microsoft.Network/virtualNetworks/subnets",
-      "apiVersion": "2021-03-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}/{1}', parameters('existingVNETName'), parameters('newSubnetName'))]",
       "properties": {
         "addressPrefix": "[parameters('newSubnetAddressPrefix')]"

@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.9.1.41621",
-      "templateHash": "6120132423365709425"
+      "version": "0.49.2.45890",
+      "templateHash": "17546345505562322158"
     }
   },
   "parameters": {
@@ -38,47 +38,47 @@
     "defaultConsistencyLevel": {
       "type": "string",
       "defaultValue": "Eventual",
-      "metadata": {
-        "description": "The default consistency level of the Cosmos DB account."
-      },
       "allowedValues": [
         "Eventual",
         "ConsistentPrefix",
         "Session",
         "BoundedStaleness",
         "Strong"
-      ]
+      ],
+      "metadata": {
+        "description": "The default consistency level of the Cosmos DB account."
+      }
     },
     "serverVersion": {
       "type": "string",
       "defaultValue": "4.2",
-      "metadata": {
-        "description": "Specifies the MongoDB server version to use."
-      },
       "allowedValues": [
         "3.2",
         "3.6",
         "4.0",
         "4.2"
-      ]
+      ],
+      "metadata": {
+        "description": "Specifies the MongoDB server version to use."
+      }
     },
     "maxStalenessPrefix": {
       "type": "int",
       "defaultValue": 100000,
+      "minValue": 10,
+      "maxValue": 2147483647,
       "metadata": {
         "description": "Max stale requests. Required for BoundedStaleness. Valid ranges, Single Region: 10 to 2147483647. Multi Region: 100000 to 2147483647."
-      },
-      "maxValue": 2147483647,
-      "minValue": 10
+      }
     },
     "maxIntervalInSeconds": {
       "type": "int",
       "defaultValue": 300,
+      "minValue": 5,
+      "maxValue": 86400,
       "metadata": {
         "description": "Max lag time (seconds). Required for BoundedStaleness. Valid ranges, Single Region: 5 to 84600. Multi Region: 300 to 86400."
-      },
-      "maxValue": 86400,
-      "minValue": 5
+      }
     },
     "databaseName": {
       "type": "string",
@@ -89,11 +89,11 @@
     "sharedThroughput": {
       "type": "int",
       "defaultValue": 400,
+      "minValue": 400,
+      "maxValue": 1000000,
       "metadata": {
         "description": "The shared throughput for the Mongo DB database, up to 25 collections"
-      },
-      "maxValue": 1000000,
-      "minValue": 400
+      }
     },
     "collection1Name": {
       "type": "string",
@@ -110,11 +110,11 @@
     "dedicatedThroughput": {
       "type": "int",
       "defaultValue": 400,
+      "minValue": 400,
+      "maxValue": 1000000,
       "metadata": {
         "description": "The dedicated throughput for the orders collection"
-      },
-      "maxValue": 1000000,
-      "minValue": 400
+      }
     }
   },
   "variables": {
@@ -153,7 +153,7 @@
   "resources": [
     {
       "type": "Microsoft.DocumentDB/databaseAccounts",
-      "apiVersion": "2022-05-15",
+      "apiVersion": "2024-05-15",
       "name": "[toLower(parameters('accountName'))]",
       "location": "[parameters('location')]",
       "kind": "MongoDB",
@@ -174,7 +174,7 @@
     },
     {
       "type": "Microsoft.DocumentDB/databaseAccounts/mongodbDatabases",
-      "apiVersion": "2022-05-15",
+      "apiVersion": "2024-05-15",
       "name": "[format('{0}/{1}', toLower(parameters('accountName')), parameters('databaseName'))]",
       "properties": {
         "resource": {
@@ -190,7 +190,7 @@
     },
     {
       "type": "Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/collections",
-      "apiVersion": "2022-05-15",
+      "apiVersion": "2024-05-15",
       "name": "[format('{0}/{1}/{2}', toLower(parameters('accountName')), parameters('databaseName'), parameters('collection1Name'))]",
       "properties": {
         "resource": {
@@ -230,7 +230,7 @@
     },
     {
       "type": "Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/collections",
-      "apiVersion": "2022-05-15",
+      "apiVersion": "2024-05-15",
       "name": "[format('{0}/{1}/{2}', toLower(parameters('accountName')), parameters('databaseName'), parameters('collection2Name'))]",
       "properties": {
         "resource": {

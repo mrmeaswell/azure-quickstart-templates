@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.17.1.54307",
-      "templateHash": "13673649489438267206"
+      "version": "0.49.2.45890",
+      "templateHash": "5387771733909150977"
     }
   },
   "parameters": {
@@ -33,8 +33,8 @@
     "skuCapacity": {
       "type": "int",
       "defaultValue": 2,
-      "maxValue": 1000,
       "minValue": 2,
+      "maxValue": 1000,
       "metadata": {
         "description": "# of nodes"
       }
@@ -69,13 +69,13 @@
     }
   },
   "variables": {
-    "$fxv#0": "//  Create a landing table for Cosmos DB's documents\r\n.create table TestTable(Id:string, Name:string, _ts:long, _timestamp:datetime)\r\n\r\n//  Create mapping from JSON ingestion to landing table\r\n.create table TestTable ingestion json mapping \"DocumentMapping\"\r\n```\r\n[\r\n    {\"column\":\"Id\",\"path\":\"$.id\"},\r\n    {\"column\":\"Name\",\"path\":\"$.name\"},\r\n    {\"column\":\"_ts\",\"path\":\"$._ts\"},\r\n    {\"column\":\"_timestamp\",\"path\":\"$._ts\", \"transform\":\"DateTimeFromUnixSeconds\"}\r\n]\r\n```\r\n\r\n//  We modify the ingestion batching policy to make it easy to see records coming ingestion\r\n//  THIS CONFIGURATION SHOULDN'T BE USED IN PRODUCTION:  MaximumBatchingTimeSpan SHOULD BE AT LEAST 1 MINUTE\r\n.alter table TestTable policy ingestionbatching \"{'MaximumBatchingTimeSpan': '0:0:10', 'MaximumNumberOfItems': 10000}\"",
+    "$fxv#0": "//  Create a landing table for Cosmos DB's documents\n.create table TestTable(Id:string, Name:string, _ts:long, _timestamp:datetime)\n\n//  Create mapping from JSON ingestion to landing table\n.create table TestTable ingestion json mapping \"DocumentMapping\"\n```\n[\n    {\"column\":\"Id\",\"path\":\"$.id\"},\n    {\"column\":\"Name\",\"path\":\"$.name\"},\n    {\"column\":\"_ts\",\"path\":\"$._ts\"},\n    {\"column\":\"_timestamp\",\"path\":\"$._ts\", \"transform\":\"DateTimeFromUnixSeconds\"}\n]\n```\n\n//  We modify the ingestion batching policy to make it easy to see records coming ingestion\n//  THIS CONFIGURATION SHOULDN'T BE USED IN PRODUCTION:  MaximumBatchingTimeSpan SHOULD BE AT LEAST 1 MINUTE\n.alter table TestTable policy ingestionbatching \"{'MaximumBatchingTimeSpan': '0:0:10', 'MaximumNumberOfItems': 10000}\"",
     "cosmosDataReader": "00000000-0000-0000-0000-000000000001"
   },
   "resources": [
     {
       "type": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers",
-      "apiVersion": "2022-08-15",
+      "apiVersion": "2024-05-15",
       "name": "[format('{0}/{1}/{2}', parameters('cosmosDbAccountName'), parameters('cosmosDbDatabaseName'), parameters('cosmosDbContainerName'))]",
       "properties": {
         "options": {
@@ -97,7 +97,7 @@
     },
     {
       "type": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases",
-      "apiVersion": "2022-08-15",
+      "apiVersion": "2024-05-15",
       "name": "[format('{0}/{1}', parameters('cosmosDbAccountName'), parameters('cosmosDbDatabaseName'))]",
       "properties": {
         "resource": {
@@ -110,7 +110,7 @@
     },
     {
       "type": "Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignments",
-      "apiVersion": "2022-08-15",
+      "apiVersion": "2024-05-15",
       "name": "[format('{0}/{1}', parameters('cosmosDbAccountName'), guid(resourceId('Microsoft.Kusto/clusters', parameters('clusterName')), parameters('cosmosDbAccountName'), 'data-plane'))]",
       "properties": {
         "principalId": "[reference(resourceId('Microsoft.Kusto/clusters', parameters('clusterName')), '2022-11-11', 'full').identity.principalId]",
@@ -149,10 +149,11 @@
         "cosmosDbContainer": "[parameters('cosmosDbContainerName')]"
       },
       "dependsOn": [
-        "[resourceId('Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignments', parameters('cosmosDbAccountName'), guid(resourceId('Microsoft.Kusto/clusters', parameters('clusterName')), parameters('cosmosDbAccountName'), 'data-plane'))]",
-        "[resourceId('Microsoft.DocumentDB/databaseAccounts', parameters('cosmosDbAccountName'))]",
+        "[resourceId('Microsoft.Kusto/clusters', parameters('clusterName'))]",
         "[resourceId('Microsoft.Kusto/clusters/databases', parameters('clusterName'), parameters('kustoDatabaseName'))]",
-        "[resourceId('Microsoft.Kusto/clusters/databases/scripts', parameters('clusterName'), parameters('kustoDatabaseName'), 'db-script')]"
+        "[resourceId('Microsoft.Kusto/clusters/databases/scripts', parameters('clusterName'), parameters('kustoDatabaseName'), 'db-script')]",
+        "[resourceId('Microsoft.DocumentDB/databaseAccounts', parameters('cosmosDbAccountName'))]",
+        "[resourceId('Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignments', parameters('cosmosDbAccountName'), guid(resourceId('Microsoft.Kusto/clusters', parameters('clusterName')), parameters('cosmosDbAccountName'), 'data-plane'))]"
       ]
     },
     {
@@ -167,7 +168,7 @@
     },
     {
       "type": "Microsoft.DocumentDB/databaseAccounts",
-      "apiVersion": "2022-08-15",
+      "apiVersion": "2024-05-15",
       "name": "[parameters('cosmosDbAccountName')]",
       "location": "[parameters('location')]",
       "kind": "GlobalDocumentDB",
@@ -184,7 +185,7 @@
     {
       "type": "Microsoft.Authorization/roleAssignments",
       "apiVersion": "2022-04-01",
-      "scope": "[format('Microsoft.DocumentDB/databaseAccounts/{0}', parameters('cosmosDbAccountName'))]",
+      "scope": "[resourceId('Microsoft.DocumentDB/databaseAccounts', parameters('cosmosDbAccountName'))]",
       "name": "[guid(resourceId('Microsoft.Kusto/clusters', parameters('clusterName')), parameters('cosmosDbAccountName'), 'rbac')]",
       "properties": {
         "description": "Giving RBAC reader on Cosmos DB",

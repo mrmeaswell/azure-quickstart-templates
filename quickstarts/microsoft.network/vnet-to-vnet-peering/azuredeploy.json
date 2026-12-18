@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.5.6.12127",
-      "templateHash": "12437160846353643080"
+      "version": "0.49.2.45890",
+      "templateHash": "13055170775208768846"
     }
   },
   "parameters": {
@@ -46,7 +46,7 @@
   "resources": [
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2020-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('vnet1Name')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -67,7 +67,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks/virtualNetworkPeerings",
-      "apiVersion": "2020-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}/{1}', parameters('vnet1Name'), format('{0}-{1}', parameters('vnet1Name'), parameters('vnet2Name')))]",
       "properties": {
         "allowVirtualNetworkAccess": true,
@@ -85,7 +85,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2020-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('vnet2Name')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -106,7 +106,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks/virtualNetworkPeerings",
-      "apiVersion": "2020-05-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}/{1}', parameters('vnet2Name'), format('{0}-{1}', parameters('vnet2Name'), parameters('vnet1Name')))]",
       "properties": {
         "allowVirtualNetworkAccess": true,

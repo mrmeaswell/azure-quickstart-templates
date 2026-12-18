@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.11.1.770",
-      "templateHash": "2528250789031193473"
+      "version": "0.49.2.45890",
+      "templateHash": "13875474956819587282"
     }
   },
   "parameters": {
@@ -25,7 +25,7 @@
     }
   },
   "variables": {
-    "$fxv#0": "\r\n$localFileName = \"${env:csvFileName}\"\r\n\r\nInvoke-WebRequest -Uri \"${env:contentUri}\" -OutFile $localFileName\r\n\r\n$ctx = New-AzStorageContext -StorageAccountName \"${Env:SAName}\" -StorageAccountKey \"${Env:storageKey}\"\r\n\r\nSet-AzStorageBlobContent -Container \"${Env:ContainerName}\" -Blob \"${env:csvInputFolder}/$localFileName\" -Context $ctx -StandardBlobTier 'Hot' -File $localFileName\r\n",
+    "$fxv#0": "\n$localFileName = \"${env:csvFileName}\"\n\nInvoke-WebRequest -Uri \"${env:contentUri}\" -OutFile $localFileName\n\n$ctx = New-AzStorageContext -StorageAccountName \"${Env:SAName}\" -StorageAccountKey \"${Env:storageKey}\"\n\nSet-AzStorageBlobContent -Container \"${Env:ContainerName}\" -Blob \"${env:csvInputFolder}/$localFileName\" -Context $ctx -StandardBlobTier 'Hot' -File $localFileName\n",
     "contentUri": "[uri(format('https://azbotstorage.blob.{0}', environment().suffixes.storage), '/sample-artifacts/data-factory/moviesDB2.csv')]",
     "csvFilename": "[last(split(variables('contentUri'), '/'))]",
     "storageAccountName": "[format('storage{0}', uniqueString(resourceGroup().id))]",
@@ -40,7 +40,7 @@
   "resources": [
     {
       "type": "Microsoft.Storage/storageAccounts",
-      "apiVersion": "2021-09-01",
+      "apiVersion": "2023-05-01",
       "name": "[variables('storageAccountName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -50,7 +50,7 @@
     },
     {
       "type": "Microsoft.Storage/storageAccounts/blobServices/containers",
-      "apiVersion": "2021-09-01",
+      "apiVersion": "2023-05-01",
       "name": "[format('{0}/default/{1}', variables('storageAccountName'), variables('blobContainerName'))]",
       "dependsOn": [
         "[resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName'))]"
@@ -58,7 +58,7 @@
     },
     {
       "type": "Microsoft.Resources/deploymentScripts",
-      "apiVersion": "2020-10-01",
+      "apiVersion": "2023-08-01",
       "name": "copyFile",
       "location": "[parameters('location')]",
       "kind": "AzurePowerShell",
@@ -67,7 +67,7 @@
         "environmentVariables": [
           {
             "name": "storageKey",
-            "secureValue": "[listKeys(resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName')), '2021-09-01').keys[0].value]"
+            "secureValue": "[listKeys(resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName')), '2023-05-01').keys[0].value]"
           },
           {
             "name": "SAName",
@@ -116,7 +116,7 @@
       "properties": {
         "type": "AzureBlobStorage",
         "typeProperties": {
-          "connectionString": "[format('DefaultEndpointsProtocol=https;AccountName={0};AccountKey={1}', variables('storageAccountName'), listKeys(resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName')), '2021-09-01').keys[0].value)]"
+          "connectionString": "[format('DefaultEndpointsProtocol=https;AccountName={0};AccountKey={1}', variables('storageAccountName'), listKeys(resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName')), '2023-05-01').keys[0].value)]"
         }
       },
       "dependsOn": [

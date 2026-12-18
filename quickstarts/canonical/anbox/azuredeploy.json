@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.26.54.24096",
-      "templateHash": "18079100200092349451"
+      "version": "0.49.2.45890",
+      "templateHash": "15223777691683321482"
     }
   },
   "parameters": {
@@ -148,8 +148,8 @@
     ],
     "anboxDestinationPortRangesContainers": "[if(parameters('exposeAnboxContainerServices'), createArray('10000-11000'), createArray())]",
     "anboxDestinationPortRanges": "[concat(variables('anboxDestinationPortRangesAnboxManagementService'), variables('anboxDestinationPortRangesBase'), variables('anboxDestinationPortRangesContainers'))]",
-    "cloudConfigWithToken": "#cloud-config\r\n\r\npackage_upgrade: true\r\n\r\nubuntu_advantage:\r\n  token: ubuntuProToken\r\n  enable:\r\n    - anbox-cloud",
-    "cloudConfigWithoutToken": "#cloud-config\r\n\r\npackage_upgrade: true\r\n\r\nubuntu_advantage:\r\n  enable:\r\n    - anbox-cloud",
+    "cloudConfigWithToken": "#cloud-config\n\npackage_upgrade: true\n\nubuntu_advantage:\n  token: ubuntuProToken\n  enable:\n    - anbox-cloud",
+    "cloudConfigWithoutToken": "#cloud-config\n\npackage_upgrade: true\n\nubuntu_advantage:\n  enable:\n    - anbox-cloud",
     "cloudConfig": "[base64(if(empty(parameters('ubuntuProToken')), variables('cloudConfigWithoutToken'), replace(variables('cloudConfigWithToken'), 'ubuntuProToken', parameters('ubuntuProToken'))))]",
     "dataDisks": "[if(parameters('addDedicatedDataDiskForLXD'), createArray(createObject('createOption', 'Empty', 'diskSizeGB', parameters('virtualMachineDataDiskSizeInGB'), 'lun', 0, 'managedDisk', createObject('storageAccountType', 'Premium_LRS'))), createArray())]",
     "imagePlan": "[if(empty(parameters('ubuntuProToken')), createObject('name', parameters('ubuntuImageSKU'), 'product', parameters('ubuntuImageOffer'), 'publisher', 'canonical'), null())]",
@@ -170,7 +170,7 @@
   "resources": [
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('virtualNetworkName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -191,7 +191,7 @@
     },
     {
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('networkSecurityGroupName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -227,7 +227,7 @@
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('publicIPAddressName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -237,7 +237,7 @@
     },
     {
       "type": "Microsoft.Network/networkInterfaces",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('networkInterfaceName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -246,7 +246,7 @@
             "name": "[format('{0}IPConfiguration', variables('networkInterfaceName'))]",
             "properties": {
               "subnet": {
-                "id": "[reference(resourceId('Microsoft.Network/virtualNetworks', parameters('virtualNetworkName')), '2023-09-01').subnets[0].id]"
+                "id": "[reference(resourceId('Microsoft.Network/virtualNetworks', parameters('virtualNetworkName')), '2024-01-01').subnets[0].id]"
               },
               "privateIPAllocationMethod": "Dynamic",
               "publicIPAddress": {
@@ -267,7 +267,7 @@
     },
     {
       "type": "Microsoft.Compute/virtualMachines",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-03-01",
       "name": "[parameters('virtualMachineName')]",
       "location": "[parameters('location')]",
       "plan": "[variables('imagePlan')]",
@@ -314,11 +314,11 @@
   "outputs": {
     "sshCommand": {
       "type": "string",
-      "value": "[format('ssh -i $PATH_TO_ADMINISTRATOR_PRIVATE_SSH_KEY {0}@{1}', parameters('administratorUsername'), reference(resourceId('Microsoft.Network/publicIPAddresses', variables('publicIPAddressName')), '2023-09-01').ipAddress)]"
+      "value": "[format('ssh -i $PATH_TO_ADMINISTRATOR_PRIVATE_SSH_KEY {0}@{1}', parameters('administratorUsername'), reference(resourceId('Microsoft.Network/publicIPAddresses', variables('publicIPAddressName')), '2024-01-01').ipAddress)]"
     },
     "virtualMachinePublicIPAddress": {
       "type": "string",
-      "value": "[reference(resourceId('Microsoft.Network/publicIPAddresses', variables('publicIPAddressName')), '2023-09-01').ipAddress]"
+      "value": "[reference(resourceId('Microsoft.Network/publicIPAddresses', variables('publicIPAddressName')), '2024-01-01').ipAddress]"
     }
   }
 }

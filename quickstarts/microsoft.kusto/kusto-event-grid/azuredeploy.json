@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.26.54.24096",
-      "templateHash": "6718322273014979474"
+      "version": "0.49.2.45890",
+      "templateHash": "15203960362562866311"
     }
   },
   "parameters": {
@@ -90,12 +90,12 @@
     }
   },
   "variables": {
-    "$fxv#0": "//  Create a landing table for Event Hub's events\r\n.create-merge table People(Name:string, Department:string)\r\n\r\n//  We enable streaming on the table so ingestion should take a few seconds at most\r\n.alter-merge table People policy streamingingestion\r\n```\r\n{\r\n    \"IsEnabled\": true\r\n}\r\n```\r\n\r\n//  We modify the ingestion batching policy to make it easy to see records coming ingestion\r\n//  THIS CONFIGURATION SHOULDN'T BE USED IN PRODUCTION:  MaximumBatchingTimeSpan SHOULD BE AT LEAST 1 MINUTE\r\n.alter table People policy ingestionbatching \"{'MaximumBatchingTimeSpan': '0:0:10', 'MaximumNumberOfItems': 10000}\"\r\n"
+    "$fxv#0": "//  Create a landing table for Event Hub's events\n.create-merge table People(Name:string, Department:string)\n\n//  We enable streaming on the table so ingestion should take a few seconds at most\n.alter-merge table People policy streamingingestion\n```\n{\n    \"IsEnabled\": true\n}\n```\n\n//  We modify the ingestion batching policy to make it easy to see records coming ingestion\n//  THIS CONFIGURATION SHOULDN'T BE USED IN PRODUCTION:  MaximumBatchingTimeSpan SHOULD BE AT LEAST 1 MINUTE\n.alter table People policy ingestionbatching \"{'MaximumBatchingTimeSpan': '0:0:10', 'MaximumNumberOfItems': 10000}\"\n"
   },
   "resources": [
     {
       "type": "Microsoft.Storage/storageAccounts/blobServices/containers",
-      "apiVersion": "2023-01-01",
+      "apiVersion": "2023-05-01",
       "name": "[format('{0}/{1}/{2}', parameters('storageAccountName'), 'default', parameters('storageContainerName'))]",
       "properties": {
         "publicAccess": "None"
@@ -106,7 +106,7 @@
     },
     {
       "type": "Microsoft.Storage/storageAccounts/blobServices",
-      "apiVersion": "2023-01-01",
+      "apiVersion": "2023-05-01",
       "name": "[format('{0}/{1}', parameters('storageAccountName'), 'default')]",
       "dependsOn": [
         "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccountName'))]"
@@ -114,7 +114,7 @@
     },
     {
       "type": "Microsoft.EventHub/namespaces/eventhubs/consumergroups",
-      "apiVersion": "2021-11-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}/{1}/{2}', parameters('eventHubNamespaceName'), parameters('eventHubName'), 'kustoConsumerGroup')]",
       "properties": {},
       "dependsOn": [
@@ -123,7 +123,7 @@
     },
     {
       "type": "Microsoft.EventHub/namespaces/eventhubs",
-      "apiVersion": "2021-11-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}/{1}', parameters('eventHubNamespaceName'), parameters('eventHubName'))]",
       "properties": {
         "messageRetentionInDays": 2,
@@ -198,12 +198,13 @@
         "tableName": "People"
       },
       "dependsOn": [
+        "[resourceId('Microsoft.EventGrid/systemTopics/eventSubscriptions', parameters('eventGridTopicName'), parameters('eventGridSubscriptionName'))]",
+        "[resourceId('Microsoft.Kusto/clusters', parameters('clusterName'))]",
+        "[resourceId('Microsoft.Kusto/clusters/databases', parameters('clusterName'), parameters('databaseName'))]",
+        "[resourceId('Microsoft.Kusto/clusters/databases/scripts', parameters('clusterName'), parameters('databaseName'), 'db-script')]",
         "[extensionResourceId(resourceId('Microsoft.EventHub/namespaces/eventhubs', parameters('eventHubNamespaceName'), parameters('eventHubName')), 'Microsoft.Authorization/roleAssignments', guid(parameters('clusterName'), parameters('eventHubName'), 'Azure Event Hubs Data Receiver'))]",
         "[resourceId('Microsoft.EventHub/namespaces/eventhubs', parameters('eventHubNamespaceName'), parameters('eventHubName'))]",
         "[resourceId('Microsoft.EventHub/namespaces/eventhubs/consumergroups', parameters('eventHubNamespaceName'), parameters('eventHubName'), 'kustoConsumerGroup')]",
-        "[resourceId('Microsoft.Kusto/clusters/databases', parameters('clusterName'), parameters('databaseName'))]",
-        "[resourceId('Microsoft.Kusto/clusters/databases/scripts', parameters('clusterName'), parameters('databaseName'), 'db-script')]",
-        "[resourceId('Microsoft.EventGrid/systemTopics/eventSubscriptions', parameters('eventGridTopicName'), parameters('eventGridSubscriptionName'))]",
         "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccountName'))]"
       ]
     },
@@ -219,7 +220,7 @@
     },
     {
       "type": "Microsoft.Storage/storageAccounts",
-      "apiVersion": "2023-01-01",
+      "apiVersion": "2023-05-01",
       "name": "[parameters('storageAccountName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -232,7 +233,7 @@
     },
     {
       "type": "Microsoft.EventHub/namespaces",
-      "apiVersion": "2021-11-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('eventHubNamespaceName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -261,7 +262,7 @@
     {
       "type": "Microsoft.Authorization/roleAssignments",
       "apiVersion": "2022-04-01",
-      "scope": "[format('Microsoft.EventHub/namespaces/{0}/eventhubs/{1}', parameters('eventHubNamespaceName'), parameters('eventHubName'))]",
+      "scope": "[resourceId('Microsoft.EventHub/namespaces/eventhubs', parameters('eventHubNamespaceName'), parameters('eventHubName'))]",
       "name": "[guid(resourceId('Microsoft.EventGrid/systemTopics', parameters('eventGridTopicName')), resourceId('Microsoft.EventHub/namespaces/eventhubs', parameters('eventHubNamespaceName'), parameters('eventHubName')), 'rbac')]",
       "properties": {
         "description": "Azure Event Hubs Data Sender",
@@ -294,7 +295,7 @@
     {
       "type": "Microsoft.Authorization/roleAssignments",
       "apiVersion": "2022-04-01",
-      "scope": "[format('Microsoft.EventHub/namespaces/{0}/eventhubs/{1}', parameters('eventHubNamespaceName'), parameters('eventHubName'))]",
+      "scope": "[resourceId('Microsoft.EventHub/namespaces/eventhubs', parameters('eventHubNamespaceName'), parameters('eventHubName'))]",
       "name": "[guid(parameters('clusterName'), parameters('eventHubName'), 'Azure Event Hubs Data Receiver')]",
       "properties": {
         "description": "Give \"Azure Event Hubs Data Receiver\" to the cluster",
@@ -310,7 +311,7 @@
     {
       "type": "Microsoft.Authorization/roleAssignments",
       "apiVersion": "2022-04-01",
-      "scope": "[format('Microsoft.Storage/storageAccounts/{0}/blobServices/{1}', parameters('storageAccountName'), 'default')]",
+      "scope": "[resourceId('Microsoft.Storage/storageAccounts/blobServices', parameters('storageAccountName'), 'default')]",
       "name": "[guid(parameters('clusterName'), parameters('storageContainerName'), 'Storage Blob Data Contributor')]",
       "properties": {
         "description": "Give \"Storage Blob Data Contributor\" to the cluster",
@@ -319,8 +320,8 @@
         "roleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'ba92f5b4-2d11-453d-a403-e96b0029c9fe')]"
       },
       "dependsOn": [
-        "[resourceId('Microsoft.Storage/storageAccounts/blobServices', parameters('storageAccountName'), 'default')]",
-        "[resourceId('Microsoft.Kusto/clusters', parameters('clusterName'))]"
+        "[resourceId('Microsoft.Kusto/clusters', parameters('clusterName'))]",
+        "[resourceId('Microsoft.Storage/storageAccounts/blobServices', parameters('storageAccountName'), 'default')]"
       ]
     }
   ]

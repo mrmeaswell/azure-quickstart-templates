@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.13.1.58284",
-      "templateHash": "147917349027744748"
+      "version": "0.49.2.45890",
+      "templateHash": "457213386073834382"
     }
   },
   "parameters": {
@@ -27,7 +27,7 @@
       }
     },
     "adminPasswordOrSSHKey": {
-      "type": "secureString",
+      "type": "securestring",
       "metadata": {
         "description": "Password or SSH key for the Virtual Machine"
       }
@@ -46,7 +46,7 @@
       }
     },
     "jbossEAPPassword": {
-      "type": "secureString",
+      "type": "securestring",
       "minLength": 12,
       "metadata": {
         "description": "Password for the JBoss EAP Manager"
@@ -70,7 +70,7 @@
       }
     },
     "rhsmPassword": {
-      "type": "secureString",
+      "type": "securestring",
       "metadata": {
         "description": "Password for Red Hat subscription Manager"
       }
@@ -107,7 +107,7 @@
       }
     },
     "_artifactsLocationSasToken": {
-      "type": "secureString",
+      "type": "securestring",
       "defaultValue": "",
       "metadata": {
         "description": "The sasToken required to access _artifactsLocation.  When the template is deployed using the accompanying scripts, a sasToken will be automatically generated."
@@ -128,11 +128,11 @@
     },
     "vmSize": {
       "type": "string",
-      "defaultValue": "Standard_D2s_v3",
+      "defaultValue": "Standard_D2s_v5",
       "allowedValues": [
-        "Standard_D2s_v3",
-        "Standard_D4s_v3",
-        "Standard_D8s_v3",
+        "Standard_D2s_v5",
+        "Standard_D4s_v5",
+        "Standard_D8s_v5",
         "Standard_E2S_v3",
         "Standard_E4S_v3",
         "Standard_E8S_v3",
@@ -210,7 +210,7 @@
   "resources": [
     {
       "type": "Microsoft.Storage/storageAccounts",
-      "apiVersion": "2022-09-01",
+      "apiVersion": "2023-05-01",
       "name": "[variables('bootStorageAccountName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -223,7 +223,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2022-07-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('virtualNetworkName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -251,7 +251,7 @@
         "count": "[length(range(0, parameters('numberOfInstances')))]"
       },
       "type": "Microsoft.Network/networkInterfaces",
-      "apiVersion": "2022-07-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}{1}', variables('nicName'), range(0, parameters('numberOfInstances'))[copyIndex()])]",
       "location": "[parameters('location')]",
       "tags": {
@@ -264,11 +264,11 @@
             "properties": {
               "privateIPAllocationMethod": "Dynamic",
               "subnet": {
-                "id": "[reference(resourceId('Microsoft.Network/virtualNetworks', variables('virtualNetworkName')), '2022-07-01').subnets[0].id]"
+                "id": "[reference(resourceId('Microsoft.Network/virtualNetworks', variables('virtualNetworkName')), '2024-01-01').subnets[0].id]"
               },
               "loadBalancerBackendAddressPools": [
                 {
-                  "id": "[reference(resourceId('Microsoft.Network/loadBalancers', variables('loadBalancersName')), '2022-07-01').backendAddressPools[0].id]"
+                  "id": "[reference(resourceId('Microsoft.Network/loadBalancers', variables('loadBalancersName')), '2024-01-01').backendAddressPools[0].id]"
                 }
               ]
             }
@@ -286,7 +286,7 @@
         "count": "[length(range(0, parameters('numberOfInstances')))]"
       },
       "type": "Microsoft.Compute/virtualMachines",
-      "apiVersion": "2022-08-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('{0}{1}', variables('vmName'), range(0, parameters('numberOfInstances'))[copyIndex()])]",
       "location": "[parameters('location')]",
       "plan": "[if(equals(parameters('rhelOSLicenseType'), 'PAYG'), json('null'), variables('plan'))]",
@@ -322,7 +322,7 @@
         "diagnosticsProfile": {
           "bootDiagnostics": {
             "enabled": true,
-            "storageUri": "[reference(resourceId('Microsoft.Storage/storageAccounts', variables('bootStorageAccountName')), '2022-09-01').primaryEndpoints.blob]"
+            "storageUri": "[reference(resourceId('Microsoft.Storage/storageAccounts', variables('bootStorageAccountName')), '2023-05-01').primaryEndpoints.blob]"
           }
         }
       },
@@ -339,7 +339,7 @@
         "count": "[length(range(0, parameters('numberOfInstances')))]"
       },
       "type": "Microsoft.Compute/virtualMachines/extensions",
-      "apiVersion": "2022-08-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('{0}{1}/jbosseap-setup-extension-{2}', variables('vmName'), range(0, parameters('numberOfInstances'))[copyIndex()], range(0, parameters('numberOfInstances'))[copyIndex()])]",
       "location": "[parameters('location')]",
       "tags": {
@@ -365,7 +365,7 @@
     },
     {
       "type": "Microsoft.Network/loadBalancers",
-      "apiVersion": "2022-07-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('loadBalancersName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -382,7 +382,7 @@
               "privateIPAllocationMethod": "Dynamic",
               "privateIPAddressVersion": "IPv4",
               "subnet": {
-                "id": "[reference(resourceId('Microsoft.Network/virtualNetworks', variables('virtualNetworkName')), '2022-07-01').subnets[0].id]"
+                "id": "[reference(resourceId('Microsoft.Network/virtualNetworks', variables('virtualNetworkName')), '2024-01-01').subnets[0].id]"
               }
             }
           }
@@ -461,7 +461,7 @@
     },
     {
       "type": "Microsoft.Compute/availabilitySets",
-      "apiVersion": "2022-08-01",
+      "apiVersion": "2024-03-01",
       "name": "[variables('availabilitySetName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -477,7 +477,7 @@
     },
     {
       "type": "Microsoft.Storage/storageAccounts",
-      "apiVersion": "2022-09-01",
+      "apiVersion": "2023-05-01",
       "name": "[variables('storageAccountName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -490,7 +490,7 @@
     },
     {
       "type": "Microsoft.Storage/storageAccounts/blobServices/containers",
-      "apiVersion": "2022-09-01",
+      "apiVersion": "2023-05-01",
       "name": "[format('{0}/default/{1}', variables('storageAccountName'), variables('containerName'))]",
       "dependsOn": [
         "[resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName'))]"
@@ -498,7 +498,7 @@
     },
     {
       "type": "Microsoft.Resources/deployments",
-      "apiVersion": "2020-10-01",
+      "apiVersion": "2025-04-01",
       "name": "[variables('guidName')]",
       "properties": {
         "expressionEvaluationOptions": {
@@ -512,8 +512,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.13.1.58284",
-              "templateHash": "3208761235556063943"
+              "version": "0.49.2.45890",
+              "templateHash": "5396157071037984767"
             }
           },
           "resources": []
@@ -524,7 +524,7 @@
   "outputs": {
     "appURL": {
       "type": "string",
-      "value": "[uri(format('http://{0}', reference(resourceId('Microsoft.Network/loadBalancers', variables('loadBalancersName')), '2022-07-01').frontendIPConfigurations[0].properties.privateIPAddress), '/eap-session-replication/')]"
+      "value": "[uri(format('http://{0}', reference(resourceId('Microsoft.Network/loadBalancers', variables('loadBalancersName')), '2024-01-01').frontendIPConfigurations[0].properties.privateIPAddress), '/eap-session-replication/')]"
     }
   }
 }

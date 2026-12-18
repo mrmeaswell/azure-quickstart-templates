@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.5.6.12127",
-      "templateHash": "7994095741658364045"
+      "version": "0.49.2.45890",
+      "templateHash": "8127657365075801020"
     }
   },
   "parameters": {
@@ -33,8 +33,8 @@
     "skuCapacity": {
       "type": "int",
       "defaultValue": 1,
-      "maxValue": 3,
       "minValue": 1,
+      "maxValue": 3,
       "metadata": {
         "description": "Describes plan's instance count"
       }
@@ -46,7 +46,7 @@
       }
     },
     "sqlAdministratorLoginPassword": {
-      "type": "secureString",
+      "type": "securestring",
       "metadata": {
         "description": "The password of the admin user of the SQL Server"
       }
@@ -68,7 +68,7 @@
   "resources": [
     {
       "type": "Microsoft.Sql/servers",
-      "apiVersion": "2021-02-01-preview",
+      "apiVersion": "2023-08-01",
       "name": "[variables('sqlserverName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -82,7 +82,7 @@
     },
     {
       "type": "Microsoft.Sql/servers/databases",
-      "apiVersion": "2021-02-01-preview",
+      "apiVersion": "2023-08-01",
       "name": "[format('{0}/{1}', variables('sqlserverName'), variables('databaseName'))]",
       "location": "[parameters('location')]",
       "tags": {
@@ -101,7 +101,7 @@
     },
     {
       "type": "Microsoft.Sql/servers/firewallRules",
-      "apiVersion": "2021-02-01-preview",
+      "apiVersion": "2023-08-01",
       "name": "[format('{0}/{1}', variables('sqlserverName'), 'AllowAllWindowsAzureIps')]",
       "properties": {
         "endIpAddress": "0.0.0.0",
@@ -113,7 +113,7 @@
     },
     {
       "type": "Microsoft.Web/serverfarms",
-      "apiVersion": "2020-12-01",
+      "apiVersion": "2023-12-01",
       "name": "[variables('hostingPlanName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -126,7 +126,7 @@
     },
     {
       "type": "Microsoft.Web/sites",
-      "apiVersion": "2020-12-01",
+      "apiVersion": "2023-12-01",
       "name": "[variables('websiteName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -142,11 +142,11 @@
     },
     {
       "type": "Microsoft.Web/sites/config",
-      "apiVersion": "2020-12-01",
+      "apiVersion": "2023-12-01",
       "name": "[format('{0}/{1}', variables('websiteName'), 'connectionstrings')]",
       "properties": {
         "DefaultConnection": {
-          "value": "[format('Data Source=tcp:{0},1433;Initial Catalog={1};User Id={2}@{3};Password={4};', reference(resourceId('Microsoft.Sql/servers', variables('sqlserverName'))).fullyQualifiedDomainName, variables('databaseName'), parameters('sqlAdministratorLogin'), reference(resourceId('Microsoft.Sql/servers', variables('sqlserverName'))).fullyQualifiedDomainName, parameters('sqlAdministratorLoginPassword'))]",
+          "value": "[format('Data Source=tcp:{0},1433;Initial Catalog={1};User Id={2}@{3};Password={4};', reference(resourceId('Microsoft.Sql/servers', variables('sqlserverName')), '2023-08-01').fullyQualifiedDomainName, variables('databaseName'), parameters('sqlAdministratorLogin'), reference(resourceId('Microsoft.Sql/servers', variables('sqlserverName')), '2023-08-01').fullyQualifiedDomainName, parameters('sqlAdministratorLoginPassword'))]",
           "type": "SQLAzure"
         }
       },

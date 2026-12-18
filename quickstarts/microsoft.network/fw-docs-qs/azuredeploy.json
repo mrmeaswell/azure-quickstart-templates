@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.26.54.24096",
-      "templateHash": "8395247770070350203"
+      "version": "0.49.2.45890",
+      "templateHash": "3640904825910556435"
     }
   },
   "parameters": {
@@ -73,7 +73,7 @@
         "count": "[length(range(0, 2))]"
       },
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}{1}', variables('nsgName'), add(range(0, 2)[copyIndex()], 1))]",
       "location": "[parameters('location')]",
       "properties": {
@@ -96,7 +96,7 @@
     },
     {
       "type": "Microsoft.Network/publicIPPrefixes",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('ipPrefixName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -113,7 +113,7 @@
         "count": "[length(range(0, 2))]"
       },
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}{1}', variables('publicIpAddressName'), add(range(0, 2)[copyIndex()], 1))]",
       "location": "[parameters('location')]",
       "sku": {
@@ -133,7 +133,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('virtualNetworkName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -164,7 +164,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks/subnets",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}/{1}', variables('virtualNetworkName'), 'AzureFirewallSubnet')]",
       "properties": {
         "addressPrefix": "[variables('fwSubnetPrefix')]",
@@ -181,7 +181,7 @@
         "count": "[length(range(0, 2))]"
       },
       "type": "Microsoft.Compute/virtualMachines",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('{0}{1}', variables('virtualMachineName'), add(range(0, 2)[copyIndex()], 1))]",
       "location": "[parameters('location')]",
       "properties": {
@@ -192,7 +192,7 @@
           "imageReference": {
             "publisher": "MicrosoftWindowsServer",
             "offer": "WindowsServer",
-            "sku": "2019-Datacenter",
+            "sku": "2022-Datacenter",
             "version": "latest"
           },
           "osDisk": {
@@ -233,7 +233,7 @@
         "count": "[length(range(0, 2))]"
       },
       "type": "Microsoft.Network/networkInterfaces",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}{1}', variables('networkInterfaceName'), add(range(0, 2)[copyIndex()], 1))]",
       "location": "[parameters('location')]",
       "properties": {
@@ -242,7 +242,7 @@
             "name": "[format('{0}{1}', variables('ipConfigName'), add(range(0, 2)[copyIndex()], 1))]",
             "properties": {
               "subnet": {
-                "id": "[reference(resourceId('Microsoft.Network/virtualNetworks', variables('virtualNetworkName')), '2023-09-01').subnets[0].id]"
+                "id": "[reference(resourceId('Microsoft.Network/virtualNetworks', variables('virtualNetworkName')), '2024-01-01').subnets[0].id]"
               },
               "primary": true
             }
@@ -261,7 +261,7 @@
     },
     {
       "type": "Microsoft.Network/azureFirewalls",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('firewallName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -361,7 +361,7 @@
                     "*"
                   ],
                   "destinationAddresses": [
-                    "[reference(resourceId('Microsoft.Network/publicIPAddresses', format('{0}{1}', variables('publicIpAddressName'), add(range(0, 2)[0], 1))), '2023-09-01').ipAddress]"
+                    "[reference(resourceId('Microsoft.Network/publicIPAddresses', format('{0}{1}', variables('publicIpAddressName'), add(range(0, 2)[0], 1))), '2024-01-01').ipAddress]"
                   ],
                   "destinationPorts": [
                     "3389"
@@ -378,7 +378,7 @@
                     "*"
                   ],
                   "destinationAddresses": [
-                    "[reference(resourceId('Microsoft.Network/publicIPAddresses', format('{0}{1}', variables('publicIpAddressName'), add(range(0, 2)[1], 1))), '2023-09-01').ipAddress]"
+                    "[reference(resourceId('Microsoft.Network/publicIPAddresses', format('{0}{1}', variables('publicIpAddressName'), add(range(0, 2)[1], 1))), '2024-01-01').ipAddress]"
                   ],
                   "destinationPorts": [
                     "3389"
@@ -396,7 +396,7 @@
     },
     {
       "type": "Microsoft.Network/routeTables",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "rt-01",
       "location": "[parameters('location')]",
       "properties": {

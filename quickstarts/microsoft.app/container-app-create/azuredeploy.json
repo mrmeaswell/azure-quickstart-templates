@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.11.1.770",
-      "templateHash": "17200762197649390026"
+      "version": "0.49.2.45890",
+      "templateHash": "977684876520710507"
     }
   },
   "parameters": {
@@ -87,8 +87,8 @@
     "minReplicas": {
       "type": "int",
       "defaultValue": 1,
-      "maxValue": 25,
       "minValue": 0,
+      "maxValue": 25,
       "metadata": {
         "description": "Minimum number of replicas that will be deployed"
       }
@@ -96,8 +96,8 @@
     "maxReplicas": {
       "type": "int",
       "defaultValue": 3,
-      "maxValue": 25,
       "minValue": 0,
+      "maxValue": 25,
       "metadata": {
         "description": "Maximum number of replicas that will be deployed"
       }
@@ -106,7 +106,7 @@
   "resources": [
     {
       "type": "Microsoft.OperationalInsights/workspaces",
-      "apiVersion": "2022-10-01",
+      "apiVersion": "2023-09-01",
       "name": "[parameters('containerAppLogAnalyticsName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -127,8 +127,8 @@
         "appLogsConfiguration": {
           "destination": "log-analytics",
           "logAnalyticsConfiguration": {
-            "customerId": "[reference(resourceId('Microsoft.OperationalInsights/workspaces', parameters('containerAppLogAnalyticsName'))).customerId]",
-            "sharedKey": "[listKeys(resourceId('Microsoft.OperationalInsights/workspaces', parameters('containerAppLogAnalyticsName')), '2022-10-01').primarySharedKey]"
+            "customerId": "[reference(resourceId('Microsoft.OperationalInsights/workspaces', parameters('containerAppLogAnalyticsName')), '2023-09-01').customerId]",
+            "sharedKey": "[listKeys(resourceId('Microsoft.OperationalInsights/workspaces', parameters('containerAppLogAnalyticsName')), '2023-09-01').primarySharedKey]"
           }
         }
       },
@@ -182,7 +182,7 @@
   "outputs": {
     "containerAppFQDN": {
       "type": "string",
-      "value": "[reference(resourceId('Microsoft.App/containerApps', parameters('containerAppName'))).configuration.ingress.fqdn]"
+      "value": "[reference(resourceId('Microsoft.App/containerApps', parameters('containerAppName')), '2022-06-01-preview').configuration.ingress.fqdn]"
     }
   }
 }

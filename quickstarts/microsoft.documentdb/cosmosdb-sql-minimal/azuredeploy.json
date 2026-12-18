@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.9.1.41621",
-      "templateHash": "17090762923867278967"
+      "version": "0.49.2.45890",
+      "templateHash": "7807931205781003654"
     }
   },
   "parameters": {
@@ -27,7 +27,7 @@
   "resources": [
     {
       "type": "Microsoft.DocumentDB/databaseAccounts",
-      "apiVersion": "2022-05-15",
+      "apiVersion": "2024-05-15",
       "name": "[parameters('accountName')]",
       "location": "[parameters('location')]",
       "kind": "GlobalDocumentDB",

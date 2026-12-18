@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.27.1.19265",
-      "templateHash": "9916649783587000712"
+      "version": "0.49.2.45890",
+      "templateHash": "10649408406621184953"
     }
   },
   "parameters": {
@@ -132,13 +132,13 @@
   "resources": [
     {
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('nsgName')]",
       "location": "[parameters('location')]"
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('loadBalancerPublicIpName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -152,7 +152,7 @@
     },
     {
       "type": "Microsoft.Network/loadBalancers",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('loadBalancerName')]",
       "location": "[parameters('location')]",
       "sku": {

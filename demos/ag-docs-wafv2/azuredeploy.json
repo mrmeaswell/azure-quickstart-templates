@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.15.31.15270",
-      "templateHash": "7253194970749033988"
+      "version": "0.49.2.45890",
+      "templateHash": "17960474106384223312"
     }
   },
   "parameters": {
@@ -56,7 +56,7 @@
         "count": "[length(range(0, 2))]"
       },
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2021-08-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}{1}', variables('nsg_name'), add(range(0, 2)[copyIndex()], 1))]",
       "location": "[parameters('location')]",
       "properties": {
@@ -83,7 +83,7 @@
         "count": "[length(range(0, 3))]"
       },
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2021-08-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}{1}', variables('publicIPAddress_name'), range(0, 3)[copyIndex()])]",
       "location": "[parameters('location')]",
       "sku": {
@@ -97,7 +97,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2021-08-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('virtualNetworks_myVNet_name')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -134,7 +134,7 @@
         "count": "[length(range(0, 2))]"
       },
       "type": "Microsoft.Compute/virtualMachines",
-      "apiVersion": "2021-11-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('{0}{1}', variables('virtualMachines_myVM_name'), add(range(0, 2)[copyIndex()], 1))]",
       "location": "[parameters('location')]",
       "properties": {
@@ -145,7 +145,7 @@
           "imageReference": {
             "publisher": "MicrosoftWindowsServer",
             "offer": "WindowsServer",
-            "sku": "2019-Datacenter",
+            "sku": "2022-Datacenter",
             "version": "latest"
           },
           "osDisk": {
@@ -186,7 +186,7 @@
         "count": "[length(range(0, 2))]"
       },
       "type": "Microsoft.Compute/virtualMachines/extensions",
-      "apiVersion": "2021-11-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('{0}{1}/IIS', variables('virtualMachines_myVM_name'), add(range(0, 2)[copyIndex()], 1))]",
       "location": "[parameters('location')]",
       "properties": {
@@ -204,7 +204,7 @@
     },
     {
       "type": "Microsoft.Network/applicationGateways",
-      "apiVersion": "2021-08-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('applicationGateways_myAppGateway_name')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -358,7 +358,7 @@
         "count": "[length(range(0, 2))]"
       },
       "type": "Microsoft.Network/networkInterfaces",
-      "apiVersion": "2021-08-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}{1}', variables('myNic_name'), add(range(0, 2)[copyIndex()], 1))]",
       "location": "[parameters('location')]",
       "properties": {

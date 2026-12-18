@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.5.6.12127",
-      "templateHash": "5397939755941028352"
+      "version": "0.49.2.45890",
+      "templateHash": "7644083043699772382"
     }
   },
   "parameters": {
@@ -58,7 +58,7 @@
   "resources": [
     {
       "type": "Microsoft.Cdn/profiles",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2024-02-01",
       "name": "[variables('frontDoorProfileName')]",
       "location": "global",
       "sku": {
@@ -67,7 +67,7 @@
     },
     {
       "type": "Microsoft.Cdn/profiles/afdEndpoints",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2024-02-01",
       "name": "[format('{0}/{1}', variables('frontDoorProfileName'), parameters('frontDoorEndpointName'))]",
       "location": "global",
       "properties": {
@@ -79,7 +79,7 @@
     },
     {
       "type": "Microsoft.Cdn/profiles/originGroups",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2024-02-01",
       "name": "[format('{0}/{1}', variables('frontDoorProfileName'), variables('frontDoorOriginGroupName'))]",
       "properties": {
         "loadBalancingSettings": {
@@ -99,13 +99,13 @@
     },
     {
       "type": "Microsoft.Cdn/profiles/originGroups/origins",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2024-02-01",
       "name": "[format('{0}/{1}/{2}', variables('frontDoorProfileName'), variables('frontDoorOriginGroupName'), variables('frontDoorOriginName'))]",
       "properties": {
-        "hostName": "[reference(resourceId('Microsoft.Resources/deployments', 'functionapp')).outputs.functionAppHostName.value]",
+        "hostName": "[reference(resourceId('Microsoft.Resources/deployments', 'functionapp'), '2025-04-01').outputs.functionAppHostName.value]",
         "httpPort": 80,
         "httpsPort": 443,
-        "originHostHeader": "[reference(resourceId('Microsoft.Resources/deployments', 'functionapp')).outputs.functionAppHostName.value]",
+        "originHostHeader": "[reference(resourceId('Microsoft.Resources/deployments', 'functionapp'), '2025-04-01').outputs.functionAppHostName.value]",
         "priority": 1,
         "weight": 1000
       },
@@ -116,7 +116,7 @@
     },
     {
       "type": "Microsoft.Cdn/profiles/afdEndpoints/routes",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2024-02-01",
       "name": "[format('{0}/{1}/{2}', variables('frontDoorProfileName'), parameters('frontDoorEndpointName'), variables('frontDoorRouteName'))]",
       "properties": {
         "originGroup": {
@@ -141,7 +141,7 @@
     },
     {
       "type": "Microsoft.Resources/deployments",
-      "apiVersion": "2020-10-01",
+      "apiVersion": "2025-04-01",
       "name": "functionapp",
       "properties": {
         "expressionEvaluationOptions": {
@@ -159,7 +159,7 @@
             "value": "[parameters('functionPlanSkuName')]"
           },
           "frontDoorId": {
-            "value": "[reference(resourceId('Microsoft.Cdn/profiles', variables('frontDoorProfileName'))).frontDoorId]"
+            "value": "[reference(resourceId('Microsoft.Cdn/profiles', variables('frontDoorProfileName')), '2024-02-01').frontDoorId]"
           }
         },
         "template": {
@@ -168,8 +168,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.5.6.12127",
-              "templateHash": "13979578246436474164"
+              "version": "0.49.2.45890",
+              "templateHash": "12375686368557260356"
             }
           },
           "parameters": {
@@ -206,6 +206,7 @@
             }
           },
           "variables": {
+            "$fxv#0": "#r \"Newtonsoft.Json\"\n\nusing System.Net;\nusing Microsoft.AspNetCore.Mvc;\nusing Microsoft.Extensions.Primitives;\nusing Newtonsoft.Json;\n\npublic static async Task<IActionResult> Run(HttpRequest req, ILogger log)\n{\n    log.LogInformation(\"C# HTTP trigger function processed a request.\");\n    string name = req.Query[\"name\"];\n    string requestBody = await new StreamReader(req.Body).ReadToEndAsync();\n    dynamic data = JsonConvert.DeserializeObject(requestBody);\n    name = name ?? data?.name;\n    \n    string responseMessage = string.IsNullOrEmpty(name)\n        ? \"This HTTP triggered function executed successfully. Pass a name in the query string or in the request body for a personalized response.\"\n        : $\"Hello, {name}. This HTTP triggered function executed successfully.\";\n    \n    return new OkObjectResult(responseMessage);\n}",
             "appServicePlanName": "FunctionPlan",
             "appInsightsName": "AppInsights",
             "storageAccountName": "[format('fnstor{0}', uniqueString(resourceGroup().id, parameters('appName')))]",
@@ -215,7 +216,7 @@
           "resources": [
             {
               "type": "Microsoft.Storage/storageAccounts",
-              "apiVersion": "2021-08-01",
+              "apiVersion": "2023-05-01",
               "name": "[variables('storageAccountName')]",
               "location": "[parameters('location')]",
               "sku": {
@@ -254,7 +255,7 @@
             },
             {
               "type": "Microsoft.Web/serverfarms",
-              "apiVersion": "2020-06-01",
+              "apiVersion": "2023-12-01",
               "name": "[variables('appServicePlanName')]",
               "location": "[parameters('location')]",
               "kind": "[variables('functionPlanKind')]",
@@ -265,7 +266,7 @@
             },
             {
               "type": "Microsoft.Web/sites",
-              "apiVersion": "2020-06-01",
+              "apiVersion": "2023-12-01",
               "name": "[parameters('appName')]",
               "location": "[parameters('location')]",
               "kind": "functionapp",
@@ -275,19 +276,19 @@
                   "appSettings": [
                     {
                       "name": "AzureWebJobsStorage",
-                      "value": "[format('DefaultEndpointsProtocol=https;AccountName={0};EndpointSuffix={1};AccountKey={2}', variables('storageAccountName'), environment().suffixes.storage, listKeys(resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName')), '2021-08-01').keys[0].value)]"
+                      "value": "[format('DefaultEndpointsProtocol=https;AccountName={0};EndpointSuffix={1};AccountKey={2}', variables('storageAccountName'), environment().suffixes.storage, listKeys(resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName')), '2023-05-01').keys[0].value)]"
                     },
                     {
                       "name": "WEBSITE_CONTENTAZUREFILECONNECTIONSTRING",
-                      "value": "[format('DefaultEndpointsProtocol=https;AccountName={0};EndpointSuffix={1};AccountKey={2}', variables('storageAccountName'), environment().suffixes.storage, listKeys(resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName')), '2021-08-01').keys[0].value)]"
+                      "value": "[format('DefaultEndpointsProtocol=https;AccountName={0};EndpointSuffix={1};AccountKey={2}', variables('storageAccountName'), environment().suffixes.storage, listKeys(resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName')), '2023-05-01').keys[0].value)]"
                     },
                     {
                       "name": "APPINSIGHTS_INSTRUMENTATIONKEY",
-                      "value": "[reference(resourceId('Microsoft.Insights/components', variables('appInsightsName'))).InstrumentationKey]"
+                      "value": "[reference(resourceId('Microsoft.Insights/components', variables('appInsightsName')), '2020-02-02').InstrumentationKey]"
                     },
                     {
                       "name": "APPLICATIONINSIGHTS_CONNECTION_STRING",
-                      "value": "[format('InstrumentationKey={0}', reference(resourceId('Microsoft.Insights/components', variables('appInsightsName'))).InstrumentationKey)]"
+                      "value": "[format('InstrumentationKey={0}', reference(resourceId('Microsoft.Insights/components', variables('appInsightsName')), '2020-02-02').InstrumentationKey)]"
                     },
                     {
                       "name": "FUNCTIONS_WORKER_RUNTIME",
@@ -327,7 +328,7 @@
             },
             {
               "type": "Microsoft.Web/sites/functions",
-              "apiVersion": "2021-03-01",
+              "apiVersion": "2023-12-01",
               "name": "[format('{0}/{1}', parameters('appName'), variables('functionName'))]",
               "properties": {
                 "config": {
@@ -350,7 +351,7 @@
                   ]
                 },
                 "files": {
-                  "run.csx": "#r \"Newtonsoft.Json\"\n\nusing System.Net;\nusing Microsoft.AspNetCore.Mvc;\nusing Microsoft.Extensions.Primitives;\nusing Newtonsoft.Json;\n\npublic static async Task<IActionResult> Run(HttpRequest req, ILogger log)\n{\n    log.LogInformation(\"C# HTTP trigger function processed a request.\");\n    string name = req.Query[\"name\"];\n    string requestBody = await new StreamReader(req.Body).ReadToEndAsync();\n    dynamic data = JsonConvert.DeserializeObject(requestBody);\n    name = name ?? data?.name;\n    \n    string responseMessage = string.IsNullOrEmpty(name)\n        ? \"This HTTP triggered function executed successfully. Pass a name in the query string or in the request body for a personalized response.\"\n        : $\"Hello, {name}. This HTTP triggered function executed successfully.\";\n    \n    return new OkObjectResult(responseMessage);\n}"
+                  "run.csx": "[variables('$fxv#0')]"
                 }
               },
               "dependsOn": [
@@ -361,7 +362,7 @@
           "outputs": {
             "functionAppHostName": {
               "type": "string",
-              "value": "[reference(resourceId('Microsoft.Web/sites', parameters('appName'))).defaultHostName]"
+              "value": "[reference(resourceId('Microsoft.Web/sites', parameters('appName')), '2023-12-01').defaultHostName]"
             },
             "functionName": {
               "type": "string",
@@ -378,11 +379,11 @@
   "outputs": {
     "frontDoorEndpointFunctionUrl": {
       "type": "string",
-      "value": "[format('https://{0}/api/{1}', reference(resourceId('Microsoft.Cdn/profiles/afdEndpoints', variables('frontDoorProfileName'), parameters('frontDoorEndpointName'))).hostName, reference(resourceId('Microsoft.Resources/deployments', 'functionapp')).outputs.functionName.value)]"
+      "value": "[format('https://{0}/api/{1}', reference(resourceId('Microsoft.Cdn/profiles/afdEndpoints', variables('frontDoorProfileName'), parameters('frontDoorEndpointName')), '2024-02-01').hostName, reference(resourceId('Microsoft.Resources/deployments', 'functionapp'), '2025-04-01').outputs.functionName.value)]"
     },
     "functionAppFunctionUrl": {
       "type": "string",
-      "value": "[format('https://{0}/api/{1}', reference(resourceId('Microsoft.Resources/deployments', 'functionapp')).outputs.functionAppHostName.value, reference(resourceId('Microsoft.Resources/deployments', 'functionapp')).outputs.functionName.value)]"
+      "value": "[format('https://{0}/api/{1}', reference(resourceId('Microsoft.Resources/deployments', 'functionapp'), '2025-04-01').outputs.functionAppHostName.value, reference(resourceId('Microsoft.Resources/deployments', 'functionapp'), '2025-04-01').outputs.functionName.value)]"
     }
   }
 }

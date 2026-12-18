@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.27.1.19265",
-      "templateHash": "10556990387604072421"
+      "version": "0.49.2.45890",
+      "templateHash": "4578825808791062579"
     }
   },
   "parameters": {
@@ -174,7 +174,7 @@
   "resources": [
     {
       "type": "Microsoft.Web/serverfarms",
-      "apiVersion": "2023-01-01",
+      "apiVersion": "2023-12-01",
       "name": "[variables('servicePlanName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -189,7 +189,7 @@
     },
     {
       "type": "Microsoft.Web/sites",
-      "apiVersion": "2023-01-01",
+      "apiVersion": "2023-12-01",
       "name": "[parameters('siteName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -204,11 +204,11 @@
     },
     {
       "type": "Microsoft.Web/sites/config",
-      "apiVersion": "2023-01-01",
+      "apiVersion": "2023-12-01",
       "name": "[format('{0}/{1}', parameters('siteName'), 'appsettings')]",
       "properties": {
         "SONAR_ES_BOOTSTRAP_CHECKS_DISABLE": "true",
-        "SONAR_JDBC_URL": "[format('jdbc:sqlserver://{0}:1433;databaseName={1};encrypt=true;trustServerCertificate=false;hostNameInCertificate={2};loginTimeout=30;', reference(resourceId('Microsoft.Sql/servers', variables('sqlServerName')), '2021-11-01').fullyQualifiedDomainName, variables('databaseName'), replace(reference(resourceId('Microsoft.Sql/servers', variables('sqlServerName')), '2021-11-01').fullyQualifiedDomainName, format('{0}.', variables('sqlServerName')), '*.'))]",
+        "SONAR_JDBC_URL": "[format('jdbc:sqlserver://{0}:1433;databaseName={1};encrypt=true;trustServerCertificate=false;hostNameInCertificate={2};loginTimeout=30;', reference(resourceId('Microsoft.Sql/servers', variables('sqlServerName')), '2023-08-01').fullyQualifiedDomainName, variables('databaseName'), replace(reference(resourceId('Microsoft.Sql/servers', variables('sqlServerName')), '2023-08-01').fullyQualifiedDomainName, format('{0}.', variables('sqlServerName')), '*.'))]",
         "SONAR_JDBC_USERNAME": "[parameters('sqlServerAdministratorUsername')]",
         "SONAR_JDBC_PASSWORD": "[parameters('sqlServerAdministratorPassword')]"
       },
@@ -219,7 +219,7 @@
     },
     {
       "type": "Microsoft.Sql/servers",
-      "apiVersion": "2021-11-01",
+      "apiVersion": "2023-08-01",
       "name": "[variables('sqlServerName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -230,7 +230,7 @@
     },
     {
       "type": "Microsoft.Sql/servers/firewallRules",
-      "apiVersion": "2021-11-01",
+      "apiVersion": "2023-08-01",
       "name": "[format('{0}/{1}', variables('sqlServerName'), format('{0}firewall', variables('sqlServerName')))]",
       "properties": {
         "startIpAddress": "0.0.0.0",
@@ -242,7 +242,7 @@
     },
     {
       "type": "Microsoft.Sql/servers/databases",
-      "apiVersion": "2021-11-01",
+      "apiVersion": "2023-08-01",
       "name": "[format('{0}/{1}', variables('sqlServerName'), variables('databaseName'))]",
       "location": "[parameters('location')]",
       "sku": {

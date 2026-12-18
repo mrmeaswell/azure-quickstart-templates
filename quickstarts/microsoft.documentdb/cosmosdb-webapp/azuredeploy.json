@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.9.1.41621",
-      "templateHash": "4450762568990258923"
+      "version": "0.49.2.45890",
+      "templateHash": "7015214401675572554"
     }
   },
   "parameters": {
@@ -27,9 +27,6 @@
     "appServicePlanTier": {
       "type": "string",
       "defaultValue": "F1",
-      "metadata": {
-        "description": "App Service Plan's pricing tier. Details at https://azure.microsoft.com/pricing/details/app-service/"
-      },
       "allowedValues": [
         "F1",
         "D1",
@@ -43,16 +40,19 @@
         "P2",
         "P3",
         "P4"
-      ]
+      ],
+      "metadata": {
+        "description": "App Service Plan's pricing tier. Details at https://azure.microsoft.com/pricing/details/app-service/"
+      }
     },
     "appServicePlanInstances": {
       "type": "int",
       "defaultValue": 1,
+      "minValue": 1,
+      "maxValue": 3,
       "metadata": {
         "description": "App Service Plan's instance count"
-      },
-      "maxValue": 3,
-      "minValue": 1
+      }
     },
     "repositoryUrl": {
       "type": "string",
@@ -91,7 +91,7 @@
   "resources": [
     {
       "type": "Microsoft.DocumentDB/databaseAccounts",
-      "apiVersion": "2022-05-15",
+      "apiVersion": "2024-05-15",
       "name": "[variables('cosmosAccountName')]",
       "kind": "GlobalDocumentDB",
       "location": "[parameters('location')]",
@@ -111,7 +111,7 @@
     },
     {
       "type": "Microsoft.Web/serverfarms",
-      "apiVersion": "2021-03-01",
+      "apiVersion": "2023-12-01",
       "name": "[variables('hostingPlanName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -121,7 +121,7 @@
     },
     {
       "type": "Microsoft.Web/sites",
-      "apiVersion": "2021-03-01",
+      "apiVersion": "2023-12-01",
       "name": "[variables('websiteName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -130,11 +130,11 @@
           "appSettings": [
             {
               "name": "CosmosDb:Account",
-              "value": "[reference(resourceId('Microsoft.DocumentDB/databaseAccounts', variables('cosmosAccountName'))).documentEndpoint]"
+              "value": "[reference(resourceId('Microsoft.DocumentDB/databaseAccounts', variables('cosmosAccountName')), '2024-05-15').documentEndpoint]"
             },
             {
               "name": "CosmosDb:Key",
-              "value": "[listKeys(resourceId('Microsoft.DocumentDB/databaseAccounts', variables('cosmosAccountName')), '2022-05-15').primaryMasterKey]"
+              "value": "[listKeys(resourceId('Microsoft.DocumentDB/databaseAccounts', variables('cosmosAccountName')), '2024-05-15').primaryMasterKey]"
             },
             {
               "name": "CosmosDb:DatabaseName",
@@ -154,7 +154,7 @@
     },
     {
       "type": "Microsoft.Web/sites/sourcecontrols",
-      "apiVersion": "2021-03-01",
+      "apiVersion": "2023-12-01",
       "name": "[format('{0}/web', variables('websiteName'))]",
       "properties": {
         "repoUrl": "[parameters('repositoryUrl')]",

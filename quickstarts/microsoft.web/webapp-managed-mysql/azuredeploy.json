@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.5.6.12127",
-      "templateHash": "15014990902072516599"
+      "version": "0.49.2.45890",
+      "templateHash": "1928599096260683945"
     }
   },
   "parameters": {
@@ -23,9 +23,9 @@
       }
     },
     "administratorLoginPassword": {
-      "type": "secureString",
-      "maxLength": 128,
+      "type": "securestring",
       "minLength": 8,
+      "maxLength": 128,
       "metadata": {
         "description": "Database administrator password"
       }
@@ -119,7 +119,7 @@
   "resources": [
     {
       "type": "Microsoft.Web/serverfarms",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2023-12-01",
       "name": "[variables('hostingPlanName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -132,7 +132,7 @@
     },
     {
       "type": "Microsoft.Web/sites",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2023-12-01",
       "name": "[parameters('siteName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -144,11 +144,11 @@
     },
     {
       "type": "Microsoft.Web/sites/config",
-      "apiVersion": "2020-06-01",
+      "apiVersion": "2023-12-01",
       "name": "[format('{0}/{1}', parameters('siteName'), 'connectionstrings')]",
       "properties": {
         "defaultConnection": {
-          "value": "[format('Database={0};Data Source={1};User Id={2}@{3};Password={4}', variables('databaseName'), reference(resourceId('Microsoft.DBforMySQL/servers', variables('serverName'))).fullyQualifiedDomainName, parameters('administratorLogin'), variables('serverName'), parameters('administratorLoginPassword'))]",
+          "value": "[format('Database={0};Data Source={1};User Id={2}@{3};Password={4}', variables('databaseName'), reference(resourceId('Microsoft.DBforMySQL/servers', variables('serverName')), '2017-12-01').fullyQualifiedDomainName, parameters('administratorLogin'), variables('serverName'), parameters('administratorLoginPassword'))]",
           "type": "MySql"
         }
       },

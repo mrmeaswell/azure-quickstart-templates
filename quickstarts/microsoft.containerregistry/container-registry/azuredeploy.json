@@ -4,18 +4,18 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.8.9.13224",
-      "templateHash": "3623591997234573037"
+      "version": "0.49.2.45890",
+      "templateHash": "16832169887792651994"
     }
   },
   "parameters": {
     "acrName": {
       "type": "string",
+      "minLength": 5,
+      "maxLength": 50,
       "metadata": {
         "description": "Name of the azure container registry (must be globally unique)"
-      },
-      "maxLength": 50,
-      "minLength": 5
+      }
     },
     "acrAdminUserEnabled": {
       "type": "bool",
@@ -34,20 +34,20 @@
     "acrSku": {
       "type": "string",
       "defaultValue": "Basic",
-      "metadata": {
-        "description": "Tier of your Azure Container Registry."
-      },
       "allowedValues": [
         "Basic",
         "Standard",
         "Premium"
-      ]
+      ],
+      "metadata": {
+        "description": "Tier of your Azure Container Registry."
+      }
     }
   },
   "resources": [
     {
       "type": "Microsoft.ContainerRegistry/registries",
-      "apiVersion": "2021-09-01",
+      "apiVersion": "2023-07-01",
       "name": "[parameters('acrName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -65,7 +65,7 @@
   "outputs": {
     "acrLoginServer": {
       "type": "string",
-      "value": "[reference(resourceId('Microsoft.ContainerRegistry/registries', parameters('acrName'))).loginServer]"
+      "value": "[reference(resourceId('Microsoft.ContainerRegistry/registries', parameters('acrName')), '2023-07-01').loginServer]"
     }
   }
 }

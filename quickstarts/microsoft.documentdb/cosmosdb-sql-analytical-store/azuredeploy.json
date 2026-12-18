@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.9.1.41621",
-      "templateHash": "4534243826746859694"
+      "version": "0.49.2.45890",
+      "templateHash": "468603538008678862"
     }
   },
   "parameters": {
@@ -58,8 +58,8 @@
     "manualProvisionedThroughput": {
       "type": "int",
       "defaultValue": 400,
-      "maxValue": 1000000,
       "minValue": 400,
+      "maxValue": 1000000,
       "metadata": {
         "description": "Throughput value when using Manual Throughput Policy for the container"
       }
@@ -67,8 +67,8 @@
     "autoscaleMaxThroughput": {
       "type": "int",
       "defaultValue": 1000,
-      "maxValue": 1000000,
       "minValue": 1000,
+      "maxValue": 1000000,
       "metadata": {
         "description": "Maximum throughput when using Autoscale Throughput Policy for the container"
       }
@@ -76,8 +76,8 @@
     "analyticalStoreTTL": {
       "type": "int",
       "defaultValue": -1,
-      "maxValue": 2147483647,
       "minValue": -1,
+      "maxValue": 2147483647,
       "metadata": {
         "description": "Time to Live for data in analytical store. (-1 no expiry)"
       }
@@ -105,7 +105,7 @@
   "resources": [
     {
       "type": "Microsoft.DocumentDB/databaseAccounts",
-      "apiVersion": "2022-05-15",
+      "apiVersion": "2024-05-15",
       "name": "[toLower(parameters('accountName'))]",
       "location": "[parameters('location')]",
       "properties": {
@@ -119,7 +119,7 @@
     },
     {
       "type": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases",
-      "apiVersion": "2022-05-15",
+      "apiVersion": "2024-05-15",
       "name": "[format('{0}/{1}', toLower(parameters('accountName')), parameters('databaseName'))]",
       "properties": {
         "resource": {
@@ -132,7 +132,7 @@
     },
     {
       "type": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers",
-      "apiVersion": "2022-05-15",
+      "apiVersion": "2024-05-15",
       "name": "[format('{0}/{1}/{2}', toLower(parameters('accountName')), parameters('databaseName'), parameters('containerName'))]",
       "properties": {
         "resource": {

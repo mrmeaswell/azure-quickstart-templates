@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.15.31.15270",
-      "templateHash": "11556880252039009077"
+      "version": "0.49.2.45890",
+      "templateHash": "1577620518002168821"
     }
   },
   "parameters": {
@@ -47,8 +47,8 @@
     "skuCapacity": {
       "type": "int",
       "defaultValue": 1,
-      "maxValue": 3,
       "minValue": 1,
+      "maxValue": 3,
       "metadata": {
         "description": "Describes plan's instance count"
       }
@@ -64,7 +64,7 @@
   "resources": [
     {
       "type": "Microsoft.Web/serverfarms",
-      "apiVersion": "2022-03-01",
+      "apiVersion": "2023-12-01",
       "name": "[parameters('hostingPlanName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -78,7 +78,7 @@
     },
     {
       "type": "Microsoft.Web/sites",
-      "apiVersion": "2022-03-01",
+      "apiVersion": "2023-12-01",
       "name": "[parameters('webSiteName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -94,7 +94,7 @@
     },
     {
       "type": "Microsoft.Web/sites/config",
-      "apiVersion": "2022-03-01",
+      "apiVersion": "2023-12-01",
       "name": "[format('{0}/{1}', parameters('webSiteName'), 'web')]",
       "properties": {
         "javaVersion": "1.8",

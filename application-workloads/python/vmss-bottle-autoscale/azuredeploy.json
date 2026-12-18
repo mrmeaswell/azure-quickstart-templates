@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.24.24.22086",
-      "templateHash": "5938224263232242545"
+      "version": "0.49.2.45890",
+      "templateHash": "7781941587857018426"
     }
   },
   "parameters": {
@@ -18,7 +18,7 @@
     },
     "vmSku": {
       "type": "string",
-      "defaultValue": "Standard_D2s_v3",
+      "defaultValue": "Standard_D2s_v5",
       "metadata": {
         "description": "Size of VMs in the VM Scale Set."
       }
@@ -132,7 +132,7 @@
   "resources": [
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2023-04-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('virtualNetworkName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -153,7 +153,7 @@
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2023-04-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('publicIPAddressName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -165,7 +165,7 @@
     },
     {
       "type": "Microsoft.Network/loadBalancers",
-      "apiVersion": "2023-04-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('loadBalancerName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -217,7 +217,7 @@
     },
     {
       "type": "Microsoft.Compute/virtualMachineScaleSets",
-      "apiVersion": "2023-03-01",
+      "apiVersion": "2024-03-01",
       "name": "[parameters('vmssName')]",
       "location": "[parameters('location')]",
       "sku": {
@@ -256,19 +256,19 @@
                       "name": "[variables('ipConfigName')]",
                       "properties": {
                         "subnet": {
-                          "id": "[reference(resourceId('Microsoft.Network/virtualNetworks', variables('virtualNetworkName')), '2023-04-01').subnets[0].id]"
+                          "id": "[reference(resourceId('Microsoft.Network/virtualNetworks', variables('virtualNetworkName')), '2024-01-01').subnets[0].id]"
                         },
                         "loadBalancerBackendAddressPools": [
                           {
-                            "id": "[reference(resourceId('Microsoft.Network/loadBalancers', variables('loadBalancerName')), '2023-04-01').backendAddressPools[0].id]"
+                            "id": "[reference(resourceId('Microsoft.Network/loadBalancers', variables('loadBalancerName')), '2024-01-01').backendAddressPools[0].id]"
                           }
                         ],
                         "loadBalancerInboundNatPools": [
                           {
-                            "id": "[reference(resourceId('Microsoft.Network/loadBalancers', variables('loadBalancerName')), '2023-04-01').inboundNatPools[0].id]"
+                            "id": "[reference(resourceId('Microsoft.Network/loadBalancers', variables('loadBalancerName')), '2024-01-01').inboundNatPools[0].id]"
                           },
                           {
-                            "id": "[reference(resourceId('Microsoft.Network/loadBalancers', variables('loadBalancerName')), '2023-04-01').inboundNatPools[1].id]"
+                            "id": "[reference(resourceId('Microsoft.Network/loadBalancers', variables('loadBalancerName')), '2024-01-01').inboundNatPools[1].id]"
                           }
                         ]
                       }

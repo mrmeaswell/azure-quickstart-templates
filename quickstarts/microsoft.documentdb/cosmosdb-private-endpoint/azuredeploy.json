@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.9.1.41621",
-      "templateHash": "14000074124766507404"
+      "version": "0.49.2.45890",
+      "templateHash": "14413696420984715617"
     }
   },
   "parameters": {
@@ -61,7 +61,7 @@
   "resources": [
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2021-08-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('virtualNetworkName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -83,7 +83,7 @@
     },
     {
       "type": "Microsoft.DocumentDB/databaseAccounts",
-      "apiVersion": "2022-05-15",
+      "apiVersion": "2024-05-15",
       "name": "[parameters('accountName')]",
       "location": "[parameters('location')]",
       "kind": "GlobalDocumentDB",
@@ -100,7 +100,7 @@
     },
     {
       "type": "Microsoft.Network/privateEndpoints",
-      "apiVersion": "2021-08-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('privateEndpointName')]",
       "location": "[parameters('location')]",
       "properties": {

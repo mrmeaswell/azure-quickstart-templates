@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.13.1.58284",
-      "templateHash": "1894707979421186109"
+      "version": "0.49.2.45890",
+      "templateHash": "7769235696154659737"
     }
   },
   "parameters": {
@@ -87,8 +87,8 @@
     "minReplicas": {
       "type": "int",
       "defaultValue": 1,
-      "maxValue": 25,
       "minValue": 0,
+      "maxValue": 25,
       "metadata": {
         "description": "Minimum number of replicas that will be deployed"
       }
@@ -96,8 +96,8 @@
     "maxReplicas": {
       "type": "int",
       "defaultValue": 3,
-      "maxValue": 25,
       "minValue": 0,
+      "maxValue": 25,
       "metadata": {
         "description": "Maximum number of replicas that will be deployed"
       }
@@ -106,7 +106,7 @@
   "resources": [
     {
       "type": "Microsoft.OperationalInsights/workspaces",
-      "apiVersion": "2022-10-01",
+      "apiVersion": "2023-09-01",
       "name": "[parameters('containerAppLogAnalyticsName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -117,15 +117,15 @@
     },
     {
       "type": "Microsoft.App/managedEnvironments",
-      "apiVersion": "2022-03-01",
+      "apiVersion": "2024-03-01",
       "name": "[parameters('containerAppEnvName')]",
       "location": "[parameters('location')]",
       "properties": {
         "appLogsConfiguration": {
           "destination": "log-analytics",
           "logAnalyticsConfiguration": {
-            "customerId": "[reference(resourceId('Microsoft.OperationalInsights/workspaces', parameters('containerAppLogAnalyticsName')), '2022-10-01').customerId]",
-            "sharedKey": "[listKeys(resourceId('Microsoft.OperationalInsights/workspaces', parameters('containerAppLogAnalyticsName')), '2022-10-01').primarySharedKey]"
+            "customerId": "[reference(resourceId('Microsoft.OperationalInsights/workspaces', parameters('containerAppLogAnalyticsName')), '2023-09-01').customerId]",
+            "sharedKey": "[listKeys(resourceId('Microsoft.OperationalInsights/workspaces', parameters('containerAppLogAnalyticsName')), '2023-09-01').primarySharedKey]"
           }
         }
       },
@@ -135,7 +135,7 @@
     },
     {
       "type": "Microsoft.App/containerApps",
-      "apiVersion": "2022-03-01",
+      "apiVersion": "2024-03-01",
       "name": "[parameters('containerAppName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -189,7 +189,7 @@
   "outputs": {
     "containerAppFQDN": {
       "type": "string",
-      "value": "[reference(resourceId('Microsoft.App/containerApps', parameters('containerAppName')), '2022-03-01').configuration.ingress.fqdn]"
+      "value": "[reference(resourceId('Microsoft.App/containerApps', parameters('containerAppName')), '2024-03-01').configuration.ingress.fqdn]"
     }
   }
 }

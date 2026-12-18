@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.26.54.24096",
-      "templateHash": "15855786620646717380"
+      "version": "0.49.2.45890",
+      "templateHash": "1318813390151736260"
     }
   },
   "parameters": {
@@ -71,7 +71,7 @@
   "resources": [
     {
       "type": "Microsoft.Sql/servers",
-      "apiVersion": "2023-08-01-preview",
+      "apiVersion": "2023-08-01",
       "name": "[parameters('sqlServerName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -85,7 +85,7 @@
     },
     {
       "type": "Microsoft.Sql/servers/databases",
-      "apiVersion": "2023-08-01-preview",
+      "apiVersion": "2023-08-01",
       "name": "[format('{0}/{1}', parameters('sqlServerName'), parameters('databasesName'))]",
       "location": "[parameters('location')]",
       "sku": {
@@ -106,7 +106,7 @@
     },
     {
       "type": "Microsoft.Sql/servers/databases/transparentDataEncryption",
-      "apiVersion": "2023-08-01-preview",
+      "apiVersion": "2023-08-01",
       "name": "[format('{0}/{1}/{2}', parameters('sqlServerName'), parameters('databasesName'), 'current')]",
       "properties": {
         "state": "[parameters('transparentDataEncryption')]"
@@ -117,7 +117,7 @@
     },
     {
       "type": "Microsoft.Sql/servers/securityAlertPolicies",
-      "apiVersion": "2023-08-01-preview",
+      "apiVersion": "2023-08-01",
       "name": "[format('{0}/{1}', parameters('sqlServerName'), 'default')]",
       "properties": {
         "state": "Enabled"
@@ -128,7 +128,7 @@
     },
     {
       "type": "Microsoft.Sql/servers/auditingSettings",
-      "apiVersion": "2023-08-01-preview",
+      "apiVersion": "2023-08-01",
       "name": "[format('{0}/{1}', parameters('sqlServerName'), 'default')]",
       "properties": {
         "isAzureMonitorTargetEnabled": true,

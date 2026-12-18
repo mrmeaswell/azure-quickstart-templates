@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.25.53.49325",
-      "templateHash": "12459686307547952348"
+      "version": "0.49.2.45890",
+      "templateHash": "15508300259719677553"
     }
   },
   "parameters": {
@@ -30,9 +30,9 @@
     },
     "webSrvVMSize": {
       "type": "string",
-      "defaultValue": "Standard_D2s_v3",
+      "defaultValue": "Standard_D2s_v5",
       "allowedValues": [
-        "Standard_D2s_v3"
+        "Standard_D2s_v5"
       ],
       "metadata": {
         "description": "The size of the Web Server VMs Created"
@@ -51,9 +51,9 @@
     },
     "sqlVMSize": {
       "type": "string",
-      "defaultValue": "Standard_D4s_v3",
+      "defaultValue": "Standard_D4s_v5",
       "allowedValues": [
-        "Standard_D4s_v3"
+        "Standard_D4s_v5"
       ],
       "metadata": {
         "description": "The size of the SQL VM Created"
@@ -119,7 +119,7 @@
   "resources": [
     {
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('feNSGName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -146,7 +146,7 @@
     },
     {
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('dbNSGName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -201,7 +201,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('virtualNetworkName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -241,7 +241,7 @@
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('sqlPublicIPName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -254,7 +254,7 @@
     },
     {
       "type": "Microsoft.Network/networkInterfaces",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('sqlSrvDBNicName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -283,7 +283,7 @@
     },
     {
       "type": "Microsoft.Compute/virtualMachines",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('{0}sqlSrv14', parameters('envPrefixName'))]",
       "location": "[parameters('location')]",
       "tags": {
@@ -329,7 +329,7 @@
     },
     {
       "type": "Microsoft.Compute/availabilitySets",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-03-01",
       "name": "[variables('webSrvAvailabilitySetName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -345,7 +345,7 @@
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('webSrvPublicIPName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -361,7 +361,7 @@
     },
     {
       "type": "Microsoft.Network/loadBalancers",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('webLbName')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -426,7 +426,7 @@
         "count": "[length(range(0, variables('webSrvNumbOfInstances')))]"
       },
       "type": "Microsoft.Network/networkInterfaces",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-01-01",
       "name": "[format('{0}{1}', variables('webSrvNicName'), range(0, variables('webSrvNumbOfInstances'))[copyIndex()])]",
       "location": "[parameters('location')]",
       "tags": {
@@ -461,7 +461,7 @@
         "count": "[length(range(0, variables('webSrvNumbOfInstances')))]"
       },
       "type": "Microsoft.Compute/virtualMachines",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('{0}{1}', variables('webSrvName'), range(0, variables('webSrvNumbOfInstances'))[copyIndex()])]",
       "location": "[parameters('location')]",
       "tags": {
@@ -517,7 +517,7 @@
         "count": "[length(range(0, variables('webSrvNumbOfInstances')))]"
       },
       "type": "Microsoft.Compute/virtualMachines/extensions",
-      "apiVersion": "2023-09-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('{0}/{1}', format('{0}{1}', variables('webSrvName'), range(0, variables('webSrvNumbOfInstances'))[range(0, variables('webSrvNumbOfInstances'))[copyIndex()]]), variables('vmExtensionName'))]",
       "location": "[parameters('location')]",
       "tags": {
@@ -541,7 +541,7 @@
       },
       "type": "Microsoft.GuestConfiguration/guestConfigurationAssignments",
       "apiVersion": "2022-01-25",
-      "scope": "[format('Microsoft.Compute/virtualMachines/{0}', format('{0}{1}', variables('webSrvName'), range(0, variables('webSrvNumbOfInstances'))[range(0, variables('webSrvNumbOfInstances'))[copyIndex()]]))]",
+      "scope": "[resourceId('Microsoft.Compute/virtualMachines', format('{0}{1}', variables('webSrvName'), range(0, variables('webSrvNumbOfInstances'))[range(0, variables('webSrvNumbOfInstances'))[copyIndex()]]))]",
       "name": "webServerConfig",
       "location": "[parameters('location')]",
       "properties": {

@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.5.6.12127",
-      "templateHash": "12138594848974311660"
+      "version": "0.49.2.45890",
+      "templateHash": "3882723066012545391"
     }
   },
   "parameters": {
@@ -32,13 +32,13 @@
     "wafMode": {
       "type": "string",
       "defaultValue": "Prevention",
-      "metadata": {
-        "description": "The mode that the WAF should be deployed using. In 'Prevention' mode, the WAF will block requests it detects as malicious. In 'Detection' mode, the WAF will not block requests and will simply log the request."
-      },
       "allowedValues": [
         "Detection",
         "Prevention"
-      ]
+      ],
+      "metadata": {
+        "description": "The mode that the WAF should be deployed using. In 'Prevention' mode, the WAF will block requests it detects as malicious. In 'Detection' mode, the WAF will not block requests and will simply log the request."
+      }
     },
     "wafManagedRuleSets": {
       "type": "array",
@@ -76,7 +76,7 @@
   "resources": [
     {
       "type": "Microsoft.Cdn/profiles",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2024-02-01",
       "name": "[variables('profileName')]",
       "location": "global",
       "sku": {
@@ -85,7 +85,7 @@
     },
     {
       "type": "Microsoft.Cdn/profiles/afdEndpoints",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2024-02-01",
       "name": "[format('{0}/{1}', variables('profileName'), parameters('endpointName'))]",
       "location": "global",
       "properties": {
@@ -97,7 +97,7 @@
     },
     {
       "type": "Microsoft.Cdn/profiles/originGroups",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2024-02-01",
       "name": "[format('{0}/{1}', variables('profileName'), variables('originGroupName'))]",
       "properties": {
         "loadBalancingSettings": {
@@ -117,7 +117,7 @@
     },
     {
       "type": "Microsoft.Cdn/profiles/originGroups/origins",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2024-02-01",
       "name": "[format('{0}/{1}/{2}', variables('profileName'), variables('originGroupName'), variables('originName'))]",
       "properties": {
         "hostName": "[parameters('originHostName')]",
@@ -133,7 +133,7 @@
     },
     {
       "type": "Microsoft.Cdn/profiles/afdEndpoints/routes",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2024-02-01",
       "name": "[format('{0}/{1}/{2}', variables('profileName'), parameters('endpointName'), variables('routeName'))]",
       "properties": {
         "originGroup": {
@@ -176,7 +176,7 @@
     },
     {
       "type": "Microsoft.Cdn/profiles/securityPolicies",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2024-02-01",
       "name": "[format('{0}/{1}', variables('profileName'), variables('securityPolicyName'))]",
       "properties": {
         "parameters": {
@@ -206,7 +206,7 @@
     },
     {
       "type": "Microsoft.OperationalInsights/workspaces",
-      "apiVersion": "2021-06-01",
+      "apiVersion": "2023-09-01",
       "name": "[parameters('logAnalyticsWorkspaceName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -219,7 +219,7 @@
     {
       "type": "Microsoft.Insights/diagnosticSettings",
       "apiVersion": "2021-05-01-preview",
-      "scope": "[format('Microsoft.Cdn/profiles/{0}', variables('profileName'))]",
+      "scope": "[resourceId('Microsoft.Cdn/profiles', variables('profileName'))]",
       "name": "diagnosticSettings",
       "properties": {
         "workspaceId": "[resourceId('Microsoft.OperationalInsights/workspaces', parameters('logAnalyticsWorkspaceName'))]",
@@ -243,7 +243,7 @@
   "outputs": {
     "frontDoorEndpointHostName": {
       "type": "string",
-      "value": "[reference(resourceId('Microsoft.Cdn/profiles/afdEndpoints', variables('profileName'), parameters('endpointName'))).hostName]"
+      "value": "[reference(resourceId('Microsoft.Cdn/profiles/afdEndpoints', variables('profileName'), parameters('endpointName')), '2024-02-01').hostName]"
     }
   }
 }

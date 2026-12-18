@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.17.1.54307",
-      "templateHash": "2861010078937229146"
+      "version": "0.49.2.45890",
+      "templateHash": "10591774039807559887"
     }
   },
   "parameters": {
@@ -93,8 +93,8 @@
     "storageSizeInGB": {
       "type": "int",
       "defaultValue": 256,
-      "maxValue": 8192,
       "minValue": 32,
+      "maxValue": 8192,
       "metadata": {
         "description": "Enter storage size."
       }
@@ -118,7 +118,7 @@
   "resources": [
     {
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2021-08-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('networkSecurityGroupName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -184,7 +184,7 @@
     },
     {
       "type": "Microsoft.Network/routeTables",
-      "apiVersion": "2021-08-01",
+      "apiVersion": "2024-01-01",
       "name": "[variables('routeTableName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -193,7 +193,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2021-08-01",
+      "apiVersion": "2024-01-01",
       "name": "[parameters('virtualNetworkName')]",
       "location": "[parameters('location')]",
       "properties": {

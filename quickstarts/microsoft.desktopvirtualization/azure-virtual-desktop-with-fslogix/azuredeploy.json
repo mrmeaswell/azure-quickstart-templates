@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.30.23.60470",
-      "templateHash": "3688599759080894767"
+      "version": "0.49.2.45890",
+      "templateHash": "14469161034731444653"
     }
   },
   "parameters": {
@@ -94,7 +94,7 @@
     },
     "vmSize": {
       "type": "string",
-      "defaultValue": "Standard_D2s_v3",
+      "defaultValue": "Standard_D2s_v5",
       "metadata": {
         "description": "Virtual machine size"
       }
@@ -286,7 +286,7 @@
   "resources": [
     {
       "type": "Microsoft.Resources/deployments",
-      "apiVersion": "2022-09-01",
+      "apiVersion": "2025-04-01",
       "name": "networkComponent",
       "properties": {
         "expressionEvaluationOptions": {
@@ -322,8 +322,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.30.23.60470",
-              "templateHash": "5855479415917950276"
+              "version": "0.49.2.45890",
+              "templateHash": "15686359635945734800"
             }
           },
           "parameters": {
@@ -408,7 +408,7 @@
     {
       "condition": "[parameters('fslogixEnabled')]",
       "type": "Microsoft.Resources/deployments",
-      "apiVersion": "2022-09-01",
+      "apiVersion": "2025-04-01",
       "name": "storageAccountComponent",
       "properties": {
         "expressionEvaluationOptions": {
@@ -444,10 +444,10 @@
             "value": "[parameters('filePrivateDnsZoneName')]"
           },
           "virtualNetworkId": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', 'networkComponent'), '2022-09-01').outputs.virtualNetworkId.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', 'networkComponent'), '2025-04-01').outputs.virtualNetworkId.value]"
           },
           "subnetId": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', 'networkComponent'), '2022-09-01').outputs.subnetId2.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', 'networkComponent'), '2025-04-01').outputs.subnetId2.value]"
           },
           "filePrivateEndpointGroupName": {
             "value": "[parameters('filePrivateEndpointGroupName')]"
@@ -462,8 +462,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.30.23.60470",
-              "templateHash": "16785568231697159589"
+              "version": "0.49.2.45890",
+              "templateHash": "4096626676378195982"
             }
           },
           "parameters": {
@@ -531,7 +531,7 @@
             {
               "type": "Microsoft.Authorization/roleAssignments",
               "apiVersion": "2022-04-01",
-              "scope": "[format('Microsoft.Storage/storageAccounts/{0}', toLower(parameters('storageAccountName')))]",
+              "scope": "[resourceId('Microsoft.Storage/storageAccounts', toLower(parameters('storageAccountName')))]",
               "name": "[guid(resourceGroup().id, resourceId('Microsoft.Storage/storageAccounts', toLower(parameters('storageAccountName'))), 'Storage File Data SMB Share Elevated Contributor')]",
               "properties": {
                 "roleDefinitionId": "[parameters('adminRoleDefinitionId')]",
@@ -545,7 +545,7 @@
             {
               "type": "Microsoft.Authorization/roleAssignments",
               "apiVersion": "2022-04-01",
-              "scope": "[format('Microsoft.Storage/storageAccounts/{0}', toLower(parameters('storageAccountName')))]",
+              "scope": "[resourceId('Microsoft.Storage/storageAccounts', toLower(parameters('storageAccountName')))]",
               "name": "[guid(resourceGroup().id, resourceId('Microsoft.Storage/storageAccounts', toLower(parameters('storageAccountName'))), 'Storage File Data SMB Share Contributor')]",
               "properties": {
                 "roleDefinitionId": "[parameters('userRoleDefinitionId')]",
@@ -659,7 +659,7 @@
             },
             {
               "type": "Microsoft.Resources/deployments",
-              "apiVersion": "2022-09-01",
+              "apiVersion": "2025-04-01",
               "name": "fileShareBackup",
               "properties": {
                 "expressionEvaluationOptions": {
@@ -686,8 +686,8 @@
                   "metadata": {
                     "_generator": {
                       "name": "bicep",
-                      "version": "0.30.23.60470",
-                      "templateHash": "6192049026150319227"
+                      "version": "0.49.2.45890",
+                      "templateHash": "15968166129743050228"
                     }
                   },
                   "parameters": {
@@ -825,7 +825,7 @@
     },
     {
       "type": "Microsoft.Resources/deployments",
-      "apiVersion": "2022-09-01",
+      "apiVersion": "2025-04-01",
       "name": "virtualDesktopComponent",
       "properties": {
         "expressionEvaluationOptions": {
@@ -864,7 +864,7 @@
             "value": "[parameters('fslogixEnabled')]"
           },
           "subnetId": {
-            "value": "[reference(resourceId('Microsoft.Resources/deployments', 'networkComponent'), '2022-09-01').outputs.subnetId1.value]"
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', 'networkComponent'), '2025-04-01').outputs.subnetId1.value]"
           },
           "numberOfSessionHost": {
             "value": "[parameters('numberOfSessionHost')]"
@@ -904,8 +904,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.30.23.60470",
-              "templateHash": "1806800717401550507"
+              "version": "0.49.2.45890",
+              "templateHash": "185537977666117588"
             }
           },
           "parameters": {
@@ -1034,7 +1034,7 @@
               },
               "type": "Microsoft.Authorization/roleAssignments",
               "apiVersion": "2022-04-01",
-              "scope": "[format('Microsoft.DesktopVirtualization/applicationGroups/{0}', parameters('applicationGroupName'))]",
+              "scope": "[resourceId('Microsoft.DesktopVirtualization/applicationGroups', parameters('applicationGroupName'))]",
               "name": "[guid(resourceGroup().id, resourceId('Microsoft.DesktopVirtualization/applicationGroups', parameters('applicationGroupName')), 'Desktop Virtualization User', parameters('GroupObjectIds')[copyIndex()])]",
               "properties": {
                 "roleDefinitionId": "[parameters('avdRoleDefinitionId')]",
@@ -1047,7 +1047,7 @@
             },
             "sessionHost": {
               "type": "Microsoft.Resources/deployments",
-              "apiVersion": "2022-09-01",
+              "apiVersion": "2025-04-01",
               "name": "sessionHostComponent",
               "properties": {
                 "expressionEvaluationOptions": {
@@ -1098,7 +1098,7 @@
                     "value": "[parameters('artifactsLocation')]"
                   },
                   "hostPoolRegistrationInfoToken": {
-                    "value": "[listRegistrationTokens(resourceId('Microsoft.DesktopVirtualization/hostPools', parameters('hostPoolName')), '2024-04-08-preview').value[0].token]"
+                    "value": "[listRegistrationTokens('hostPool', '2024-04-08-preview').value[0].token]"
                   }
                 },
                 "template": {
@@ -1108,8 +1108,8 @@
                   "metadata": {
                     "_generator": {
                       "name": "bicep",
-                      "version": "0.30.23.60470",
-                      "templateHash": "11193063495487901059"
+                      "version": "0.49.2.45890",
+                      "templateHash": "6526406447886300673"
                     }
                   },
                   "parameters": {

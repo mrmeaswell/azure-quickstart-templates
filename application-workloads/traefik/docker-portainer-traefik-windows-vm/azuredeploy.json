@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.13.1.58284",
-      "templateHash": "2070291366246250941"
+      "version": "0.49.2.45890",
+      "templateHash": "15733726225286635047"
     }
   },
   "parameters": {
@@ -30,7 +30,7 @@
       }
     },
     "adminPassword": {
-      "type": "secureString",
+      "type": "securestring",
       "metadata": {
         "description": "Password for admin user (VM and Portainer)"
       }
@@ -104,7 +104,7 @@
       }
     },
     "_artifactsLocationSasToken": {
-      "type": "secureString",
+      "type": "securestring",
       "defaultValue": "",
       "metadata": {
         "description": "SAS Token for accessing script path"
@@ -121,7 +121,7 @@
   "resources": [
     {
       "type": "Microsoft.Storage/storageAccounts",
-      "apiVersion": "2022-05-01",
+      "apiVersion": "2023-05-01",
       "name": "[toLower(parameters('storagename'))]",
       "location": "[parameters('location')]",
       "sku": {
@@ -134,7 +134,7 @@
     },
     {
       "type": "Microsoft.Network/publicIPAddresses",
-      "apiVersion": "2022-05-01",
+      "apiVersion": "2024-01-01",
       "name": "publicIP",
       "location": "[parameters('location')]",
       "tags": {
@@ -149,7 +149,7 @@
     },
     {
       "type": "Microsoft.Network/networkSecurityGroups",
-      "apiVersion": "2022-05-01",
+      "apiVersion": "2024-01-01",
       "name": "nsg",
       "location": "[parameters('location')]",
       "properties": {
@@ -201,7 +201,7 @@
     },
     {
       "type": "Microsoft.Network/virtualNetworks",
-      "apiVersion": "2022-05-01",
+      "apiVersion": "2024-01-01",
       "name": "virtualNetwork",
       "location": "[parameters('location')]",
       "tags": {
@@ -231,7 +231,7 @@
     },
     {
       "type": "Microsoft.Network/networkInterfaces",
-      "apiVersion": "2022-05-01",
+      "apiVersion": "2024-01-01",
       "name": "nic",
       "location": "[parameters('location')]",
       "tags": {
@@ -247,7 +247,7 @@
                 "id": "[resourceId('Microsoft.Network/publicIPAddresses', 'publicIP')]"
               },
               "subnet": {
-                "id": "[reference(resourceId('Microsoft.Network/virtualNetworks', 'virtualNetwork'), '2022-05-01').subnets[0].id]"
+                "id": "[reference(resourceId('Microsoft.Network/virtualNetworks', 'virtualNetwork'), '2024-01-01').subnets[0].id]"
               }
             }
           }
@@ -260,7 +260,7 @@
     },
     {
       "type": "Microsoft.Compute/disks",
-      "apiVersion": "2022-07-02",
+      "apiVersion": "2024-03-02",
       "name": "datadisk",
       "location": "[parameters('location')]",
       "properties": {
@@ -275,7 +275,7 @@
     },
     {
       "type": "Microsoft.Compute/virtualMachines",
-      "apiVersion": "2022-08-01",
+      "apiVersion": "2024-03-01",
       "name": "dockerhost",
       "location": "[parameters('location')]",
       "tags": {
@@ -322,7 +322,7 @@
         "diagnosticsProfile": {
           "bootDiagnostics": {
             "enabled": true,
-            "storageUri": "[reference(resourceId('Microsoft.Storage/storageAccounts', toLower(parameters('storagename'))), '2022-05-01').primaryEndpoints.blob]"
+            "storageUri": "[reference(resourceId('Microsoft.Storage/storageAccounts', toLower(parameters('storagename'))), '2023-05-01').primaryEndpoints.blob]"
           }
         }
       },
@@ -334,7 +334,7 @@
     },
     {
       "type": "Microsoft.Compute/virtualMachines/extensions",
-      "apiVersion": "2022-08-01",
+      "apiVersion": "2024-03-01",
       "name": "[format('{0}/{1}', 'dockerhost', 'setupScript')]",
       "location": "[parameters('location')]",
       "tags": {
@@ -355,7 +355,7 @@
           ]
         },
         "protectedSettings": {
-          "commandToExecute": "[format('powershell -ExecutionPolicy Bypass -file initialize.ps1 -mail {0} -publicdnsname {1} -adminPwd {2} -publicSshKey \"{3}\"', parameters('email'), reference(resourceId('Microsoft.Network/publicIPAddresses', 'publicIP'), '2022-05-01').dnsSettings.fqdn, parameters('adminPassword'), parameters('publicSshKey'))]"
+          "commandToExecute": "[format('powershell -ExecutionPolicy Bypass -file initialize.ps1 -mail {0} -publicdnsname {1} -adminPwd {2} -publicSshKey \"{3}\"', parameters('email'), reference(resourceId('Microsoft.Network/publicIPAddresses', 'publicIP'), '2024-01-01').dnsSettings.fqdn, parameters('adminPassword'), parameters('publicSshKey'))]"
         }
       },
       "dependsOn": [
@@ -367,7 +367,7 @@
   "outputs": {
     "dockerhost_dns": {
       "type": "string",
-      "value": "[reference(resourceId('Microsoft.Network/publicIPAddresses', 'publicIP'), '2022-05-01').dnsSettings.fqdn]"
+      "value": "[reference(resourceId('Microsoft.Network/publicIPAddresses', 'publicIP'), '2024-01-01').dnsSettings.fqdn]"
     }
   }
 }

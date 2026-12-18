@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.21.1.54444",
-      "templateHash": "1247956791666183539"
+      "version": "0.49.2.45890",
+      "templateHash": "3256905144558675339"
     }
   },
   "parameters": {
@@ -490,7 +490,7 @@
     },
     {
       "type": "Microsoft.Resources/deploymentScripts",
-      "apiVersion": "2020-10-01",
+      "apiVersion": "2023-08-01",
       "name": "[variables('const_checkingBuilderStateDeploymentName')]",
       "location": "[parameters('location')]",
       "kind": "AzurePowerShell",
@@ -550,7 +550,7 @@
     },
     {
       "type": "Microsoft.OperationalInsights/workspaces",
-      "apiVersion": "2022-10-01",
+      "apiVersion": "2023-09-01",
       "name": "[variables('logAnalyticsName')]",
       "location": "[parameters('location')]",
       "tags": "[variables('tags')]",
@@ -1796,7 +1796,7 @@
     {
       "type": "Microsoft.Insights/diagnosticSettings",
       "apiVersion": "2021-05-01-preview",
-      "scope": "[format('Microsoft.AppPlatform/Spring/{0}', variables('asaInstanceName'))]",
+      "scope": "[resourceId('Microsoft.AppPlatform/Spring', variables('asaInstanceName'))]",
       "name": "monitoring",
       "properties": {
         "workspaceId": "[resourceId('Microsoft.OperationalInsights/workspaces', variables('logAnalyticsName'))]",
@@ -1949,7 +1949,7 @@
     },
     {
       "type": "Microsoft.Resources/deploymentScripts",
-      "apiVersion": "2020-10-01",
+      "apiVersion": "2023-08-01",
       "name": "[variables('name_deploymentScriptName')]",
       "location": "[parameters('location')]",
       "kind": "AzureCLI",

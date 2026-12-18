@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.13.1.58284",
-      "templateHash": "13302877089946029420"
+      "version": "0.49.2.45890",
+      "templateHash": "2064823463295710409"
     }
   },
   "parameters": {
@@ -49,9 +49,9 @@
       }
     },
     "administratorLoginPassword": {
-      "type": "secureString",
-      "maxLength": 128,
+      "type": "securestring",
       "minLength": 8,
+      "maxLength": 128,
       "metadata": {
         "description": "Database administrator password"
       }
@@ -146,7 +146,7 @@
   "resources": [
     {
       "type": "Microsoft.Web/sites",
-      "apiVersion": "2022-03-01",
+      "apiVersion": "2023-12-01",
       "name": "[parameters('siteName')]",
       "location": "[parameters('location')]",
       "properties": {
@@ -161,7 +161,7 @@
     },
     {
       "type": "Microsoft.Web/sites/config",
-      "apiVersion": "2022-03-01",
+      "apiVersion": "2023-12-01",
       "name": "[format('{0}/{1}', parameters('siteName'), 'appsettings')]",
       "properties": {
         "SONARQUBE_JDBC_URL": "[format('jdbc:postgresql://{0}:5432/{1}?user={2}&password={3}&ssl=true', reference(resourceId('Microsoft.DBforPostgreSQL/servers', variables('serverName')), '2017-12-01').fullyQualifiedDomainName, variables('databaseName'), variables('jdbcSonarUserName'), parameters('administratorLoginPassword'))]",
@@ -177,7 +177,7 @@
     },
     {
       "type": "Microsoft.Web/serverfarms",
-      "apiVersion": "2022-03-01",
+      "apiVersion": "2023-12-01",
       "name": "[variables('hostingPlanName')]",
       "location": "[parameters('location')]",
       "properties": {
